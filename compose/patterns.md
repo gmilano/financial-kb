@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Composition Patterns — Financial Services
@@ -1941,3 +1941,150 @@ defects it exists to fix:
 **Terminology note:** ORE describes its own licence as "Modified BSD" and the
 probe returns `BSD-3-Clause`. These are the same grant — BSD with the
 advertising clause removed. Both names appear in this KB; neither is an error.
+
+## Pattern 12 — Counterparty-emissions estimation for EBA Pillar 3 (the data-scissors pattern)
+
+**Who it is for.** A bank inside EBA/GL/2025/01 (large institutions since
+**11-Jan-2026**, SNCIs by **11-Jan-2027**) that must populate Pillar 3 ESG
+templates with counterparty Scope 1/2/3 and financed-emissions intensity by
+sector — from a counterparty population that Omnibus I (Directive (EU)
+2026/470) just released from reporting it.
+
+**Why build rather than adopt.** Apply this KB's publishable-oracle test: the
+artefact that decides whether an estimate is right is *the bank's own
+counterparty book under its own supervisor's discretion*. It cannot be sent to
+a public repo. **Therefore no permissive incumbent exists and none will
+appear** — which the measurement confirms: the entire agent tier of this plane
+has a median of 1 star.
+
+**Wiring, all Apache-2.0 unless noted.**
+
+| Step | Component | Why this one |
+|---|---|---|
+| 1. Ingest | https://github.com/os-climate/osc-transformer-presteps | PDF → structured JSON. This is the step that actually breaks on real filings; it is already written |
+| 2. Deterministic pass | https://github.com/os-climate/osc-rule-based-extractor | Rules **first**. Every datapoint a rule can resolve is a datapoint a model cannot hallucinate |
+| 3. Model pass | https://github.com/os-climate/osc-transformer-based-extractor | Runs **only** on what step 2 left unresolved |
+| 4. Entity resolution | *(build)* — `os-climate/financial-entity-cleaner` is **ARCHIVED**; read it for method, do not depend on it | Counterparty matching is where financed-emissions numbers go wrong |
+| 5. Exchange schema | https://github.com/openccf/openccf-data-model (CC0-1.0) | Public-domain carbon-footprint exchange model; no attribution condition at all |
+| 6. Filing validation | https://github.com/Arelle/Arelle (Apache-2.0 by reference) | Validate what you emit. **Inspect the specific plug-in's licence** — Arelle's plug-ins carry author-specific terms in each `__init__.py` |
+
+**Mandatory controls.**
+
+- `needs_review` is **non-optional** on every datapoint that enters a Pillar 3 template, and on every proxy. A supervisor will ask which numbers were estimated; the answer must be a field, not a recollection.
+- Record, per datapoint: source document, extraction method (rule vs model), and whether the counterparty had a reporting obligation at all. **Post-Omnibus, "no disclosure" and "non-compliance" are different facts** and conflating them is the error this pattern exists to prevent.
+- Do **not** wire `databricks-industry-solutions/csrd_assistant`. It forbids derivative works, is Databricks-platform-locked, and terminates with a deletion obligation.
+
+**Sell it in NA too, differently.** There is no US federal duty (90 FR 51756).
+Sell the same pipeline as a **counterparty-data inventory** driven by EU/APAC
+lenders and investors, plus California SB 253's live **10-Nov-2026** deadline.
+
+---
+
+## Pattern 13 — Physical-risk valuation on `physrisk`, deployed as a service
+
+**Who it is for.** Any lender, insurer or asset owner that must put a number on
+physical climate exposure — EMEA under EBA/GL/2025/01's physical-risk
+concentration, Brazil under BCB 586, APAC under AASB S2 or SSBJ.
+
+**Why adopt rather than build.** Inverse of Pattern 12. The oracle here is
+*public climate science*, the hazard indicator sets are publishable, and the
+fixtures commit. So the permissive supply is mature — and a tier-1 bank is
+already insourcing on it: a June-2026 FINOS talk by **Joe Moorhouse of BNP
+Paribas**, *"Physical risk and resilience: using open-source to bring the
+system in-house"*, describes the project as a co-operative building
+**pre-competitive** blocks. **There is no platform decision to argue.**
+
+**Wiring, all Apache-2.0, all byte-verified and ls-remote-live.**
+
+```
+os-climate/hazard                 ->  hazard indicator onboarding/derivation
+        |
+        v
+os-climate/physrisk               ->  the calculation engine            (72*)
+        |
+        +--> os-climate/osc-physrisk-financial  ->  hazard to financial impact
+        |
+        +--> os-climate/physrisk-api            ->  expose as a service
+                     |
+                     v
+             os-climate/physrisk-ui             ->  React front end
+```
+
+Schemas from `os-climate/osc-physrisk-metadata` (Apache-2.0 **behind a 23-byte
+REUSE pointer** — the grant is real, it is at `LICENSES/Apache-2.0.txt`).
+Deployment scaffolding in `os-climate/osc-physrisk-deployment` (quiet since
+2025-01-22). Crop-specific vulnerability in `os-climate/physrisk-crop`
+(live-but-quiet, 2024-06-26) — relevant to LATAM agribusiness lending.
+
+**Cross-check, do not replace:** `bloomberg/climate-credit-risk` (Apache-2.0)
+for the credit-portfolio view, and `CLIMAAX/crabook` (21★) as methodology
+reading — **its Apache-2.0 is asserted by the API and was not confirmed by
+byte-read at nine probed paths**, so read it, do not vendor it.
+
+**Three things not to wire, each of which looks right:**
+
+- `os-climate/ITR` — **ARCHIVED** 2026-07-10, with `ITR-examples` and `ITR_api`. The portfolio-alignment layer is gone.
+- `hyperledger-labs/blockchain-carbon-accounting` — 220★ and **ARCHIVED**.
+- `os-climate/OS-Climate-Community-Hub` — 133★, the org's most-starred repo, and it is a **collaboration space, not code**.
+
+---
+
+## Pattern 14 — Brazil GRSAC open-data publisher (LATAM, with a statutory date)
+
+**Who it is for.** A Brazilian institution in **segments S1–S4** under
+**Resolução BCB 586 (4-Sep-2026)** and **Instrução Normativa BCB 772/2026**,
+phased from **1-Jan-2027**.
+
+**Why this is the most billable sustainable-finance requirement in any region
+this pass measured.** BCB 586 does not ask for a PDF. It aligns GRSAC to the
+**ISSB** standards, prescribes standardised tables on governance, strategy,
+risk management and metrics, and requires the information to be **available in
+open-data format to Central Bank specification**. "Open data to a regulator's
+specification" is a published, schema-conformant dataset — pipeline,
+validation and provenance work with a deadline attached.
+
+**Wiring.**
+
+| Step | Component | Role |
+|---|---|---|
+| Physical-risk metrics | Pattern 13's `physrisk` stack | The quantitative metrics GRSAC's metrics table needs |
+| Counterparty emissions | Pattern 12's extraction chain | The portfolio-side numbers |
+| ISSB-shaped output | *(build against the BCB specification)* | CBPS 01/02 are the Brazilian IFRS S1/S2; **the climate content of CBPS 02 was not changed by CVM 244**, so the taxonomy work is reusable across both regimes |
+| Schema validation | https://github.com/Arelle/Arelle | Validate the structured output before it is published |
+| Agribusiness exposure | https://github.com/os-climate/physrisk-crop | Crop vulnerability — materially relevant to Brazilian lending books |
+
+**The briefing note that earns the engagement.** Tell the client both halves:
+**CVM 244 relieved them as an issuer and BCB 586 bound them as a bank.** A
+single-source reading of 2026 Brazilian regulation produces precisely the wrong
+conclusion, and the two instruments are four months apart.
+
+**Reusability:** the same ISSB-shaped output serves Mexico's **voluntary**
+ISSB-aligned bank guide (World Bank/Banxico, 21-Oct-2026) and any APAC entity
+under AASB S2 or SSBJ. **Build once against ISSB, publish per jurisdiction** —
+that is the only part of this plane that is genuinely jurisdiction-portable.
+
+---
+
+## Pattern 15 — ESRS/CSRD filing validation for the population still in scope
+
+**Who it is for.** The companies still inside CSRD after Omnibus I — above
+**1,000 employees and €450M turnover** — and the banks and auditors that
+consume their filings. Smaller: ~10–20% of the previously in-scope population.
+
+**Wiring.**
+
+| Step | Component | Licence | Note |
+|---|---|---|---|
+| XBRL platform | https://github.com/Arelle/Arelle | Apache-2.0 by reference | 262★, pushed 2026-11-27, branch `master` |
+| ESEF validation | Arelle `validate/ESEF` plug-in | **per-plug-in terms** | Documented: takes a report package + taxonomy package |
+| ESRS structures | https://github.com/aimabel-ai/esrs-xbrl-parser | ISC | 12★, the only permissive ESRS-specific code located, **dormant ~24 months** |
+
+**Two refusals this pattern must carry, written so they reach the SOW:**
+
+1. **Do not promise ESRS validation on Arelle.** ESEF support is documented; **ESRS support is not**. The only evidence located is a 2024 mailing-list thread referencing a Eurofiling presentation about a *draft* taxonomy. Test against the taxonomy the client actually files before the proposal commits.
+2. **Do not treat Arelle's licence as covering the plug-in you run.** Its notice states plug-ins "have author-specific licensing terms noted in each `__init__.py` header and `__pluginInfo__` structure". SEC-contributed modules are additionally US-government work, "not subject to domestic copyright protection. 17 U.S.C. 105."
+
+**Scope honestly.** Mandatory sector-specific ESRS were **removed** by Omnibus I
+and mandatory reasonable assurance was **dropped**. A proposal built on
+sector-specific ESRS or on an assurance mandate is selling a requirement that
+no longer exists.

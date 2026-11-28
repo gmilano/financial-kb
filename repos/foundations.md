@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Foundational Repositories — Financial Services
@@ -965,3 +965,134 @@ it, cite it, do not link it.
   tiers this pass: `LICENSE.TXT`, `license.txt`, `COPYING`.** Add all three to
   every probe.
 - `curl -sI github.com/<slug>`: **403 for everything, sixth consecutive pass.**
+
+## Pass 10 (2026-11-28) — `org:os-climate` enumerated, and 71% of it is a graveyard
+
+**The single most important measurement of this pass: of the 90 repositories in
+`org:os-climate`, 64 are ARCHIVED and 26 are live.**
+
+This estate is the financial sector's climate-analytics commons — FINOS-hosted
+since the June 2024 merger — and this KB had never named a single repo in it.
+
+### The tombstone problem: `pushed_at` pointed at the funeral
+
+Twenty-odd os-climate repos share the exact push date **2026-07-10**, which on
+a freshness sort looks like maintenance four months ago. It is not. A
+depth-3 clone of `os-climate/ITR` returns:
+
+```
+2026-07-10 | Juan Estrella        | Merge pull request #610 from os-climate/archive-followup/mark-archived-...
+2026-07-10 | pre-commit-ci[bot]   | Chore: pre-commit.ci automated update
+2026-07-10 | Juan Estrella        | Mark repository as archived in README
+```
+
+**The push date *is* the archival commit.** This is a third dormancy class and
+it is worse than the other two, because the signal inverts:
+
+| Class | `pushed_at` vs mainline | What the freshness signal tells you |
+|---|---|---|
+| Plain abandonment | both old and they agree | Correct: it is dead |
+| Divergence | `pushed_at` newer than mainline | Misleading: looks alive, mainline is stale |
+| **Tombstone (new)** | `pushed_at` recent, and that commit is the archive notice | **Inverted: the freshest signal is proof of death** |
+
+**NEW FLEET-WIDE RULE, and it is cheaper than every other liveness probe this
+KB runs: query the `archived` field, and let it outrank `pushed_at`.**
+`gh api -X GET search/repositories -f q='org:<org> archived:false'` costs one
+call and one qualifier. A `pushed_at` sort ranks an archived repo **above** a
+quietly-maintained one, so every freshness ranking this KB has ever produced
+without the flag is suspect where an estate has been swept.
+
+### What died — do not build on any of these
+
+| Repo | Licence | ★ | Status |
+|---|---|---|---|
+| https://github.com/os-climate/ITR | Apache-2.0 | 15 | **ARCHIVED** — the Implied Temperature Rise tool, a flagship OS-Climate deliverable |
+| https://github.com/os-climate/ITR-examples | Apache-2.0 | 1 | **ARCHIVED** — UI and examples for the above |
+| https://github.com/os-climate/ITR_api | Apache-2.0 | 0 | **ARCHIVED** |
+| https://github.com/os-climate/witness-core | Apache-2.0 | 18 | **ARCHIVED** — highest-starred archived item after the Hub |
+| https://github.com/os-climate/aicoe-osc-demo | Apache-2.0 | 11 | **ARCHIVED** — the end-to-end ETL/training demo |
+| https://github.com/os-climate/osc-ingest-tools | Apache-2.0 | 7 | **ARCHIVED** |
+| https://github.com/os-climate/crrf-det | Apache-2.0 | 6 | **ARCHIVED** — PDF/table extraction with visual layout analysis |
+| https://github.com/os-climate/corporate_data_extraction | Apache-2.0 | 5 | **ARCHIVED** |
+| https://github.com/os-climate/financial-entity-cleaner | Apache-2.0 | 4 | **ARCHIVED** — entity matching, licence file holds "Copyright 2021 BNP Paribas" |
+| https://github.com/os-climate/esg-matching | Apache-2.0 | 3 | **ARCHIVED** |
+| https://github.com/hyperledger-labs/blockchain-carbon-accounting | Apache-2.0 | 220 | **ARCHIVED** — the most-starred carbon-accounting repo on GitHub, and it is dead |
+
+Also archived and additionally copyleft: `elyra-plotly-notebook`,
+`iris-notebook`, `corporate-data-pipeline-notebook`, all GPL-3.0. The whole
+data-ingest wing went with it — `DERA-ingest-pipeline`, `EPA_FRS-`,
+`EPA_GHGRP-`, `gleif-data-pipeline`, `wri-gppd-`, `rmi-utility-transition-hub-`,
+`essd-`, `iso3166-`, `US_CENSUS-`, `carbon-intensity-pipeline`,
+`physical_risk_data_pipeline`.
+
+### What survived — the physical-risk cluster, and it is the whole investable story
+
+All licences below were **byte-read**, not taken from a badge. All were
+resolved live by `git ls-remote --symref`.
+
+| Repo | Licence (bytes, sha256_12) | ★ | Pushed | Role |
+|---|---|---|---|---|
+| https://github.com/os-climate/physrisk | Apache-2.0 (11,356 B `43070e2d4e53`) | 72 | 2026-11-27 | **The physical climate risk calculation engine.** The anchor of the plane |
+| https://github.com/os-climate/hazard | Apache-2.0 (11,356 B `43070e2d4e53`) | 15 | 2026-11-23 | Onboarding and derivation of climate hazard models — the inputs physrisk consumes |
+| https://github.com/os-climate/physrisk-ui | Apache-2.0 | 10 | 2026-11-11 | React UI for the physical-risk tool |
+| https://github.com/os-climate/osc-physrisk-financial | Apache-2.0 (11,357 B `58d1e17ffe51`) | 3 | 2026-11-23 | **Financial valuation of physical risk** — the step that turns a hazard into a number a bank can book |
+| https://github.com/os-climate/physrisk-api | Apache-2.0 (11,356 B `43070e2d4e53`) | 3 | 2026-11-23 | Hosts physrisk as a service; the FastAPI reference |
+| https://github.com/os-climate/osc-physrisk-metadata | Apache-2.0 **via 23-byte REUSE pointer** (target 11,357 B `58d1e17ffe51`) | 0 | 2026-11-23 | Metadata, schema and standardisation for physical-risk data |
+| https://github.com/os-climate/PCAF-sovereign-footprint | Apache-2.0 (11,356 B `43070e2d4e53`) | 2 | 2026-11-23 | PCAF sovereign-footprint work. **Default branch `master`** |
+| https://github.com/os-climate/sostrades-core | Apache-2.0 | 12 | 2026-10-26 | System-of-systems modelling core (SoSTrades, Capgemini origin) |
+| https://github.com/os-climate/OS-Climate-Community-Hub | Apache-2.0 | 133 | 2026-11-23 | Most-starred in the org, and it is a **collaboration space, not code** |
+
+Supporting and live: `sostrades-webapi` (7★), `sostrades-webgui` (5★),
+`sostrades-ontology` (5★), `sostrades-dev-tools` (0★),
+`osc-trino-acl-dsl` (4★), `devops-common` (0★), `data-platform-demo` (3★),
+`physrisk-crop` (0★, pushed 2024-06-26 — live-but-quiet, not archived).
+
+### The outside-the-org foundations, all byte-verified
+
+| Repo | Licence (bytes) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/Arelle/Arelle | Apache-2.0 **by reference** (3,989 B `861a085eb200`, Workiva) | 262 | 2026-11-27 | The end-to-end open XBRL platform; ships a `validate/ESEF` plug-in. **Default branch `master`.** API reports NOASSERTION — it is wrong |
+| https://github.com/bloomberg/climate-credit-risk | Apache-2.0 (11,357 B) | 3 | 2026-02-02 | **A vendor publishing method, not product**: assessing climate risks of a large credit portfolio, from Bloomberg, permissively |
+| https://github.com/aimabel-ai/esrs-xbrl-parser | ISC (745 B, The Climate Action Agency AB) | 12 | 2024-12-17 | The only permissive ESRS-specific parser located. ISC is a new licence family for this KB — functionally MIT/BSD-2 equivalent |
+| https://github.com/openccf/openccf-data-model | CC0-1.0 (7,047 B) | 12 | 2026-08-14 | Interoperable model for exchanging corporate carbon footprints. **Public-domain dedication, and a data model — not software** |
+| https://github.com/JohnAdders/climate_narrative | MIT (1,121 B) | 4 | 2023-04-17 | Climate narrative/scenario tool. Dormant ~44 months; cite, do not depend |
+
+### Flagged, not hidden — a licence the API asserts and the bytes do not show
+
+`CLIMAAX/crabook` (21★, pushed 2026-11-10, **not** archived) is reported
+Apache-2.0 by `search/repositories`, but **no licence file was located at nine
+probed paths** on `main` (`LICENSE`, `.txt`, `.md`, `.rst`, `LICENCE.md`,
+`COPYING.txt`, `docs/LICENSE`, `LICENSE-Apache`, `LICENSE-APACHE`).
+
+This is the **inverse** of the NOASSERTION problem: the API asserts a grant the
+byte-read cannot confirm. Recorded as **asserted-by-API, not byte-verified**.
+It is a Climate Risk Assessment *Handbook* — methodology to read, not a
+dependency to vendor — so the unresolved grant costs nothing here. It would
+cost a great deal in a library.
+
+### Unlicensed and therefore unusable, named so nobody re-searches
+
+- `callmepartario/og-csrd` (31★) — **the most-starred CSRD-named repo found, and it has no licence file.**
+- `EasyESEF-Max/iXBRL-for-ESRS` (7★, last push 2024-06-26) — no licence file.
+- `Open-Earth-Foundation/CityCatalyst` (AGPL-3.0, 45★) — real and maintained, but AGPL: a licensing decision before a technical one, and a hard stop for hosted delivery.
+
+### Channels — three, still non-equivalent, and one is newly fenced
+
+| Channel | What it answered | Behaviour this pass |
+|---|---|---|
+| `gh api search/repositories` | SPDX id, stars, `pushed_at`, **`archived`** | Works for any org, including `org:os-climate`. **`archived:true/false` is the new cheapest liveness qualifier** |
+| `raw.githubusercontent.com` | the licence bytes | Worked on every repo tried, including repos outside the session's scope |
+| `git ls-remote --symref` | liveness, default branch, renames | 16/16 resolved; control slug correctly refused |
+| `gh api repos/<owner>/<repo>` | — | **403 outside the session's authorised set.** Direct repo reads are fenced while `search/` is not — do not conclude a repo is missing from a 403 |
+
+Default branches: **2 of 18 measured are not `main`** — `Arelle/Arelle` on
+`master` and `os-climate/PCAF-sovereign-footprint` on `master`. Both carry
+their grant.
+
+**Instrument limit discovered at the verification gate, and it matters:
+`git ls-remote` returns a live HEAD for an ARCHIVED repository.** All 39 repo
+addresses written this pass resolved, including all 11 archived ones. Archival
+is not deletion, so **liveness and maintenance are orthogonal measurements**:
+`ls-remote` answers *does this exist and on what branch*, and only the
+`archived` flag answers *may I depend on it*. A KB that verifies URLs with
+`ls-remote` alone will publish a graveyard with every link working.

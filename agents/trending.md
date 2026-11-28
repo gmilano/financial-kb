@@ -1,13 +1,76 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-28 (pass 10)
+
+### New this week — the sustainable-finance plane, first time in this log
+
+Opened **sustainable finance, climate risk and ESG regulatory reporting**.
+Seventeen control terms (`climate`, `carbon`, `ESRS`, `ISSB`, `TCFD`, `PCAF`,
+`financed emissions`, `Arelle`, `OS-Climate`, `physrisk`, `green bond`,
+`scope 3`, `double materiality`, `EFRAG`, `greenhouse`, `taxonomy alignment`,
+`sustainable finance`) returned **zero** across the nine live files.
+
+### Agent rows added — seven, median 1 star
+
+| Agent | Repo | Licence | ★ | Pushed | Note |
+|---|---|---|---|---|---|
+| OSC transformer-based extractor | https://github.com/os-climate/osc-transformer-based-extractor | Apache-2.0 | 1 | 2026-11-23 | Transformer extraction of ESG datapoints from report text |
+| OSC transformer presteps | https://github.com/os-climate/osc-transformer-presteps | Apache-2.0 | 1 | 2026-11-23 | PDF → JSON preprocessing feeding the extractor |
+| OSC rule-based extractor | https://github.com/os-climate/osc-rule-based-extractor | Apache-2.0 | 0 | 2026-11-23 | Deterministic KPI extraction, to run before any model |
+| ESRS XBRL parser | https://github.com/aimabel-ai/esrs-xbrl-parser | ISC | 12 | 2024-12-17 | Only permissive ESRS-specific parser located; dormant ~24 months |
+| ESG compliance agent skills | https://github.com/vaquarkhan/esg-compliance-agent-skills | MIT | 2 | 2026-09-05 | Sustainability-reporting pipeline as a skill set |
+| AgentSustain | https://github.com/jeremylongworth-source/AgentSustain | MIT | 1 | 2026-10-09 | Sustainability skillsets for agents |
+| ESG intelligence assistant | https://github.com/bunyamin-polat/esg-intelligence-assistant | MIT | 0 | 2026-11-28 | Source-grounded extraction/Q&A over ESG reports; created today |
+
+The platform under them is 262★ (`Arelle`) and 72★ (`physrisk`). A two-orders-
+of-magnitude gap between platform and agent is the same configuration the
+automotive data-space plane measured, and it points the same way: **adopt the
+platform, build the agent.**
+
+### The headline, and it is a regulatory one — the duty moved from the issuer to the bank
+
+Three of four regions cut corporate sustainability-reporting duties in 2026
+**while simultaneously hardening the prudential duty on banks**:
+
+| Region | Issuer duty | Bank / prudential duty |
+|---|---|---|
+| EMEA | **Retreat** — Omnibus I, Directive (EU) 2026/470 | **Harden** — EBA/GL/2025/01 from 11-Jan-2026 |
+| LATAM | **Retreat** — CVM Res. 244, 29-May-2026 | **Harden** — Resolução BCB 586, 4-Sep-2026, ISSB-aligned |
+| APAC | **Harden** — AASB S2, SSBJ | **Harden** — MAS transition guidelines, Mar-2026 |
+| NA | **Retreat** — SEC rescission proposed | **Retreat** — 90 FR 51756, 18-Nov-2025 |
+
+**This creates the commercial opening, and it is a scissors.** EBA Pillar 3
+templates require counterparty Scope 1/2/3 and financed-emissions intensity by
+sector — at the same moment Omnibus removed the reporting duty from ~80–90% of
+those very counterparties. The bank must now **estimate what it is no longer
+entitled to be given.** That is an extraction-and-proxy problem, which is
+exactly the agent layer above, and exactly why the surviving half of
+OS-Climate is the extraction and physical-risk half.
+
+### Not recommended, recorded to save the next pass the search
+
+- `databricks-industry-solutions/csrd_assistant` (16★) — **proprietary.** Databricks-platform-locked, no derivative works, confidential, auto-terminating with mandatory deletion. The most-starred CSRD artefact and it is unbillable.
+- `callmepartario/og-csrd` (31★) — most-starred CSRD-*named* repo, **no licence file**.
+- `EasyESEF-Max/iXBRL-for-ESRS` (7★) — no licence file.
+- `Open-Earth-Foundation/CityCatalyst` (AGPL-3.0, 45★) — maintained, but copyleft.
+- `os-climate/ITR` (15★) — **archived 2026-07-10**, along with 63 siblings.
+
+### Defect of this log's own probe — the freshest signal was a tombstone
+
+Twenty-odd `os-climate` repos share `pushed_at = 2026-07-10`. That commit is
+`Mark repository as archived in README`. **A `pushed_at` ranking puts an
+archived repo above a quietly-maintained one.** From this pass on, query
+`archived:false` as a qualifier; it is one call and it outranks every
+freshness heuristic in this KB.
 
 ## 2026-11-25 (pass 9)
 

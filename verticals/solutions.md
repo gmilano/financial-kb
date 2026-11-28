@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Vertical Platforms — Financial Services
@@ -802,3 +802,68 @@ figure in this section — stars, licence text, line and byte counts, push dates
 ref counts — was measured directly** via `search/repositories`,
 `raw.githubusercontent.com` and `git ls-remote`, except `Strata`'s star count
 and push date, which are recorded as not measurable.
+
+## Climate and sustainability platforms — new 2026-11-28 (pass 10)
+
+The Odoo-equivalent question for this plane: **which of these is a system you
+can stand up, configure and put an agent on top of**, rather than a library
+you import? Three qualify, and one that looks like it qualifies is a graveyard.
+
+### `physrisk` + its service tier — the deployable physical-risk platform
+
+| Component | Repo | Licence | ★ | Role in a deployment |
+|---|---|---|---|---|
+| Engine | https://github.com/os-climate/physrisk | Apache-2.0 | 72 | Physical climate risk calculation |
+| Hazard inputs | https://github.com/os-climate/hazard | Apache-2.0 | 15 | Onboarding/derivation of hazard models |
+| Service | https://github.com/os-climate/physrisk-api | Apache-2.0 | 3 | Hosts the engine behind an API |
+| UI | https://github.com/os-climate/physrisk-ui | Apache-2.0 | 10 | React front end |
+| Valuation | https://github.com/os-climate/osc-physrisk-financial | Apache-2.0 | 3 | Converts hazard exposure into financial impact |
+| Schemas | https://github.com/os-climate/osc-physrisk-metadata | Apache-2.0 (REUSE pointer) | 0 | Metadata and standardisation |
+| Deployment | https://github.com/os-climate/osc-physrisk-deployment | Apache-2.0 | 0 | Deployment tooling (last push 2025-01-22) |
+
+**Engine, inputs, API, UI, valuation layer and deployment tooling all exist and
+all are Apache-2.0.** That is a genuine platform, not a notebook. It is the
+only complete, permissive, maintained stack this plane offers.
+
+The commercial posture is unusual and worth stating plainly to a client: a
+June-2026 FINOS talk by **Joe Moorhouse of BNP Paribas** is titled *"Physical
+risk and resilience: using open-source to bring the system in-house"*, and
+describes the project as **"a co-operative to create the pre-competitive
+building blocks for physical climate risk models."** A tier-1 bank is
+publicly insourcing on this stack. **There is no platform licence to sell and
+no platform decision to argue** — which moves the whole engagement to
+modelling, calibration, data and the agent layer.
+
+### SoSTrades — a configurable modelling platform, Capgemini origin
+
+| Component | Repo | Licence | ★ | Pushed |
+|---|---|---|---|---|
+| Core | https://github.com/os-climate/sostrades-core | Apache-2.0 | 12 | 2026-10-26 |
+| Web API | https://github.com/os-climate/sostrades-webapi | Apache-2.0 | 7 | 2026-09-15 |
+| Web GUI | https://github.com/os-climate/sostrades-webgui | Apache-2.0 | 5 | 2026-10-19 |
+| Ontology | https://github.com/os-climate/sostrades-ontology | Apache-2.0 | 5 | 2026-09-15 |
+| Dev env | https://github.com/os-climate/sostrades-dev-tools | Apache-2.0 | 0 | 2026-10-19 |
+
+Core + API + GUI + ontology + local deployment: a system-of-systems modelling
+platform where scenarios are configured rather than coded. **Note the
+asymmetry with physrisk: `sostrades-optimization-plugins` is archived**, so
+the extension point is partly abandoned while the platform is maintained.
+
+### Arelle — the XBRL platform for anything that must be *filed*
+
+`Arelle/Arelle` (Apache-2.0 by reference, **262★**, pushed 2026-11-27, branch
+`master`) is the end-to-end open XBRL platform: GUI, CLI, plug-in manager,
+and a `validate/ESEF` disclosure-system plug-in that takes a report package
+plus a taxonomy package and validates it.
+
+Two riders that change a statement of work:
+
+1. **Per-plug-in licensing.** Arelle's notice states that plug-ins "have author-specific licensing terms noted in each `__init__.py` header and `__pluginInfo__` structure". The validator you actually run is a plug-in. Inspect it individually.
+2. **ESRS support is unverified.** Arelle's ESEF support is documented. For **ESRS** the only evidence located is a 2024 mailing-list thread referencing a Eurofiling presentation about a *draft* taxonomy, with no confirmation in the official docs. **Do not promise ESRS validation on Arelle without testing it against the taxonomy the client actually files.** `aimabel-ai/esrs-xbrl-parser` (ISC, 12★) is the only ESRS-specific permissive code found, and it is ~24 months dormant.
+
+### What is *not* a platform, despite appearances
+
+- **`os-climate/ITR` is ARCHIVED.** The Implied Temperature Rise tool, with `ITR-examples` (UI) and `ITR_api`, read exactly like a deployable portfolio-alignment platform. All three are buried as of 2026-07-10.
+- **`hyperledger-labs/blockchain-carbon-accounting` (220★) is ARCHIVED** — the most-starred carbon-accounting project on GitHub.
+- **`databricks-industry-solutions/csrd_assistant` is proprietary**, not a platform you may fork: no derivative works, platform-locked, auto-terminating.
+- **`os-climate/OS-Climate-Community-Hub` (133★)** is the most-starred repo in the org and is a **collaboration space**, not software. Starting there is reading, not building.

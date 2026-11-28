@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Financial Services AI — Current Trends
@@ -1142,3 +1142,79 @@ would be wrong in the way that costs a delivery team a sprint.
 - **Whether ORE's "15th release" maps to any tag.** The repo carries 21
   non-peeled tags and the project describes v15/v16/v17; the mapping between
   the two numbering schemes was not established. Pin the tag, never the count.
+
+## 14. The sustainability disclosure duty migrated from the issuer to the bank
+
+Measured 2026-11-28. In a single year, three of four regions **cut** corporate
+sustainability-reporting obligations while **hardening** the prudential
+obligation on financial institutions. For a financial-services KB this is the
+only framing that matters: our clients are on the receiving end of the duty.
+
+| Region | Issuer duty in 2026 | Prudential duty on banks |
+|---|---|---|
+| EMEA | **Cut.** Omnibus I = Directive (EU) 2026/470; in force 18-Mar-2026 | **Raised.** EBA/GL/2025/01 applies to large institutions from 11-Jan-2026 |
+| LATAM | **Cut.** CVM Resolution 244 (29-May-2026) makes CBPS 01/02 voluntary | **Raised.** Resolução BCB 586 (4-Sep-2026) aligns GRSAC to ISSB, S1–S4, open data, phased from 1-Jan-2027 |
+| APAC | **Raised.** AASB S2 phased from 1-Jan-2025; SSBJ from Mar-2027 | **Raised.** MAS transition-planning guidelines, Mar-2026; Singapore-Asia Taxonomy 2nd ed., 11-Nov-2026 |
+| NA | **Cut.** SEC rescission proposed 29-May-2026; CA SB 261 enjoined | **Cut.** Fed/FDIC/OCC rescission, 90 FR 51756, 18-Nov-2025 |
+
+**NA is the only region retreating on both axes.** APAC is the only one
+hardening on both.
+
+### Why this is an engineering problem and not a compliance talking point
+
+EBA Pillar 3 ESG templates require, per secondary sources, **counterparty
+Scope 1, 2 and 3 emissions, financed-emissions intensity by sector, GAR, BTAR
+and physical-risk concentration**. Omnibus I simultaneously lifted the
+reporting obligation from companies below 1,000 employees / €450M turnover —
+estimated at **80–90%** of the previously in-scope population (sources differ;
+the range is the honest figure).
+
+**The bank must now report what its counterparties are no longer obliged to
+tell it.** That is a scissors, and it is a build: extraction from whatever
+documents exist, proxy estimation where none do, and provenance good enough to
+survive a supervisor. It is also the reason the surviving half of OS-Climate is
+the extraction and physical-risk half (see `repos/foundations.md`).
+
+### Corollary that revises this KB's own NA rule
+
+The standing rule reads: *in NA never sell the deadline — sell the cost of a
+duty the client already carries.* On this plane **there is no federal duty left
+to sell against at all.** The NA driver is therefore neither a deadline nor a
+domestic duty, but **counterparty and investor demand transmitted from EMEA and
+APAC**: a US bank lending to EU corporates, or funded by EU institutions,
+inherits the data requests even though no US rule compels it. Sell the
+counterparty, not the regulator.
+
+## 15. Fourth consecutive industry in which NA retreated — and the first where it retreated twice
+
+Retail pass 8 found FSMA 204 extended. Technology pass 13 found ADA Title II
+pushed to 2027-04-26/2028-04-26. Education pass 10 found the OSTP Nelson memo
+reported in repeal. **Financial pass 10 finds the SEC climate rule proposed for
+rescission *and* the interagency bank climate principles already rescinded.**
+
+Four consecutive industries, now with primary-source documentation on this one:
+OCC withdrawal **31-Mar-2025**; joint Fed/FDIC/OCC rescission announced
+**16-Oct-2025**; published in the Federal Register **18-Nov-2025 at
+90 FR 51756**, covering institutions above **$100B** in consolidated assets;
+the Fed left the NGFS some months earlier. The rescission notice itself states
+that neither the principles nor the rescission requires or prohibits
+consideration of any particular risk.
+
+**T86 is upgraded from trend to standing condition for NA**, and it now has one
+case documented from the Federal Register rather than from commentary.
+
+## 16. Counter-trend: an archived repo is still topping the charts, and the push date hides it
+
+§9 recorded archived and stalled projects topping star rankings. This pass
+found the mechanism that makes it invisible: **`pushed_at` can be the archival
+commit itself.** `os-climate/ITR`'s last three commits are a pre-commit bot
+update and two "mark repository as archived" commits, all dated 2026-07-10.
+
+Across `org:os-climate`, **64 of 90 repositories are archived**, and the
+sweep gave most of them a recent-looking push date.
+`hyperledger-labs/blockchain-carbon-accounting` — 220★, the most-starred
+carbon-accounting repo on GitHub — is archived too.
+
+**Operational consequence: `archived:false` is now a mandatory qualifier in
+this KB's enumeration queries.** It costs nothing and it is the only signal
+that does not invert.

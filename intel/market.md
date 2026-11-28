@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Financial Services AI — Market Intelligence
@@ -497,6 +497,32 @@ processor, co-copyright *MIT Digital Currency Initiative and the Federal
 Reserve*. **No push since 2025-03-20**, and the whole `mit-dci` organisation is
 dormant. Reference architecture for an instant-settlement conversation; not a
 dependency.
+
+#### Sustainable finance and climate risk — pass 10 (2026-11-28)
+
+**Regulatory posture: the only region retreating on both the issuer axis and
+the prudential axis. There is currently no federal climate duty to sell
+against.**
+
+- **Bank climate principles: rescinded, documented in the Federal Register.** The OCC withdrew its participation **31-Mar-2025** (Acting Comptroller Hood calling the principles "overly burdensome and duplicative"). The Fed, FDIC and OCC announced joint rescission **16-Oct-2025**, published **18-Nov-2025 at 90 FR 51756**. The principles had applied to institutions above **$100B** consolidated assets and never to community banks. The agencies' stated rationale: existing safety-and-soundness standards already require effective risk management. The notice adds that neither the principles nor their rescission requires or prohibits consideration of any particular risk. Governor Barr dissented publicly.
+- **The Fed left the NGFS** some months before the joint rescission.
+- **SEC climate rule: rescission proposed, not final.** The Commission proposed rescinding the climate disclosure rules **29-May-2026**, with a final vote expected late 2026 or early 2027. **Conflict recorded, not reconciled:** one secondary source states flatly that the rule was rescinded in 2026. There are no active compliance dates either way.
+- **California SB 253 is the live obligation.** CARB adopted its initial regulation **26-Feb-2026** and deferred the first deadline from 10-Aug-2026 to **10-Nov-2026** (Scope 1 and 2 first; Scope 3 from 2027 on FY2026 data). Older pages still showing 10-Aug-2026 are superseded.
+- **California SB 261 is enjoined.** The Ninth Circuit issued a temporary injunction **18-Nov-2025** barring enforcement; CARB has said it will not enforce until it is lifted. A claimed **9-Nov-2026** ruling allowing Scope 1–2 enforcement while blocking Scope 3 and SB 261 appeared in exactly one source and **could not be corroborated** — flagged, not carried.
+
+**What to sell here, given no duty.** The NA driver is **transmitted demand**,
+not domestic rule: a US bank lending to EU corporates, or funded by EU/APAC
+institutions, inherits EBA Pillar 3 and ISSB data requests through its
+counterparties. Combined with California SB 253's live 10-Nov-2026 deadline,
+the billable artefact is a **counterparty-data inventory** — which obligations
+reach this client through whose balance sheet — not a compliance programme
+against a federal deadline that no longer exists.
+
+**Supply note:** `bloomberg/climate-credit-risk` (Apache-2.0, 3★,
+pushed 2026-02-02) is NA-origin and is a vendor publishing *method*
+permissively — assessing climate risks of a large credit portfolio. It is the
+only NA-origin permissive asset found in this plane.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1004,6 +1030,40 @@ returns HTTP 422 for the `OpenGamma` org.
 feature-complete credit-scorecard library found, is EMEA-authored — the
 region's only entry in the judgment plane this pass opened, against three
 APAC ones.
+
+#### Sustainable finance and climate risk — pass 10 (2026-11-28)
+
+**Regulatory posture: the issuer duty was cut hard and the bank duty was
+raised in the same year. This is the region where the scissors is widest.**
+
+- **Omnibus I is law and it has a number: Directive (EU) 2026/470.** Council final approval **24-Feb-2026**; entered into force **18-Mar-2026**; CSRD transposition due **19-Mar-2027**.
+- **New thresholds: more than 1,000 employees *and* more than €450M net turnover** — the employee threshold came down from the 1,750 in Parliament's negotiating position.
+- **Scope cut estimated at 80–90%.** Sources differ (one says ~90%, another ~80%); both are secondary. **Quote the range, refuse the single number** — this KB's standing rule on sizing applies to scope counts too.
+- Listed SMEs are **out of mandatory scope** and may report voluntarily on the VSME standard. Subsidiary exemptions remain, with a 12-month transition for newly acquired subsidiaries. **The Commission's power to adopt mandatory sector-specific ESRS was removed**, and **mandatory reasonable-assurance was dropped**. Full effect for financial years beginning on or after **1-Jan-2027**; Member States may exempt wave-1 companies for FY2025 and FY2026. The Commission must reassess scope by **April 2031**.
+- **Meanwhile the bank duty hardened: EBA/GL/2025/01.** Applies to large institutions from **11-Jan-2026**; to SNCIs and other non-large institutions no later than **11-Jan-2027**. It treats ESG factors as **drivers of traditional risks** — credit, market, operational, reputational, liquidity, business-model and concentration — over a horizon of **at least ten years**, requires ESG risk in risk appetite and in **ICAAP and ILAAP**, and requires materiality assessment **at least annually** (every two years for smaller, less complex banks). *One secondary source says the ECB will apply the guidelines strictly from 1-Apr-2026; that date could not be verified against EBA or ECB material and is flagged, not carried.*
+- **Pillar 3 ESG templates are the data demand.** Per secondary sources they require counterparty **Scope 1, 2 and 3** emissions, **financed-emissions intensity by sector**, **GAR**, **BTAR** and **physical-risk concentration**. Verify against the EBA ITS and the CRR3 Art. 449a timetable before quoting — a January-2026 Pillar 3 deadline **could not be confirmed**.
+
+**The sellable artefact.** A bank inside EBA/GL/2025/01 must source
+counterparty emissions from a population that Omnibus I has just released
+from reporting them. The deliverable is therefore an **estimation-and-provenance
+pipeline**, not a reporting pipeline: deterministic extraction where a filing
+exists, documented proxies where it does not, and lineage per datapoint. See
+`compose/patterns.md` Pattern 12.
+
+**Supply note:** EMEA is the origin of most of this plane's permissive supply —
+`os-climate/physrisk` is driven in part from BNP Paribas (a named June-2026
+FINOS talk on bringing physical risk in-house), `financial-entity-cleaner`
+carries a BNP Paribas copyright (though it is **archived**), and
+`aimabel-ai/esrs-xbrl-parser` (ISC) is from The Climate Action Agency AB,
+Sweden. **EMEA leads this plane on supply as well as on duty.**
+
+**Demand context:** EY reports only **9%** of European FS firms rank themselves
+ahead of the curve on AI; Celent via AWS puts **67%** of banks planning
+customer-facing generative AI in 2026; Thoughtworks reports **27%** have
+embedded AI into core architectures. Deloitte's EMEA model-risk survey covered
+**87 banks and 49 insurers** and found adoption most frequent in fraud
+detection and customer experience with persistent governance gaps.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -1478,6 +1538,39 @@ anti-credential-sharing controls and app-bound cryptographic tokens).
 **Informed gap, measured:** no APAC-origin asset appeared in the valuation or
 regulatory-capital plane. `meenmo/ISDA_SIMM` (MIT, 32★) is the only permissive
 initial-margin implementation found globally and its origin was not established.
+
+#### Sustainable finance and climate risk — pass 10 (2026-11-28)
+
+**Regulatory posture: the only region hardening on both axes. An APAC
+engagement scopes against live, dated obligations while EMEA's issuer
+population shrinks and NA's duty has gone.**
+
+- **Australia — mandatory and already running.** AASB S2 is phased under the Corporations Act: **Group 1 for financial years beginning 1-Jan-2025**, **Group 2 from 1-Jul-2026**, **Group 3 from 1-Jul-2027**. One source records AASB S1 as voluntary alongside mandatory S2. APRA has separately asked banks, insurers and super trustees to strengthen **board oversight of AI risk**.
+- **Japan — SSBJ, phased by market capitalisation on the Prime Market.** One tracker gives **¥3 trillion+ for periods ending March 2027**, **¥1 trillion+ March 2028**, **¥500 billion+ March 2029**. Other sources describe the first wave simply as FY2027. The ladder, not the single date, is what a client needs.
+- **Singapore — taxonomy updated 17 days before this pass.** The Singapore Sustainable Finance Association, with MAS support, released the **second edition of the Singapore-Asia Taxonomy on 11-Nov-2026**, revising technical screening criteria for **energy, maritime (water transport), industry (iron and steel) and data centres**, plus an addendum on **enabling activities**. The original launched December 2023 as the world's first multi-sector *transition* taxonomy, covering **eight priority sectors ≈ 90% of regional emissions**. MAS issued **transition-planning guidelines for environmental risk management in March 2026**.
+- **Data centres entering the taxonomy's screening criteria is the detail to notice**: it places a technology-sector asset class inside a sustainable-finance taxonomy, which makes it directly relevant to any APAC client financing or operating them.
+- **South Korea's AI Basic Act took effect January 2026** — the region's first comprehensive binding AI statute — and governs the *models* used in this work even where no climate rule applies.
+- MAS requires certain institutions to run **AI-assisted red teaming on critical internet-facing systems from 1-Jul-2026**.
+
+**Measured absence:** **no APAC-origin permissive asset was found in this
+plane.** `physrisk`, `Arelle`, `esrs-xbrl-parser` and `climate-credit-risk` are
+EMEA- and NA-origin. This repeats the configuration the KB has recorded twice
+before and it is the best commercial one: **the duty is hardest and the local
+supply is thinnest.** APAC work is delivery against a dated obligation using
+imported permissive components, with localisation as the billable layer.
+
+**Demand context:** FNZ/ThoughtLab find **APAC the most mature region for AI
+adoption in wealth and asset management** (500 firms surveyed, 155 of them
+APAC). Financier Worldwide names China, Singapore, Hong Kong, South Korea and
+India as leaders in digital payments, embedded finance and AI-driven
+applications. Deloitte reports regulation remains fragmented — some
+jurisdictions AI-specific, others adapting sector-agnostic frameworks.
+
+**Not located, recorded as a coverage gap:** Japan, Hong Kong and China
+*taxonomy* texts and bank sustainable-finance disclosure rules returned nothing
+usable. This needs Japanese- and Chinese-language sources; it is a coverage gap,
+not evidence of low activity.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -1952,6 +2045,44 @@ absence turned out to carry no regional penalty at all.
 equivalent) and agentic-payment safety shape. The region's ranking across this
 KB's planes is now: **first on rails, last on books, absent on models, and tied
 with everyone on capital.**
+
+#### Sustainable finance and climate risk — pass 10 (2026-11-28)
+
+**Regulatory posture: a split that a single-source reading gets exactly
+backwards. The securities regulator retreated; the central bank advanced.**
+
+- **CVM Resolution 244 (29-May-2026) ended mandatory issuer sustainability reporting.** It amends CVM Resolution 193, and **CBPS 01 and CBPS 02** — the Brazilian equivalents of IFRS S1 and S2 — move to a **"pratique ou explique" (comply-or-explain)** regime. A company that does not report must explain why to the market, reported as applying **from 1-Jan-2027** up to the financial-statement filing date. The **climate content of CBPS 02 was not changed**. Companies that *do* report are reported (Mattos Filho, via Exame) to need **three consecutive years** of publication plus **assurance from a CVM-registered independent auditor**. *Sources conflict on the effective date — one says the resolution took effect on publication, another that voluntary application begins 1-Jan-2027. Flagged, not reconciled; the official CVM text was not reachable.* Exame notes **35 jurisdictions** had adopted IFRS S1/S2 by July, which is the contrast the retreat sits against.
+- **But Resolução BCB 586 (4-Sep-2026), with Instrução Normativa BCB 772/2026, raised the bank duty.** It updates the **GRSAC** report (social, environmental and climate risk), **aligns it to the ISSB standards**, applies to institutions in **segments S1 to S4**, and mandates standardised disclosure tables on **governance, strategy, risk management and metrics**. Critically it requires the GRSAC information to be **available in open-data format to Central Bank specification**, with implementation **phased from 1-Jan-2027**. A 2024 public consultation (No. 100) preceded it.
+
+**This is the finding of the pass for LATAM, and it is a trap for anyone
+reading one source.** A pass that read only CVM 244 would tell a Brazilian
+*bank* client that its sustainability duty had just been lifted. The opposite
+is true: **the duty moved onto the bank, acquired an ISSB alignment, and
+acquired a machine-readable publication mandate with a hard date.**
+
+**The open-data clause converts compliance into an engineering deliverable.**
+"Available in open data format under specifications set by the Central Bank" is
+not a report — it is a published, schema-conformant dataset, which is pipeline,
+validation and provenance work. It is the most concretely billable
+sustainable-finance requirement in any region this pass measured, LATAM
+included, and it has a date.
+
+- **Mexico: direction without obligation.** A World Bank presentation at Banxico's **2nd Annual Sustainable Finance Conference (21-Oct-2026)** describes a guide on climate-risk management and disclosure for **banks and brokerages**, built on BCBS and NGFS standards and a **survey of 71 institutions**, with a **voluntary** ISSB-aligned disclosure framework. The **Taxonomía Sostenible de México (TSM)** is in a bank pilot, is integrated into Mexico's Sovereign Sustainable Financing Framework, and was the subject of a November-2026 public-private agreement reported by Banorte. CNBV is reported by EY to require IFRS S1/S2 of **issuers** in 2026. **No mandatory CNBV bank climate rule was located** — recorded as unestablished, not as absence. Verify against the DOF and CNBV directly.
+
+**Supply: zero.** **No LATAM-origin permissive asset was found in this plane.**
+The region's ranking across this KB's planes is updated to: **first on rails,
+last on books, absent on models, tied on capital, and — now — bound by the
+most machine-readable climate mandate of any region while contributing none of
+the code.** That is an import-and-localise engagement with a statutory
+deadline behind it, which is the strongest shape LATAM has had in this KB.
+
+**Demand context:** more than **200 million adults** in the region remain
+outside formal financial services (Dyna.Ai). Mexican authorities are reported
+to be scrutinising model governance, explainability and bias under existing
+risk-management and consumer-protection standards rather than a dedicated AI
+rule. Regional commentary repeatedly describes regulation functioning as
+**market architecture** rather than constraint.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -2314,6 +2445,17 @@ most directly relevant document to this KB's own subject matter and should be
 read in full next pass. Oracle's 2026 banking predictions (agents in production,
 FX hedging and payment optimisation, composable cores) are **vendor forecasts**
 and are recorded as such, not as evidence.
+
+#### Sustainable finance and climate risk — pass 10 (2026-11-28)
+
+- **One supply stack serves every region, and the regional variation is entirely in the duties.** `os-climate/physrisk` + `hazard` + `osc-physrisk-financial` + `physrisk-api` (all Apache-2.0) is the only complete permissive physical-risk stack found, and nothing in it is jurisdiction-specific. As in the automotive data-space plane: **one platform decision covers all regions; the regional work is the obligation, not the technology.**
+- **The duty is migrating to the prudential perimeter.** EMEA, LATAM and APAC all placed or kept sustainability obligations on supervised financial institutions in 2026; EMEA and LATAM did so in the same year they cut issuer obligations. For a financial-services studio this inverts the usual framing: our clients are not the ones being relieved, they are the ones inheriting.
+- **The data scissors is the global opportunity.** Bank-side templates demand counterparty Scope 1/2/3 and financed-emissions intensity precisely as the counterparty population's own duty is withdrawn. Estimation, extraction and provenance become mandatory rather than optional. This is build work, and this KB's publishable-oracle test says so: the fixture is the client's own book, therefore it cannot be a public repo, therefore no permissive incumbent will appear.
+- **Adoption, quoted as adoption and never as market size.** Cambridge CCAF's 2026 Global AI in Financial Services Report (28-Apr-2026): **81%** of surveyed firms adopting AI at some level; **40%** of industry at advanced stages vs **20%** of regulators; fintechs lead incumbents **47% to 30%** on advanced adoption and **57% to 45%** on agentic; **55%** of industry and **63%** of regulators find AI value hard to measure, rising to **76%** among large institutions; **data privacy is the top concern at 73%**.
+- **A conflict worth keeping unreconciled.** Deloitte (March 2026) puts at-least-moderate *agentic* adoption in financial services at **21%**, slightly below the 23% cross-industry average, while CCAF reports 40% at advanced AI stages. Different definitions of "advanced" and "agentic". **Record the shape — broad adoption, shallow agentic penetration — not the number.**
+- **Market sizing for this plane: refused.** No defensible global figure for sustainable-finance AI was located, and this KB's standing rule after measuring a ~10x spread in automotive is to quote adoption and dates, never a single size.
+- **The archived-flag rule is now fleet-wide.** 64 of 90 repositories in one foundation-hosted org are archived, and the sweep left most of them a recent `pushed_at`. Every enumeration query in every industry KB should carry `archived:false`.
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -2538,3 +2680,29 @@ summary table above:**
 | US third-party risk guidance replacement covering AI vendors | **NEW, OPEN** | Proposal reported published September 2026; text not read |
 | ORE release numbering ("v15/v16/v17" vs tags `v1.8.x`) | **RESOLVED as a counting convention, not a conflict** | 21 non-peeled tags; the public number is a release count. Pin the tag, never the count |
 | Linux Foundation / FINOS 2026 report on AI and open source in financial services | **OPEN — read it next pass** | Surfaced (dated 2026-08-31), not read. The most directly relevant document to this KB's own subject |
+
+### Gap register — pass 10 additions (2026-11-28)
+
+**Closed this pass.**
+
+| Gap | How it closed |
+|---|---|
+| Sustainable finance / climate risk entirely absent | 17 control terms were zero; plane opened, `org:os-climate` enumerated (90 repos), 26 live assets catalogued |
+| "FINOS enumerated" believed complete since pass 6 | **It was not.** `org:finos climate` = 0 because OS-Climate kept its own org after the June-2024 merger. Pass 6's 194-repo count missed the whole climate estate |
+| Whether this KB's publishable-oracle thesis generalises | Tested blind on a new plane and it predicted which half of OS-Climate would survive, 3 for 3 |
+
+**Open, with what was searched.**
+
+| Gap | What was searched and what came back |
+|---|---|
+| Japan / Hong Kong / China taxonomy texts and bank sustainable-finance disclosure rules | Returned nothing usable in English. **Coverage gap requiring Japanese- and Chinese-language sources**, not low activity |
+| Mexico mandatory bank climate rule | Only a *voluntary* ISSB-aligned guide (World Bank at Banxico, 21-Oct-2026, built on BCBS/NGFS + 71-institution survey) and the TSM taxonomy in bank pilot. **Unestablished, not absent.** Verify against DOF and CNBV |
+| EU Taxonomy / green-bond tooling | `EU taxonomy sustainable finance` = 2 repos, both 0★. Re-probed short. **Genuinely empty** |
+| EBA Pillar 3 ESG exact timetable | A January-2026 Pillar 3 deadline **could not be confirmed**. Template contents are from secondary sources. Verify against the EBA ITS and CRR3 Art. 449a |
+| ECB "strict application from 1-Apr-2026" | One secondary source only; **unverified**, flagged in place |
+| California Ninth Circuit ruling of 9-Nov-2026 | Appeared in exactly one source, **uncorroborated**; the 18-Nov-2025 injunction is the carried fact |
+| CVM 244 effective date | Sources conflict (effective on publication vs voluntary from 1-Jan-2027). **Official CVM text not reachable** |
+| SEC rescission finality | Proposed 29-May-2026, vote expected late-2026/early-2027; one source says already final. **Conflict recorded, not reconciled** |
+| FINOS Physical Risk Working Group roster | Group exists and meets fortnightly; BNP Paribas involvement evidenced by a named talk. **No member roster located — do not claim multi-bank backing** |
+| `CLIMAAX/crabook` licence | API asserts Apache-2.0; **no licence file at 9 probed paths**. Asserted-by-API, not byte-verified |
+| LATAM- and APAC-origin permissive supply in this plane | **Zero found in either region.** Measured absence, stated as such |

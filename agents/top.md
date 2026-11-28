@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -1219,3 +1219,117 @@ Apache-2.0. **Three new filename tiers in one pass: `LICENSE.TXT`,
   reporting plane was found under **`eba taxonomy`** instead — see
   `repos/foundations.md`. **Collisions, not scarcity, and the collision is
   invisible in the result count.**
+
+## Pass 10 (2026-11-28) — the sustainable-finance plane, and an agent tier that barely exists
+
+This pass opened **sustainable finance, climate risk and ESG regulatory
+reporting**. Control grep before choosing it: `climate`, `carbon`, `ESRS`,
+`EFRAG`, `ISSB`, `TCFD`, `PCAF`, `financed emissions`, `greenhouse`,
+`Arelle`, `OS-Climate`, `physrisk`, `green bond`, `scope 3`,
+`double materiality`, `taxonomy alignment`, `sustainable finance` — **all
+zero** across the nine live files. Virgin ground.
+
+### Why this KB missed it for nine passes — a foundation merger does not move the GitHub org
+
+Pass 6 enumerated `org:finos` and measured **194 repositories**. OS-Climate
+merged into FINOS in **June 2024**. Yet `org:finos climate` returns
+**0 repositories**, because the climate estate stayed at **`org:os-climate`**.
+
+**Rule: enumerating a foundation's org under-counts the foundation.** A merger
+moves governance, not remotes. When a register is named after an institution,
+probe the *predecessor* org too — this is the 5th shape of search false
+absence this KB has catalogued, after rename-422, silent-empty, satellites
+and registry-package-name.
+
+### The agent tier is pre-product, and the number says so
+
+| Agent | Repo | Licence | ★ | Pushed | What it does |
+|---|---|---|---|---|---|
+| OSC transformer-based extractor | https://github.com/os-climate/osc-transformer-based-extractor | Apache-2.0 | 1 | 2026-11-23 | Fine-tunes/serves a transformer to pull ESG datapoints out of corporate report text — the relevance+inference half |
+| OSC transformer presteps | https://github.com/os-climate/osc-transformer-presteps | Apache-2.0 | 1 | 2026-11-23 | PDF → structured JSON preprocessing that feeds the extractor; the step that actually breaks on real filings |
+| OSC rule-based extractor | https://github.com/os-climate/osc-rule-based-extractor | Apache-2.0 | 0 | 2026-11-23 | Deterministic KPI extraction — run this *before* any model, so the model only sees what rules could not resolve |
+| ESRS XBRL parser | https://github.com/aimabel-ai/esrs-xbrl-parser | ISC | 12 | 2024-12-17 | Parses the ESRS taxonomy into usable structures. **The only permissive ESRS-specific parser located.** Dormant ~24 months |
+| ESG compliance agent skills | https://github.com/vaquarkhan/esg-compliance-agent-skills | MIT | 2 | 2026-09-05 | A walkthrough-shaped skill set for a sustainability-reporting pipeline |
+| AgentSustain | https://github.com/jeremylongworth-source/AgentSustain | MIT | 1 | 2026-10-09 | Sustainability skillsets for agents, environmental-reporting oriented |
+| ESG intelligence assistant | https://github.com/bunyamin-polat/esg-intelligence-assistant | MIT | 0 | 2026-11-28 | Source-grounded extraction, Q&A and comparison over corporate ESG reports. Created the day of this pass |
+
+**Seven rows, and their median is 1 star.** That is the finding, not a
+shortfall in searching. `sustainability reporting agent LLM` = 11 repos,
+`ESG report extraction LLM` = 8, and in both the entire result set is
+student and hobby work at 0–2 stars. Meanwhile the *platform* beneath them
+(`Arelle` 262★, `physrisk` 72★) is an order of magnitude larger.
+
+**Engagement shape, same inversion as the automotive data-space plane:
+ADOPT THE PLATFORM, BUILD THE AGENT.** There is no incumbent agent to
+displace and nothing to evaluate against — so the differentiated work is the
+agent layer, and it must carry its own published evaluation numbers because
+no competitor publishes any.
+
+### Hard exclusion — the most-starred CSRD artefact on GitHub is proprietary
+
+`databricks-industry-solutions/csrd_assistant` (16★) sits in an org whose name
+reads like an open-source industry-solutions programme. Its `LICENSE.md` is
+3,421 B and **begins with `%md`** — the licence file is itself a Databricks
+notebook cell. The text is not open source:
+
+- usable **only** "in connection with the Licensee's use of the Databricks Platform Services"
+- "you may **not** make derivative works of Software"
+- the Software "constitutes Databricks **Confidential Information**"
+- the licence "terminates automatically", and on termination "you must permanently delete the Software and all copies thereof"
+
+**This is a harder exclusion than automotive's Elastic-License case**, which at
+least permitted derivatives. GitHub reported `NOASSERTION` and **NOASSERTION
+was right** — the one time in four on this shelf.
+
+### NOASSERTION scored 1-for-4 this pass, and the one hit was the one that mattered
+
+| Repo | API says | Byte-read says | Verdict |
+|---|---|---|---|
+| https://github.com/Arelle/Arelle | NOASSERTION | Apache-2.0 granted by reference (Workiva), 3,989 B, sha256_12 `861a085eb200` | **API wrong** — and this is the most-starred artefact in the plane (262★) |
+| https://github.com/os-climate/osc-physrisk-metadata | NOASSERTION | Apache-2.0, 11,357 B, `58d1e17ffe51`, reached through a pointer | **API wrong** |
+| https://github.com/os-climate/osc-data-extraction-scripts | NOASSERTION | Apache-2.0, 11,356 B, `43070e2d4e53`, reached through a pointer | **API wrong** |
+| https://github.com/databricks-industry-solutions/csrd_assistant | NOASSERTION | Databricks proprietary, no derivative works | **API right** |
+
+Error rate 75%, against retail p8's 80% and education p965's 50%. The
+procedure stands unchanged and both halves of it earned their keep in one
+hour: **never discard a NOASSERTION repo you need, never adopt one either.**
+
+### Eighth named form of the licence defect — a LICENSE file containing a *file path*
+
+`os-climate/osc-physrisk-metadata` and `osc-data-extraction-scripts` ship a
+**23-byte** `LICENSE` whose entire content is:
+
+```
+LICENSES/Apache-2.0.txt
+```
+
+That is not a licence and not even the *name* of one. It is a **filesystem
+pointer**, the REUSE-specification convention. Following it returns canonical
+Apache-2.0 (11,357 B / 11,356 B) whose hashes are **byte-identical to the rest
+of the estate's** — so the grant is real, complete, and merely misfiled.
+
+Distinguish this from the two prior short-file forms:
+
+| Form | Example | Is it a grant? |
+|---|---|---|
+| Names a licence in prose | `sovity/edc-ce` — "the default ... is the Elastic License 2.0" | Yes, but a different licence than the grep suggests |
+| Names a licence with no text | `frappe/education` — 19 B, "License: GNU GPL V3" | No — declared, not filed |
+| Names a **file path** (REUSE) | `osc-physrisk-metadata` — 23 B, `LICENSES/Apache-2.0.txt` | **Yes — follow the pointer** |
+| Grants by reference + dependency roster | `Arelle/Arelle` — 3,989 B, Apache-2.0 by reference then ~25 third-party notices | **Yes — the length is the roster, not the licence** |
+
+**Consequence: every REUSE-compliant repository reports NOASSERTION to the
+GitHub API.** That is a systematic false negative against a whole convention,
+not a one-off, and it is the cheapest licence bug in this KB to fix — one line.
+
+### Arelle's real risk is not its licence, it is its plug-ins
+
+Arelle's own notice is clean Apache-2.0. But the file states that Arelle
+"includes plug-in modules which end-users may activate, **some have
+author-specific licensing terms noted in each `__init__.py` header and
+`__pluginInfo__` structure**". ESEF and ESRS validation *are* plug-ins.
+
+**So adopting Arelle does not tell you the licence of the component you
+actually run.** Per-plugin licence inspection is a mandatory step, and it is
+the kind of detail that survives into a client's own dependency review. The
+file also records that SEC-contributed modules are US-government work and
+"not subject to domestic copyright protection. 17 U.S.C. 105."

@@ -1,13 +1,81 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-28 (pass 10)
+
+### `org:os-climate` enumerated — snapshot 2026-11-28
+
+**90 repositories. 64 archived, 26 live.** The financial sector's
+climate-analytics commons, FINOS-hosted since the June 2024 merger, and
+absent from this KB for nine passes.
+
+### Why nine passes missed it — the merger did not move the remote
+
+Pass 6 enumerated `org:finos` at 194 repositories. **`org:finos climate`
+returns 0.** The climate estate never left `org:os-climate`.
+
+**Rule added: enumerating a foundation's org under-counts the foundation.**
+Probe the predecessor org by name. Fifth shape of search false absence in this
+KB, after rename-422, silent-empty-result, satellites-instead-of-the-body, and
+registry-package-name-is-not-an-address.
+
+### The surviving cluster — byte-verified, ls-remote resolved
+
+| Repo | Licence | ★ | Pushed | Role |
+|---|---|---|---|---|
+| https://github.com/os-climate/physrisk | Apache-2.0 | 72 | 2026-11-27 | Physical climate risk calculation engine |
+| https://github.com/os-climate/hazard | Apache-2.0 | 15 | 2026-11-23 | Hazard model onboarding and derivation |
+| https://github.com/os-climate/physrisk-ui | Apache-2.0 | 10 | 2026-11-11 | React UI |
+| https://github.com/os-climate/osc-physrisk-financial | Apache-2.0 | 3 | 2026-11-23 | Financial valuation of physical risk |
+| https://github.com/os-climate/physrisk-api | Apache-2.0 | 3 | 2026-11-23 | physrisk as a service |
+| https://github.com/os-climate/PCAF-sovereign-footprint | Apache-2.0 | 2 | 2026-11-23 | PCAF sovereign footprint; branch `master` |
+| https://github.com/os-climate/sostrades-core | Apache-2.0 | 12 | 2026-10-26 | System-of-systems modelling core |
+| https://github.com/Arelle/Arelle | Apache-2.0 by reference | 262 | 2026-11-27 | Open XBRL platform; `validate/ESEF` plug-in; branch `master` |
+| https://github.com/bloomberg/climate-credit-risk | Apache-2.0 | 3 | 2026-02-02 | Bloomberg publishing climate credit-portfolio method permissively |
+| https://github.com/aimabel-ai/esrs-xbrl-parser | ISC | 12 | 2024-12-17 | Only permissive ESRS parser located |
+| https://github.com/openccf/openccf-data-model | CC0-1.0 | 12 | 2026-08-14 | Corporate carbon-footprint exchange model (data, not code) |
+
+### The split is not random — it is this KB's own publishable-oracle test, passing on virgin ground
+
+Cycle 8 proposed that permissive supply follows a **publishable oracle**:
+correctness decided outside the institution, decision artefact freely
+publishable, fixture small enough to commit. Applied blind to this plane it
+predicts exactly which half of OS-Climate would survive:
+
+| Layer | Who decides correctness | Fixture publishable? | Predicted | Measured |
+|---|---|---|---|---|
+| Physical hazard + valuation | public climate science | yes — hazard indicator sets | **survives** | `physrisk` 72★, live, BNP Paribas bringing it in-house |
+| Implied Temperature Rise | the institution's own portfolio and targets | no — it is the book | **dies** | `ITR` **archived** |
+| Corporate data ingest pipelines | each licensed data vendor | no — the feed is licensed | **dies** | all 11 ingest pipelines **archived** |
+
+**Three for three on a plane the thesis had never seen.** That is the
+strongest confirmation this KB holds for it, and it is falsifiable: if a
+permissive, maintained, >50★ portfolio-alignment tool appears whose fixture is
+a real institutional book, the thesis is wrong.
+
+### Measurement correction carried into this log — the tombstone class
+
+`os-climate/ITR`'s `pushed_at` of 2026-07-10 is the commit
+`Mark repository as archived in README`. Third dormancy class: **plain
+abandonment** (both measures agree), **divergence** (`pushed_at` newer than
+mainline), and now **tombstone** (`pushed_at` recent *because* the repo was
+being buried). Only the tombstone class makes the freshness signal point the
+wrong way.
+
+### What this log could not measure
+
+- **Mexico**: no mandatory CNBV bank climate rule located — only an ISSB-aligned *voluntary* guide (World Bank at Banxico's 2nd Sustainable Finance Conference, 21-Oct-2026) and the TSM taxonomy in bank pilot. Recorded as unestablished, not as absence.
+- **EU Taxonomy / green-bond tooling**: `EU taxonomy sustainable finance` = 2 repos, both 0★. Genuinely empty, re-probed short.
+- **FINOS Physical Risk Working Group roster**: the group exists and meets fortnightly, and BNP Paribas's involvement is evidenced by a named June-2026 talk ("using open-source to bring the system in-house", Joe Moorhouse). **No member roster located** — do not claim multi-bank backing.
+- **`org:finos` re-enumeration** was not repeated this pass; pass 6's count of 194 stands unverified at today's date.
 
 ## 2026-11-25 (pass 9)
 
