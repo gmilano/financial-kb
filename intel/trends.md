@@ -1365,3 +1365,101 @@ and a plane that looks "thin" may simply be a plane whose floor is a licence.
   described as indicative. EUR-Lex and the Federal Register were not read, and
   `eur-lex.europa.eu` has been outside this session's permitted domains in
   prior passes.
+
+## Pass 12 (2026-11-29) — the post-default trend line, and a tier that is popular and ungrantable
+
+### 24. The pre-default / post-default axis is a real boundary, and abundance on one side says nothing about the other
+
+This KB holds four maintained permissive credit-scorecard libraries
+(`scorecardpy` 814★, `optbinning` 538★, `toad` 529★, `scorecardpipeline` 266★).
+It holds **zero** permissive collections-decision engines. Same industry, same
+borrowers, same data — and the supply differs by two orders of magnitude.
+
+The boundary is the **oracle**, exactly as cycle 8's thesis predicts. A scorecard
+can be scored against a holdout: did the borrower default, yes or no. **A
+collections treatment cannot — there is no published answer to "was this
+treatment of this debtor right".** So the pre-default side accumulates libraries
+and the post-default side accumulates nothing.
+
+**The practical trend to watch:** vendors are selling "AI collections" into a
+tier with no public benchmark. Any claimed performance number on this plane is
+self-reported by construction.
+
+### 25. A new failure mode for an empty tier: popular and ungrantable
+
+Until this pass, every empty tier this KB measured was empty of *interest* —
+zero-star repos nobody used (the automotive valuation graveyard is the reference
+case). The AI-collections tier is the inverse: **23★, 6★ and 3★, actively pushed
+through 2026, and not one of them has a licence file of any name.**
+
+This is a trend, not an accident. The artefacts are built by people solving a
+real operational problem who never intended redistribution — and on a plane
+whose buyers are compliance officers rather than developers, nobody pressures
+them to add a licence. **Expect more of this wherever the users are not
+engineers.** Operationally: **run the licence probe before the star filter**, or
+the ranking hands you the ungrantable artefact first.
+
+### 26. Supervisors are now a third class of open-source publisher, alongside standards bodies and foundations
+
+`org:cfpb` = **321 repositories, CC0-1.0 throughout**, including a live Scala
+platform that **receives regulated filings** (`hmda-platform`, pushed
+2026-11-25) and the agency's own **fair-lending proxy method**
+(`proxy-methodology`). This KB had enumerated foundations (`org:finos`,
+`org:os-climate`) and standards bodies (five national open-finance orgs in pass
+11) and had **never enumerated a supervisor** — eleven passes at zero (N83).
+
+The trend this points at: where a regulator publishes its **method** and its
+**intake system**, the compliance burden becomes testable against the
+regulator's own artefact rather than against a vendor's interpretation. That is
+a structurally better position for an integrator than any vendor partnership,
+and it is available for free. **Watch for other supervisors doing the same** —
+and note the licence trap: **CC0 is more permissive than MIT and is excluded by
+every `MIT OR Apache OR BSD` filter**, including the one this KB works to (N82).
+
+### 27. The regional order inverts again, and this time LATAM leads on law
+
+Pass 9 recorded this KB's first LATAM absence that did **not** imply
+backwardness. Pass 12 records the opposite: **LATAM is first.** Brazil's CDC
+art. 54-C IV (via Lei 14.181/2021) is the only instrument among the four regions
+that prohibits **harassment and pressure in collection**, expressly for elderly
+and vulnerable consumers — a statutory constraint on **treatment**. The US has a
+mechanical **frequency** cap (Reg F). The UK and Australia have **principles**
+plus supervisory pressure. The EU authorises the **servicer** and says nothing
+about conduct.
+
+**And the supply is exactly inverted: the region that leads on the law has zero
+open artefacts on the plane.** No LATAM-origin permissive artefact at any tier,
+no Brazilian or Mexican insolvency-register client at any star level.
+
+⚠️ **Counterweight, recorded on purpose:** the enforcement record runs the other
+way. No CFPB enforcement action against AI in collections was found; India's RBI
+directions appear in **draft** with an unconfirmed 1-July-2026 start; the EU's
+evaluation of 2021/2167 is **due 29 December 2026** and not yet written. **A
+statute with no enforcement record and a draft direction are both weaker than
+they read.**
+
+### 28. Where the buyers are compliance officers, the sellers own the search index
+
+The regulatory legs for NA and EMEA returned, almost entirely, vendors of
+collections-compliance software. Standard-mode search would have reported a
+confident regulatory consensus on AI in collections **that does not exist**
+(N88). This is the **sixth** confirmation of this KB's extended-search rule and
+the first where the contaminating source class was uniformly **vendors of the
+exact product under research**.
+
+Generalise it: **the thinner a plane's primary-source record, the more
+completely vendor content fills the index.** On this plane the ratio was the
+worst yet measured in financial services.
+
+### 29. The constraint is a handoff, not a model — and four regulators found it independently
+
+See N87 in `intel/market.md` for the full cross-region table. In one line: NA
+constrains contact **frequency** per debt across channels, EMEA and LATAM
+constrain **treatment** on vulnerability, APAC has **measured that the
+vulnerability flag is lost** when an account moves from hardship back to
+collections. All four require **one durable, portable per-debtor record spanning
+teams, channels and systems** — and no open artefact provides it.
+
+**The trend worth stating plainly: on this plane the differentiating engineering
+is state management, not machine learning.** That is unusual enough in 2026 to
+be worth leading with in a pitch.

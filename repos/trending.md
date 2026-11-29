@@ -9,6 +9,81 @@ updated: 2026-11-29
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-11-29 (pass 12)
+
+### `org:cfpb` enumerated — snapshot 2026-11-29
+
+**321 repositories, CC0-1.0 throughout.** A US federal consumer-protection
+supervisor publishing its entire technology estate as a public-domain
+dedication — and absent from this KB for eleven passes.
+
+### Why eleven passes missed it — a supervisor is a third kind of publisher
+
+This KB's org enumeration targeted **foundations** (`org:finos` 194 repos in
+pass 6; `org:os-climate` 90 in pass 10) and **standards bodies** (five national
+open-finance orgs in pass 11). A **supervisor** was never on the list. KB grep
+before this pass: `cfpb/` 0, `hmda` 0, `proxy-methodology` 0.
+
+**Rule added: enumerate the supervisor's own org, not only the standards
+body's.** Sixth shape of search false absence here, after rename-422,
+silent-empty-result, satellites-instead-of-the-body,
+package-name-is-not-an-address, and foundation-org-under-counts-the-foundation.
+
+### The usable cluster — byte-verified, ls-remote resolved
+
+| Repo | Licence | ★ | Pushed | Branch | Role |
+|---|---|---|---|---|---|
+| https://github.com/cfpb/consumerfinance.gov | CC0-1.0 | 331 | 2026-11-24 | `main` | The agency's live Django site |
+| https://github.com/cfpb/hmda-platform | CC0-1.0 | 107 | 2026-11-25 | `master` | HMDA submission backend in Scala — the regulator publishing the system that *receives* regulated filings |
+| https://github.com/cfpb/proxy-methodology | CC0-1.0 | 75 | 2024-04-11 | `master` | BISG fair-lending proxy method, in Stata — a regulator-published oracle |
+| https://github.com/cfpb/amortize | CC0-1.0 | 59 | 2025-11-12 | `master` | Interest / principal / balance calculation |
+| https://github.com/cfpb/debt-collection-files | CC0-1.0 | 16 | 2021-11-22 | **`gh-pages`** | Source and design files for the Reg F **model validation notice** |
+
+Much of the remaining estate is deprecated or generic Django/Wagtail tooling
+(`django-flags` 302★, `wagtail-flags` 91★, `open-source-checklist` 702★ last
+pushed 2019). **Count the org, then sample it.**
+
+### The insolvency register tier, enumerated by jurisdiction — snapshot 2026-11-29
+
+| Jurisdiction | Artefact | Licence posture, byte-verified |
+|---|---|---|
+| Czech Republic (ISIR) | `AsisTeam/isir` (4★) | **MIT**, 1,065 B. A second Czech client, `petrvaala/InsolvencyRegisterChecker`, has **no licence file** |
+| Germany | `NDelventhal/InsolvencyAnnouncementsGer` (9★) | **MIT**, 1,073 B. Highest-starred register client on the plane |
+| United Kingdom | `datadmon/uk-insolvency-monitor` (0★), `baverstockj/IRR_Demo` (0★) | **MIT** both. The Gazette and the Individual Insolvency Register |
+| United States | `joenobody25/bankruptcy-discharge-screener` (1★), `openbankruptcyproject/1328f-org` (1★) | **MIT** both. Federal districts; §1328(f) |
+| France (BODACC) | `aalepere/BODACC_API` (8★) | 🔴 **No licence file** — excluded |
+| Netherlands | `danielsteman/dutch-insolvency-register` (0★) | 🔴 **No licence file** — excluded |
+| Brazil, Mexico | 🔴 **Nothing located at any star level** | The region leading on the law has zero supply |
+
+### The movement this week — and the law it establishes
+
+**Two register clients were pushed within three weeks of this pass**
+(`Nolpak14/getregdata` 2026-11-27, `datadmon/uk-insolvency-monitor` 2026-11-10),
+so the tier is alive. But **the top star count across the whole tier is 9**, and
+three of nine located clients are unlicensed.
+
+**N78, the finding of this pass: register-tier open-source population scales
+with the register's geographic *reach*, not with how open it is.** One global
+free register (NHTSA vPIC, behind ISO 3779) grew seven permissive artefacts
+topping **332★**. Roughly fifty national insolvency registers with no common
+schema grew nine clients topping **9★**. A register client is reusable only
+inside its jurisdiction, so effort fragments and nothing reaches escape
+velocity.
+
+**Consequence: the clients are nearly free and the common schema is the
+product** — and the schema does not exist in open source. The falsifier was
+pre-registered and tested: a cross-jurisdiction aggregation library with >100★
+would refute N78, and three query families returned none.
+
+### What is not here, measured
+
+No open-source loan-servicing or collections platform exists. `loan servicing`
+tops at an e-signing product (113★) and a school management system (84★);
+`collection management system` is pure collision; and the top permissive hit for
+`debt collection` is `openstack/debtcollector`, a Python **technical-debt**
+deprecation library (Apache-2.0, 51★) — an eponym, not a finding.
+
+
 ## 2026-11-29 (pass 11)
 
 ### Five national open-finance orgs enumerated — snapshot 2026-11-29

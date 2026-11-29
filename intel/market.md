@@ -566,6 +566,50 @@ in `repos/foundations.md` changes within a year.
 Register notices. Every 1033 fact above is secondary; sources conflict on
 whether the stay dates from 29 October or November 2025, and on whether the
 rule is "in force but unenforceable" or not in force.
+
+#### Post-default collections — North America (2026-11-29, pass 12)
+
+**The instrument is mechanical, and it is a counter.** Regulation F (12 CFR Part
+1006) presumes a violation where a collector places **more than seven calls in
+seven consecutive days about a particular debt**, and where a call is placed
+**within seven days after a conversation about that debt**. Both are rebuttable
+presumptions, and both are stated *per debt* and *for telephone calls*
+specifically. §1006.100 requires records evidencing compliance to be retained
+from the start of collection activity **until three years after the last
+activity**.
+
+**Why that is an architectural fact and not a compliance footnote.** A per-debt,
+cross-channel counter cannot be implemented inside a dialler, a CRM or an agent
+in isolation — if contact state is not shared across voice, SMS, email and chat,
+**the cap is breached by construction.** This is the single most testable
+requirement on the plane in any region. See P35.
+
+**The supervisor publishes its own artefacts, and nobody in this KB had looked.**
+`org:cfpb` is 321 repositories, CC0-1.0 throughout (N83). Directly usable here:
+`cfpb/debt-collection-files` (the **model validation notice** itself — the Reg F
+disclosure, published by the agency that mandates it), `cfpb/proxy-methodology`
+(the BISG proxy for fair-lending analysis — a **regulator-published oracle**),
+`cfpb/amortize`, and `cfpb/hmda-platform` (the submission backend).
+
+**🔴 The calibration that the extended search produced, and it cuts against the
+pitch.** **No CFPB enforcement action against AI in debt collection was found.**
+The regulatory legs for this region returned, almost exclusively, vendors of
+collections-compliance software. The following are therefore **recorded and NOT
+adopted**:
+
+| Claim | Source class | Status |
+|---|---|---|
+| "The CFPB has stated clearly there is no technology carve-out" | Vendor blog | **Not adopted** — no primary source located |
+| The CFPB "expects firms to explain why an AI system made a specific decision", covering segmentation, contact treatment and settlement offers | Vendor blog | **Not adopted** — this is a vendor's reading, not agency text |
+| An NYC 3-in-7 call cap commencing September 2026 | Vendor blog | **Not adopted** — unconfirmed |
+
+**Opportunity.** Sell the **contact-state ledger and its evidence trail** (P35),
+not a collections model. The retention period is statutory, the cap is
+arithmetic, and the artefact is testable before anyone trusts it — which is the
+posture this KB has found sells in NA on every plane where governance leads.
+Build the fair-lending test on `cfpb/proxy-methodology` so the oracle is the
+supervisor's own (P37).
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1172,6 +1216,53 @@ therefore no standard to wait for. Do **not** pitch FIDA readiness.
 **Verify before quoting:** FIDA's withdrawal and the 14 December date are
 secondary and the date is described as indicative. EUR-Lex and Commission
 documents were not read this pass.
+
+#### Post-default collections — EMEA (2026-11-29, pass 12)
+
+**The EU authorises the *servicer* and says nothing about the *conduct*.**
+**Directive (EU) 2021/2167** on credit servicers and credit purchasers creates
+an EU-wide authorisation and supervision framework for servicers and purchasers
+of non-performing loans. Its own recitals state the gap it was written to fill:
+*"no common standards have been set for the regulation of debt collection."*
+Transposition deadline was **29 December 2023**; transposition has been uneven
+(Bank of Italy implementing provisions in the *Gazzetta Ufficiale* **7 March
+2025**; Portugal via a 2025 decree-law). **The Commission's evaluation report is
+due under Art. 31 by 29 December 2026 — one month from this pass**, and is the
+single dated thing to watch on this plane in this region.
+
+**The directive is silent on AI.** Any AI-specific obligation would come from the
+AI Act and GDPR, not from 2021/2167. ⚠️ A practitioner guide argues that an AI
+scoring debtors to set recovery strategy, payment-plan eligibility or escalation
+thresholds is **high-risk** under the AI Act, with most high-risk obligations
+applying from August 2026. **That is a vendor's interpretation, not authority —
+recorded, NOT adopted.** Do not sell it as law.
+
+**The UK has the substantive conduct rule, and it is a principle rather than a
+cap.** **CONC 7.3** requires firms to treat customers in arrears with
+forbearance and due consideration, and to adapt where vulnerability is present.
+The FCA's **April 2025 AI Update** is reported to treat Consumer Duty as the
+primary lens for customer-facing AI, with SM&CR, SYSC and operational-resilience
+rules also applying, and the **FCA 2026 Horizon Scan** is reported to flag
+agentic AI moving into collections. ⚠️ Both characterisations come from
+secondary trade sources; **no FCA publication on AI-driven arrears contact was
+located.** Declared gap — do not re-run this leg expecting agency text.
+
+**Supply is here, and it is the register tier.** EMEA holds the majority of the
+plane's permissive artefacts, and every one is a client for a *national*
+register: `AsisTeam/isir` (Czech ISIR), `NDelventhal/InsolvencyAnnouncementsGer`
+(German insolvency announcements), `datadmon/uk-insolvency-monitor` (The
+Gazette), `baverstockj/IRR_Demo` (UK Individual Insolvency Register),
+`Nolpak14/getregdata` (business registries, pushed 2026-11-27). **This is N78
+visible in one region: five clients, five jurisdictions, top star count 9.**
+`aalepere/BODACC_API` (French insolvency filings, 8★) and
+`petrvaala/InsolvencyRegisterChecker` (Czech) are **unlicensed** and excluded.
+
+**Opportunity.** EMEA is where P36 — **one normalised event schema across
+national insolvency registers** — has both the demand (a multi-jurisdiction
+servicer authorised under 2021/2167 operates across exactly these registers) and
+the raw material (five worked client examples, MIT). The schema is the product;
+the clients are nearly free. Time it against the Art. 31 evaluation.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -1746,6 +1837,63 @@ the same public body. For India, sell *certification readiness* against
 embeddable in a Globant-delivered assurance product. Note staleness honestly
 when you propose either: `rahasya` last commit 2024-10-18,
 `certification-framework` 2025-05-27.
+
+#### Post-default collections — APAC (2026-11-29, pass 12)
+
+**Australia is the one region that has *measured* the defect rather than
+prohibiting it**, and this is the most useful regional finding on the plane.
+
+- **ASIC supervisory letter to banking (26-232MR, published 30 September 2026):**
+  ASIC states it will **begin a review of banks' new and proposed AI use cases
+  and their impact on customers**, expected to commence **Q2 2026–27**,
+  coordinating with **APRA** to reduce overlap. The same letter directs banks to
+  review their hardship arrangements against ASIC's earlier findings in
+  **REP 782** (20 May 2024) and **REP 815, "Hardship: not as hard to get help"**
+  (25 September 2025).
+- **ASIC 26-286MR:** consumer harm from poorly implemented AI and automated
+  systems is among ASIC's **2027** targets, alongside cost-of-living harm.
+- 🔴 **The measurement that names the architecture.** A consumer-advocate
+  submission states that once an account is **referred back to other collections
+  teams there is much less regard to the vulnerability and extra care
+  obligations.** That is not a principle and not a prohibition — it is an
+  observed **handoff defect**: the vulnerability flag does not survive the
+  transfer from the hardship team to the collections team. ⚠️ Source is a
+  consumer-group letter, not a regulator finding — labelled accordingly, and it
+  is still the most actionable sentence this pass found. See N87 and P35.
+
+**India: a draft, and the AI claim does not survive checking.** The RBI is
+reported to have issued draft **Responsible Business Conduct (Second Amendment)
+Directions, 2026**, with a reported commencement of **1 July 2026** after public
+consultation. Reported content: prohibitions on harassment, abusive language,
+excessive or anonymous calls, inappropriate digital messages and public
+humiliation of borrowers or guarantors; contact hours of 08:00–19:00; lender
+responsibility for agent conduct. ⚠️ **Status not confirmed as final** — sources
+split between "draft" and "settled rules". ⚠️ **The AI-specific claim — that
+automated bulk-calling or WhatsApp campaigns designed to harass are prohibited —
+rests on a single consumer-finance blog, and the most authoritative source
+located does not mention AI at all. NOT ADOPTED.** Older enforcement precedent
+exists and is conduct-based, not AI-based: RBI's ₹2.5 crore penalty on Bajaj
+Finance for recovery-agent harassment (2021).
+
+**Region-wide AI governance context (held from prior passes, relevant here):**
+South Korea's **Basic Act on AI** effective January 2026; Singapore **MAS**
+requiring AI-assisted red teaming of critical internet-facing systems from
+**1 July 2026**; Australia's **APRA** pressing board oversight of AI risk.
+
+**Supply: effectively absent.** **No APAC-origin register client was located at
+any star level.** The one APAC-adjacent permissive artefact,
+`shaadclt/Debt-Recovery-Analysis-LangChain-Groq` (MIT, 5★), analyses
+recovery-agent↔borrower **conversations** and is a stale notebook (2024-10-12) —
+notable only because conduct monitoring is exactly what ASIC's review will look
+for, and it is the sole open artefact pointed at it.
+
+**Opportunity.** Australia is the highest-quality engagement on this plane
+anywhere: a **dated supervisory review beginning Q2 2026–27**, a **named
+architectural defect** (the handoff), and **two published ASIC reports as the
+test fixture**. Sell P35 with the carry-forward vulnerability flag as the
+headline control, and sell conduct monitoring (the stale notebook's territory,
+rebuilt) as the evidence ASIC's review will ask for.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -2337,6 +2485,65 @@ Fintoc's BSD-3 SDKs and agentic commerce on `mcp-dev-latam`, where the
 permissive supply is private-sector and genuinely usable. This is the first
 plane in which LATAM's gap is **licensing by the regulator**, not absence of
 engineering.
+
+#### Post-default collections — LATAM (2026-11-29, pass 12)
+
+🔴 **LATAM leads this plane on *law*, and it is the only region whose instrument
+regulates the treatment of the debtor rather than the frequency of contact or
+the authorisation of the servicer.** That inverts this plane's expected regional
+order and it is a narrower, better-evidenced claim than "LATAM is behind".
+
+- **Brazil, CDC art. 54-C IV** (inserted by **Lei 14.181/2021**, the *Lei do
+  Superendividamento*): collection conduct that **harasses or pressures** the
+  consumer is prohibited, **expressly where the consumer is elderly or otherwise
+  vulnerable**. This is a **statutory prohibition on treatment**, not a call cap
+  and not an outcome principle.
+- **CDC art. 54-A** defines *superendividamento*; the **repactuação** allows a
+  good-faith consumer to consolidate consumer debts into a **single payment plan
+  of up to five years**, with no ceiling on value or on how overdue the debt is,
+  covering present and future debts.
+- **A Conjur analysis (9 July 2026)** on chatbots in debt collection reads art.
+  54-C IV as the governing constraint and describes **"escalonamento
+  automático"** — automated handling that **escalates to a human when it detects
+  signals of vulnerability** — as the governance answer. The same analysis states
+  that AI used in credit and collection **tends to be classified as high-risk**,
+  and that the **Banco Central is not expected to issue AI-specific banking rules
+  before the end of 2026.**
+- ⚠️ **Not adopted:** MP 1.355/2026 for Desenrola Brasil (mentioned without
+  verifiable detail); and the figures circulating on law-firm sites (70% of
+  benefit protected, consignado capped at 25% of income, *mínimo existencial* of
+  R$ 1.621) — **none confirmed against Lei 14.181, Decreto 11.150/2022 or the
+  Desenrola site in this pass.** Check primary sources before quoting.
+
+**Why this matters architecturally, and it is the same artefact the other three
+regions need.** Brazil's statute makes the **vulnerability branch mandatory and
+the escalation-to-human path a legal requirement**, which is exactly the control
+Australia's consumer advocates measured as *missing* at the handoff. **A statute
+is easier to specify and test than a principle** — which makes Brazil, not the
+US or UK, the cleanest place to build and prove P35's carry-forward flag.
+
+**🔴 The sharpest open gap on the plane, and it has a statute behind it.** **No
+LATAM-origin permissive artefact exists on this plane at any tier, and no
+Brazilian or Mexican insolvency / *recuperação judicial* register client was
+located at any star level.** The region that leads on the law has **zero** open
+supply. Recorded as a measured absence, not an inference.
+
+**Regional adoption context (secondary, labelled).** Mexico shows the region's
+fastest overall financial-services AI adoption, reported at **60% (2025) → 77%
+(2026)**, with Colombia at 66% (2025) — a single Finnovista-sourced summary.
+Mexico has **no dedicated AI rule for financial services**; authorities are
+scrutinising model governance, explainability and bias under general risk-management
+and consumer-protection standards. **Evident** launched an AI maturity index for
+20 major Latin American banks in **July 2026**. Brazil's **PIX** is the
+infrastructure precedent repeatedly cited for fast AI uptake.
+
+**Opportunity.** Brazil is where the vulnerability-aware collections architecture
+is a **compliance requirement rather than a differentiator** — build P35 here
+first, with art. 54-C IV as the written specification and the escalation path as
+the primary control. Then build the missing register client (P36) for
+*recuperação judicial*, because it does not exist and the statute guarantees
+demand for it.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -2787,6 +2994,86 @@ agentic layer is **seven MIT repositories, the largest at 336★, four of them
 under 60★**. Agentic AI is in production in financial services; agentic AI
 *on open finance rails* is not. That is the gap Globant can be early in, and
 it is narrow enough to be credible.
+
+#### Post-default collections — Global / cross-region (2026-11-29, pass 12)
+
+**N87 — the binding constraint on this plane is not the model. It is whether the
+vulnerability flag survives the handoff.** Four regions, four unrelated
+instruments, **one** technical requirement:
+
+| Region | Instrument | What it constrains | Implied artefact |
+|---|---|---|---|
+| North America | Reg F, 12 CFR 1006 (7-in-7 per debt; 7 days post-conversation; §1006.100 retention to 3 years after last activity) | **Frequency**, per debt, across channels | A shared cross-channel contact counter |
+| EMEA | UK CONC 7.3 (forbearance, due consideration, adaptation on vulnerability); Directive (EU) 2021/2167 authorises the servicer only | **Treatment** | A durable vulnerability status |
+| APAC | ASIC 26-232MR + REP 782 / REP 815; review of bank AI use cases from Q2 2026–27 | **Measures the defect** — the flag is lost at the collections handoff | Carry-forward of the flag across teams |
+| LATAM | Brazil CDC art. 54-C IV (Lei 14.181/2021); *escalonamento automático* | **Treatment, by statute**, with a mandatory human-escalation path | An escalation trigger on vulnerability signals |
+
+**The convergence: a durable, portable, per-debtor state record — vulnerability
+status plus contact history — that crosses team, channel and system boundaries
+and is retained for the statutory period.** NA constrains frequency, EMEA and
+LATAM constrain treatment, APAC has measured the failure. **No open-source
+artefact on this plane provides it, and the three unlicensed AI-collections
+platforms do not attempt it.** That record is the deliverable (P35). It is not a
+model, and it does not need to be.
+
+**Global players (secondary and directory sources throughout — labelled).**
+Named across market reports: **FICO**, **Experian**, **TransUnion**, **CGI**
+(CGI Credit Studio; re-certified an *Arum Approved System* in **March 2026**),
+**Katabat / Finvi** (Velosidy added for medical debt, 2025), **TrueAccord**,
+**Temenos**, **Pegasystems**, **FIS Global**. No independent 2026 market-share
+ranking was located.
+
+**Sizing — refuse a single number.** Three estimates, and only the low end
+clusters:
+
+| Source | Figure |
+|---|---|
+| Spherical Insights | USD **5.35B** (2025), 6.87% CAGR 2026–2035 |
+| IMARC | USD **5.3B** (2025) → **5.9B** (2026) |
+| Fortune Business Insights | USD **6.56B** (2026) → **13.77B** (2034), 9.72% CAGR |
+
+**The 2025–26 base clusters at ~USD 5.3–5.9B; the 2034 high end is a single
+source.** Same posture this KB took on the automotive $5.80B recurrence: quote
+the stable low end, refuse the projection.
+
+**🔴 N88 — this plane's literature is vendor content marketing to a degree no
+other financial plane in this KB has shown, and the extended search is the only
+reason that is visible.** The NA and EMEA regulatory legs returned, almost
+entirely, vendors of collections-compliance software — sedric.ai, ainora.lt,
+getainora.com, impetora.com, genta.dev, moveo.ai, gradient-labs.ai,
+firstcreditonline.com, vdf.ai, ituring.ai, exus.co.uk. Standard-mode framing
+would have reported a confident regulatory consensus on AI in collections **that
+does not exist**: no CFPB enforcement action against AI in collections, no FCA
+publication on AI-driven arrears contact, and a directive that is silent on AI.
+
+**Sixth confirmation of this KB's extended-search rule, and the first time the
+contaminating source class was uniformly *vendors of the exact product under
+research*.** Where a plane's buyers are compliance officers, the search index is
+owned by the sellers. **Run extended on every regulatory claim on this plane.**
+
+**The publishable-oracle thesis (cycle 8) on new ground — and its limit.** The
+thesis predicts permissive supply where correctness is decided outside the
+institution, the decision artefact is publishable, and the fixture is small.
+Applied here it explains the whole distribution: register identity passes all
+three (the register is public, the client is publishable, the fixture is a
+record) → supply exists. **Collections *treatment* fails the first test — no
+published oracle says whether a given treatment of a given debtor was right —**
+and the decision tier is correspondingly empty of licences (N79). `cfpb/proxy-methodology`
+is the partial exception and defines the boundary precisely: **it provides an
+oracle for *who was treated unequally*, never for *whether the treatment was
+right*.**
+
+**Measured absences — written down so no future pass re-runs them.**
+
+| Absence | How it was measured |
+|---|---|
+| No open-source loan-servicing or collections platform | `loan servicing` tops at unrelated noise (an e-signing product 113★, a school management system 84★); `collection management system` is pure collision |
+| No cross-jurisdiction insolvency-register aggregation library at any star level | N78's pre-registered falsifier; three query families returned only single-jurisdiction clients at 0–9★ |
+| No permissively licensed AI-collections decision engine | Three platforms at 23★/6★/3★, all with no licence file of any name |
+| No standard message format for the collections/hardship handoff | No ACORD-equivalent located; the handoff defect APAC measured has no schema to fix it |
+| No LATAM-origin permissive artefact, and no Brazilian or Mexican insolvency register client | The region leading on the law has zero open supply |
+| No APAC-origin register client | Sole APAC-adjacent artefact is a stale conversation-analysis notebook |
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -3065,3 +3352,39 @@ summary table above:**
 | `fintoc-com/fintoc-ruby` licence | **API-asserted BSD-3-Clause, not byte-verified.** The two sibling SDKs were verified and are byte-identical; the Ruby one was not cloned |
 | `wso2/ob-conformance-suite` as a recommendation | Apache-2.0 byte-verified (201 L / 11,357 B) but **last commit 2018-11-12 — dead eight years.** A web search surfaced it as a current option; it is not. Recorded so no later pass re-recommends it |
 | LATAM- and APAC-origin permissive supply in this plane | **Zero found in either region.** Measured absence, stated as such |
+
+### Gap register — pass 12 additions (2026-11-29)
+
+**Plane: consumer credit post-default — arrears, collections, recovery,
+insolvency.** Virgin ground confirmed by control grep before searching
+(`debt recovery` 0, `hardship` 0, `delinquen` 0, `NPL` 0, `Reg F` 0,
+`Consumer Duty` 0, `bankruptcy` 0, `insolvency` 0, `cfpb/` 0).
+
+| Gap | Status after this pass |
+|---|---|
+| Permissive AI-collections decision engine | 🔴 **OPEN, and newly characterised.** Three platforms exist at 23★/6★/3★ with **no licence file of any name**. Empty of *permission*, not of *interest* (N79) |
+| Cross-jurisdiction insolvency-register schema or aggregation library | 🔴 **OPEN.** N78's pre-registered falsifier; does not exist at any star level. **This is the plane's highest-value build** (P36) |
+| Durable contact-state + vulnerability ledger | 🔴 **OPEN**, and required independently by four regulators (N87). **The deliverable** (P35) |
+| LATAM open supply on this plane | 🔴 **OPEN and measured.** Zero LATAM-origin permissive artefacts; no Brazilian or Mexican insolvency / *recuperação judicial* register client. The region leading on the law has zero supply |
+| APAC register client | 🔴 **OPEN and measured.** None located; sole APAC-adjacent artefact is a stale conversation-analysis notebook (MIT 5★, 2024-10-12) |
+| Standard message format for the hardship→collections handoff | 🔴 **OPEN.** No ACORD-equivalent located; the defect APAC measured has no schema to fix it |
+| Open-source loan-servicing / collections platform | ✅ **CLOSED as a measured absence.** Does not exist. Fineract/Mifos X (Apache-2.0, already held) is the only realistic substrate |
+| `org:cfpb` — a supervisor's own estate | ✅ **CLOSED this pass.** 321 repositories, CC0-1.0 throughout; five tabled (N83) |
+| Which licence families this KB's permissive filter misses | ✅ **CLOSED.** **CC0-1.0**, with two canonical digests recorded (N82). An `MIT OR Apache OR BSD` filter excludes every US federal publisher |
+| FCA position on AI-driven arrears contact | 🔴 **OPEN — declared gap.** No FCA publication located; the Apr-2025 AI Update and 2026 Horizon Scan reach this KB only through secondary trade sources. **Do not re-run expecting agency text** |
+| CFPB enforcement against AI in collections | ✅ **CLOSED as a measured absence.** None found under extended search. Do not re-probe |
+| EU AI Act status of collections scoring | 🔴 **OPEN and contested.** The "high-risk" reading is a vendor interpretation, **not adopted**. The EU evaluation of Directive 2021/2167 is due **29 Dec 2026** (Art. 31) — the one dated instrument to watch |
+| RBI Responsible Business Conduct (Second Amendment) Directions, 2026 | 🔴 **OPEN — status unresolved.** Draft vs final unconfirmed; reported 1-Jul-2026 commencement unverified; the AI-specific prohibition rests on a single blog and is **not adopted** |
+
+**Virgin ground remaining for the next financial pass** (control-grepped this
+pass, all 0 or near-0 and **not** covered by it): `retirement` 0, `longevity` 0,
+`decumulation` 0, `AFORE` 0, `AFP` 0, `superannuation` 1, `drawdown` 1 — the
+**retirement income and decumulation** plane. ⚠️ Note before committing to it:
+`actuarial` is **39** and `mortality` **6**, so the *life-contingency modelling*
+layer is already held (`lifelib` 229★ et al, pass 7). The virgin part is
+pensions **as a system** — adequacy projection, auto-enrolment, dashboards,
+AFORE/AFP reform — not mortality maths. Also still open: `insider` 1 /
+`surveillance` 1 (market-abuse detection); `remittance` 1 — but check
+`Mojaloop` 10 / `Tazama` 18 / `Fineract` 37 first, because the **financial
+inclusion rail is already held** and that was confirmed by control grep this
+pass before the plane was rejected.

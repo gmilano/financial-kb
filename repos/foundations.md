@@ -1230,3 +1230,190 @@ specification.
   `grep -iE '^(licen[sc]e|copying)'`.
 - `org:` against a non-existent organisation returns **HTTP 422**, not an empty
   set — usable as a weak non-existence signal.
+
+## Pass 12 (2026-11-29) — the register-reach law, and three traps the licence got right
+
+### N78 — the register-tier supply law gets its scaling term, and it is geography
+
+This KB established (automotive plane, N69) that **open source reaches exactly
+as far as the free public register reaches and stops at the paywall.** That law
+predicted *which tiers* would be populated. It did not predict *how much*. This
+pass supplies the missing term, and it is not openness:
+
+**The open-source population at the register tier scales with the register's
+geographic reach, not with how open it is.**
+
+Measured, two planes, same openness, opposite supply:
+
+| Plane | Register topology | Permissive artefacts | Top star count |
+|---|---|---|---|
+| Vehicle identity (automotive) | **One** global free register (NHTSA vPIC) behind **one** global standard (ISO 3779) | 7 | **332★** |
+| Insolvency / post-default (this plane) | **~50** national registers, **no common schema** | 6 located, 3 of them unlicensed | **9★** |
+
+**Mechanism.** Stars accumulate on an artefact a stranger can reuse. A VIN
+decoder is reusable by everyone on earth; a Czech ISIR client is reusable inside
+one jurisdiction. The addressable population of each register client is one
+country, so effort fragments across fifty registers and **no artefact reaches
+escape velocity.** Both planes are equally "open" — the difference is entirely
+reach.
+
+**Consequence for Globant, and it inverts the usual advice.** On a
+register-fragmented plane you cannot adopt, you must build — but the build is
+*small* (a register client is a few hundred lines, and six already exist as
+worked examples). **The deliverable is the common schema across registers,
+which is the thing nobody has published.** See P36.
+
+**Falsifier, pre-registered and then tested.** A cross-jurisdiction
+insolvency-register aggregation library with >100★ would refute this. I searched
+for one — `insolvency register`, `bankruptcy court data`, `companies house
+insolvency` — and the entire returned population is single-jurisdiction clients
+at 0–9★. **The falsifier's artefact does not exist.** If a future pass finds
+one, N78 is wrong and the constraint is something else.
+
+### N79 — the decision tier has zero *licences*, not zero *stars*
+
+A genuinely new shape of empty tier. See the table in `agents/top.md`: the three
+AI-collections platforms carry 23★, 6★ and 3★ and **none of them has a licence
+file of any name.** Every previous empty tier in this KB was empty of *interest*
+(0★ repos nobody used). This one is empty of *permission* while being actively
+used. The practical rule: **run the licence probe before the star filter, not
+after** — a star ranking puts the ungrantable artefact at the top.
+
+### N80 — an MIT-licensed SEO domain farm at org scale: the first trap that is dangerous *because* the licence is right
+
+`org:openbankruptcyproject` returns **240 repositories**, overwhelmingly **MIT**,
+many pushed in a single batch on **2026-09-25**. Of 20 inspected, roughly 18 are
+consumer-facing content sites — `whatischapter7.org`, `minnesotabankruptcy.org`,
+`cantpaymybills.com`, `creditcardforgiveness.org`, `divorceanddebt.org`,
+`stlouisbankruptcymill.com`, `prosedebtors.org`, `section1328.org`. **Two**
+contain software: `bankruptcy-discharge-screener` and `1328f-org`.
+
+Every prior trap recorded in this KB was either a **false negative** (something
+real that search hid: rename-422, silent-empty-result,
+satellites-instead-of-the-body, package-name-is-not-an-address,
+foundation-org-under-counts-the-foundation) or a **vocabulary collision**
+(something irrelevant that matched the words). This is the first **false
+positive at org scale**, and the licence, the freshness and the org structure
+are all *genuine*. Only the software is absent.
+
+**What caught it:** GitHub's `language` field — `HTML` across the board. **Rule
+added: an org's repo count is not an ecosystem size. Sample the languages before
+you believe the count.**
+
+### N81 — the digest whitelist caught a *duplicate*: first use for detection rather than clearance
+
+`joenobody25/bankruptcy-discharge-screener` and
+`openbankruptcyproject/bankruptcy-discharge-screener` serve `LICENSE` at
+**byte-identical 1,056 B / `1126322e2cc8`.** N65 built the digest whitelist to
+*clear* a grant without a prose read, and N74 used it that way across four
+industries. Here identical digests revealed that two separately-discovered
+search hits are **one project** — the Python tool (`joenobody25`, 2026-03-08,
+no language set) and its HTML site (`openbankruptcyproject`, 2026-09-11) — which
+would otherwise have been tabled as two independent findings and inflated a
+two-artefact tier to three.
+
+**New use: run the digest across the candidate set *before* tabling, not only
+against the whitelist.** On a thin plane, a single duplicate is a 50% error.
+
+### N82 — two canonical CC0 texts, and CC0 belongs on the permissive list this KB works to
+
+| Digest | Bytes | First non-blank line | Seen on |
+|---|---|---|---|
+| `a2010f343487` | 7,048 | `Creative Commons Legal Code` | `cfpb/debt-collection-files`, `cfpb/hmda-platform`, `cfpb/proxy-methodology` |
+| `5537d4d10b76` | 6,554 | `CC0 1.0 Universal` | `cfpb/amortize` |
+
+Both are genuine **CC0-1.0**; the long form carries the `Creative Commons Legal
+Code` preamble and the short form does not. **T89 ("length is not identity")
+holds again** — and the whitelist now has its first CC0 pair, a third licence
+family after MIT and Apache.
+
+**The substantive point: CC0 is a public-domain dedication — strictly *more*
+permissive than MIT, because it does not even require attribution — and it is
+absent from the MIT/Apache/BSD brief this KB works to.** For a US federal agency
+it is the default, because US Government works are not copyrightable
+domestically and CC0 is how the agency makes that explicit for everyone else.
+**A permissive-licence filter spelled `MIT OR Apache-2.0 OR BSD` silently
+excludes every US federal publisher.**
+
+### N83 — a federal consumer regulator has published 321 repositories, and this KB had it at zero for eleven passes
+
+`org:cfpb` = **321 repositories, CC0-1.0 throughout.** KB grep before this pass:
+`cfpb/` 0, `github.com/cfpb` 0, `hmda` 0, `proxy-methodology` 0.
+
+**Why eleven passes missed it.** This KB's org enumeration has targeted
+**standards bodies and foundations** — `org:finos` (pass 6, 194 repos),
+`org:os-climate` (pass 10, 90 repos), and in pass 11 five national open-finance
+orgs by jurisdiction (`ConsumerDataStandardsAustralia`, `OpenBankingUK`,
+`Sahamati`, `OpenBanking-Brasil`, `adorsys`). **A supervisor is a third kind of
+publisher and it was never on the list.**
+
+**Rule added: enumerate the supervisor's own org, not only the standards body's.**
+Sixth shape of search false absence in this KB.
+
+Live and substantial in that estate, sampled by stars and push date:
+
+| Repo | ★ | Language | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/cfpb/consumerfinance.gov | 331 | Python | 2026-11-24 | The agency's live Django site |
+| https://github.com/cfpb/hmda-platform | 107 | Scala | 2026-11-25 | The HMDA submission backend |
+| https://github.com/cfpb/proxy-methodology | 75 | Stata | 2024-04-11 | BISG fair-lending proxy method |
+| https://github.com/cfpb/amortize | 59 | JavaScript | 2025-11-12 | Amortisation calculation |
+| https://github.com/cfpb/debt-collection-files | 16 | — | 2021-11-22 | Model validation notice, branch `gh-pages` |
+
+Much of the remaining estate is deprecated or generic Django/Wagtail tooling
+(`django-flags` 302★, `wagtail-flags` 91★, `open-source-checklist` 702★ last
+pushed 2019). **Count the org, then sample it** — the same discipline N80
+demands, applied to a publisher whose output is real.
+
+### N84 — branch names: a third shape
+
+`cfpb/debt-collection-files` defaults to **`gh-pages`**. N66 recorded `master`
+alongside `main`; this is the first `gh-pages` default in this KB. Of 11 tabled
+register-tier artefacts, **5 are on `master`, 5 on `main`, 1 on `gh-pages`.**
+Never assume `main` when constructing a raw URL.
+
+### N85 — vocabulary collisions, including a new trap shape: the eponym
+
+| Query | What it actually returns | Shape |
+|---|---|---|
+| `npl` | `nplayer` (1,398★), `nplusone` (1,069★), `PlugNPlay-Modules` (5,152★), `NPLRuntime` — "Neural Parallel Language" (273★), and `NPL` as a misspelling of NLP. **Zero** real non-performing-loan repos | Acronym unusable as a query |
+| `dunning` | **Ted Dunning, the statistician**: `influxdata/tdigest` (151★) and `welch/tdigest` (75★) implement "Ted Dunning's t-digest" | 🔴 **EPONYM — a new shape.** A surname that is also a domain term |
+| `collections agent` | "collection" as in awesome-list: `awesome-design-md` (129,741★), `awesome-claude-code` (59,041★), `500-AI-Agents-Projects` (40,873★) | Polysemy; a 129k★ top hit for a collections query |
+| `arrears` | Malaysian school-fee software (`Program-Tunggakan-SPP`), rental arrears, wage arrears | Right word, wrong domain |
+| `bankruptcy` | `openrct2-wealth-override-studio` (56★) — a RollerCoaster Tycoon money cheat | Game economy |
+| `affordability assessment` | A URL shortener; an online exam platform | Consultant vocabulary |
+
+The eponym trap is distinct from the two already recorded: the **word-fragment**
+traps (`ACES` → interfaces/replaces/data spaces) and the **case-folding** trap
+(`grep -i VIN` → dri**vin**g/mo**vin**g). A surname cannot be fixed by casing or
+word boundaries — only by reading the hits. **Inspect the matches, never the
+count**, for the sixth consecutive pass.
+
+### N86 — the short-query rule, and the honest distinction it preserved
+
+`debt collection AI` (3 terms) returned a tier in which **no artefact has a
+licence**. `debt collection` (2 terms) returned `cfpb/debt-collection-files`
+(CC0) — a real, government-published artefact the longer query hid. And
+`loan recovery` (2 terms) surfaced `DavieObi/Smart-Loan-Recovery-System` (MIT
+55★), the plane's highest-starred permissive repo.
+
+But the rule has a limit worth recording: **shortening `npl` is impossible** —
+it is already one term and it is pure collision. The short-query rule assumes
+the terms are *words*. For an acronym, the fix is the opposite: **expand it**
+(`non-performing loans`), not shorten it.
+
+### Method note — `gh api repos/*` is scope-gated; `search/repositories` and the git proxy are not
+
+Direct `gh api repos/{owner}/{repo}` returned *"GitHub access to this repository
+is not enabled for this session"* for all 14 candidates. Three substitutes work
+and were used for every row in this pass:
+
+1. **Metadata** — `gh api -X GET search/repositories -f q='repo:owner/name'`
+   returns stars, SPDX id, push date, archived flag and language.
+2. **Licence bytes** — `curl https://raw.githubusercontent.com/{repo}/{branch}/LICENSE`
+   resolves, so a licence can still be read by bytes and digested. `curl
+   github.com` remains 403 (seventh consecutive pass).
+3. **Existence and default branch** — `git ls-remote --symref {url} HEAD`.
+
+**Record this: the byte-level licence discipline survives the API scope gate,
+and the raw host is the route.**

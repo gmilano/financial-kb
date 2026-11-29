@@ -983,3 +983,51 @@ was **not located or verified** — it is reported by a secondary source only.
 secondary; the repository was cloned and its licence read, but release contents
 were not inspected. Enable Banking's own licensing and commercial terms were
 **not investigated**, despite three catalogued agents depending on it.
+
+## Post-default and collections platforms — new 2026-11-29 (pass 12)
+
+**🔴 This tier does not exist in open source, and the honest entry is the
+measurement rather than a padded table.**
+
+There is **no open-source loan-servicing or collections platform** — nothing
+that plays the role Odoo plays for ERP, OpenMRS for healthcare or Moodle for
+education. Measured this pass:
+
+| Query | Result |
+|---|---|
+| `loan servicing` | Top hits are unrelated: an e-signing product for loan *applications* (113★ MIT), a school management system (84★ GPL-3.0), a crypto bank (37★). **No servicing platform.** |
+| `collection management system` | Pure collision — awesome-lists, CMSs, a stormwater model (387★). |
+| `debt collection` | Top permissive hit is `openstack/debtcollector` — a Python **technical-debt** deprecation library (Apache-2.0, 51★). Eponymous and irrelevant. |
+
+**What plays the platform role instead, and it is held already.** **Apache
+Fineract** / **Mifos X** (Apache-2.0) is the open core-banking and lending
+platform this KB already holds, and it is the only realistic substrate for a
+collections build: it carries the loan account, and its API surface already
+exposes arrears (`loan.arrears.list`). The plug-in
+`openMF/mifos-x-credit-bureau-plugin` (pushed 2026-11-29) is the bureau bridge —
+but it is **MPL-2.0**, weak copyleft, so it is a licensing decision before it is
+an architecture decision.
+
+**What the regulator publishes, which is the genuinely new entry in this file.**
+A US federal supervisor has published 321 repositories under **CC0-1.0** (N83),
+and four of them are directly usable as *platform components* rather than as
+reference reading:
+
+| Component | Licence | ★ | Role in a build |
+|---|---|---|---|
+| https://github.com/cfpb/hmda-platform | CC0-1.0 | 107 | A **working regulated-filing intake platform** in Scala, published by the agency that receives the filings. The reference architecture for "system that accepts a regulated submission" |
+| https://github.com/cfpb/proxy-methodology | CC0-1.0 | 75 | The fair-lending proxy method — a drop-in oracle (P37) |
+| https://github.com/cfpb/amortize | CC0-1.0 | 59 | Amortisation arithmetic for payment-plan construction |
+| https://github.com/cfpb/debt-collection-files | CC0-1.0 | 16 | The **model validation notice** content, as mandated. Branch `gh-pages` |
+
+**CC0 belongs in this file's licence vocabulary** and was absent from it: it is a
+public-domain dedication, **more** permissive than MIT since it waives even
+attribution (N82). A permissive filter written as `MIT OR Apache-2.0 OR BSD`
+excludes every US federal publisher.
+
+**How to put AI on top of these.** Fineract (or the client's existing servicing
+core) holds the account; **P35's contact-state ledger sits beside it as a
+separate durable record**, because the one thing four regulators independently
+require is that the vulnerability flag and contact history survive the handoff
+*between* systems — which means it cannot live inside any one of them. The
+register clients of P36 feed it stop-events. `cfpb/proxy-methodology` tests it.

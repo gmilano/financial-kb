@@ -9,6 +9,73 @@ updated: 2026-11-29
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-11-29 (pass 12)
+
+### New this week — the post-default agent tier, and it is the first tier this KB has found that is popular and ungrantable
+
+The AI-collections decision tier exists, is actively developed through 2026, and
+**not one artefact in it carries a licence.** Probed for `LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `LICENCE` and `license`:
+
+| Asset | Licence | Stars | Last commit | Region |
+|---|---|---|---|---|
+| [`LogicMason5/AI-Native-Collections-Platform`](https://github.com/LogicMason5/AI-Native-Collections-Platform) | **none** | 23 | 2026-05-19 | Unplaced |
+| [`code-1705/ResolveAI`](https://github.com/code-1705/ResolveAI) | **none** | 6 | 2026-08-31 | Unplaced |
+| [`SukhendraRompally/lending-recovery-agent`](https://github.com/SukhendraRompally/lending-recovery-agent) | **none** | 3 | 2026-06-01 | Unplaced |
+
+Every prior empty tier in this log was empty of *interest* — 0★ repos nobody
+used. This one is empty of *permission* while being used. **A star ranking puts
+the ungrantable artefact first, so run the licence probe before the star
+filter.**
+
+### What is grantable instead — register clients and a regulator's own estate
+
+Seven MIT and four CC0-1.0 assets, all licences read by bytes from
+`raw.githubusercontent.com`, all URLs resolved by `ls-remote` after writing:
+
+| Asset | Licence | Stars | Last commit | Region |
+|---|---|---|---|---|
+| [`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform) | **CC0-1.0** | 107 | 2026-11-25 | North America |
+| [`cfpb/proxy-methodology`](https://github.com/cfpb/proxy-methodology) | **CC0-1.0** | 75 | 2024-04-11 | North America |
+| [`cfpb/amortize`](https://github.com/cfpb/amortize) | **CC0-1.0** | 59 | 2025-11-12 | North America |
+| [`cfpb/debt-collection-files`](https://github.com/cfpb/debt-collection-files) | **CC0-1.0** | 16 | 2021-11-22 | North America |
+| [`NDelventhal/InsolvencyAnnouncementsGer`](https://github.com/NDelventhal/InsolvencyAnnouncementsGer) | MIT | 9 | 2022-01-16 | EMEA |
+| [`Nolpak14/getregdata`](https://github.com/Nolpak14/getregdata) | MIT | 8 | 2026-11-27 | EMEA |
+| [`AsisTeam/isir`](https://github.com/AsisTeam/isir) | MIT | 4 | 2021-12-07 | EMEA |
+| [`joenobody25/bankruptcy-discharge-screener`](https://github.com/joenobody25/bankruptcy-discharge-screener) | MIT | 1 | 2026-03-08 | North America |
+| [`openbankruptcyproject/1328f-org`](https://github.com/openbankruptcyproject/1328f-org) | MIT | 1 | 2026-09-25 | North America |
+| [`datadmon/uk-insolvency-monitor`](https://github.com/datadmon/uk-insolvency-monitor) | MIT | 0 | 2026-11-10 | EMEA |
+| [`baverstockj/IRR_Demo`](https://github.com/baverstockj/IRR_Demo) | MIT | 0 | 2025-09-02 | EMEA |
+
+### The pattern in the week's movement — the agent shape is a register wrapper again, but the register is national
+
+Trend 23 in `intel/trends.md` recorded that "the new agent shape is a wrapper
+around a register, not a worker." This plane confirms it and adds the limiting
+term: **the register here is *national*, so the wrapper cannot accumulate.**
+Five EMEA clients, five different jurisdictions, top star count **9**. Compare
+the automotive VIN tier — one global register, top artefact **332★**. Same
+openness, opposite supply (N78).
+
+### A regulator published 321 repositories and this KB had it at zero for eleven passes
+
+`org:cfpb`, CC0-1.0 throughout. Eleven passes of financial research enumerated
+foundations and standards bodies and never a **supervisor** (N83). **CC0 is more
+permissive than MIT — it waives attribution — and is silently excluded by an
+`MIT OR Apache OR BSD` filter.**
+
+### Two cautions recorded this week
+
+- **An MIT SEO farm at org scale.** `org:openbankruptcyproject` is **240
+  repositories**, mostly MIT, many pushed in one batch on 2026-09-25 — and
+  roughly 18 of 20 inspected are consumer content sites, `HTML` in GitHub's
+  language field. **Two** contain software. An org's repo count is not an
+  ecosystem size (N80).
+- **A duplicate caught by licence digest.** `joenobody25/bankruptcy-discharge-screener`
+  and `openbankruptcyproject/bankruptcy-discharge-screener` serve `LICENSE` at
+  byte-identical **1,056 B / `1126322e2cc8`** — one project, the Python tool and
+  its site, which would have been tabled as two findings (N81).
+
+
 ## 2026-11-29 (pass 11)
 
 ### New this week — the open-finance agent tier, first appearance in this log

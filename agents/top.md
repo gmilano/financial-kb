@@ -1462,3 +1462,86 @@ bytes; there is no shortcut.
 - **GitLab.** The plane's single most important asset is on gitlab.com and was
   invisible to every GitHub channel. `git ls-remote` works against GitLab and so
   does the blobless clone.
+
+## Pass 12 (2026-11-29) — the post-default plane, and a decision tier that has stars but no licences
+
+> **Plane:** consumer credit *after* default — arrears, collections, recovery,
+> insolvency. Chosen by control grep **before** searching: `debt recovery` 0,
+> `hardship` 0, `delinquen` 0, `NPL` 0, `Reg F` 0, `Consumer Duty` 0,
+> `bankruptcy` 0, `insolvency` 0, `cfpb/` 0, `arrears` 1 — and that single
+> `arrears` hit is a Fineract API method name (`loan.arrears.list`), not the
+> plane.
+>
+> **The axis distinction that makes this valid.** This KB already holds the
+> *pre*-default side in depth: four permissive credit-scorecard libraries
+> (`scorecardpy` 814★, `optbinning` 538★, `toad` 529★, `scorecardpipeline`
+> 266★), three of them APAC-authored. Those decide **whether to lend**. This
+> pass worked **what happens after the borrower stops paying**, and the answer
+> is different in kind, not in degree. Do not read the pre-default abundance as
+> covering the post-default plane.
+
+### The decision tier: built, starred, and not grantable
+
+This is the finding of the pass. Every prior empty tier in this KB was measured
+as **zero stars** — the automotive valuation graveyard, where every hit was a
+0★ repo, is the reference case. Here the artefacts have stars and **no licence
+file at all**, probed for `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`,
+`LICENCE` and `license`:
+
+| Repo | ★ | Language | Pushed | Licence probe result |
+|---|---|---|---|---|
+| https://github.com/LogicMason5/AI-Native-Collections-Platform | 23 | TypeScript | 2026-05-19 | **No licence file.** Omnichannel voice/SMS/chat collections automation — the highest-starred AI-collections repo that exists, and unusable |
+| https://github.com/code-1705/ResolveAI | 6 | — | 2026-08-31 | **No licence file.** Autonomous AR/debt-collection platform with guardrails |
+| https://github.com/SukhendraRompally/lending-recovery-agent | 3 | — | 2026-06-01 | **No licence file.** Self-described compliance-guarded, empathy-driven voice collections agent |
+
+**A star count is not a grant.** 23★ is the condition under which an unlicensed
+repo is *most* dangerous, because it is the one a developer reaches for first.
+There is **no permissively licensed AI-collections decision engine** — not a
+thin one, not a stale one.
+
+### What does exist, byte-verified: clients for public registers
+
+Every licence below was fetched from `raw.githubusercontent.com` and read by
+bytes; every URL was resolved with `git ls-remote` **after** writing this table.
+20/20 resolved, 0 dead.
+
+| Artefact | Licence (bytes / sha256-12) | ★ | Pushed | Branch | Region | Role |
+|---|---|---|---|---|---|---|
+| https://github.com/cfpb/hmda-platform | **CC0-1.0** (7,048 B / `a2010f343487`) | 107 | 2026-11-25 | `master` | North America | HMDA submission backend, in Scala — the **supervisor publishing the system that receives regulated filings** |
+| https://github.com/cfpb/proxy-methodology | **CC0-1.0** (7,048 B / `a2010f343487`) | 75 | 2024-04-11 | `master` | North America | The BISG proxy method for race/ethnicity in fair-lending analysis, in Stata. A **regulator-published oracle** |
+| https://github.com/cfpb/amortize | **CC0-1.0** (6,554 B / `5537d4d10b76`) | 59 | 2025-11-12 | `master` | North America | Interest/principal/balance calculation — the arithmetic a payment plan is argued over |
+| https://github.com/cfpb/debt-collection-files | **CC0-1.0** (7,048 B / `a2010f343487`) | 16 | 2021-11-22 | **`gh-pages`** | North America | Source and design files for the **model validation notice** — the Reg F disclosure itself, published by the agency that mandates it |
+| https://github.com/NDelventhal/InsolvencyAnnouncementsGer | MIT (1,073 B / `08a50bcad927`) | 9 | 2022-01-16 | `main` | EMEA | Python library searching German insolvency announcements. Stale, but the cleanest example of the shape |
+| https://github.com/Nolpak14/getregdata | MIT (1,064 B / `2b6ef62fee90`) | 8 | **2026-11-27** | `master` | EMEA | Official business-registry data for agents — pushed **two days before this pass** |
+| https://github.com/AsisTeam/isir | MIT (1,065 B / `363ff3130f45`) | 4 | 2021-12-07 | `master` | EMEA | PHP client for the Czech **ISIR** insolvency register web service |
+| https://github.com/joenobody25/bankruptcy-discharge-screener | MIT (1,056 B / `1126322e2cc8`) | 1 | 2026-03-08 | `main` | North America | Python screener for 11 U.S.C. §1328(f) discharge-bar violations across 94 federal districts |
+| https://github.com/openbankruptcyproject/1328f-org | MIT (1,070 B / `d18789954aa3`) | 1 | 2026-09-25 | `main` | North America | Research platform over ~4.9M federal consumer-bankruptcy case records |
+| https://github.com/datadmon/uk-insolvency-monitor | MIT (1,068 B / `872479ac5c66`) | 0 | 2026-11-10 | `main` | EMEA | Alerts when a debtor appears in **The Gazette** — the UK official public record |
+| https://github.com/baverstockj/IRR_Demo | MIT (1,068 B / `61a99efcca1f`) | 0 | 2025-09-02 | `main` | EMEA | Checks individuals against the UK **Individual Insolvency Register** |
+
+Two more are permissive and on-plane but **not** register clients, and are
+tabled separately because they sit on the pre-default side of the axis:
+
+| Artefact | Licence (bytes / sha256-12) | ★ | Pushed | Region | Why it is listed apart |
+|---|---|---|---|---|---|
+| https://github.com/DavieObi/Smart-Loan-Recovery-System | MIT (1,064 B / `82cc42cb0ff8`) | 55 | 2025-10-18 | Unplaced | Highest-starred permissive artefact the plane returned, but it **predicts default risk** and assigns a recovery strategy — a scorecard wearing a recovery name |
+| https://github.com/shaadclt/Debt-Recovery-Analysis-LangChain-Groq | MIT (1,070 B / `b26eca2ef613`) | 5 | 2024-10-12 | Unplaced | LLM analysis of recovery-agent↔borrower **conversations** — the closest thing to a conduct-monitoring artefact, and it is a stale notebook |
+
+**On region attribution.** The region of a register client is **the register's
+jurisdiction, not the author's address** — ISIR is Czech, The Gazette and the
+Individual Insolvency Register are British, the federal districts and the CFPB
+are American. Where only an author guess was available, the row says
+**Unplaced** rather than inventing a placement.
+
+### Rejected, with the measurement so nobody re-probes
+
+| Rejected | Reason |
+|---|---|
+| `openbankruptcyproject/*` (~238 of 240) | MIT, fresh, org-scale — and **SEO content sites**, not software. See the trap note below |
+| https://github.com/aalepere/BODACC_API | 8★, French BODACC insolvency filings — **no licence file** |
+| https://github.com/petrvaala/InsolvencyRegisterChecker | Czech register wrapper — **no licence file** |
+| https://github.com/danielsteman/dutch-insolvency-register | Dutch register — **no licence file** |
+| https://github.com/Dcroix/Classification_Time_Payments | **GPL-3.0** arrears-vs-timely payment classifier |
+| https://github.com/KunyuHe/ML-Pipeline-on-Financial-Distress-Data | **GPL-3.0** financial-distress pipeline |
+| https://github.com/openMF/mifos-x-credit-bureau-plugin | **MPL-2.0** weak copyleft. Pushed 2026-11-29; Mifos itself is already held |
+| https://github.com/newfies-dialer/newfies-dialer | **MPL-2.0**, 179★ — and a voice-broadcast dialler, not a collections system |

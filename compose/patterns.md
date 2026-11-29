@@ -2294,3 +2294,130 @@ repositories in `org:OpenBanking-Brasil` labelled `NONE` and probed this pass,
 **four are genuinely unlicensed.** Identical API label, opposite ground truth,
 and the difference decides whether a national standard can ship inside a client
 deliverable.
+
+## Pattern 35 — The contact-state ledger: the artefact four regulators independently require
+
+**The pattern that N87 names.** Four regions constrain post-default collections
+four different ways and all four need the same record. Build the record, not a
+model.
+
+**What it is.** A durable, portable, per-debtor state record — **vulnerability
+status plus contact history** — that crosses team, channel and system boundaries
+and is retained for the statutory period. It answers exactly one question:
+*may this contact be made, and on what basis?*
+
+**Wiring, concretely:**
+
+1. **Contact event log, channel-agnostic.** Every voice call, SMS, email, chat
+   and portal message, keyed **per debt** (not per customer — Reg F's
+   presumption is per debt). Reg F counts *calls*; CONC 7.3 and CDC art. 54-C IV
+   judge the *whole treatment*; so log everything and evaluate per rule.
+2. **The Reg F counter.** Enforce the **7-calls-in-7-days** presumption and the
+   **7-days-after-a-conversation** bar. Both are rebuttable, so the ledger
+   records the **rebuttal basis** alongside the decision, or the record is
+   worthless in an examination.
+3. **The vulnerability flag, write-once and carry-forward.** This is the control
+   that matters. Australia's consumer advocates measured that the flag is lost
+   when an account is referred from hardship back to collections; Brazil's
+   statute makes escalation-to-human on vulnerability signals a legal
+   requirement. **The flag must be an attribute of the debt record, not of the
+   team's queue** — that single design decision is the whole pattern.
+4. **Escalation trigger.** On a vulnerability signal, automated handling stops
+   and routes to a person (*escalonamento automático*). Signals are logged with
+   the decision so the escalation itself is evidence.
+5. **Retention.** §1006.100 requires compliance records to 3 years after last
+   collection activity; other jurisdictions differ. **Retention is a
+   jurisdiction parameter, not a constant.**
+6. **Disclosure content** from `cfpb/debt-collection-files` (CC0-1.0) — the
+   model validation notice as published by the agency that mandates it, so the
+   notice is not re-drafted by a vendor.
+
+**Written refusals — state these to the client before build:**
+
+- It does **not** decide a settlement amount.
+- It does **not** score the debtor. (Scoring is the pre-default plane and this
+  KB already holds four permissive libraries for it; conflating them is the
+  error `DavieObi/Smart-Loan-Recovery-System` makes by name.)
+- It does **not** initiate contact. It emits **PERMIT / DENY plus a reason** on a
+  contact another system proposes.
+- It does **not** create a consumer-facing model disclosure, because none of the
+  four instruments requires one — inventing one manufactures a duty the client
+  never accepted.
+
+**Parameterised by jurisdiction**, because the cap is American, the vulnerability
+duty is Brazilian and British, the supervisory review is Australian, and the
+retention period is statutory and differs in each.
+
+**Why it sells.** It is testable before it is trusted, it produces the evidence
+an examiner asks for, and it is the one thing on this plane with **no open-source
+competitor and no vendor lock** — see N79.
+
+## Pattern 36 — Post-default register identity on a common schema (the N78 deliverable)
+
+**The premise.** N78 established that register-tier open source scales with the
+register's geographic reach, so on a plane with ~50 national insolvency
+registers no artefact accumulates. **The clients are nearly free; the schema is
+the product.**
+
+**Wiring:**
+
+1. **Thin client per register**, using the five existing MIT examples as the
+   worked shape rather than as dependencies:
+   - https://github.com/AsisTeam/isir — Czech **ISIR** (PHP, `master`)
+   - https://github.com/NDelventhal/InsolvencyAnnouncementsGer — German
+     insolvency announcements (Python)
+   - https://github.com/datadmon/uk-insolvency-monitor — **The Gazette**
+     (Python, pushed 2026-11-10)
+   - https://github.com/baverstockj/IRR_Demo — UK **Individual Insolvency
+     Register** (Python)
+   - https://github.com/joenobody25/bankruptcy-discharge-screener — US federal
+     districts, §1328(f) (Python)
+   - https://github.com/Nolpak14/getregdata — business registries (JS, pushed
+     2026-11-27)
+2. **One normalised event schema** behind them all:
+   `{subject identity, register, proceeding type, status, effective date,
+   discharge or stay effect, source citation}`. **This is the deliverable.** It
+   does not exist in open source — N78's falsifier searched for it and found
+   nothing.
+3. **Source citation is mandatory per event**, because the downstream use is
+   evidential and a register entry is the only defensible basis for stopping
+   collection activity.
+
+**Stop line — and it is the architectural point.** The pipeline establishes
+**whether a proceeding exists and what it bars.** It does **not** decide whether
+to pursue the debt. The discharge or stay *effect* is a legal conclusion:
+`joenobody25/bankruptcy-discharge-screener` frames its own output as
+**screening**, not adjudication, and the deliverable must keep that framing.
+
+**Where to build it first.** EMEA, where a servicer authorised under Directive
+(EU) 2021/2167 operates across precisely these registers, and five of the six
+client examples already exist. **Then Brazil, where no client exists at all and
+the statute guarantees the demand.**
+
+## Pattern 37 — Collections fair-lending assurance on the supervisor's own published method
+
+**The publishable-oracle thesis landing on new ground.** Correctness decided
+outside the institution ✓ — **the regulator published the method**. Decision
+artefact freely publishable ✓ — **CC0-1.0**. Fixture small enough to commit ✓.
+
+**Wiring:**
+
+1. **The oracle:** https://github.com/cfpb/proxy-methodology (CC0-1.0, 75★,
+   Stata) — the CFPB's own BISG proxy for race and ethnicity, as used in
+   fair-lending analysis.
+2. **The subject:** the client's collections *treatment* assignment — who gets
+   called, who gets a plan offered, who gets escalated, who gets sued.
+3. **The test:** disparate-impact measurement of treatment assignment, run
+   against **the supervisor's method rather than a vendor's**, so the result is
+   arguable in an examination instead of being a vendor's claim about itself.
+4. **The fixture:** committed, versioned, and small — the posture P29 established
+   (*the fixture IS the deliverable*).
+5. **The evidence pack** joins P35's ledger, because frequency fairness and
+   treatment fairness are different tests over the same log.
+
+**🔴 The limit, stated up front, because it is this plane's signature.** The
+oracle answers **who was treated unequally**. It does **not** answer **whether
+the treatment was right**. No published oracle exists for the second question —
+which is precisely why the collections decision tier has no licences (N79) and
+why P35 refuses to decide settlement amounts. **Scope the engagement to the
+question the oracle can answer and say plainly that the other one is open.**
