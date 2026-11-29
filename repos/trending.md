@@ -1,13 +1,74 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-29 (pass 11)
+
+### Five national open-finance orgs enumerated — snapshot 2026-11-29
+
+| Org | Repos | Permissive and alive | Licence posture, byte-verified |
+|---|---|---|---|
+| `ConsumerDataStandardsAustralia` + `ConsumerDataRight` | 20 + 7 | 11 | **MIT throughout**, grant covers the specifications. Two repos labelled `NOASSERTION` by the API are MIT in the bytes |
+| `OpenBankingUK` | 16 | 4 | Conformance tooling **MIT**; the Read/Write specifications themselves have **no licence file** |
+| `Sahamati` (India AA) | 22 | 8 | Guidelines and reference code **Apache-2.0**; the core standard has **no licence file** |
+| `OpenBanking-Brasil` | 35 | 0 material | **33 of 35 unlicensed.** 4 of 4 probed have no licence file of any name |
+| `adorsys` (Berlin Group stack) | 108 | 3 permissive | Core stack **AGPL-3.0**; `xs2a-connector-examples` and `keycloak-config-cli` are Apache-2.0 |
+
+### The movement this week — a coordinated MIT release and a live unlicensed one
+
+- **Australia re-released its whole reference set.** The five
+  `ConsumerDataRight/*` mock repositories — register, data holder, data
+  recipient, authorisation server, test automation — were all pushed
+  **2026-10-15, within roughly 80 minutes.** A government-published,
+  permissively licensed, end-to-end open-finance sandbox released as a set.
+- **Brazil's conformance estate is the most active thing in the plane and
+  grants nothing.** [`OpenBanking-Brasil/conformance`](https://github.com/OpenBanking-Brasil/conformance)
+  pushed **2026-11-27** (two days before this pass) with **2,037 refs** and no
+  licence file.
+- **The global oracle moved yesterday, on GitLab.**
+  [`gitlab.com/openid/conformance-suite`](https://gitlab.com/openid/conformance-suite)
+  — 25,237 refs, last commit **2026-11-28**, MIT. Invisible to every GitHub
+  channel this KB runs.
+- **`adorsys/keycloak-config-cli`** (Apache-2.0, 1,227★) pushed **2026-11-24** —
+  the most-starred and most-alive permissive asset from the EMEA vendor whose
+  open-finance stack is otherwise AGPL.
+- **`OpenBankingUK/conformance-suite`** pushed **2026-11-18**; `OBL-ModelBank-Integration`
+  **2026-11-24**. The UK estate is maintained.
+
+### Channel note for the next pass
+
+The plane's most important repository is **not on GitHub.** `search/repositories`,
+`org:` enumeration and every other channel in this KB's rotation are GitHub-only
+and returned nothing for it. It was found by name with `git ls-remote` against
+gitlab.com, and a blobless clone read its licence bytes. **When a plane's oracle
+is a certification suite, check GitLab before calling the plane thin.**
+
+Second note: `gh api repos/{owner}/{repo}` is **403** for this session and
+`raw.githubusercontent.com` is **404**. Byte verification now runs on
+`git clone --depth 1 --filter=blob:none --no-checkout` + `git show HEAD:<file>`.
+Ten assets were verified this way in a single pass; it is fast enough to be the
+default.
+
+### Not recommended, recorded to save the next pass the search
+
+- [`wso2/ob-conformance-suite`](https://github.com/wso2/ob-conformance-suite) —
+  Apache-2.0 byte-verified, **last commit 2018-11-12.** Surfaced by web search
+  as a current option; dead eight years.
+- [`openbankingnigeria/api`](https://github.com/openbankingnigeria/api) —
+  Apache-2.0, 24★, **dead since 2019-01.**
+- [`petafuel/styx`](https://github.com/petafuel/styx) (Apache-2.0, 22★, 2022-03)
+  and [`diegojfer/js-nextgen-psd2`](https://github.com/diegojfer/js-nextgen-psd2)
+  (MIT, 8★, 2022-06) — permissive and genuinely useful as reading aids, but
+  stale by four years. Do not pitch either as a live upstream.
+- `FDX` / `FinancialDataExchange` — **no GitHub presence.** `org:` → HTTP 422 on
+  both spellings; `fdx financial data exchange in:name` → 0. Nothing to find.
 
 ## 2026-11-28 (pass 10)
 

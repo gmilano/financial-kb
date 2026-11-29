@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Financial Services AI — Current Trends
@@ -1218,3 +1218,150 @@ carbon-accounting repo on GitHub — is archived too.
 **Operational consequence: `archived:false` is now a mandatory qualifier in
 this KB's enumeration queries.** It costs nothing and it is the only signal
 that does not invert.
+
+## 17. The open-finance plane, and the clause that completes this KB's own thesis
+
+### Trend 35 — Publication is not licensing, and the mandate decides which you get
+
+This KB's central thesis (Trend 30) is that permissive supply follows a
+**publishable oracle**: correctness decided outside the institution, the
+deciding artefact freely publishable, and a fixture small enough to commit.
+Open finance satisfies all three conditions in every jurisdiction that has it —
+the conformance suite *is* the oracle, and it is literally published — so the
+thesis predicts uniform permissive supply.
+
+It does not happen. Measured this pass, byte by byte:
+
+| Jurisdiction | Spec text | Conformance oracle | Reference implementations |
+|---|---|---|---|
+| Australia (CDR) | **MIT, grant covers the specifications** | MIT | **MIT**, complete set |
+| UK (OBL) | **No licence file** | **MIT** | MIT |
+| India (AA) | **No licence file** | **Apache-2.0** | Apache-2.0 |
+| Brazil (OFB) | **No licence file** | **No licence file** (live, 2,037 refs) | **No licence file** |
+| United States (FDX) | **Not on GitHub** | **Not on GitHub** | Commercial only |
+
+> **Clause 4: the oracle must be publishable, *and* someone must be ordered to
+> publish it, *and* that someone must then choose to grant a licence.** A
+> mandate to publish is not a mandate to license.
+
+Brazil is the falsifying case this pass went looking for and found. It has the
+most active conformance estate in the plane
+(`OpenBanking-Brasil/conformance`, 2,037 refs, pushed two days before this
+pass) and **zero** permissive supply, which clauses 1-3 cannot explain. Only
+the licensing decision explains it.
+
+**The question that now sizes an open-data engagement**, alongside pass 9's
+"can the thing that decides correctness be sent to a public repo?":
+
+> *Was anyone ordered to publish it — and did they attach a licence?*
+
+### Trend 36 — In 2026 the open-finance mandate receded in both of the largest markets
+
+The direction of travel is the opposite of the last five years, and it happened
+in this calendar year:
+
+- **United States.** CFPB Section 1033 is **enjoined** — a federal district
+  court in Kentucky stayed the tiered compliance dates, enforcement has been
+  barred since late 2025, and the **1 April 2026 compliance date for the largest
+  institutions passed without legal effect.** A rewrite reached White House
+  review around August 2026.
+- **European Union.** **FIDA**, the open-*finance* regulation, is on the
+  Commission's list of pending proposals it intends to withdraw, after more than
+  three years with lawmakers and no trilogue since June 2025. **PSD3/PSR
+  advance** instead — Council first-reading positions 29 October 2026,
+  Parliament second reading indicatively 14 December 2026. Payment-account
+  access survives; **savings, investment, pension and insurance data lose their
+  legal route**, leaving GDPR portability and bilateral contracts.
+
+And where a mandate receded, the standard retreated behind a toll gate — FDX
+has **no GitHub presence at all** (`org:` → 422 on two spellings, name search →
+0), and three of three independent EMEA MCP servers reach bank data through the
+same commercial aggregator.
+
+Meanwhile APAC's mandates advanced and the licences followed: Australia
+re-released its complete MIT reference set on 2026-10-15; India's Sahamati
+licenses its certification framework Apache-2.0.
+
+**Commercial reading.** Stop selling "open banking readiness" in NA and the EU
+as though a deadline were coming. In NA sell integration velocity and governance
+on a commercial aggregator; in the EU sell PSD3 migration assurance (the
+December 2026 vote is the budget event) and **bilateral** open-finance data
+work, because there will be no statutory API for the non-payment data. Both are
+narrower and more honest than the pitch that was correct in 2024.
+
+### Trend 37 — For the first time in this KB, APAC has the best permissive supply in a plane
+
+Across ten prior passes, this KB's regional ranking has been stable: NA or
+Europe first on permissive supply, APAC strong in specific niches (three of
+four leading credit-scorecard libraries), LATAM last or absent. Open finance
+inverts it, and not because of market size — because a **public research agency
+made a licensing choice.** Australia's CDR standard carries MIT with a grant
+that explicitly covers the specifications, from Data61/CSIRO; the complete
+holder/recipient/register/authorisation reference set is MIT; the test suites
+are MIT.
+
+The lesson generalises past this plane: **where a public body is both the
+standard-setter and the publisher, the licence is a policy choice that can go
+either way, and it is worth checking per jurisdiction rather than assuming a
+regional pattern.** The three largest open-finance ecosystems by participant
+count sit in three different licence positions.
+
+### Trend 38 — Agentic AI is in production; agentic AI on open-data rails is not
+
+FINOS and LF Research's **2026 State of Open Source in Financial Services**
+(6th annual, November 2026, with GitHub, Scott Logic and BrightQuery) reports:
+
+- financial-institution commit activity on GitHub **up 63% year over year**
+- **64%** of respondents at organisations **already running agentic AI in
+  production** — 41% internal, 23% external
+- **78%** mostly or fully aware of the open source components in their systems
+- recommendations: quantify open source ROI for boardrooms; standardise on open
+  AI governance including open-weight models
+
+Against that, this KB's own measurement of the permissive agentic layer on
+open-finance rails: **seven MIT repositories, the largest at 336★, four under
+60★, the newest three weeks old.** The gap between 64% agentic-in-production and
+a seven-repository ecosystem is the most precisely bounded opportunity this KB
+has published — large enough to matter, narrow enough that a studio can be
+genuinely early.
+
+(Figures are from the Linux Foundation's own blog and newsletter summaries; the
+full PDF was not read. **Correction to pass 9**, which recorded one document
+"dated 2026-08-31": there are **two** — this November-2026 survey report, and a
+separate *AI and Open Source in Financial Services* report from the June-2026
+London AI in Finance Leadership Summit, which is where the August file date came
+from.)
+
+### Trend 39 — Open source can publish a client; it cannot publish an authorisation
+
+Three independently authored MIT personal-banking MCP servers were catalogued
+this pass, and **all three** reach European bank data through the same
+commercial regulated aggregator. That is a structural boundary, not a
+coincidence of three authors: PSD2 account access requires an **authorised
+third-party provider**, and a licence to operate cannot be forked, starred or
+vendored.
+
+This is the cleanest build-vs-buy line this KB has drawn. Everything **above**
+the boundary — agent, tools, reasoning, consent UX, categorisation,
+reconciliation — is MIT and composable. Everything **at or below** it is a
+regulated commercial dependency that no quantity of open source removes. Price
+the aggregator as a vendor on the first slide, not as a library in an appendix.
+
+The same shape should be expected in any regulated-access plane: where the law
+requires an authorised intermediary, the permissive layer will terminate there,
+and a plane that looks "thin" may simply be a plane whose floor is a licence.
+
+### What this pass could not measure, stated so it is not mistaken for coverage
+
+- **Canada open banking: not searched.** Named so the omission is not read as a
+  measured absence.
+- **Japan, Korea, Singapore open-finance repositories: not enumerated.** APAC
+  coverage this pass is Australia and India only.
+- **FDX specification contents: not read** — behind membership. Only its GitHub
+  absence is claimed.
+- **Every regulatory fact above is secondary.** CFPB 1033's stay date conflicts
+  across sources (29-Oct-2025 vs Nov-2025); FIDA's withdrawal is reported as
+  intended and is **not yet formal**; the 14-Dec-2026 Parliament date is
+  described as indicative. EUR-Lex and the Federal Register were not read, and
+  `eur-lex.europa.eu` has been outside this session's permitted domains in
+  prior passes.

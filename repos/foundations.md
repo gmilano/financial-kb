@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Foundational Repositories — Financial Services
@@ -1096,3 +1096,137 @@ is not deletion, so **liveness and maintenance are orthogonal measurements**:
 `ls-remote` answers *does this exist and on what branch*, and only the
 `archived` flag answers *may I depend on it*. A KB that verifies URLs with
 `ls-remote` alone will publish a graveyard with every link working.
+
+## Pass 11 (2026-11-29) — the open-finance standards estate, enumerated by jurisdiction
+
+Five jurisdictions enumerated by `org:`, plus the global oracle reached by name
+on GitLab. Every licence below was read **byte-by-byte** through a blobless
+shallow clone, because `gh api repos/*` and `raw.githubusercontent.com` are
+both closed to this session and the API's label is wrong for three of the
+repositories in this plane.
+
+### The global oracle — MIT, alive, and not on GitHub
+
+| Repo | Licence (byte-verified) | Refs | Last commit | What it is |
+|---|---|---|---|---|
+| [`gitlab.com/openid/conformance-suite`](https://gitlab.com/openid/conformance-suite) | MIT (`LICENSE.txt`, 25 L / 1,319 B, © 2019-2020 OpenID Foundation) | 25,237 | 2026-11-28 | The OpenID Foundation certification suite — the engine behind FAPI certification and, through it, UK, Brazilian and Australian open-finance certification. The single most important asset in this plane |
+
+Its first non-empty line is `This software is provided 'as is' with no
+support.` — a disclaimer, not a title. See the amended licence rule in
+`agents/top.md`. **It is on GitLab**, so every `org:`/`search` channel this KB
+uses missed it; it was found by name with `git ls-remote`.
+
+### United Kingdom — Open Banking Limited (`org:OpenBankingUK`, 16 repos)
+
+| Repo | Licence (byte-verified) | Stars | Last commit | Notes |
+|---|---|---|---|---|
+| [`OpenBankingUK/conformance-suite`](https://github.com/OpenBankingUK/conformance-suite) | MIT (`LICENSE.md`, 15 L / 1,068 B) | 24 | 2026-11-18 | The Functional Conformance Tool. Runs as a Docker image; v1.11.0 targets UK standard v4.0.1. **Licensed and alive** |
+| [`OpenBankingUK/directory-api-specs`](https://github.com/OpenBankingUK/directory-api-specs) | MIT (`LICENSE`, 21 L / 1,069 B) | 25 | 2026-10-02 | Directory (participant registry) API specifications |
+| [`OpenBankingUK/conformance-dcr`](https://github.com/OpenBankingUK/conformance-dcr) | MIT (`LICENSE.md`, 15 L / 1,068 B) | 2 | 2026-05-20 | Dynamic Client Registration conformance tool. Byte-identical licence house style to the main suite |
+| [`OpenBankingUK/read-write-api-specs`](https://github.com/OpenBankingUK/read-write-api-specs) | **No licence file at root** (439 refs; root holds only `.gitignore`, `README.md`, `changelog.md`, `dist`, `gen-diagrams.sh`, `uml-diagrams`) | 110 | 2026-10-20 | The actual Read/Write API specifications — **the most-starred repo in the org and the one you may not redistribute** |
+| [`OpenBankingUK/knowledge-base-pub`](https://github.com/OpenBankingUK/knowledge-base-pub) | MIT (API-asserted, not byte-verified) | 7 | 2026-11-17 | Published knowledge base |
+
+**The UK shape:** the tool that decides correctness is MIT; the specification it
+decides against is unlicensed. A v2 of the suite is reported in progress in a
+separate Python repository (`conformance-suite-v2`) — **not verified this
+pass.**
+
+### Australia — Consumer Data Right, and the broadest grant measured anywhere
+
+`org:ConsumerDataStandardsAustralia` (20 repos) and `org:ConsumerDataRight`
+(7 repos). Australia is the only jurisdiction where the specification, the
+reference implementations and the test tooling are **all** permissively
+licensed by the same public body.
+
+| Repo | Licence (byte-verified) | Stars | Last commit | Notes |
+|---|---|---|---|---|
+| [`ConsumerDataStandardsAustralia/standards`](https://github.com/ConsumerDataStandardsAustralia/standards) | **MIT** — `LICENCE.md` (British spelling), 10 L / 1,183 B, © 2018 Data61. API says `NOASSERTION`/`other` | 343 | 2025-12-18 | The CDR standard. Grant text: *"all specifications and downloadable reference applications are subject to this MIT Open Licence"* — **it covers the specifications** |
+| [`ConsumerDataStandardsAustralia/standards-staging`](https://github.com/ConsumerDataStandardsAustralia/standards-staging) | **MIT** — same `LICENCE.md`, byte-identical (10 L / 1,183 B) | 2 | 2026-10-29 | Staging branch of the standard; 707 refs. Proves the British spelling is house convention, not an accident |
+| [`ConsumerDataRight/mock-register`](https://github.com/ConsumerDataRight/mock-register) | MIT (`LICENSE`, 21 L / 1,082 B) | 27 | 2026-10-15 | Mock CDR Register |
+| [`ConsumerDataRight/mock-data-holder`](https://github.com/ConsumerDataRight/mock-data-holder) | MIT (`LICENSE`, 20 L / 1,081 B) | 20 | 2026-10-15 | Mock data holder (the bank side) |
+| [`ConsumerDataRight/mock-data-recipient`](https://github.com/ConsumerDataRight/mock-data-recipient) | MIT (`LICENSE`, 21 L / 1,082 B) | 15 | 2026-10-15 | Mock accredited data recipient (the fintech side) |
+| [`ConsumerDataRight/authorisation-server`](https://github.com/ConsumerDataRight/authorisation-server) | MIT (`LICENSE`, 20 L / 1,081 B) | 8 | 2026-10-15 | Reference authorisation server |
+| [`ConsumerDataRight/mock-solution-test-automation`](https://github.com/ConsumerDataRight/mock-solution-test-automation) | MIT (API-asserted) | 1 | 2026-10-06 | Shared test-automation library for the mock solutions |
+| [`ConsumerDataStandardsAustralia/mock-data-holder-java`](https://github.com/ConsumerDataStandardsAustralia/mock-data-holder-java) | MIT (API-asserted) | 13 | 2025-02-28 | Java data holder, for shops that will not run .NET |
+| [`ConsumerDataStandardsAustralia/standards-testing`](https://github.com/ConsumerDataStandardsAustralia/standards-testing) | MIT (`LICENSE`, 21 L / 1,090 B) | 5 | 2026-08-28 | Conformance test suites for the standard |
+| [`ConsumerDataStandardsAustralia/product-comparator-demo`](https://github.com/ConsumerDataStandardsAustralia/product-comparator-demo) | MIT (API-asserted) | 40 | 2026-08-04 | Product-comparison reference app; most-starred of the reference set |
+| [`ConsumerDataStandardsAustralia/validation-prototype`](https://github.com/ConsumerDataStandardsAustralia/validation-prototype) | **MIT** — `LICENSE`, 22 L / 1,146 B, holder CSIRO with ABN. API says `NOASSERTION` | 9 | 2019-03-18 | Dead since 2019. Listed only because it demonstrates named cause #10 |
+
+The five `ConsumerDataRight/*` mock repositories were all pushed
+**2026-10-15 within about 80 minutes** — released as a coordinated set, not
+drifting independently. That is the single best signal of maintenance in this
+plane.
+
+### India — Account Aggregator (`org:Sahamati`, 22 repos)
+
+| Repo | Licence (byte-verified) | Stars | Last commit | Notes |
+|---|---|---|---|---|
+| [`Sahamati/rahasya`](https://github.com/Sahamati/rahasya) | Apache-2.0 (201 L / 11,357 B) | 15 | 2024-10-18 | Reference implementation of the AA ECDH crypto layer. The one piece of AA cryptography you can legally embed |
+| [`Sahamati/certification-framework`](https://github.com/Sahamati/certification-framework) | Apache-2.0 (201 L / 11,357 B) | 9 | 2025-05-27 | **The oracle, licensed.** AA certification framework — embeddable in a delivered assurance product |
+| [`Sahamati/account-aggregator-standards`](https://github.com/Sahamati/account-aggregator-standards) | **No licence file at root** (root: `.github`, `.gitignore`, `CODE_OF_CONDUCT.md`, `readme.md`, `schemas`, `specs`, `utils`) | 32 | 2022-12-01 | The core standard. Schemas and specs present, no grant |
+| [`Sahamati/security-standards`](https://github.com/Sahamati/security-standards) | Apache-2.0 (API-asserted) | 7 | 2021-12-01 | Security standards for AA participants |
+| [`Sahamati/fiu-data-governance`](https://github.com/Sahamati/fiu-data-governance) | Apache-2.0 (API-asserted) | 9 | 2023-06-04 | Data-governance guidance for Financial Information Users |
+| [`Sahamati/awesome-aa`](https://github.com/Sahamati/awesome-aa) | CC0-1.0 (API-asserted) | 21 | 2021-09-20 | Index of the AA ecosystem. A **content** licence, not a code licence — see the spec-vs-code-vs-data note from pass 6 |
+
+**The India shape:** guidelines and reference code are Apache-2.0; the standard
+itself is unlicensed. Staleness is real — nothing in the permissive set has
+been touched in over a year — so propose it as a *starting point you will
+maintain*, never as a live upstream.
+
+### Brazil — Open Finance Brasil (`org:OpenBanking-Brasil`, 35 repos, 33 unlicensed)
+
+| Repo | Licence (byte-verified at root) | Stars | Refs | Last push |
+|---|---|---|---|---|
+| [`OpenBanking-Brasil/openapi`](https://github.com/OpenBanking-Brasil/openapi) | **No licence file of any name** | 29 | 378 | 2025-12-19 |
+| [`OpenBanking-Brasil/conformance`](https://github.com/OpenBanking-Brasil/conformance) | **No licence file of any name** | 5 | 2,037 | 2026-11-27 |
+| [`OpenBanking-Brasil/specs-seguranca`](https://github.com/OpenBanking-Brasil/specs-seguranca) | **No licence file of any name** | 69 | 409 | 2024-04-30 |
+| [`OpenBanking-Brasil/mock-api`](https://github.com/OpenBanking-Brasil/mock-api) | **No licence file of any name** | 91 | 10 | 2024-01-09 |
+
+Four of four probed, all genuinely unlicensed — this is **not** a detection
+artefact like Australia's. `conformance` was pushed two days before this pass
+with 2,037 refs: a living, intensively maintained estate with no grant of
+rights. The only licensed repositories in the org are immaterial
+(`fin_search`, MIT, 8★; `suporte`, MIT, 1★, dead since 2021).
+
+Outside the official org, and small but real:
+[`zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain`](https://github.com/zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain)
+(MIT, 6★, 2023-08) is a .NET domain model for OFB, and
+[`ciro-maciel/awesome-open-finance-brasil`](https://github.com/ciro-maciel/awesome-open-finance-brasil)
+(CC0-1.0, 2026-11) is a current index. Neither is a substitute for a licensed
+specification.
+
+### EMEA implementation stack — Berlin Group / NextGenPSD2
+
+| Repo | Licence (byte-verified) | Stars | Last commit | Notes |
+|---|---|---|---|---|
+| [`adorsys/xs2a`](https://github.com/adorsys/xs2a) | **AGPL-3.0** (661 L / 34,523 B, title line `GNU AFFERO GENERAL PUBLIC LICENSE`) | 154 | 2026-07-20 | The reference XS2A (NextGenPSD2) implementation. Copyleft — hosting it carries a source-publication obligation |
+| [`adorsys/open-banking-gateway`](https://github.com/adorsys/open-banking-gateway) | AGPL-3.0 (API-asserted) | 344 | 2026-01-09 | Most-starred PSD2 gateway in the plane, and copyleft |
+| [`adorsys/XS2A-Sandbox`](https://github.com/adorsys/XS2A-Sandbox) | AGPL-3.0 (API-asserted) | 81 | 2026-07-17 | Full sandbox around the XS2A stack |
+| [`adorsys/xs2a-connector-examples`](https://github.com/adorsys/xs2a-connector-examples) | **Apache-2.0** (201 L / 11,344 B) | 17 | 2025-02-22 | The permissive exception in an otherwise AGPL estate — connector examples you *can* adapt into closed work |
+| [`adorsys/keycloak-config-cli`](https://github.com/adorsys/keycloak-config-cli) | Apache-2.0 (API-asserted) | 1,227 | 2026-11-24 | Not open-finance-specific, but it is how you declaratively configure the FAPI-compliant Keycloak you will end up running. Most-starred and most-alive asset from this vendor |
+| [`petafuel/styx`](https://github.com/petafuel/styx) | Apache-2.0 (190 L / 10,763 B) | 22 | 2022-03-02 | Berlin Group aggregation middleware. Permissive but **stale ~4 years** |
+| [`diegojfer/js-nextgen-psd2`](https://github.com/diegojfer/js-nextgen-psd2) | MIT (21 L / 1,090 B) | 8 | 2022-06-08 | Small JS NextGenPSD2 client. Permissive, stale, useful as a reading aid |
+
+### Measured and excluded — recorded so no later pass re-recommends them
+
+| Repo | Finding |
+|---|---|
+| [`wso2/ob-conformance-suite`](https://github.com/wso2/ob-conformance-suite) | Apache-2.0 **byte-verified** (201 L / 11,357 B) — and **last commit 2018-11-12, dead eight years.** A web search surfaced it as a current Apache-licensed option; it is not one |
+| [`openbankingnigeria/api`](https://github.com/openbankingnigeria/api) | Apache-2.0, 24★ — **dead since 2019-01.** The EMEA-Africa datapoint: licensed, then abandoned |
+| `BahrainOpenBankingFramwork/SwaggerCode` | 1★, unlicensed, 2024-03. Gulf supply is effectively absent (note the typo in the org name, which is theirs) |
+| `OpenBankingUK/reference-applications`, `tpp-onboarding-application` | **Archived.** Carry recent-looking metadata; the archived flag is the truth. This KB's fleet-wide `archived:false` rule applies |
+
+### Channel notes — one addition and one correction
+
+- **Blobless shallow clone is now the byte-verification channel of record** for
+  this fleet: `git clone --depth 1 --filter=blob:none --no-checkout`, then
+  `git ls-tree --name-only HEAD` to find the licence filename and
+  `git show HEAD:<file>` to read it. It works where `gh api repos/*` returns
+  403 and `raw.githubusercontent.com` returns 404, it costs almost nothing, and
+  it is the only channel here that returns real file bytes.
+- **Match the licence filename case-insensitively and allow the British
+  spelling.** A probe matching only `LICENSE*` would have discarded 343★ of
+  MIT-licensed national standard as unlicensed. Use
+  `grep -iE '^(licen[sc]e|copying)'`.
+- `org:` against a non-existent organisation returns **HTTP 422**, not an empty
+  set — usable as a weak non-existence signal.

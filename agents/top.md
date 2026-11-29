@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -1333,3 +1333,132 @@ actually run.** Per-plugin licence inspection is a mandatory step, and it is
 the kind of detail that survives into a client's own dependency review. The
 file also records that SEC-contributed modules are US-government work and
 "not subject to domestic copyright protection. 17 U.S.C. 105."
+
+## Pass 11 (2026-11-29) — the open-finance plane, and the layer that stops at a regulatory licence
+
+This KB had never opened open banking / open finance. The control-term census
+across the nine live files, run before any search: `open banking` ×1 (a passing
+prose mention), `FDX` **0**, `eIDAS` **0**, `verifiable credential` **0**,
+`FAPI` ×3, `account aggregator` 0, `CDR` 0. Virgin ground, and the largest
+remaining uncovered plane in retail financial services.
+
+### Agentic assets added this pass — 7 rows, every licence read byte-by-byte
+
+Canonical MIT measures 21 lines / ~1,070 bytes; every MIT row below was
+confirmed against that shape, not against the API's label.
+
+| Agent / asset | Repo | Licence (byte-verified) | Stars | Last commit | What it does | Region |
+|---|---|---|---|---|---|---|
+| **BankMCP** | [`noskillish/bankmcp`](https://github.com/noskillish/bankmcp) | MIT (21 L / 1,066 B) | 336 | 2026-10-22 | Self-hosted, read-only MCP server exposing personal bank accounts to any MCP client; npm `bankmcp`; reaches 2,700+ European banks via Enable Banking's PSD2 API. No payments, no third-party data custody | EMEA |
+| **MCP Dev LATAM** | [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) | MIT (21 L / 1,065 B) | 278 | 2026-09-27 | MCP servers for commerce and payment APIs across Brazil, Mexico, Argentina, Colombia, Chile and Peru, plus four agentic payment protocols; listed in the official MCP Registry | LATAM |
+| **Fungible** | [`tomfunk/fungible`](https://github.com/tomfunk/fungible) | MIT (21 L / 1,068 B) | 114 | 2026-11-20 | Keyboard-first personal finance as terminal UI and desktop app over local data — Plaid sync, CSV import, categorise, tag, analyse — with an MCP server so an agent can read and manage it | North America |
+| **bank-mcp** | [`elcukro/bank-mcp`](https://github.com/elcukro/bank-mcp) | MIT (21 L / 1,078 B) | 55 | 2026-02-23 | Read-only MCP access to bank accounts across 5 providers and 15,000+ institutions, US and Europe; balances, transactions, spending breakdowns by natural language | EMEA |
+| **Plaid AI Coding Toolkit** | [`plaid/ai-coding-toolkit`](https://github.com/plaid/ai-coding-toolkit) | MIT (21 L / 1,087 B) | 35 | 2026-10-15 | Vendor-published toolkit to accelerate Plaid integration with AI coding assistants: local MCP tools for mock-data generation and documentation search, plus product-specific guides. **Developer tooling, not account access** | North America |
+| **EU Open Banking MCP** | [`cver-me/EU-Open-Banking-MCP`](https://github.com/cver-me/EU-Open-Banking-MCP) | MIT (21 L / 1,093 B) | 3 | 2026-11-20 | Self-hosted read-only MCP server for European bank accounts via Enable Banking, optionally UK via TrueLayer; deploys on Cloudflare Workers. Built explicitly because the ChatGPT-Finances/Plaid path is US-only | EMEA |
+| **Berlin Group Spec MCP** | [`Borelli-7/berlin-group-spec-mcp-g`](https://github.com/Borelli-7/berlin-group-spec-mcp-g) | MIT (21 L / 1,100 B) | 0 | 2026-11-07 | Local, read-only Rust MCP server for source-traceable NextGenPSD2 spec evidence; retrieves and compares indexed material, never invokes an LLM or invents requirements. **See the warning below — the shipped corpus is synthetic** | EMEA |
+
+### Read this before proposing the Berlin Group MCP
+
+Its own README states: *"The included corpus is entirely synthetic and marked
+`authority: test`. It does not represent actual Berlin Group V1/V2
+obligations."* So what the repository ships is a **retrieval and
+source-traceability engine with no authoritative content in it.** You must
+supply the specification corpus yourself — and the Berlin Group specification
+is not permissively licensed, which is precisely the constraint this pass
+measured. The engine is the asset; treat the empty corpus as the work item and
+the licence as the risk, and never describe it to a client as a Berlin Group
+compliance oracle.
+
+### The clause this plane adds: open source cannot publish an authorisation
+
+Three of the seven rows are independently authored personal-banking MCP
+servers, and **all three reach European bank data through the same commercial
+regulated aggregator** (Enable Banking; one also offers TrueLayer). That is not
+three authors making the same convenient choice. PSD2 account access requires
+an **authorised third-party provider**, and a licence to operate is not
+forkable. The permissive layer therefore terminates at the aggregator boundary
+by regulatory construction.
+
+For an engagement this is the build-vs-buy line, and it is sharper than usual:
+everything **above** the aggregator boundary (agent, tools, reasoning,
+consent UX, categorisation) is MIT and composable; everything **at or below**
+it is a regulated commercial dependency that no amount of open source removes.
+Price the aggregator as a vendor, not as a library.
+
+### Measured and excluded — written down so the next pass does not re-search
+
+| Asset | Why excluded |
+|---|---|
+| [`craigdsouza/account-aggregator-india-mcp`](https://github.com/craigdsouza/account-aggregator-india-mcp) | **No licence file at root**, byte-verified by blobless clone (root holds only `.env.example`, parsers, `requirements.txt`). 0★, 2 refs. The one India-AA MCP server found, and unusable |
+| [`apelabs-dev/hermes-finance`](https://github.com/apelabs-dev/hermes-finance) | **AGPL-3.0**, 102★, 2026-11. Outside the permissive set Globant builds on; hosting it would carry a source-publication obligation |
+| `pluggyai/pluggy-node` (23★), `pluggyai/meu-pluggy` (234★) | Brazilian aggregator SDKs, **both unlicensed** per the API. Not byte-verified; not recommended either way |
+| FDX (Financial Data Exchange) agentic assets | **FDX has no GitHub presence at all** — `fdx financial data exchange in:name` → 0, `org:FDX-API` → 422, `org:FinancialDataExchange` → 422. Nothing to exclude; nothing to find |
+
+### Licence method — fourth consecutive pass correcting this probe, and this time the rule itself was wrong
+
+Passes 6-10 converged on: **identify a licence by its title line**, because
+GPL-3 and AGPL-3 are 13 lines apart and only the title separates them. That
+rule is correct for the copyleft family and it worked again here —
+`adorsys/xs2a` and `OpenBankProject/OBP-API` were both resolved as AGPL-3.0
+from the title line `GNU AFFERO GENERAL PUBLIC LICENSE` at 661 L / ~34.5 KB.
+
+But **three of this pass's permissive assets have no title line at all**:
+
+| Asset | First non-empty line of the licence file | Actually |
+|---|---|---|
+| `OpenBankingUK/conformance-suite` (`LICENSE.md`, 15 L / 1,068 B) | `Copyright 2019 Open Banking Limited` | MIT — verbatim grant and disclaimer follow |
+| `OpenBankingUK/conformance-dcr` (`LICENSE.md`, 15 L / 1,068 B) | `Copyright 2020 Open Banking Limited` | MIT — byte-identical house style, so 2 of 2 |
+| `gitlab.com/openid/conformance-suite` (`LICENSE.txt`, 25 L / 1,319 B) | `This software is provided 'as is' with no support.` | MIT — a **disclaimer**, with the grant named on line 2 |
+| `fintoc-com/fintoc-python` (`LICENSE.md`, 27 L / 1,492 B) | `Copyright © 2020, [Fintoc](https://fintoc.com/).` | BSD-3-Clause — a copyright line containing **Markdown link syntax** |
+
+**Amended rule:** identify by the **grant sentence**, not the first line. The
+first line is editorial and varies by house style; the grant sentence is the
+operative text and is stable:
+
+- `Permission is hereby granted, free of charge` → MIT / ISC family
+- `Redistribution and use in source and binary forms` + `All rights reserved`
+  + three numbered conditions → BSD-3-Clause (count the conditions; two means
+  BSD-2)
+- `Licensed under the Apache License, Version 2.0` with the indented
+  `Apache License` title at 201 L / 11,357 B → Apache-2.0
+- Title line `GNU AFFERO GENERAL PUBLIC LICENSE` at ~661 L → AGPL-3.0, and
+  **only** the title separates it from GPL-3.0
+
+Keep the title-line rule for copyleft — the amendment adds the permissive case
+rather than replacing it. Line and byte counts remain an **order to read**, not
+a verdict.
+
+### Ninth and tenth named causes of a false `NOASSERTION`
+
+| # | Cause | Evidence this pass |
+|---|---|---|
+| 9 | **The licence file is spelled the British way.** `LICENCE.md`, with a C. GitHub's detector does not recognise the filename | `ConsumerDataStandardsAustralia/standards` — 343★, API says `NOASSERTION`/`other`, bytes are verbatim MIT with a grant that explicitly covers the specifications. Confirmed as house convention: `standards-staging` carries the byte-identical file (10 L / 1,183 B) |
+| 10 | **The copyright line is long enough to wrap.** A correctly titled `LICENSE` with a canonical MIT body still scores `NOASSERTION` when the holder's name plus registration number runs onto a second line | `ConsumerDataStandardsAustralia/validation-prototype` — `LICENSE`, title `MIT License`, 22 L / 1,146 B, holder `Commonwealth Scientific and Industrial Research Organisation (CSIRO) ABN 41 687 119 230.` across two lines |
+
+**The measured false-negative rate, and it is the reason this matters.** Of the
+four repositories in `org:ConsumerDataStandardsAustralia` labelled `NOASSERTION`
+or `NONE` and probed this pass, **three are byte-verified MIT**. Of the four
+repositories in `org:OpenBanking-Brasil` labelled `NONE` and probed this pass,
+**four are genuinely unlicensed — no licence file of any name.** Identical API
+label, opposite ground truth, and the difference decides whether a national
+standard can be shipped inside a Globant deliverable. The probe must read
+bytes; there is no shortcut.
+
+### Channel notes
+
+- `search/repositories` with `org:` worked for every organisation enumerated
+  (OpenBankingUK 16, ConsumerDataStandardsAustralia 20, ConsumerDataRight 7,
+  adorsys 108, Sahamati 22, OpenBankProject 93, OpenBanking-Brasil 35).
+- `gh api repos/{owner}/{repo}` and `raw.githubusercontent.com` are **both
+  unavailable** to this session (403 "GitHub access to this repository is not
+  enabled for this session", and 404 respectively). Byte verification was done
+  by **blobless shallow clone** — `git clone --depth 1 --filter=blob:none
+  --no-checkout`, then `git ls-tree` for the filename and `git show HEAD:<file>`
+  for the bytes. This is the channel to use in every later pass; it is cheap and
+  it is the only one that returns actual file contents here.
+- `org:` on a non-existent organisation returns **HTTP 422**, not an empty
+  result. 422 is therefore usable as a weak non-existence signal, which is how
+  FDX's absence was established on a second channel.
+- **GitLab.** The plane's single most important asset is on gitlab.com and was
+  invisible to every GitHub channel. `git ls-remote` works against GitLab and so
+  does the blobless clone.

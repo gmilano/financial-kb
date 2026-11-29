@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Composition Patterns — Financial Services
@@ -2088,3 +2088,209 @@ consume their filings. Smaller: ~10–20% of the previously in-scope population.
 and mandatory reasonable assurance was **dropped**. A proposal built on
 sector-specific ESRS or on an assurance mandate is selling a requirement that
 no longer exists.
+
+## Pattern 32 — Open-finance conformance assurance as a product (the licensed-oracle pattern)
+
+**Where it applies.** Any client that must certify an open-banking or
+open-finance implementation: a bank standing up a data-holder API, a fintech
+becoming an accredited data recipient, or a vendor whose product must pass
+certification in more than one jurisdiction.
+
+**Why this one is sellable and most assurance work is not.** The artefact that
+decides correctness is permissively licensed, so it can be **embedded in a
+Globant deliverable** rather than merely run as someone else's tool. That is
+not true of the specifications it tests — three of the five jurisdictions
+measured publish their specs with no licence at all.
+
+**Wiring, concretely.**
+
+1. **Oracle layer — pick by jurisdiction, all licensed:**
+   - Security/FAPI, everywhere: [`gitlab.com/openid/conformance-suite`](https://gitlab.com/openid/conformance-suite)
+     (MIT, 25,237 refs, last commit 2026-11-28). **Note it is on GitLab**, not
+     GitHub.
+   - UK functional behaviour: [`OpenBankingUK/conformance-suite`](https://github.com/OpenBankingUK/conformance-suite)
+     (MIT, Docker image, 2026-11-18) plus
+     [`OpenBankingUK/conformance-dcr`](https://github.com/OpenBankingUK/conformance-dcr)
+     (MIT) for Dynamic Client Registration.
+   - Australia: [`ConsumerDataStandardsAustralia/standards-testing`](https://github.com/ConsumerDataStandardsAustralia/standards-testing) (MIT).
+   - India AA: [`Sahamati/certification-framework`](https://github.com/Sahamati/certification-framework)
+     (Apache-2.0) — licensed, but last touched 2025-05-27; budget to maintain it.
+2. **Environment layer — the Australian MIT mock ecosystem**, even for
+   non-Australian work, used as a harness:
+   [`mock-register`](https://github.com/ConsumerDataRight/mock-register) +
+   [`mock-data-holder`](https://github.com/ConsumerDataRight/mock-data-holder) +
+   [`mock-data-recipient`](https://github.com/ConsumerDataRight/mock-data-recipient) +
+   [`authorisation-server`](https://github.com/ConsumerDataRight/authorisation-server)
+   (all MIT, all re-released 2026-10-15). Swap the payload schemas; keep the
+   topology and the consent model.
+3. **Identity layer:** [`adorsys/keycloak-config-cli`](https://github.com/adorsys/keycloak-config-cli)
+   (Apache-2.0, 1,227★, 2026-11-24) to configure the FAPI-compliant
+   authorisation server declaratively, so the conformance run is reproducible
+   from source rather than from somebody's console clicks.
+4. **CI layer:** every oracle above runs headless. Wire them as required checks
+   so a failed certification criterion blocks a merge. **This is the
+   deliverable** — not a report, a gate.
+5. **Agent layer, optional and last:** an MCP server over the client's own
+   sandbox (shape of [`noskillish/bankmcp`](https://github.com/noskillish/bankmcp),
+   MIT) so an agent can explore and explain failures. Add it only after step 4
+   passes; an agent over an unverified implementation produces confident prose
+   about broken APIs.
+
+**Licence boundaries to state in the SOW.** The oracles are MIT/Apache and may
+be embedded. The **UK Read/Write specifications, the India AA core standard and
+the entire Brazilian corpus carry no licence** — implement against them, never
+redistribute them inside the deliverable. Do not vendor
+`OpenBanking-Brasil/openapi` into a client repository.
+
+**Pricing note.** Jurisdiction count, not endpoint count, is the cost driver:
+the FAPI layer is shared, the functional layer is not.
+
+---
+
+## Pattern 33 — Brazil Open Finance implementation against an unlicensed corpus
+
+**Where it applies.** Brazilian engagements — the ecosystem is mandatory for
+participants and one of the largest in the world by participant count, so this
+is high-volume work.
+
+**The constraint that shapes the whole engagement.** Brazil publishes
+everything and licenses nothing: 33 of 35 repositories in
+`org:OpenBanking-Brasil` carry no licence, and **4 of 4 probed have no licence
+file of any name** — including
+[`OpenBanking-Brasil/conformance`](https://github.com/OpenBanking-Brasil/conformance)
+(2,037 refs, pushed 2026-11-27, i.e. intensely alive) and
+[`specs-seguranca`](https://github.com/OpenBanking-Brasil/specs-seguranca)
+(409 refs, 69★).
+
+**Wiring.**
+
+1. **Read, do not vendor.** Use
+   [`OpenBanking-Brasil/openapi`](https://github.com/OpenBanking-Brasil/openapi)
+   and `specs-seguranca` as the authoritative reference. Keep them in a
+   reference checkout **outside** the client's product repository, pinned by
+   commit for auditability.
+2. **Generate, then own.** Produce client/server stubs from the OpenAPI
+   documents into the client's repo as **the client's** generated code, with the
+   generation step recorded. The spec stays out; the output is the client's.
+3. **Use the live conformance repo as the test inventory.** `conformance`
+   carries the conformance tables and phase data — read it to know exactly what
+   will be tested, and mirror each case as a test you own.
+4. **Run FAPI from the licensed oracle.** Brazilian certification runs on the
+   OpenID Foundation suite: [`gitlab.com/openid/conformance-suite`](https://gitlab.com/openid/conformance-suite)
+   (MIT) is the piece you may embed, and it is the same engine the official
+   process uses.
+5. **Domain model shortcut, with eyes open:**
+   [`zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain`](https://github.com/zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain)
+   (MIT, 6★) is a .NET OFB domain model — permissive, tiny, and last touched
+   2023-08. Adopt as code you will maintain, or read and discard.
+6. **Agentic surface for the Spanish/Portuguese-speaking stack:**
+   [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam)
+   (MIT, 278★) covers commerce and payment APIs across six LATAM countries plus
+   four agentic payment protocols.
+
+**Put the legal review in the plan and the price.** The deliverable is the
+client's own certified implementation plus a test suite you may license. The
+specification corpus is not yours to resell, and a client asking for "the spec
+bundled in" is asking for the one thing this pattern forbids.
+
+---
+
+## Pattern 34 — Personal-finance agent on open-banking rails, with the aggregator priced as a vendor
+
+**Where it applies.** Retail banks, neobanks and wealth apps that want an
+assistant over real balances and transactions — the use case
+`bankmcp`, `EU-Open-Banking-MCP`, `bank-mcp` and `fungible` were each built for
+independently, which is itself evidence of demand.
+
+**Wiring, by region, with the boundary made explicit.**
+
+| Layer | EMEA | North America | LATAM |
+|---|---|---|---|
+| Agent/MCP surface | [`noskillish/bankmcp`](https://github.com/noskillish/bankmcp) (MIT, 336★) or [`cver-me/EU-Open-Banking-MCP`](https://github.com/cver-me/EU-Open-Banking-MCP) (MIT, Cloudflare Workers) | [`tomfunk/fungible`](https://github.com/tomfunk/fungible) (MIT, 114★; TUI + desktop + MCP) | [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) (MIT, 278★) |
+| Multi-provider option | [`elcukro/bank-mcp`](https://github.com/elcukro/bank-mcp) (MIT, 5 providers, 15,000+ institutions) | same repo covers US | [`fintoc-com/fintoc-python`](https://github.com/fintoc-com/fintoc-python) (BSD-3, 83★, 2026-11-24) |
+| Build-time acceleration | — | [`plaid/ai-coding-toolkit`](https://github.com/plaid/ai-coding-toolkit) (MIT — mock data + docs search, **not** account access) | — |
+| **Regulated access** | **Commercial: authorised TPP / aggregator** | **Commercial: Plaid or peer** | **Commercial: Fintoc, Pluggy, Belvo** |
+
+**The one architectural rule.** The MIT layer stops at the regulated-access
+boundary. Three independently authored EMEA servers all route through the same
+commercial aggregator because PSD2 account access requires an authorised TPP
+and **a licence to operate cannot be forked.** So:
+
+1. Put the aggregator contract on slide one as a vendor line item with its own
+   cost and SLA. It is not a library and it will not be removed by better
+   engineering.
+2. Build everything above it — categorisation, reconciliation, forecasting,
+   consent UX, agent tools — as owned code on the MIT substrate.
+3. Keep the agent **read-only** at first, as all four reference repos do. None
+   of them initiate payments, and that is a deliberate risk posture worth
+   inheriting rather than re-deciding.
+4. Verify against a conformance oracle (Pattern 32) before connecting live
+   data. An agent that reasons over a non-conformant API is confidently wrong.
+
+**Do not use** [`craigdsouza/account-aggregator-india-mcp`](https://github.com/craigdsouza/account-aggregator-india-mcp)
+(no licence file, byte-verified) or
+[`apelabs-dev/hermes-finance`](https://github.com/apelabs-dev/hermes-finance)
+(AGPL-3.0) in client work, and do not present
+[`Borelli-7/berlin-group-spec-mcp-g`](https://github.com/Borelli-7/berlin-group-spec-mcp-g)
+as a Berlin Group compliance oracle — its shipped corpus is **synthetic and
+marked `authority: test`** by its own README. The engine is the asset; the
+corpus is the work.
+
+---
+
+## Pattern 24 addendum 3 (2026-11-29) — the licence probe, corrected a fourth time
+
+Three corrections, all from assets verified this pass, all of which would have
+produced wrong rows.
+
+**1. Identify by the grant sentence, not the first line.** Passes 6-10 settled
+on "identify by title line". Four permissive assets this pass have no title
+line: `OpenBankingUK/conformance-suite` and `conformance-dcr` open with
+`Copyright 2019/2020 Open Banking Limited`; `gitlab.com/openid/conformance-suite`
+opens with `This software is provided 'as is' with no support.`;
+`fintoc-com/fintoc-python` opens with a copyright line containing Markdown link
+syntax. Match the operative text instead:
+
+```
+Permission is hereby granted, free of charge            -> MIT / ISC family
+Redistribution and use in source and binary forms       -> BSD (count the
+   + "All rights reserved" + N numbered conditions         conditions: 3 or 2)
+Licensed under the Apache License, Version 2.0          -> Apache-2.0
+   (canonical file: 201 L / 11,357 B)
+Title line "GNU AFFERO GENERAL PUBLIC LICENSE"          -> AGPL-3.0, and ONLY
+   (~661 L / ~34.5 KB)                                     the title separates
+                                                           it from GPL-3.0
+```
+
+Keep the title-line rule for copyleft; it worked again on `adorsys/xs2a` and
+`OpenBankProject/OBP-API`, both resolved as AGPL-3.0 at 661 L / ~34.5 KB.
+
+**2. Match the filename case-insensitively and allow the British spelling.**
+Use `grep -iE '^(licen[sc]e|copying)'`. A probe matching only `LICENSE*` would
+have discarded **343★ of MIT-licensed national standard** —
+`ConsumerDataStandardsAustralia/standards` keeps its grant in `LICENCE.md`, with
+a C, and holds no `LICENSE*` file at all.
+
+**3. The channel changed.** `gh api repos/{owner}/{repo}` returns **403** for
+this session and `raw.githubusercontent.com` returns **404**. Byte verification
+now runs as:
+
+```bash
+git clone -q --depth 1 --filter=blob:none --no-checkout \
+    "https://github.com/$REPO" "$DIR"       # or gitlab.com
+cd "$DIR"
+F=$(git ls-tree --name-only HEAD | grep -iE '^(licen[sc]e|copying)' | head -1)
+git show "HEAD:$F"                          # the bytes
+git log -1 --format=%cI HEAD                # real last-commit date
+```
+
+Ten assets were verified this way in one pass. It also works against GitLab,
+which matters because this plane's most important repository is there.
+
+**4. The reason all of this is worth the trouble, measured.** Of four
+repositories in `org:ConsumerDataStandardsAustralia` labelled `NOASSERTION` or
+`NONE` by the API and probed this pass, **three are byte-verified MIT**. Of four
+repositories in `org:OpenBanking-Brasil` labelled `NONE` and probed this pass,
+**four are genuinely unlicensed.** Identical API label, opposite ground truth,
+and the difference decides whether a national standard can ship inside a client
+deliverable.

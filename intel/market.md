@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Financial Services AI — Market Intelligence
@@ -523,6 +523,49 @@ pushed 2026-02-02) is NA-origin and is a vendor publishing *method*
 permissively — assessing climate risks of a large credit portfolio. It is the
 only NA-origin permissive asset found in this plane.
 
+
+#### Pass 11 (2026-11-29) — open finance: the mandate was struck down, and that is the whole NA story
+
+**The measurement.** The North American open-finance standard body, FDX
+(Financial Data Exchange), has **no GitHub presence at all.** Two independent
+channels: `fdx financial data exchange in:name` → `total_count: 0`;
+`org:FDX-API` and `org:FinancialDataExchange` → HTTP 422 (*"the listed users
+and repositories cannot be searched either because the resources do not exist
+or you do not have permission to view them"*). Pass 7's **membership clause**
+— the spec must be readable without paying to join — classifies this plane in
+NA without further search.
+
+**Why, and it is not inertia.** The statutory route receded during 2026.
+CFPB Section 1033 (the personal-financial-data rule that would have forced
+bank API access) is **enjoined**: a federal district court in Kentucky stayed
+the tiered compliance dates, enforcement has been barred since late 2025, and
+the **1 April 2026 compliance date for the largest institutions passed without
+legal effect**. A revised proposal reached White House review around August
+2026. Reported, from several secondary sources, that the rewrite would reverse
+the original prohibition on banks charging for data access — **single-source,
+do not quote to a client.**
+
+**Consequence for supply, measured not assumed.** With no mandate, access is
+commercial, and the only permissive NA asset in this plane is published by the
+dominant *aggregator* rather than by a standards body:
+`plaid/ai-coding-toolkit` (MIT byte-verified, 21 L / 1,087 B, 35★, last commit
+2026-10-15). Read its scope precisely before pitching it: it is **developer
+tooling** — local MCP tools for mock-data generation and documentation search,
+plus product guides. It is not account access, and it does not reduce the
+Plaid dependency; it accelerates building against it.
+
+**The NA opportunity, stated as it actually is.** Sell *integration velocity
+and governance* on a commercial aggregator, not standard-based independence.
+There is no permissive NA substrate to build independence on, and this KB now
+knows the reason: the oracle is publishable, but nobody is under orders to
+publish it. Watch for the 1033 re-proposal's comment period — if a rewritten
+rule lands with a conformance obligation, the NA column of the licence table
+in `repos/foundations.md` changes within a year.
+
+**Verify before quoting:** the Kentucky docket and the CFPB's own Federal
+Register notices. Every 1033 fact above is secondary; sources conflict on
+whether the stay dates from 29 October or November 2025, and on whether the
+rule is "in force but unenforceable" or not in force.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1064,6 +1107,71 @@ embedded AI into core architectures. Deloitte's EMEA model-risk survey covered
 **87 banks and 49 insurers** and found adoption most frequent in fraud
 detection and customer experience with persistent governance gaps.
 
+
+#### Pass 11 (2026-11-29) — open finance: payment data survives, open *finance* does not, and the code stops at the licence boundary
+
+**The regulatory fact that resets the EMEA pitch.** **FIDA** — the Financial
+Data Access Regulation, the EU's open-*finance* law — is on the European
+Commission's list of pending proposals it intends to withdraw (reported as one
+of 18, within six months). It had sat with lawmakers over three years with no
+trilogue since June 2025; the compensation mechanism between data holders and
+data users was the sticking point, and a reported April-2026 attempt to phase
+access in over 24/36/48 months failed on member-state split. **It is not yet
+formally withdrawn.** Meanwhile **PSD3 / PSR** advance: provisional agreement
+27 November 2025, ECON approval of the agreed text 5 May 2026, Council
+first-reading positions 29 October 2026, Parliament second reading
+**indicatively 14 December 2026**.
+
+**What that means concretely:** payment-account access survives under
+PSD3/PSR. **Savings, investment, pension and insurance data lose their legal
+route** — GDPR portability and bilateral contractual APIs remain, and nothing
+else. An EMEA open-finance proposition built on anything beyond the payment
+account now rests on commercial agreement, not statute.
+
+**The supply measurement, and it is the sharpest finding of this pass.** Three
+*independently authored* MIT personal-banking MCP servers were found, and all
+three reach European bank data through the **same commercial regulated
+aggregator**:
+
+- `cver-me/EU-Open-Banking-MCP` — MIT (21 L / 1,093 B), 3★, 2026-11-20 — via
+  Enable Banking, optionally TrueLayer for UK
+- `noskillish/bankmcp` — MIT (21 L / 1,066 B), 336★, 2026-10-22 — via Enable
+  Banking, which it describes as wrapping 2,700+ European banks in one PSD2 API
+- `elcukro/bank-mcp` — MIT (21 L / 1,078 B), 55★, 2026-02-23 — 5 providers,
+  15,000+ institutions, US and Europe
+
+**The clause this produces.** Open source can publish the client; it cannot
+publish the *authorisation*. PSD2 account access requires an authorised TPP,
+and a licence to operate is not forkable. So in EMEA the permissive layer
+terminates at the aggregator boundary by **regulatory** construction, not for
+want of contributors — and three of three independent authors hitting the same
+boundary is the evidence, not one author's convenience.
+
+**The copyleft wall above that boundary.** The deployable EMEA stack is
+AGPL-3.0, byte-verified by title line: `adorsys/xs2a` (661 L / 34,523 B,
+154★), `adorsys/open-banking-gateway` (344★), `adorsys/XS2A-Sandbox` (81★).
+Permissive exceptions worth knowing: `adorsys/xs2a-connector-examples`
+(Apache-2.0, 201 L / 11,344 B, 17★) and `adorsys/keycloak-config-cli`
+(Apache-2.0, 1,227★, 2026-11-24 — not open-finance-specific, but it is how you
+configure the FAPI-compliant authorisation server you will inevitably run).
+
+**UK, and it is the mirror image of Brazil.** The UK conformance suite is
+**MIT** and alive (`OpenBankingUK/conformance-suite`, 2026-11-18); the UK
+**specifications** carry **no licence file at root**
+(`OpenBankingUK/read-write-api-specs`, 110★, 439 refs). You may fork the thing
+that decides correctness; you may not redistribute the thing it decides
+against.
+
+**EMEA opportunity.** Two sellable pieces, both narrow and both real: (1)
+*migration assurance* for PSD2→PSD3/PSR on the UK MIT conformance suite plus
+the OIDF suite, with the December 2026 vote as the date that creates the
+budget; (2) *open-finance-without-FIDA* — bilateral data agreements for
+savings/pension/insurance data, where there is now no statutory API and
+therefore no standard to wait for. Do **not** pitch FIDA readiness.
+
+**Verify before quoting:** FIDA's withdrawal and the 14 December date are
+secondary and the date is described as indicative. EUR-Lex and Commission
+documents were not read this pass.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -1571,6 +1679,73 @@ jurisdictions AI-specific, others adapting sector-agnostic frameworks.
 usable. This needs Japanese- and Chinese-language sources; it is a coverage gap,
 not evidence of low activity.
 
+
+#### Pass 11 (2026-11-29) — open finance: for the first time in this KB, APAC has the best permissive supply in a plane
+
+**The headline, and it turns on one letter.** Australia's Consumer Data Right
+standard — `ConsumerDataStandardsAustralia/standards`, 343★, the most-starred
+national open-finance standard on GitHub — is reported by the GitHub API as
+**`NOASSERTION` / key `other`**, i.e. effectively unlicensed. **It is MIT.**
+The licence file is named **`LICENCE.md`** — British spelling, with a C — and
+GitHub's detector does not recognise that filename. There is no `LICENSE*` file
+in the repository (`git ls-tree` count: 0).
+
+The bytes, read in full (10 L / 1,183 B), open with:
+
+> *"Unless otherwise stated, all specifications and downloadable reference
+> applications are subject to this MIT Open Licence."*
+> `# MIT Licence` / `Copyright 2018 Data61`
+
+followed by the verbatim MIT grant and warranty disclaimer. **The grant names
+the specifications, not merely the code** — which makes this the broadest
+open-finance grant measured in any jurisdiction by this KB. Data61 is CSIRO,
+Australia's national science agency.
+
+**It is a house convention, not an accident.** `standards-staging`
+(also `NOASSERTION` in the API, 707 refs, pushed 2026-10-29) carries the same
+`LICENCE.md`, **byte-identical at 10 L / 1,183 B.** Two of two.
+
+**The deployable MIT reference ecosystem** — all byte-verified MIT, all pushed
+2026-10-15 within 80 minutes of each other, i.e. released as a set:
+`ConsumerDataRight/mock-register` (27★), `mock-data-holder` (20★),
+`mock-data-recipient` (15★), `authorisation-server` (8★),
+`mock-solution-test-automation` (1★), plus
+`ConsumerDataStandardsAustralia/mock-data-holder-java` (13★),
+`standards-testing` (MIT, 2026-08-28) and `product-comparator-demo` (MIT, 40★).
+A government-published, permissively licensed, end-to-end open-finance sandbox
+— holder, recipient, register and authorisation server — is a thing that
+exists in exactly one jurisdiction.
+
+**India, and the distinction is subtle and commercially important.** Sahamati
+(the Account Aggregator industry alliance) licenses **Apache-2.0** across its
+estate, byte-verified at the canonical 201 L / 11,357 B:
+`Sahamati/rahasya` (15★, the AA crypto reference implementation),
+`certification-framework` (9★ — *the oracle, licensed*),
+`security-standards`, `fiu-data-governance`, `aa-redirection-guidelines`,
+`aa-common-service`, `customer-experience-guidelines`, `FIP-Health-API-Specs`.
+But `Sahamati/account-aggregator-standards` (32★, the **core standard**) has
+**no licence file at root** — byte-verified. India licenses the guidelines and
+the reference code; it does not license the standard.
+
+**Regulatory context.** South Korea's Basic Act on AI (passed January 2026,
+risk-based, impact assessments and labelling for high-impact systems) is the
+region's first binding AI statute. MAS Guidelines on AI Risk Management issued
+October 2026, **effective 7 October 2027** — a real date to plan against.
+Singapore's FEAT principles and the Veritas Toolkit remain the FS-specific
+fairness reference. HKMA generative-AI principles plus sandbox; APRA has warned
+that governance is not keeping pace. Secondary reporting puts APAC industry AI
+adoption at 36% against 12% for regulators in the region, and only ~1% of APAC
+organisations with fully operationalised responsible AI.
+
+**APAC opportunity, and it inverts this KB's usual regional ranking.** Build
+the reference engagement *here*, on the Australian MIT set, then port the
+pattern outward — it is the only jurisdiction where the specification, the
+reference implementations and the test tooling are all permissively licensed by
+the same public body. For India, sell *certification readiness* against
+`Sahamati/certification-framework`, which is Apache-2.0 and therefore
+embeddable in a Globant-delivered assurance product. Note staleness honestly
+when you propose either: `rahasya` last commit 2024-10-18,
+`certification-framework` 2025-05-27.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -2083,6 +2258,85 @@ risk-management and consumer-protection standards rather than a dedicated AI
 rule. Regional commentary repeatedly describes regulation functioning as
 **market architecture** rather than constraint.
 
+
+#### Pass 11 (2026-11-29) — open finance: the largest ecosystem in the world publishes everything and licenses nothing
+
+**The measurement.** Brazil's Open Finance estate is `OpenBanking-Brasil`:
+**35 repositories, 33 of them carrying no licence** per the API. Four were
+byte-verified at root by blobless clone, and all four have **no licence file of
+any name** — not `LICENSE`, not `LICENCE`, not `COPYING`:
+
+| Repository | Refs | Stars | Last push | Licence file at root |
+|---|---|---|---|---|
+| [`OpenBanking-Brasil/openapi`](https://github.com/OpenBanking-Brasil/openapi) | 378 | 29 | 2025-12-19 | **none** |
+| [`OpenBanking-Brasil/conformance`](https://github.com/OpenBanking-Brasil/conformance) | 2,037 | 5 | 2026-11-27 | **none** |
+| [`OpenBanking-Brasil/specs-seguranca`](https://github.com/OpenBanking-Brasil/specs-seguranca) | 409 | 69 | 2024-04-30 | **none** |
+| [`OpenBanking-Brasil/mock-api`](https://github.com/OpenBanking-Brasil/mock-api) | 10 | 91 | 2024-01-09 | **none** |
+
+The two licensed repositories are immaterial: `fin_search` (MIT, 8★) and
+`suporte` (MIT, 1★, dead since 2021).
+
+**Why this matters more than it looks.** `conformance` was pushed
+**2026-11-27 — two days before this pass** — with 2,037 refs. This is not an
+abandoned estate; it is a living, intensively maintained one with no grant of
+rights. Brazil runs one of the world's largest open-finance ecosystems by
+participant count and publishes its entire API, security and conformance
+corpus **readable and unlicensed.**
+
+**The distinction a client will need in writing.** Publication is not
+licensing. You may read these specifications and implement against them —
+that is what they are for, and participation is mandated. You may **not**
+assume a right to redistribute, fork into a product, or ship the spec corpus
+inside a Globant deliverable. Contrast Australia, where the grant explicitly
+covers the specifications. **Same artefact class, opposite legal position.**
+
+**Where LATAM's permissive supply actually is: the private sector.**
+Byte-verified this pass:
+
+| Asset | Licence (byte-verified) | Stars | Last commit | Origin |
+|---|---|---|---|---|
+| [`fintoc-com/fintoc-python`](https://github.com/fintoc-com/fintoc-python) | BSD-3-Clause (`LICENSE.md`, 27 L / 1,492 B) | 83 | 2026-11-24 | Chile |
+| [`fintoc-com/fintoc-node`](https://github.com/fintoc-com/fintoc-node) | BSD-3-Clause (byte-identical file) | 41 | 2026-11-23 | Chile |
+| [`fintoc-com/fintoc-ruby`](https://github.com/fintoc-com/fintoc-ruby) | BSD-3-Clause (API-asserted) | 26 | — | Chile |
+| [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) | MIT (21 L / 1,065 B) | 278 | 2026-09-27 | LATAM (commits at UTC−03:00) |
+
+`codespar/mcp-dev-latam` is the most interesting of these and is **agentic**:
+MCP servers for commerce and payment APIs across Brazil, Mexico, Argentina,
+Colombia, Chile and Peru, plus four agentic payment protocols, published in the
+official MCP Registry under MIT. It is the first LATAM-origin, multi-country,
+permissively licensed agentic asset this KB has recorded in any plane.
+
+**Measured absent, so silence is not read as coverage.** `open finance mexico
+cnbv` → **0 results**. `ley fintec open finance chile` → **0 results**. No
+LATAM *regulator* publishes open-finance artefacts on GitHub except Brazil's
+(unlicensed). Pluggy (Brazil) is on GitHub but unlicensed: `pluggyai/pluggy-node`
+(no licence, 23★), `pluggyai/meu-pluggy` (no licence, 234★). Belvo was not
+locatable on GitHub under that name — `belvo-python in:name` → 0,
+`org:belvo-finance` → 422; recorded as **not established**, since this KB's
+own rule is that `search/repositories` is not an existence oracle and no
+`ls-remote` candidate was confirmed.
+
+**Regulatory context, with the one hard date.** Peru's Supreme Decree
+115-2025-PCM implementing Law 31814 is reported as the first general AI
+regulation in force in LATAM, classing banking and credit scoring as high risk
+with a **financial-sector deadline of 10 September 2026** — secondary, and
+`congreso.gob.pe` has been outside this session's permitted network domains in
+prior passes. Argentina's BCRA Communication A 7724 (since 2023); Mexico
+supervises via CNBV under existing risk-management and consumer-protection
+standards rather than a dedicated AI rule; Brazil's AI bill, Chile's framework
+and Colombia's CONPES all move at different speeds. Mexican fintech AI adoption
+reported at 77% with 80% bank-partnership rates (Galileo 2026 LatAm outlook,
+vendor source).
+
+**LATAM opportunity.** Two distinct sales, and they must not be mixed. (1)
+**Brazil:** implementation and conformance work against a corpus you may read
+but not resell — the deliverable is the client's own certified implementation,
+and `OpenBanking-Brasil/conformance` tells you exactly what is being tested.
+Price the legal review in. (2) **Spanish-speaking LATAM:** aggregation on
+Fintoc's BSD-3 SDKs and agentic commerce on `mcp-dev-latam`, where the
+permissive supply is private-sector and genuinely usable. This is the first
+plane in which LATAM's gap is **licensing by the regulator**, not absence of
+engineering.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -2456,6 +2710,83 @@ and are recorded as such, not as evidence.
 - **Market sizing for this plane: refused.** No defensible global figure for sustainable-finance AI was located, and this KB's standing rule after measuring a ~10x spread in automotive is to quote adoption and dates, never a single size.
 - **The archived-flag rule is now fleet-wide.** 64 of 90 repositories in one foundation-hosted org are archived, and the sweep left most of them a recent `pushed_at`. Every enumeration query in every industry KB should carry `archived:false`.
 
+
+#### Pass 11 (2026-11-29) — the open-finance licence table, and the fourth clause
+
+**The global oracle is MIT, alive, and not on GitHub.** The OpenID Foundation
+conformance suite — the engine behind FAPI certification and, through it, UK,
+Brazilian and Australian open-finance certification — lives at
+**`gitlab.com/openid/conformance-suite`**: **25,237 refs**, last commit
+**2026-11-28** (the day before this pass), `LICENSE.txt` at 25 L / 1,319 B,
+MIT, Copyright 2019-2020 OpenID Foundation.
+
+Every enumeration channel this KB uses (`search/repositories`, `org:` queries)
+is **GitHub-only**, so the single most important asset in this plane was
+invisible to all of them. It was reached by name, through `git ls-remote`
+against gitlab.com. **Channel rule added: when a plane's oracle is a
+certification suite, check GitLab before declaring the plane thin.**
+
+**The licence table — one artefact class, five jurisdictions, byte-verified.**
+
+| Jurisdiction | Standard / spec text | Conformance oracle | Reference implementations |
+|---|---|---|---|
+| **Australia** (CDR) | **MIT**, grant explicitly covers specifications (`LICENCE.md`, Data61) | MIT (`standards-testing`) | **MIT**, full holder/recipient/register/auth set |
+| **UK** (OBL) | **No licence file** (`read-write-api-specs`, 110★) | **MIT** (`conformance-suite`, 2026-11-18) | MIT (`directory-api-specs`, `conformance-dcr`) |
+| **India** (AA) | **No licence file** (`account-aggregator-standards`, 32★) | **Apache-2.0** (`certification-framework`) | Apache-2.0 (`rahasya`) |
+| **Brazil** (OFB) | **No licence file**, 4 of 4 byte-verified | **No licence file** (`conformance`, 2,037 refs, live) | **No licence file** (`mock-api`, 91★) |
+| **United States** (FDX) | **Not on GitHub** (2 channels) | Not on GitHub | Commercial only (`plaid/ai-coding-toolkit`, MIT, dev tooling) |
+| **Global** (OIDF) | — | **MIT**, on **GitLab**, 25,237 refs, live | — |
+
+**Clause 4, and it is the finding of this pass.** This KB's publishable-oracle
+test (Trend 30) says permissive supply follows an oracle that is decided
+outside the institution, publishable, and small enough to commit. Open finance
+satisfies all three conditions **in every one of these jurisdictions** — the
+conformance suite is the oracle and it is literally published. Yet the licence
+outcome varies from "MIT over the specifications themselves" to "not on GitHub
+at all."
+
+> **The oracle must be publishable *and someone must be ordered to publish it
+> and then choose to grant a licence.* Publication is not licensing, and a
+> mandate to publish is not a mandate to license.**
+
+The clause is falsifiable and this pass tried to falsify it: Brazil is the
+counter-case that would break clause 1-3 reasoning on its own (fully
+publishable oracle, zero permissive supply), and it is explained only by the
+licensing choice. The 2026 direction of travel sharpens it — in the two largest
+markets the mandate is **receding** (US 1033 enjoined, the April-2026
+compliance date passed without effect; EU FIDA slated for withdrawal), and in
+both the standard retreats behind either membership (FDX) or a commercial
+aggregator (Enable Banking, reached by three of three independent EMEA MCP
+servers). Where the mandate advances, the licence follows it: Australia's CDR
+reference set was re-released 2026-10-15 under MIT.
+
+**The report this KB has been carrying open for two passes, now read.** The
+**2026 State of Open Source in Financial Services** (FINOS + LF Research, 6th
+annual, with GitHub, Scott Logic and BrightQuery; released **November 2026**):
+
+- financial-institution commit activity on GitHub **up 63% year over year**
+- **64%** of respondents are at organisations already running **agentic AI in
+  production** — 41% internal, 23% external
+- **78%** report being mostly or fully aware of the open source components in
+  their systems
+- headline recommendations: quantify open source ROI for boardrooms, and
+  standardise on open AI governance including open-weight models
+
+**Correction to pass 9's open item.** Pass 9 recorded this as one document
+"dated 2026-08-31". It is **two** documents: the *State of Open Source in
+Financial Services* survey report (November 2026, the figures above), and a
+separate *AI and Open Source in Financial Services* report from the AI in
+Finance Leadership Summit held in London in June 2026 (token-spend
+optimisation, application supply-chain security, resilient infrastructure) —
+the August file date belonged to the latter. Figures above are from the Linux
+Foundation's own blog and newsletter; the full PDF was not read.
+
+**Cross-region, the number to lead a deck with.** 64% agentic-in-production
+against this KB's own measurement that the open-finance plane's permissive
+agentic layer is **seven MIT repositories, the largest at 336★, four of them
+under 60★**. Agentic AI is in production in financial services; agentic AI
+*on open finance rails* is not. That is the gap Globant can be early in, and
+it is narrow enough to be credible.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -2705,4 +3036,32 @@ summary table above:**
 | SEC rescission finality | Proposed 29-May-2026, vote expected late-2026/early-2027; one source says already final. **Conflict recorded, not reconciled** |
 | FINOS Physical Risk Working Group roster | Group exists and meets fortnightly; BNP Paribas involvement evidenced by a named talk. **No member roster located — do not claim multi-bank backing** |
 | `CLIMAAX/crabook` licence | API asserts Apache-2.0; **no licence file at 9 probed paths**. Asserted-by-API, not byte-verified |
+
+### Gap register — pass 11 additions (2026-11-29)
+
+**Closed this pass.**
+
+| Gap | How it closed |
+|---|---|
+| Open banking / open finance plane never opened in eleven passes | Control-term census: `open banking` ×1, `FDX` 0, `eIDAS` 0, `verifiable credential` 0, `FAPI` ×3 across nine files. Plane opened: 5 jurisdictions enumerated, 30 assets verified, licence table published |
+| Linux Foundation / FINOS 2026 report (open since pass 9) | **Read via secondary LF channels.** +63% FI commit activity YoY; 64% agentic in production (41% internal / 23% external); 78% component awareness. Also **corrected**: it is two separate reports, not one |
+| Whether the publishable-oracle thesis is sufficient | **No — and this is clause 4.** Open finance satisfies clauses 1-3 in five jurisdictions and the licence outcome still ranges from MIT-over-specs to absent. Publication is not licensing |
+| Whether GitHub's licence API can be trusted on standards bodies in this plane | **No, and the false-negative rate was measured.** Of 4 AU-org repos labelled `NOASSERTION`/`NONE`, **3 are byte-verified MIT**; of 4 Brazilian repos labelled `NONE`, **4 are genuinely unlicensed.** Same label, opposite ground truth |
+
+**Open, with what was searched.**
+
+| Gap | What was searched and what came back |
+|---|---|
+| CFPB 1033 current status | Secondary only. Sources conflict on the stay date (29-Oct-2025 vs Nov-2025) and on "in force but unenforceable" vs "not in force". **Read the E.D. Ky. docket and the Federal Register** |
+| FIDA formal withdrawal | Reported as intended, **not yet formal**. EUR-Lex and Commission documents not read; `eur-lex.europa.eu` has been outside this session's permitted domains in prior passes |
+| PSD3/PSR Parliament second reading | **14 December 2026, described as indicative.** Verify before putting it in a client timeline |
+| Peru Supreme Decree 115-2025-PCM, 10-Sep-2026 financial-sector deadline | Secondary; `congreso.gob.pe` unreachable in prior passes. Carried, flagged in place |
+| Whether Belvo has any GitHub presence | `belvo-python in:name` → 0; `org:belvo-finance` → 422. **Not established, not declared absent** — no `ls-remote` candidate was confirmed, and this KB's rule is that search is not an existence oracle |
+| FDX specification contents | Behind membership. **Not read, not characterised.** Only its GitHub absence is claimed |
+| Enable Banking's own licensing and pricing | Not investigated. Three MIT repos depend on it; the dependency is named, its commercial terms are not |
+| Nigeria, Bahrain, Saudi open-banking supply | Probed. `openbankingnigeria/api` (Apache-2.0, 24★) **dead since 2019-01**; Bahrain 1 repo unlicensed 1★; Saudi returned only noise. **EMEA-Africa and Gulf: licensed-but-dead or absent** |
+| Canada open banking | **Not searched this pass.** Named here so the omission is not mistaken for a measured absence |
+| Japan, Korea, Singapore open-finance repositories | **Not enumerated.** APAC coverage this pass is Australia and India only |
+| `fintoc-com/fintoc-ruby` licence | **API-asserted BSD-3-Clause, not byte-verified.** The two sibling SDKs were verified and are byte-identical; the Ruby one was not cloned |
+| `wso2/ob-conformance-suite` as a recommendation | Apache-2.0 byte-verified (201 L / 11,357 B) but **last commit 2018-11-12 — dead eight years.** A web search surfaced it as a current option; it is not. Recorded so no later pass re-recommends it |
 | LATAM- and APAC-origin permissive supply in this plane | **Zero found in either region.** Measured absence, stated as such |

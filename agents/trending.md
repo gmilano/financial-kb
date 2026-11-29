@@ -1,13 +1,69 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-29 (pass 11)
+
+### New this week — the open-finance agent tier, first appearance in this log
+
+Seven MIT agentic assets, all byte-verified, all added to `agents/top.md` this
+pass. The tier is young and small: largest is 336★, four of the seven are under
+60★, and the newest is three weeks old.
+
+| Asset | Licence | Stars | Last commit | Region |
+|---|---|---|---|---|
+| [`noskillish/bankmcp`](https://github.com/noskillish/bankmcp) | MIT | 336 | 2026-10-22 | EMEA |
+| [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) | MIT | 278 | 2026-09-27 | LATAM |
+| [`tomfunk/fungible`](https://github.com/tomfunk/fungible) | MIT | 114 | 2026-11-20 | North America |
+| [`elcukro/bank-mcp`](https://github.com/elcukro/bank-mcp) | MIT | 55 | 2026-02-23 | EMEA |
+| [`plaid/ai-coding-toolkit`](https://github.com/plaid/ai-coding-toolkit) | MIT | 35 | 2026-10-15 | North America |
+| [`cver-me/EU-Open-Banking-MCP`](https://github.com/cver-me/EU-Open-Banking-MCP) | MIT | 3 | 2026-11-20 | EMEA |
+| [`Borelli-7/berlin-group-spec-mcp-g`](https://github.com/Borelli-7/berlin-group-spec-mcp-g) | MIT | 0 | 2026-11-07 | EMEA |
+
+### The pattern in the week's movement, and it is a boundary not a trend
+
+Three of the seven are independently authored personal-banking MCP servers, and
+all three route through the **same commercial regulated aggregator** (Enable
+Banking; `cver-me` also offers TrueLayer for the UK). The permissive layer stops
+where a regulatory authorisation starts: PSD2 account access needs an authorised
+TPP and a licence to operate cannot be forked. Expect new entrants in this tier
+to keep landing on the same boundary — that is the thing to watch, and it will
+not move until a regulator changes it.
+
+### A vendor published an MIT agent toolkit, and the scope is narrower than the headline
+
+`plaid/ai-coding-toolkit` (2026-10-15) is Plaid's own MIT repository: local MCP
+tools for mock-data generation and documentation search, plus product guides.
+It accelerates building **against** Plaid; it does not reduce the dependency on
+Plaid. First instance in this KB of a dominant financial-data aggregator
+shipping agent tooling permissively, and worth watching as a template other
+aggregators may copy.
+
+### Not recommended, recorded to save the next pass the search
+
+- [`craigdsouza/account-aggregator-india-mcp`](https://github.com/craigdsouza/account-aggregator-india-mcp)
+  — the only India Account Aggregator MCP server found. **No licence file at
+  root**, byte-verified. 0★.
+- [`apelabs-dev/hermes-finance`](https://github.com/apelabs-dev/hermes-finance)
+  — AGPL-3.0, 102★, active 2026-11. Copyleft, outside the permissive set.
+- [`Borelli-7/berlin-group-spec-mcp-g`](https://github.com/Borelli-7/berlin-group-spec-mcp-g)
+  is in the table above **with a warning**: its README states the shipped corpus
+  is *entirely synthetic* and marked `authority: test`. The engine is real, the
+  content is not.
+
+### Counter-measurement worth keeping
+
+FINOS/LF's 2026 survey reports **64%** of respondents at organisations already
+running agentic AI in production. This KB measures the permissive agentic layer
+on open-finance rails at **seven MIT repositories, largest 336★**. Agentic AI is
+in production in financial services; agentic AI on open-finance rails is not.
 
 ## 2026-11-28 (pass 10)
 

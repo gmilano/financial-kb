@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Vertical Platforms — Financial Services
@@ -867,3 +867,119 @@ Two riders that change a statement of work:
 - **`hyperledger-labs/blockchain-carbon-accounting` (220★) is ARCHIVED** — the most-starred carbon-accounting project on GitHub.
 - **`databricks-industry-solutions/csrd_assistant` is proprietary**, not a platform you may fork: no derivative works, platform-locked, auto-terminating.
 - **`os-climate/OS-Climate-Community-Hub` (133★)** is the most-starred repo in the org and is a **collaboration space**, not software. Starting there is reading, not building.
+
+## Open-finance platforms — new 2026-11-29 (pass 11)
+
+Real, deployable systems for open banking / open finance, with the licence read
+from the bytes and the maintenance state stated honestly. The pattern of this
+plane is unusual: the best-licensed platform is a government sandbox, and the
+most capable platform is copyleft.
+
+### The Australian CDR mock ecosystem — the deployable platform to lead with
+
+Five MIT repositories that together stand up a complete open-finance ecosystem
+— register, data holder, accredited data recipient, authorisation server and
+shared test automation:
+
+| Component | Repo | Licence | Role when deployed |
+|---|---|---|---|
+| Register | [`ConsumerDataRight/mock-register`](https://github.com/ConsumerDataRight/mock-register) | MIT (byte-verified) | The participant directory the other components trust |
+| Data holder | [`ConsumerDataRight/mock-data-holder`](https://github.com/ConsumerDataRight/mock-data-holder) | MIT (byte-verified) | Stands in for the bank exposing accounts |
+| Data recipient | [`ConsumerDataRight/mock-data-recipient`](https://github.com/ConsumerDataRight/mock-data-recipient) | MIT (byte-verified) | Stands in for the fintech consuming them |
+| Authorisation server | [`ConsumerDataRight/authorisation-server`](https://github.com/ConsumerDataRight/authorisation-server) | MIT (byte-verified) | Consent and token issuance |
+| Test automation | [`ConsumerDataRight/mock-solution-test-automation`](https://github.com/ConsumerDataRight/mock-solution-test-automation) | MIT | Shared harness across the four above |
+
+A Java data holder exists for shops that will not run .NET
+([`mock-data-holder-java`](https://github.com/ConsumerDataStandardsAustralia/mock-data-holder-java),
+MIT, 13★, 2025-02-28).
+
+**Why this one leads.** It is the only open-finance platform measured in any
+jurisdiction where the specification *and* the reference implementations *and*
+the test tooling carry the same permissive grant from the same public body —
+`LICENCE.md`, MIT, Copyright 2018 Data61, grant text explicitly covering *"all
+specifications and downloadable reference applications"*. The five mock repos
+were re-released together on 2026-10-15.
+
+**What it is not.** These are *mocks*. They are a conformance and development
+substrate, not a production data-holder product. Use them to build and certify;
+do not propose them as the bank's runtime.
+
+**The portability caveat, stated plainly.** The data model is CDR's, which is
+Australian. The architecture, the consent model and the test approach port
+anywhere; the schemas do not. For a non-Australian engagement the value is the
+*harness*, not the payload.
+
+### Open Bank Project — the most capable platform in the plane, and it is AGPL
+
+[`OpenBankProject/OBP-API`](https://github.com/OpenBankProject/OBP-API) —
+**AGPL-3.0 byte-verified** (661 L / 34,520 B, title line `GNU AFFERO GENERAL
+PUBLIC LICENSE`), **1,745★**, 2,518 refs, last commit **2026-11-28** — the day
+before this pass. It is the most-starred and most actively maintained
+open-source open-banking platform in existence, with an API manager
+(`API-Manager`, AGPL-3.0) and an explorer alongside it.
+
+**Read the licence before the architecture.** AGPL-3.0's network clause means
+offering OBP-API as a service obliges you to make the corresponding source
+available to its users. For a bank running it internally that may be
+acceptable; for a Globant-delivered SaaS product it is usually the thing that
+kills the proposal. Establish the deployment model **before** the first demo,
+and if the client needs closed derivative work, this platform is the wrong
+starting point no matter how good it is.
+
+### The conformance suites, deployed as platforms rather than read as specs
+
+| Platform | Repo | Licence | State |
+|---|---|---|---|
+| OpenID Foundation conformance suite | [`gitlab.com/openid/conformance-suite`](https://gitlab.com/openid/conformance-suite) | MIT (byte-verified) | **Alive — last commit 2026-11-28**, 25,237 refs. The engine behind FAPI certification and, through it, UK/Brazil/Australia certification |
+| UK Functional Conformance Tool | [`OpenBankingUK/conformance-suite`](https://github.com/OpenBankingUK/conformance-suite) | MIT (byte-verified) | Alive — 2026-11-18. Runs as a Docker image; v1.11.0 targets UK v4.0.1 |
+| UK Dynamic Client Registration | [`OpenBankingUK/conformance-dcr`](https://github.com/OpenBankingUK/conformance-dcr) | MIT (byte-verified) | 2026-05-20 |
+| Australian standards test suites | [`ConsumerDataStandardsAustralia/standards-testing`](https://github.com/ConsumerDataStandardsAustralia/standards-testing) | MIT (byte-verified) | 2026-08-28 |
+| India AA certification framework | [`Sahamati/certification-framework`](https://github.com/Sahamati/certification-framework) | Apache-2.0 (byte-verified) | 2025-05-27 — stale but licensed |
+
+These are the highest-value items in this file for a consultancy, and the reason
+is commercial rather than technical: a permissively licensed conformance suite
+can be **embedded in a Globant assurance product** and run against a client's
+implementation as a deliverable. That is not true of the specifications they
+test, three of which are unlicensed.
+
+### Berlin Group / PSD2 platforms — capable, European, and mostly copyleft
+
+[`adorsys/open-banking-gateway`](https://github.com/adorsys/open-banking-gateway)
+(AGPL-3.0, 344★), [`adorsys/xs2a`](https://github.com/adorsys/xs2a) (AGPL-3.0
+byte-verified, 154★, 2026-07-20) and
+[`adorsys/XS2A-Sandbox`](https://github.com/adorsys/XS2A-Sandbox) (AGPL-3.0,
+81★) are the deployable NextGenPSD2 stack. The same vendor's
+[`xs2a-connector-examples`](https://github.com/adorsys/xs2a-connector-examples)
+is **Apache-2.0** (byte-verified) and is the piece you can adapt into closed
+work, and [`keycloak-config-cli`](https://github.com/adorsys/keycloak-config-cli)
+(Apache-2.0, 1,227★, 2026-11-24) is how you configure the FAPI-compliant
+authorisation server in a repeatable way.
+
+[`petafuel/styx`](https://github.com/petafuel/styx) (Apache-2.0 byte-verified,
+22★) is the permissive aggregation middleware option and is **stale since
+2022-03** — adopt it as code you will own, not as an upstream.
+
+### How to put AI on top of these
+
+The agent layer exists and is MIT, but it is thin — seven repositories, largest
+336★ (see `agents/top.md`). The composition that works today:
+
+1. **Stand up the Australian MIT mock ecosystem** as the environment.
+2. **Put a conformance suite in CI** — OIDF for FAPI, the UK suite or
+   `standards-testing` for functional behaviour. This is the publishable oracle,
+   and it is what makes agent output verifiable rather than plausible.
+3. **Add the agent above the data boundary only** — an MCP server in the shape
+   of `bankmcp` or `EU-Open-Banking-MCP` reading accounts and transactions.
+4. **Buy the regulated access.** In EMEA, PSD2 account access requires an
+   authorised TPP; three of three independent MIT MCP servers route through the
+   same commercial aggregator for exactly this reason. Open source publishes the
+   client, never the authorisation.
+
+### What this pass could not verify, declared
+
+`OpenBankingUK/conformance-suite-v2` (a reported Python rebuild of the UK suite)
+was **not located or verified** — it is reported by a secondary source only.
+`conformance-suite` v1.11.0's claim to target UK standard v4.0.1 is also
+secondary; the repository was cloned and its licence read, but release contents
+were not inspected. Enable Banking's own licensing and commercial terms were
+**not investigated**, despite three catalogued agents depending on it.
