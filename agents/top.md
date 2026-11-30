@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -1545,3 +1545,78 @@ are American. Where only an author guess was available, the row says
 | https://github.com/KunyuHe/ML-Pipeline-on-Financial-Distress-Data | **GPL-3.0** financial-distress pipeline |
 | https://github.com/openMF/mifos-x-credit-bureau-plugin | **MPL-2.0** weak copyleft. Pushed 2026-11-29; Mifos itself is already held |
 | https://github.com/newfies-dialer/newfies-dialer | **MPL-2.0**, 179★ — and a voice-broadcast dialler, not a collections system |
+
+## Pass 13 (2026-11-30) — the retirement plane, and an agent tier of exactly three
+
+**Plane:** retirement income and decumulation. Control-grepped virgin before
+searching (`retirement` 0, `decumulation` 0, `longevity` 0, `AFORE` 0, `AFP` 0,
+`glide path` 0, `target date` 0, `IORP` 0, `401k` 0, `safe withdrawal` 0), with
+the two non-zero neighbours cleared by **anchor name** rather than topic word:
+`lifelib` 6, `actuarial` 57, `mortality` 14 confirm the **life-contingency layer
+is held**, leaving only the *system* layer open.
+
+### The agent tier — three artefacts, and that is all of it
+
+**This table has three rows because exactly three licensed retirement-plane
+agent artefacts exist.** The minimum-five guideline does not apply where the
+fifth does not exist; three real rows beat five with two inventions.
+
+| Agent | Repo | Licence (byte-verified) | ★ | Pushed | Branch | Region | What it does |
+|---|---|---|---|---|---|---|---|
+| policyengine-claude | https://github.com/PolicyEngine/policyengine-claude | **MIT** (1,068 B, `2e0cef308ff9`) | 31 | 2026-11-21 | `main` | Global | Claude integration over PolicyEngine's tax-benefit microsimulation. Adapter MIT, **rules engine AGPL-3.0** — you may wrap it, you may not embed it. |
+| irs-taxpayer-mcp | https://github.com/dma9527/irs-taxpayer-mcp | **MIT** (1,063 B, `223d8b4ffa9a`) | 15 | 2026-11-24 | `main` | North America | 45 MCP tools + local CLI, deterministic US individual tax estimates TY2024–TY2026. States it **"never calls a model"** and is **"not filing software"**. |
+| projectionlab-mcp | https://github.com/Backroads4Me/projectionlab-mcp | **MIT** (1,066 B, `cdd5a9f6420d`) | 10 | 2026-11-29 | `main` | North America | MCP server to read and safely edit a retirement plan from any MCP client. The plan itself lives in **ProjectionLab, a proprietary SaaS**. |
+
+### Why this tier is three rows and not thirty
+
+The retirement **decision** is the most-modelled question in personal finance
+and the open agent supply for it is three artefacts. The reason is the same
+oracle argument that explained the collections distribution in pass 12 (N90),
+applied one plane over:
+
+- **An accumulation question has an oracle.** "Will this portfolio beat that
+  benchmark" is settled by a holdout. Hence the dense library tier on
+  scorecards, factor models and backtests.
+- **A decumulation question does not.** "Should this 67-year-old annuitise, draw
+  4%, or defer their state pension" is answered by an outcome **decades away,
+  realised once, per person, and never published**. There is no fixture. So no
+  benchmark forms, no leaderboard forms, and no library accumulates.
+- **What *does* accumulate is the arithmetic that statute fixes** — contribution
+  caps, Roth catch-up thresholds, RMD factors, benefit formulas. That is
+  computation, not inference, and it is exactly what the three surviving
+  artefacts do. `irs-taxpayer-mcp` makes the point explicit by refusing to call
+  a model at all.
+
+**Consequence for a pitch: on this plane an agent that *advises* has no
+defensible accuracy claim, and an agent that *computes* has a testable one.
+Sell the second.**
+
+### Keyword probe — what the queries actually return
+
+| Query | Top permissive hit | Verdict |
+|---|---|---|
+| `pension` | `joseballester/muFunds` MIT 109★ | 🔴 **FALSE POSITIVE — a Google Sheets Morningstar importer.** Top-starred on this query *and* on `retirement planning`. Off-plane. |
+| `retirement planning` | `joseballester/muFunds` MIT 109★ | Same false positive, same rank. |
+| `retirement agent LLM` | `pravinva/superannuation-agent-multi-country` 1★ | **No licence file of any name** — the N79 shape on a second plane. |
+| `financial advisor agent` | `dx-corp/orbit-agent` MIT 34★ | Off-plane: **investment selection, not retirement income**. Top hit overall `iiinkston/Multi-agent_financial_advisor` 83★ **unlicensed**. |
+| `glide path` | `lucasmundim/gocodeit` MIT 7★ (a 2015 Go toy) | 🔴 **Total collision** — spam repos and a 3D glider game. Zero real artefacts in the top 8. |
+| `decumulation` | `engineerinvestor/monteplan` Apache-2.0 5★ | Real but thin; the query's top hit is a **cosmetic-clinic API** at 7★. |
+| `superannuation` | `open-source-modelling/ranking_aus_super` MIT 1★ | Real, APAC, tiny. |
+
+**Method note carried into `repos/trending.md`: the `muFunds` result is the
+first case in this KB where licence, star count and freshness were all genuine
+and the artefact was simply off-plane. N79 said run the licence probe before the
+star filter. This adds: read the description before the star filter.**
+
+### Licences rejected on this plane (byte-confirmed, agent tier and adjacent)
+
+| Repo | Why rejected |
+|---|---|
+| https://github.com/PolicyEngine/policyengine-us | **AGPL-3.0** (34,519 B, `127c562a1168`) — US member-level rules. Wrappable, not embeddable |
+| https://github.com/openfisca/openfisca-core | **AGPL-3.0** rules engine core |
+| https://github.com/rishikeshsreehari/npsnav | **AGPL-3.0** (35,183 B, `0caa3969c2bf`) — India NPS NAV tracker |
+| https://github.com/chriskelly/LifeFinances | **AGPL-3.0** personal retirement projection |
+| https://github.com/agi-lab/decumulation-risk | **GPL-3.0** — UNSW decumulation risk notebooks |
+| https://github.com/miraisolutions/SmaRP | **GPL-3** — and declared only in the R `DESCRIPTION` file, not in any LICENSE file. See the manifest trap in `repos/trending.md` |
+| https://github.com/openfisca/openfisca-france | **320★ and no licence file of any name** |
+| https://github.com/iiinkston/Multi-agent_financial_advisor | 83★, **no licence**, and off-plane |

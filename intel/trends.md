@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Financial Services AI — Current Trends
@@ -1463,3 +1463,136 @@ teams, channels and systems** — and no open artefact provides it.
 **The trend worth stating plainly: on this plane the differentiating engineering
 is state management, not machine learning.** That is unusual enough in 2026 to
 be worth leading with in a pitch.
+
+## Pass 13 (2026-11-30) — the retirement trend line, and the first plane where the legal force of the same instrument differs by region
+
+### 25. The binding constraint is the absence of an oracle that will ever exist — not one that merely doesn't yet
+
+Pass 12 (N90) found that collections has no published oracle: there is no answer
+key to "was this treatment of this debtor right". Retirement sharpens that into
+something structural rather than contingent.
+
+- A credit scorecard's oracle arrives in **months** (did they default).
+- A collections treatment's oracle **does not exist**, but one could in principle
+  be constructed by an institution willing to label outcomes.
+- **A decumulation decision's oracle arrives after the member is dead.** "Should
+  this 67-year-old annuitise, draw 4%, or defer the state pension" is settled by
+  an outcome realised **once, per person, decades later, and never published**.
+
+**This is the first plane in this KB where the missing oracle is missing by
+construction of the problem, not by reluctance of the data holder.** No amount
+of client cooperation produces a fixture. The consequence is unusually clean and
+unusually commercial:
+
+> **On this plane, every claimed accuracy number for an *advisory* model is
+> unfalsifiable — not merely unverified. The defensible engineering is the
+> arithmetic that statute fixes.** Contribution caps, Roth catch-up thresholds,
+> RMD factors, benefit formulas and vesting schedules are **computed, not
+> inferred**, and a computation can be tested against the statute today.
+
+The strongest artefact on the plane agrees in its own README:
+`dma9527/irs-taxpayer-mcp` (MIT, 15★) presents **45 MCP tools** and states it
+**"never calls a model"**. An agent interface over a deterministic core is not a
+limitation here — it is the correct architecture, and it is pattern **P38**.
+
+### 26. 🔴 The same instrument, binding in one region and advisory in another — and the outcomes diverge as predicted
+
+This KB has repeatedly found supply following law. This pass found the cleanest
+natural experiment yet, because **the same policy instrument — a pension
+dashboard / tracking service — was adopted in both the UK and the EU within
+twelve months of each other, with opposite legal force.**
+
+| | UK | EU |
+|---|---|---|
+| Instrument | Pensions Dashboards Regulations, as amended 2023 | Commission supplementary-pensions package, **20 Nov 2025** |
+| Legal force | **Binding.** Single statutory connection deadline **31 October 2026**, staged "connect by" dates by scheme size | **Non-binding recommendations** to member states on pension tracking systems, dashboards and auto-enrolment |
+| Enforcement | TPR guidance; FCA parallel deadline, same date | None — recommendations only |
+| Measured outcome | **~85% of pension records available** through dashboards; MaPS reported on course for the deadline | Cross-border occupational pensions remain a **niche: 28 IORPs, €11.3bn** (EIOPA) |
+| Consumer product | **MoneyHelper dashboard not expected to open to the public until FY 2027/28** | Not scheduled; BETTER FINANCE publicly doubts the recommendation will produce comprehensive planning tools |
+
+**The trend: binding force produced a near-complete data substrate in about three
+years; advisory force produced position papers.** This is the fourth consecutive
+pass in which this KB has found that open-source and integration supply appears
+only where an obligation names a date — and the first where the *same* instrument
+provides the control group.
+
+**🔴 THE COMMERCIALLY IMPORTANT COROLLARY, AND IT IS A WINDOW RATHER THAN A
+GAP: THE UK HAS LEGALLY COMPLETED THE PLUMBING AND HAS NO PRODUCT ON IT FOR
+ANOTHER FINANCIAL YEAR.** Every scheme above the size threshold is now obliged
+to be connected; ~85% of records are reachable; and the consumer-facing dashboard
+does not open until FY 2027/28. A mandated, near-complete, standardised data
+substrate with no member-facing experience built on it is an unusual thing to
+find, and it will not stay unusual for long.
+
+### 27. Counter-trend: the rules engine is the one thing you cannot have
+
+Every prior pass's licence finding has been about **absence** (no licence file —
+N79) or about **over-restrictive filtering** (CC0 excluded — N82). This plane
+produces the opposite shape: the artefacts exist, are excellent, are actively
+maintained, and are **deliberately** licensed so that derivative rule-sets must
+stay open.
+
+Measured, and the split is clean rather than scattered: **every** artefact
+encoding statutory member-level pension/benefit rules is **AGPL-3.0**
+(`policyengine-us` 179★, `-uk` 53★, `-core` 22★, `-canada` 20★,
+`openfisca-core` 252★, `npsnav` 32★); **every** adapter around them is **MIT**
+(`policyengine-claude` 31★, `policyengine-taxsim` 19★, `microdf` 16★).
+
+**The cause is new to this KB and worth recording as a general predictor.**
+N79 explained missing licences by the authors' users being compliance officers
+rather than engineers — nobody pressured them to add one. Here the publishers
+are **policy-research and transparency organisations whose mission is that
+public rules be publicly inspectable**. AGPL is not an oversight; it is the
+mission expressed as a licence. **Expect strong copyleft wherever the artefact
+encodes public law and the publisher is an advocacy or research body — and
+expect permissive licences on the adapters, because adapters serve adoption.**
+
+The one exception proves the rule by its scale: `ScottishTaxBenefitModel.jl`
+(MIT, 8★) is the only permissive member-level rules engine found on the entire
+plane, and it is an individual academic's Julia project covering one devolved
+administration.
+
+### 28. Trend 25 restated as a regional ordering, because the order is not the usual one
+
+For the second consecutive financial pass the regional order **does not run
+NA → EMEA → APAC → LATAM**, and it inverts for a different reason each time.
+Pass 12 found LATAM leading on *law* (Brazil CDC art. 54-C IV) with zero open
+supply. This pass:
+
+- **EMEA leads on *infrastructure*** — the UK has a binding, enforced, ~85%-complete
+  dashboard substrate, and Estonia has the world's only open pension-fund backend.
+- **LATAM leads on *reform ambition*** — Chile is mid-way through the deepest
+  pension restructuring in the region in forty years, with dated obligations
+  through 2035 and a generational-fund mandate four months away.
+- **NA leads on *publishable method*** — CC0 macro models at 324★/87★/32★ that
+  anyone may use for anything.
+- **APAC leads on *measured defect*** — ASIC has written down, specifically, what
+  trustees are failing to do for vulnerable members.
+
+**No region leads on member-level supply, because no region has it.**
+
+### 29. APAC's measured defect is the same defect as last pass, on a different plane
+
+This is the finding that most deserves to survive into the next pass. Pass 12
+(N87c) recorded, from the APAC leg, a consumer-advocate submission stating that
+once an account is **referred back to other collections teams there is much less
+regard to the vulnerability and extra-care obligations** — an observed handoff
+defect, labelled as advocacy rather than regulator finding.
+
+This pass, on a different plane, the **regulator itself** writes down the same
+shape. ASIC **REP 818** reports that some superannuation trustees used
+**one-size-fits-all retirement communications** and that **none had developed
+tailored communications for vulnerable members**.
+
+> **Two consecutive financial passes, two unrelated planes, one region, and the
+> same underlying failure: vulnerability status is known somewhere in the
+> institution and does not reach the point of member contact.** In collections it
+> was lost at a team handoff; in retirement it was never built into the
+> communication at all. The second is a regulator's own finding, which is
+> stronger evidence than the first.
+
+This convergence is why **P35's carry-forward vulnerability flag generalises off
+the collections plane**, and it is recorded as **P39**. The Australian retirement
+income covenant has applied since **1 July 2022** and both ASIC and APRA have
+signalled they intend to enforce implementation rather than documentation — so
+the defect sits against a live obligation, not a proposal.

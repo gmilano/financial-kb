@@ -1,13 +1,90 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-30 (pass 13)
+
+### New this week — the retirement agent tier is three artefacts wide, and the most interesting one refuses to call a model
+
+Plane this pass: **retirement income and decumulation** (accumulation adequacy →
+decumulation → longevity risk → pension-system reform). Control-grepped virgin
+before searching: `retirement` 0, `longevity` 0, `decumulation` 0, `AFORE` 0,
+`AFP` 0, `glide path` 0, `target date` 0, `IORP` 0, `401k` 0, `TSP` 0,
+`safe withdrawal` 0. The two non-zero neighbours were checked by **anchor name**,
+not topic word, exactly as pass 12 instructed: `lifelib` 6, `actuarial` 57,
+`mortality` 14 — so the **life-contingency layer is held** and only the
+*system* layer was open.
+
+**Three real agent-tier artefacts exist on this plane. Three rows below, and
+that is the whole tier — no padding.**
+
+| Agent | Repo | Licence (bytes) | ★ | Pushed | Region | What it actually is |
+|---|---|---|---|---|---|---|
+| policyengine-claude | https://github.com/PolicyEngine/policyengine-claude | **MIT** (1,068 B, `2e0cef308ff9`) | 31 | 2026-11-21 | Global | Claude integration over PolicyEngine's tax-benefit microsimulation. The **adapter is MIT; the rules engine it drives is AGPL-3.0** — see the licence-boundary note below. |
+| projectionlab-mcp | https://github.com/Backroads4Me/projectionlab-mcp | **MIT** (1,066 B, `cdd5a9f6420d`) | 10 | 2026-11-29 | North America | MCP server to "read and safely edit your retirement plan from any MCP-compatible AI assistant". The plan it edits lives in **ProjectionLab, a proprietary SaaS**. The agent surface on retirement planning exists only as a wrapper around a closed product. |
+| irs-taxpayer-mcp | https://github.com/dma9527/irs-taxpayer-mcp | **MIT** (1,063 B, `223d8b4ffa9a`) | 15 | 2026-11-24 | North America | 45 MCP tools + local CLI for deterministic US individual tax estimates, TY2024–TY2026. Its own README states it **"never calls a model"** and is **"not filing software"**. |
+
+### The finding worth carrying forward: an MCP server that never calls a model
+
+`irs-taxpayer-mcp` is the sharpest design artefact this plane returned. It
+presents an **agent interface** (45 MCP tools) over a **deterministic, model-free
+computation**, and says so in its own description. Two written refusals are
+baked into its framing — it does not call a model, and it is not filing
+software.
+
+This is the first artefact in this KB where the *agent* layer and the
+*decision* layer have been deliberately separated by the author, and it is the
+shape to copy whenever an answer is arithmetically determined by statute.
+A retirement benefit, a contribution cap, a Roth catch-up threshold and an RMD
+are all **computed, not inferred** — so the model's job is to collect inputs and
+explain output, never to produce the number. Pattern **P38** records this.
+
+### Licence boundary: the rules engine is AGPL, the adapters are MIT
+
+Measured across the two orgs that own this plane's rule logic, and it is a
+clean split, not a scatter:
+
+| Artefact | Role | Licence (byte-verified) |
+|---|---|---|
+| `PolicyEngine/policyengine-us` | US member-level benefit + tax rules | **AGPL-3.0** (34,519 B, `127c562a1168`) |
+| `PolicyEngine/policyengine-uk` | UK rules | **AGPL-3.0** (API SPDX) |
+| `PolicyEngine/policyengine-canada` | Canada rules | **AGPL-3.0** (API SPDX) |
+| `PolicyEngine/policyengine-core` | rules engine core | **AGPL-3.0** (API SPDX) |
+| `openfisca/openfisca-core` | rules engine core | **AGPL-3.0** (API SPDX) |
+| `PolicyEngine/policyengine-claude` | agent adapter | **MIT** (1,068 B) |
+| `PolicyEngine/policyengine-taxsim` | TAXSIM-format adapter | **MIT** (1,059 B, `3cce59481a9a`) |
+| `PolicyEngine/microdf` | survey-weighted dataframe helper | **MIT** (1,066 B, `9a3fc6210848`) |
+
+**Every artefact that encodes statutory member-level rules is AGPL-3.0. Every
+adapter around it is MIT.** The boundary falls exactly at the rules engine —
+which is the valuable part. Consequence for Globant stated plainly in
+`intel/market.md`: on this plane you may wrap, you may not embed.
+
+### Measured absences in the agent tier — written down so nobody re-runs them
+
+- **No licensed retirement- or pension-specific agent exists** beyond the three
+  rows above. `retirement agent LLM` returned `pravinva/superannuation-agent-multi-country`
+  (1★, Python, 2026-01-17) with **no licence file of any name** — the N79 shape
+  again, on a second plane.
+- `financial advisor agent` is **contaminated by generic stock-pickers**: top hit
+  `iiinkston/Multi-agent_financial_advisor` 83★ **unlicensed**, then
+  `dx-corp/orbit-agent` MIT 34★ and `DiLiuNEUexpresscompany/LLM-Based-Multi-Agent-Stock-Analysis-and-Investment-Advisor`
+  MIT 26★ — both **investment selection, not retirement income**. Accumulation
+  advice is not decumulation advice and the queries do not separate them.
+- The four **mandated global legs** returned **zero new unheld agents** for the
+  thirteenth consecutive pass (FinRobot / FinGPT / OpenBB / Kronos /
+  Vibe-Trading / LangAlpha / awesome-finance-agents all already held).
+  **P210 holds 53-for-53.** The only two genuinely unheld names the global legs
+  surfaced at all were `virattt/ai-financial-agent` and
+  `zhangzf1119/financial-intelligence-system`, both **investment research**, both
+  off this plane.
 
 ## 2026-11-29 (pass 12)
 

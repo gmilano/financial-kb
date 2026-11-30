@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Foundational Repositories — Financial Services
@@ -1417,3 +1417,124 @@ and were used for every row in this pass:
 
 **Record this: the byte-level licence discipline survives the API scope gate,
 and the raw host is the route.**
+
+## Pass 13 (2026-11-30) — the pension-system stack, and the licence boundary that falls on the rules engine
+
+**Plane:** retirement income and decumulation — the *system* layer, not the
+mortality-maths layer. The axis distinction matters and is stated before the
+tables because it is what makes this pass non-redundant:
+
+> **HELD (do not re-probe):** life contingencies and mortality mathematics —
+> `lifelib-dev/lifelib` MIT 229★, `franciscogarate/pyliferisk` GPL-3.0 127★,
+> `JuliaActuary/LifeContingencies.jl` MIT 46★. These price **a liability given
+> mortality**.
+>
+> **WORKED THIS PASS:** pensions **as a system** — whether a member will have
+> enough, how the money is drawn down, and how a national scheme's rules compose.
+> Different question, different artefacts, different licences.
+
+### Tier 1 — CC0 macro and microsimulation models (the layer Globant can actually own)
+
+These are the overlapping-generations and tax-benefit models used to analyse
+pension and social-security reform. **CC0 is a public-domain dedication,
+strictly more permissive than MIT** (it waives even attribution) — and note that
+three of these report `NOASSERTION` to the GitHub API, so an SPDX filter drops
+them. Licences byte-read from `raw.githubusercontent`.
+
+| Repo | Licence (bytes / digest) | ★ | Pushed | Branch | Region | What it is |
+|---|---|---|---|---|---|---|
+| https://github.com/PSLmodels/Tax-Calculator | **CC0-1.0** (1,299 B, `a9d0c8f1c8b6`) — API says `NOASSERTION` | 324 | 2026-11-22 | `master` | North America | US federal individual income and payroll tax microsimulation. The payroll leg is the **Social Security contribution base**. |
+| https://github.com/PSLmodels/OG-Core | **CC0-1.0** (7,047 B, `3853e2a78a24`) | 87 | 2026-11-23 | `master` | Global | **Overlapping-generations general-equilibrium core** — the standard apparatus for pension and social-security reform analysis. Country-agnostic. |
+| https://github.com/PSLmodels/CGE | **CC0-1.0** (7,047 B, `3853e2a78a24`) | 40 | 2024-07-17 | `master` | Global | Computable general equilibrium model. Stale since 2024 — noted, not hidden. |
+| https://github.com/PSLmodels/OG-USA | **CC0-1.0** (7,047 B, `3853e2a78a24`) | 32 | 2026-11-13 | `master` | North America | OG-Core calibrated to the United States. |
+| https://github.com/PSLmodels/OG-UK | **CC0-1.0** (1,283 B, `4f912966df21`) — API says `NOASSERTION` | 8 | 2026-10-09 | `main` | EMEA | OG-Core calibrated to the United Kingdom. |
+| https://github.com/codeforboston/anypia-js | **CC0-1.0** (1,288 B, `4be54a1fffa1`) — API says `NOASSERTION` | 5 | 2021-03-11 | `master` | North America | JS port of SSA's **ANYPIA** benefit calculator. Civic-tech volunteers dedicating to the public domain *so the regulator might adopt it* — see `repos/trending.md`. Stale 2021. |
+
+### Tier 2 — MIT adapters around an AGPL rules engine
+
+**🔴 The licence boundary on this plane falls exactly at the rules engine.**
+Every artefact encoding statutory member-level pension/benefit rules is
+**AGPL-3.0**; every adapter around it is **MIT**. The adapters are genuinely
+reusable; the rules are not embeddable.
+
+| Repo | Licence (bytes / digest) | ★ | Pushed | Branch | Region | Role |
+|---|---|---|---|---|---|---|
+| https://github.com/PolicyEngine/policyengine-taxsim | **MIT** (1,059 B, `3cce59481a9a`) | 19 | 2026-11-30 | `main` | Global | TAXSIM-format adapter — lets PolicyEngine answer in the format academic tax research already consumes. |
+| https://github.com/PSLmodels/ParamTools | **MIT** (1,067 B, `bdddb2808578`) | 19 | 2025-05-15 | `master` | Global | Parameter validation / versioning for policy models. **The reason a reform scenario is reproducible.** |
+| https://github.com/PolicyEngine/microdf | **MIT** (1,066 B, `9a3fc6210848`) | 16 | 2026-11-30 | `main` | Global | Survey-weighted dataframes — distributional results without hand-rolling weights. |
+
+> **Rejected from this tier, byte-confirmed AGPL-3.0:**
+> `PolicyEngine/policyengine-us` 179★ (34,519 B `127c562a1168`),
+> `openfisca/openfisca-core` 252★, `PolicyEngine/policyengine-uk` 53★,
+> `policyengine-core` 22★, `policyengine-canada` 20★, `policyengine-ng` 3★,
+> `vlki/openfisca-czechia` 3★. Also **`openfisca/openfisca-france` 320★ with no
+> licence file of any name** — the largest unlicensed artefact on this plane.
+
+### Tier 3 — MIT actuarial cashflow engines (adjacent to the held layer, stated as such)
+
+These two were at **zero** in this KB's control grep and are genuine, fresh, MIT
+modelling engines. **Honest placement: they sit in the life-contingency layer
+that `lifelib` already holds, not in the virgin pension-system layer.** Tabled
+because they are distinct engines with distinct APIs, not because the layer was
+empty.
+
+| Repo | Licence (bytes / digest) | ★ | Pushed | Branch | Region | What it is |
+|---|---|---|---|---|---|---|
+| https://github.com/acturtle/cashflower | **MIT** (1,055 B, `3d95837865d7`) | 64 | 2026-10-12 | `main` | Global | Python framework for actuarial cash-flow models. Standalone — no `modelx` dependency, unlike `lifelib`. |
+| https://github.com/lewisfogden/heavylight | **MIT** (1,068 B, `1889c50884aa`) | 16 | 2026-08-31 | `main` | Global | Lightweight actuarial modelling framework for Python. |
+
+### Tier 4 — placed national artefacts
+
+**Method note on region, carried from pass 12 and it applies with equal force
+here: the region of a scheme-specific artefact is the SCHEME'S jurisdiction, not
+the author's address.** EPF = Malaysia, INSS = Brazil, AFP = Chile, NINO = UK,
+II pillar = Estonia.
+
+| Repo | Licence (bytes / digest) | ★ | Pushed | Branch | Region | Scheme / what it is |
+|---|---|---|---|---|---|---|
+| https://github.com/wichtounet/swr-calculator | **MIT** (1,085 B, `1db54d6af5be`) | 74 | 2026-11-12 | `master` | North America | Safe-withdrawal-rate calculator in C++. **Highest-starred genuinely on-plane permissive artefact found.** |
+| https://github.com/TulevaEE/onboarding-service | **MIT** (1,062 B, `faa376f15681`) | 33 | **2026-11-30** | `master` | EMEA | **Estonia — the production backend of Tuleva, a real member-owned pension fund cooperative.** Pushed today. The closest thing to an open pension-administration system that exists; see `verticals/solutions.md`. |
+| https://github.com/Sergey-Bar/Penny | **MIT** (1,066 B, `81dff2bda995`) | 29 | **2026-11-30** | `main` | EMEA | Israel — local-first household money app with **tax and pension tools**, Hebrew-first RTL, syncs 18 Israeli banks. Pushed today. |
+| https://github.com/JoeRegnier/retiree-plan | **MIT** (1,096 B, `6e3fd4940648`) | 19 | 2026-11-23 | `main` | North America | **Canada** — self-hosted retirement planning, explicitly built to match advisor-gated commercial software. |
+| https://github.com/thepensionsregulator/govuk-frontend-aspnetcore-extensions | **MIT** (1,059 B, `33967a2f3aa9`) | 18 | 2026-11-27 | **`develop`** | EMEA | UK — **the pension supervisor's own** GOV.UK frontend extensions. Frontend, not pension logic. |
+| https://github.com/dwp/nino-format-validation | **MIT** (1,098 B, `2e2c8197e127`) | 11 | 2022-12-15 | `master` | EMEA | UK — **National Insurance Number validation**, i.e. the UK pension **identity key**. Small, stale, and the one piece of real domain logic in DWP's 636 repos. |
+| https://github.com/grahamstark/ScottishTaxBenefitModel.jl | **MIT** (1,068 B, `32dfb2b57e34`) | 8 | 2026-11-29 | `master` | EMEA | UK/Scotland — tax-benefit microsimulation in Julia. **The only permissive member-level rules engine found on this plane.** |
+| https://github.com/engineerinvestor/monteplan | **Apache-2.0** (10,767 B, `4c40ae3a75a3`) | 5 | 2026-11-07 | `main` | North America | Monte Carlo decumulation planner. |
+| https://github.com/neimaciel/previdenciario-inss | **MIT** (1,066 B, `fc6359252d46`) | 5 | 2026-07-02 | `main` | LATAM | **Brazil — INSS** social-security benefit calculations. |
+| https://github.com/rpmunoz/afp_chile | **MIT** (1,073 B, `e463a3a8f80f`) | 4 | 2020-12-16 | `master` | LATAM | **Chile — AFP** fund analysis. Stale 2020, and the reform has since rewritten the system it models. |
+| https://github.com/Beliavsky/RetirementSpending | **Unlicense** (1,210 B, `906b3f5f542b`) | 3 | 2026-02-23 | `main` | North America | Retirement spending models in Fortran. Public-domain equivalent. |
+| https://github.com/dcaddick/retirement-simulator | **Apache-2.0** (11,344 B, `036adb66c448`) | 3 | 2026-11-02 | `main` | North America | Browser retirement simulator. |
+| https://github.com/GarrickBee/kwsp-calculator | **MIT** (1,063 B, `8100bcd83625`) | 2 | 2023-09-27 | `main` | APAC | **Malaysia — EPF/KWSP** contribution calculator. Stale 2023. |
+| https://github.com/Kaoriefly/TDF-Design | **MIT** (1,065 B, `3f75f1ff841d`) | 2 | 2024-08-15 | `main` | APAC | **China — target-date fund design**: equity glide curve from human capital + Ibbotson + risk parity. **The only permissive worked glide-path example that exists.** Stale 2024. |
+| https://github.com/Rxyxs/chile-pension-fund-switching-cost | **MIT** (1,067 B, `bda7d14921fb`) | 1 | 2026-10-19 | `main` | LATAM | **Chile** — cost of switching between AFP funds. Directly relevant to Ley 21.735's biennial portfolio tender. |
+| https://github.com/open-source-modelling/ranking_aus_super | **MIT** (1,077 B, `303926468081`) | 1 | 2026-10-26 | `main` | APAC | **Australia** — ranking of superannuation funds. |
+
+### Measured absences — write down, do not re-run
+
+- **No open-source pension administration platform exists.** The nearest thing
+  on earth is `TulevaEE/onboarding-service` — one small country's single
+  cooperative. `pension fund management` returns 0–19★ and almost nothing
+  licensed; `pension administration` returns no platform at all.
+- **No permissive target-date / glide-path library exists at any star level.**
+  Best: `Kaoriefly/TDF-Design` MIT **2★, stale 2024**. `glide path` as a query is
+  a **total collision** (spam repos and a 3D glider game). This is the exact
+  artefact Chile's Ley 21.735 mandates from **1 April 2027**.
+- **No permissive pension ALM artefact has a single star.** Best:
+  `chirindaopensource/distributionally_robust_asset_liability_management` MIT **0★**.
+- **No permissive member-level rules engine outside Scotland.** The one
+  exception is `ScottishTaxBenefitModel.jl` (MIT, 8★); every other
+  jurisdiction's rules are AGPL-3.0 or unlicensed.
+- **No LATAM-origin pension artefact above 5★, and the most on-plane one is
+  copyleft** — `cpatrickalves/simprev` GPL-3.0 4★ (Brazilian RGPS projection).
+  `joaofranciscocp/BRASMOD` (Brazil microsimulation) has **no licence file**.
+- **No pension artefact from any APAC jurisdiction above 2★ that is permissive.**
+  India's `npsnav` is the region's largest at 32★ and it is **AGPL-3.0**.
+- **No pension-dashboard or pension-tracking implementation, open or otherwise**,
+  despite a UK statutory connection deadline that passed on **31 October 2026**
+  and an EU recommendation issued **20 November 2025**. The supervisor that
+  administers the UK regime publishes **15 MIT repositories of web frontend and
+  zero pension logic**.
+- The four **mandated global legs** returned **zero new unheld repos** (13th
+  consecutive pass). The ERP/CRM leg returned the same generic set every pass
+  gets — OFBiz, Huly, Krayin, ERPNext, Dolibarr — and **no pension-specific
+  permissive ERP exists**. **P210 holds 53-for-53.**

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Vertical Platforms — Financial Services
@@ -1031,3 +1031,50 @@ separate durable record**, because the one thing four regulators independently
 require is that the vulnerability flag and contact history survive the handoff
 *between* systems — which means it cannot live inside any one of them. The
 register clients of P36 feed it stop-events. `cfpb/proxy-methodology` tests it.
+
+## Retirement and pension platforms — new 2026-11-30 (pass 13)
+
+### The honest headline: there is no Odoo for pensions, and there is exactly one near-miss
+
+This file's purpose is to name real, customisable platforms — the Odoo / OpenMRS
+/ Moodle tier. **For pension administration that tier does not exist.** What
+exists is one small cooperative's production system, two copyleft rules engines,
+and a public-domain macro model. Named below with their actual limits, because
+an informed gap is worth more than a padded table.
+
+| Platform | Repo | Licence | ★ | Pushed | Region | What it really is, and its limit |
+|---|---|---|---|---|---|---|
+| **Tuleva** | https://github.com/TulevaEE/onboarding-service | **MIT** (1,062 B, `faa376f15681`) | 33 | **2026-11-30** | EMEA | 🔴 **The closest thing on earth to an open pension-administration platform: the live backend of an Estonian member-owned pension fund cooperative**, Java, pushed today, with an MIT frontend (`onboarding-client`, 9★). **Limit: it is one fund in one country with a 1.3M-person population and Estonia's II-pillar rules wired in.** It is a *reference implementation of how a pension provider can be open*, not a multi-jurisdiction product. Read it for shape; do not expect to deploy it elsewhere. |
+| **PolicyEngine** | https://github.com/PolicyEngine/policyengine-us | **AGPL-3.0** (34,519 B, `127c562a1168`) | 179 | 2026-11-30 | NA + EMEA | A genuine member-level tax-and-benefit rules engine covering US, UK, Canada and Nigeria, actively developed (pushed today). **Limit: AGPL-3.0. Wrappable through its MIT adapters (`policyengine-claude`, `policyengine-taxsim`, `microdf`), not embeddable in a closed product.** |
+| **OpenFisca** | https://github.com/openfisca/openfisca-core | **AGPL-3.0** | 252 | 2026-11-28 | EMEA | The French-origin rules-as-code engine; country packages for France, Czechia and others. **Two limits: AGPL-3.0 core, and `openfisca-france` — the 320★ flagship country package — has no licence file of any name.** |
+| **OG-Core** | https://github.com/PSLmodels/OG-Core | **CC0-1.0** (7,047 B, `3853e2a78a24`) | 87 | 2026-11-23 | Global | Overlapping-generations general-equilibrium core, with `OG-USA` (32★) and `OG-UK` (8★) calibrations. **The only pension-relevant platform-scale asset on this plane that Globant can build on with no obligations at all.** Limit: it answers *macro reform* questions (what does this contribution change do to the system), **never** member-level ones (what does it do to this person). |
+| **Apache Fineract / Mifos X** | https://github.com/apache/fineract | **Apache-2.0** | — | — | Global | **Already held in this KB.** Named again because it remains the only realistic permissive substrate for member accounts, contributions and payouts — but it is **core banking, not pension administration**: no entitlement rules, no vesting, no decumulation, no scheme accounting. You would be building the pension layer yourself on top. |
+
+### What the commercial tier looks like, and why that matters here
+
+No independent 2026 market-share ranking for pension administration software was
+located — recorded as an informed gap, not filled with a vendor directory.
+What the sizing sources do agree on:
+
+- **Public-sector plans are the majority of the market** — Mordor puts public
+  plans at **51.05% of 2025 market size**.
+- **On-premises still dominates deployment** (multiple sources), unusual for a
+  2026 software category and a direct consequence of the next point.
+- **North America is the largest regional market** (consistent across sources).
+
+The on-prem majority is the commercially important fact for a studio: pension
+administration is dominated by **long-lived, heavily customised, on-premises
+systems holding 30-to-70-year liabilities**. That is a modernisation and
+integration market, not a replacement market — and it is why the useful
+open-source play here is **adapters, calculators and assurance harnesses around
+an incumbent system**, not a platform that proposes to replace it.
+
+### The platform-shaped gap with a statutory deadline behind it
+
+**Chile's Ley 21.735 obliges every AFP to replace its five multifunds with at
+least ten generational (target-date) funds from 1 April 2027.** That is a
+national industry rebuilding its entire fund structure, on a hard date, four
+months out. The open-source supply for the required artefact is **one stale 2★
+repository** (`Kaoriefly/TDF-Design`, MIT, 2024, Chinese-language). There is no
+platform, no library and no reference implementation. Detail in
+`intel/market.md` under LATAM; the build recipe is **P40** in `compose/patterns.md`.

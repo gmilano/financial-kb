@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Composition Patterns — Financial Services
@@ -2421,3 +2421,177 @@ the treatment was right**. No published oracle exists for the second question �
 which is precisely why the collections decision tier has no licences (N79) and
 why P35 refuses to decide settlement amounts. **Scope the engagement to the
 question the oracle can answer and say plainly that the other one is open.**
+
+## Pattern 38 — The statutory calculator: an agent interface over a model-free core
+
+**Plane:** retirement income, any jurisdiction. **Origin:** pass 13 (2026-11-30).
+
+**The observation this is built on.** The best artefact on the retirement plane,
+`dma9527/irs-taxpayer-mcp` (**MIT**, 1,063 B `223d8b4ffa9a`, 15★, 2026-11-24),
+presents **45 MCP tools** over deterministic US individual tax estimates and
+states in its own description that it **"never calls a model"** and is **"not
+filing software"**. It is the first artefact in this KB where the author
+deliberately separated the *agent* layer from the *decision* layer, and it is
+correct to do so here: a contribution cap, a Roth catch-up threshold, an RMD
+factor and a benefit formula are **fixed by statute and computed, not inferred**.
+
+### Wiring
+
+| Layer | Component | Licence | Why this one |
+|---|---|---|---|
+| Agent / tool surface | `dma9527/irs-taxpayer-mcp` as the **shape to copy**, not a dependency | MIT | 45 MCP tools over a deterministic core; the refusal is in the README |
+| Statutory arithmetic (US) | `PSLmodels/Tax-Calculator` | **CC0** (1,299 B, `a9d0c8f1c8b6`) | 324★, federal income + payroll/Social Security contribution base. No obligations at all |
+| Parameter versioning | `PSLmodels/ParamTools` | **MIT** (1,067 B, `bdddb2808578`) | **This is what makes a scenario reproducible** — statute changes by year, so parameters are data with a vintage |
+| Cashflow projection | `acturtle/cashflower` | **MIT** (1,055 B, `3d95837865d7`) | 64★, standalone Python actuarial cashflow engine; no `modelx` dependency |
+| Decumulation draw rules | `wichtounet/swr-calculator` | **MIT** (1,085 B, `1db54d6af5be`) | 74★, the highest-starred on-plane permissive artefact |
+| Member-level benefit rules (non-US) | `PolicyEngine/policyengine-*` **behind its MIT adapters** | **AGPL-3.0 core** | 🔴 **Wrap via `policyengine-claude` / `policyengine-taxsim` / `microdf` (all MIT) — do NOT embed the AGPL core** |
+| Reform / system-level questions | `PSLmodels/OG-Core` + `OG-USA` / `OG-UK` | **CC0** (7,047 B / 1,283 B) | Overlapping-generations GE. Answers *system* questions only |
+
+### The architectural rule
+
+**The model collects inputs and explains the output. It never produces the
+number.** Every figure the member sees traces to a statutory parameter with a
+vintage, computed by code that can be tested against the statute today. The LLM's
+jobs are: elicit missing inputs, select the applicable rule set, and render the
+explanation — each of which is checkable.
+
+### Four written refusals
+
+1. **Does not produce a benefit, contribution or tax figure from a model.** Every
+   number is computed; if the computation is unavailable the answer is "cannot
+   compute", never an estimate.
+2. **Does not recommend annuitisation, a withdrawal rate, or a deferral
+   decision.** Those have no oracle (see P38's note below) — it presents computed
+   consequences of options the member or adviser names.
+3. **Does not file, submit or transact.** Same boundary `irs-taxpayer-mcp` draws.
+4. **Does not embed an AGPL rules engine.** Where member-level rules are needed
+   outside the CC0/MIT set, it calls them across a process boundary through the
+   MIT adapters, and the deployment records which engine version answered.
+
+### Why the refusals are commercial, not cautious
+
+**A decumulation recommendation's oracle arrives after the member is dead** —
+realised once, per person, decades later, never published. There is no fixture,
+so **any accuracy claim for an advisory retirement model is unfalsifiable by
+construction**, not merely unverified. A statutory computation's claim is
+testable. P38 sells the testable half and says plainly that the other half is
+judgment.
+
+---
+
+## Pattern 39 — The vulnerability flag as a member attribute, generalised off the collections plane
+
+**Plane:** retirement / superannuation member communications. **Region:** APAC
+first (Australia), then anywhere with a vulnerability duty. **Origin:** pass 13,
+generalising **P35** after a cross-pass convergence.
+
+**Why this exists.** P35 built a contact-state ledger for collections, whose
+central design decision was that **the vulnerability flag is a write-once
+carry-forward attribute of the *debt record*, not of the team's queue**. Pass 13
+found the same defect, in the same region, on an unrelated plane — and this time
+**the regulator wrote it down**:
+
+> **ASIC REP 818: some superannuation trustees used one-size-fits-all retirement
+> communications, and *none* had developed tailored communications for vulnerable
+> members.**
+
+Pass 12's collections instance was a consumer-advocate submission (labelled as
+such). This one is a **regulator's own finding**, which is stronger evidence, and
+it sits against an obligation **in force since 1 July 2022** — the Australian
+retirement income covenant — that ASIC and APRA have both signalled they intend
+to enforce **as implementation, not documentation**.
+
+### The pattern
+
+**Make vulnerability an attribute of the member record and make every outbound
+communication a function of it.**
+
+| Element | Specification |
+|---|---|
+| Flag ownership | Attribute of the **member**, not of the campaign, segment or queue. Write-once, carry-forward, survives team and system boundaries |
+| Communication binding | Every outbound retirement communication resolves its template, channel, timing and reading level **from the member's flag state at send time** — not from a list built earlier |
+| Evidence of operation | Each send logs: flag state read, template selected, **and the rule that selected it**. This is what converts a documented strategy into an **operationalised** one, which is the stated breach boundary under the SIS Act covenants |
+| Escalation | A vulnerability signal detected in any channel escalates to a human and **writes back to the member record**, so the next send inherits it |
+| Retention | Jurisdiction parameter, not a constant (carried from P35) |
+| Reporting hook | Emits the per-member retirement-product and treatment fields APRA's **Retirement Reporting Framework** proposes to publish annually **from 2028** |
+
+### Written refusals
+
+1. **Does not infer vulnerability from a model.** It carries a flag set by a
+   human, a disclosure, or a documented rule. A model-inferred vulnerability
+   label is a new risk, not a control.
+2. **Does not decide the member's retirement strategy.** It decides **how** the
+   member is communicated with, never **what** they should do.
+3. **Does not delete or downgrade a flag automatically.** Write-once
+   carry-forward; removal is a logged human act.
+
+### Stop line
+
+P39 proves that the communication *reached the right member in the right form
+with the reason recorded*. It does **not** prove the strategy was suitable — that
+has no oracle. Scope the engagement to the question the evidence can answer.
+
+---
+
+## Pattern 40 — The generational-fund glide path as a specification, for Chile's 1 April 2027 mandate
+
+**Plane:** target-date / generational funds. **Region:** LATAM (Chile), reusable
+wherever a lifecycle default is mandated. **Origin:** pass 13.
+
+**The situation, and it is the clearest build-now case this KB has recorded.**
+**Ley 21.735 requires every Chilean AFP to replace its five multifunds with at
+least TEN generational (target-date) funds from 1 April 2027** — four months from
+this pass. Every incumbent AFP needs the same artefact on the same date. The
+permissive open-source supply is:
+
+- `Kaoriefly/TDF-Design` — **MIT** (1,065 B, `3f75f1ff841d`), **2★**, **stale
+  2024-08-15**, Chinese-language. Designs an equity glide curve from human
+  capital + Ibbotson portfolio theory + risk parity. **The only permissive worked
+  example in existence.**
+- `glide path` as a GitHub query is a **total vocabulary collision** — top hits
+  are spam repositories and a 3D glider game.
+- Pension ALM's best permissive artefact has **0★**.
+
+**You cannot adopt. You must build — and the build is small, because the
+specification is the product.**
+
+### Wiring
+
+| Layer | Component | Licence | Role |
+|---|---|---|---|
+| Glide-path specification | **Your deliverable.** A versioned, parameterised declaration: cohort → horizon → asset-class weights → rebalancing rule → transition rule between adjacent cohorts | — | 🔴 **THIS IS THE PRODUCT.** Ten funds mean ten curves plus the rules for moving members between them |
+| Worked reference | `Kaoriefly/TDF-Design` | MIT 2★ | Read it for the human-capital + risk-parity construction. Do not depend on it — stale, tiny, undocumented in Spanish or English |
+| Parameter vintage | `PSLmodels/ParamTools` | **MIT** | Each curve is regulated data with an effective date. The 1 Apr 2027 version and its successors must both be reconstructible |
+| Cashflow / projection | `acturtle/cashflower` or `lewisfogden/heavylight` | **MIT** | Member-level projection under each curve |
+| Outcome distribution | `engineerinvestor/monteplan` (Apache-2.0) · `wichtounet/swr-calculator` (MIT) | permissive | Decumulation-phase outcome spread per cohort |
+| Switching cost | `Rxyxs/chile-pension-fund-switching-cost` | **MIT** 1★ | Directly relevant to the **biennial 10% portfolio tender** and to inter-cohort transitions |
+| Local context | `rpmunoz/afp_chile` | **MIT** 4★ | ⚠️ **Stale 2020 and models the five-multifund world the law abolishes.** Read as history, not as a base |
+
+### Why the specification is the deliverable, not the optimiser
+
+This is the **N78 register-tier law** applying one plane over. There, ~50 national
+insolvency registers with no common schema fragmented effort so nothing reached
+escape velocity, and **the common schema was the product**. Here the same shape:
+a glide path is **reusable only inside the jurisdiction that mandates it**, so no
+global library accumulates — and the scarce artefact is not the mathematics
+(well-published since Ibbotson) but **the auditable, versioned, regulator-legible
+declaration of which curve applied to which cohort on which date**.
+
+### Written refusals
+
+1. **Does not select investments.** It declares weights by cohort and horizon;
+   security selection is the AFP's mandate.
+2. **Does not claim an optimal curve.** Outcome distributions decades out have no
+   oracle. It makes the curve **explicit, versioned and comparable** — which is
+   what a supervisor can actually examine.
+3. **Does not move members between cohorts silently.** Every transition is a
+   logged, rule-derived event with the governing parameter version attached.
+
+### Stop line and sequencing
+
+Build **Chile first** — the mandate is dated, universal across the industry, and
+nothing exists. The same specification then ports to any jurisdiction with a
+mandated lifecycle default; **APAC is the natural second** (Australia's
+MySuper-style defaults, and `Kaoriefly/TDF-Design` is the region's own worked
+example), **not** NA, where target-date funds are a mature commercial product
+with no open gap to fill.

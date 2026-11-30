@@ -1,13 +1,216 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-11-30 (pass 13)
+
+### Three supervisor orgs enumerated, and all three publish software with no pension in it
+
+Pass 12 added the rule **"enumerate the supervisor's own org, not only the
+standards body's"** after `org:cfpb` turned out to hold 321 repositories this KB
+had at zero. This pass applied the rule to the **pension** supervisors. The rule
+worked — the orgs are real and were at zero here — but the result inverts:
+
+| Org | Repos | Licence pattern | Languages sampled | Pension-domain logic? |
+|---|---|---|---|---|
+| `SSAgov` (US Social Security Administration) | **11** | NOASSERTION / none / one Apache-2.0 | JavaScript, C#, PowerShell, Python, HTML | **NONE.** Top repo is `ANDI` **410★** — a **web accessibility / Section 508 testing tool**. Rest is a prototyping kit, VS Code snippet extensions, a MongoDB CRUD wrapper, a URL checker. |
+| `thepensionsregulator` (UK TPR) | **15** | **MIT throughout** | C#, TypeScript, HTML, SCSS, Nunjucks | **NONE.** `govuk-frontend-aspnetcore-extensions` 18★, `react-components` 8★ (design system), Umbraco tooling, GOV.UK prototypes. |
+| `dwp` (UK Dept for Work & Pensions) | **636** | MIT / ISC / Apache-2.0 mixed | JavaScript, HTML, Java, HCL, Shell, Scala | **ALMOST NONE.** `govuk-casa` ISC 40★ (form framework), `accessibility-manual` MIT 37★, design system, Terraform modules. **One exception:** `nino-format-validation` MIT 11★ Java — National Insurance Number validation, i.e. the UK pension **identity key**. |
+
+**🔴 A NEW SHAPE OF ORG-SCALE FALSE POSITIVE — EMPTY OF *DOMAIN*, NOT OF SOFTWARE.**
+N80 recorded `org:openbankruptcyproject` as the first false positive at org scale:
+licence, freshness and org structure all genuine, **software** absent (240 repos,
+mostly HTML content sites). This is the mirror image. Here the **software is
+entirely genuine** — 410★ of real, maintained, tested accessibility tooling at
+SSA; a complete MIT design system at TPR; 636 repos of working platform
+engineering at DWP — and the **domain** is absent. Not one line of benefit
+calculation, entitlement projection or scheme administration.
+
+**RULE ADDED: A SUPERVISOR'S ORG TELLS YOU WHAT ITS *DIGITAL TEAM* BUILDS, NOT
+WHAT ITS *MANDATE* COVERS.** CFPB published its supervisory instruments
+(`debt-collection-files` = the Reg F model validation notice; `proxy-methodology`
+= the BISG fair-lending proxy) because those instruments **are documents and
+methods**. A pension benefit formula is neither — it is operational machinery
+inside a benefits system that is never published. So:
+
+- **Enumerate the supervisor's org** — the rule stands, it is cheap, and it found
+  three live orgs this KB had at zero.
+- **Then ask whether the mandate's artefact is a *publishable method* or an
+  *operational system*.** CFPB's was a method. SSA's is a system. That single
+  question predicts the result before you enumerate.
+
+### The one that is NOT on GitHub, and it matters most
+
+SSA's actual benefit calculator — **ANYPIA / the "Detailed Calculator"** — is
+published as source by SSA, but **as a download from ssa.gov, not as a GitHub
+repository**. What GitHub has is a **third-party port**:
+`codeforboston/anypia-js` (5★, C++, 2021-03-11, `master`), and its licence is
+**CC0** (1,288 B, `4be54a1fffa1`), worded:
+
+> "We waive copyright and related rights in the work worldwide through the CC0
+> 1.0 Universal public domain dedication **in an effort to make this useful in
+> the United States Government if desired**."
+
+**The direction of publication is inverted from N83.** There, a regulator
+published CC0 and the market consumed it. Here a **civic-tech volunteer group
+dedicates to the public domain so that the regulator might adopt it.** Same
+licence, opposite flow. Worth knowing that "CC0 + US-government language" does
+not by itself mean a government published it — **check the owner, not the licence
+wording.**
+
+### CC0 gains a third and fourth textual form, and the API calls two of them NOASSERTION
+
+Pass 12 recorded two canonical CC0 texts (long form 7,048 B `a2010f343487`;
+short form 6,554 B `5537d4d10b76`) and concluded T89 "length is not identity".
+This pass adds two more forms **and a one-byte variant of the long form**:
+
+| Form | Bytes | Digest | First line | Seen on | API SPDX |
+|---|---|---|---|---|---|
+| Long legal code | 7,048 | `a2010f343487` | `Creative Commons Legal Code` | cfpb/* (pass 12) | `CC0-1.0` |
+| Long legal code, **one byte shorter** | **7,047** | **`3853e2a78a24`** | `Creative Commons Legal Code` | `PSLmodels/OG-Core`, `OG-USA`, `CGE` | `CC0-1.0` |
+| Short form | 6,554 | `5537d4d10b76` | `CC0 1.0 Universal` | cfpb/amortize (pass 12) | `CC0-1.0` |
+| **Prose dedication** | **1,299** | **`a9d0c8f1c8b6`** | `License` | `PSLmodels/Tax-Calculator` | **`NOASSERTION`** |
+| **Prose dedication, variant** | **1,283** | **`4f912966df21`** | `This project is in the` | `PSLmodels/OG-UK` | **`NOASSERTION`** |
+| **Prose dedication, civic-tech variant** | **1,288** | **`4be54a1fffa1`** | `# License` | `codeforboston/anypia-js` | **`NOASSERTION`** |
+
+**🔴 TWO OPERATIONAL CONSEQUENCES, BOTH COSTLY IF MISSED.**
+
+1. **A 7,047 B and a 7,048 B CC0 are the same licence with a different trailing
+   byte, and they hash differently.** A digest whitelist keyed on exact bytes
+   will fail-closed on a licence it already cleared. **Record the digest *and*
+   the first line; treat a ±1 B neighbour with a matching first line as the same
+   text pending a read.**
+2. **A prose CC0 dedication reports `NOASSERTION`.** `PSLmodels/Tax-Calculator`
+   is **324★** and is a **public-domain dedication — strictly more permissive
+   than MIT** — and a filter on SPDX id drops it as unknown. Combined with N82
+   (a filter spelled "MIT OR Apache-2.0 OR BSD" silently excludes every US
+   federal publisher), the lesson hardens: **on this KB's planes the SPDX field
+   is a hint, and only the bytes are evidence.** Three of this pass's most
+   valuable artefacts — 324★, 87★ and 32★ — are invisible to an SPDX filter.
+
+### `glide path` is unusable as a query, and the thing it names is mandated law in four months
+
+Added to the N85 collision register, and this one is the **emptiest** yet:
+
+| Query | What actually comes back |
+|---|---|
+| `glide path` | **Total collision and mostly spam.** Top 8: `60-n3z/mbahd3m4n6` 29★, `mamahsayang/yan` 25★, `mahdimouss/translate` 12★ (all no language, no licence), `erichlof/Glider-Ball-3D` CC0 9★ — **a 3D glider game** — `xuell0601/banner` 9★, `lucasmundim/gocodeit` MIT 7★ (a Go toy from 2015). **Zero real glide-path artefacts in the top 8.** |
+| `target date fund` | Real but a **graveyard**: best permissive is `Kaoriefly/TDF-Design` **MIT 2★, stale 2024-08-15** (Chinese-language; designs an equity glide curve using human capital + Ibbotson + risk parity). Everything else 0–4★ and unlicensed. |
+| `asset liability management pension` | **0–3★, almost entirely unlicensed.** Best permissive: `chirindaopensource/distributionally_robust_asset_liability_management` MIT **0★**. Pension ALM — a core institutional discipline — has **no permissive artefact with a single star**. |
+| `lifecycle investing` | Collision (HRMS marketing, a VC simulator, an Airbnb platform). Real hits are 0★. |
+
+**🔴 AND THIS IS THE PASS'S SHARPEST PLACED GAP: CHILE'S LEY 21.735 REQUIRES
+EVERY AFP TO REPLACE ITS FIVE MULTIFUNDS WITH *AT LEAST TEN GENERATIONAL
+(TARGET-DATE) FUNDS* FROM 1 APRIL 2027.** The open-source supply for the exact
+artefact that mandate requires is **one stale 2★ repository in Chinese**. Four
+months of lead time, a hard statutory date, an entire national industry obliged
+to rebuild its fund structure, and the permissive ecosystem offers one worked
+example. Placed in `intel/market.md` under LATAM.
+
+### Supply tabled this pass — 21 permissive artefacts, all licences byte-read
+
+All 21 MIT digests are **distinct** — the N81 pre-tabling duplicate sweep ran
+across the candidate set and found none. The three PSLmodels CC0 files share
+digest `3853e2a78a24`, which is **one org's licence file in three repos, not one
+project tabled three times** (distinct names, distinct purposes) — the
+distinction N81 asks for.
+
+- **CC0 macro / microsimulation tier (NA + EMEA):** `PSLmodels/Tax-Calculator`
+  324★ · `OG-Core` 87★ · `CGE` 40★ · `OG-USA` 32★ · `OG-UK` 8★ ·
+  `codeforboston/anypia-js` 5★
+- **MIT adapter tier (Global):** `PolicyEngine/policyengine-taxsim` 19★ ·
+  `PSLmodels/ParamTools` 19★ · `PolicyEngine/microdf` 16★
+- **MIT actuarial cashflow engines (Global, adjacent to the held `lifelib` layer
+  — see the axis note in `repos/foundations.md`):** `acturtle/cashflower` **64★**
+  · `lewisfogden/heavylight` 16★
+- **MIT, EMEA:** `TulevaEE/onboarding-service` 33★ (Estonia — a **real pension
+  fund cooperative's production backend**, pushed 2026-11-30, i.e. today) ·
+  `Sergey-Bar/Penny` 29★ (Israel, pushed today) ·
+  `thepensionsregulator/govuk-frontend-aspnetcore-extensions` 18★ (**branch
+  `develop`**) · `dwp/nino-format-validation` 11★ ·
+  `grahamstark/ScottishTaxBenefitModel.jl` 8★
+- **MIT / Apache / Unlicense, NA:** `wichtounet/swr-calculator` 74★ ·
+  `JoeRegnier/retiree-plan` 19★ (Canada) ·
+  `engineerinvestor/monteplan` Apache-2.0 5★ ·
+  `Beliavsky/RetirementSpending` **Unlicense** 3★ ·
+  `dcaddick/retirement-simulator` Apache-2.0 3★
+- **MIT, APAC:** `GarrickBee/kwsp-calculator` 2★ (Malaysia EPF) ·
+  `Kaoriefly/TDF-Design` 2★ (China) ·
+  `open-source-modelling/ranking_aus_super` 1★ (Australia)
+- **MIT, LATAM:** `neimaciel/previdenciario-inss` 5★ (Brazil INSS) ·
+  `rpmunoz/afp_chile` 4★ (Chile, stale 2020) ·
+  `Rxyxs/chile-pension-fund-switching-cost` 1★ (Chile, 2026-10-19)
+
+**REJECTED, with the reason, so nobody re-probes:**
+
+- 🔴 **`joseballester/muFunds` MIT 109★ — THE TOP-STARRED HIT ON *BOTH* OF THIS
+  PLANE'S MAIN QUERIES (`pension` AND `retirement planning`) AND IT IS NOT A
+  PENSION ARTEFACT.** It is a **Google Sheets add-on for importing Morningstar
+  fund data**. It ranks first because "pensiones" appears in adjacent text.
+  N79 gave the rule "run the licence probe before the star filter"; this adds
+  **"read the description before the star filter"** — here the licence was
+  perfect (MIT), the stars were real (109), the freshness was real (2026-11-14),
+  and the **artefact was off-plane**. A clean licence does not make a relevant
+  artefact.
+- `danidm98/rumbo` MIT 73★ — Spanish-language **local net-worth dashboard** that
+  lists "pensiones" among asset types. Consumer portfolio tracker, not a pension
+  artefact. Second-highest-starred hit, also off-plane.
+- **AGPL-3.0 (byte-confirmed, cannot be embedded):** `PolicyEngine/policyengine-us`
+  179★ (34,519 B `127c562a1168`) · `rishikeshsreehari/npsnav` 32★ (35,183 B
+  `0caa3969c2bf`, India NPS NAV) · `openfisca/openfisca-core` 252★ ·
+  `policyengine-uk` 53★ · `policyengine-core` 22★ · `policyengine-canada` 20★ ·
+  `chriskelly/LifeFinances` 10★
+- **GPL (byte-confirmed):** `cpatrickalves/simprev` GPL-3.0 4★ (35,140 B
+  `985eca66feaf`) — Brazilian RGPS projection simulator, the single most
+  on-plane LATAM artefact found and **copyleft** · `estadao/reforma-previdencia-2019-calculadora`
+  GPL-3.0 24★ (a newspaper's 2019 reform calculator, stale) ·
+  `genedan/TmVal` GPL-3.0 39★ · `agi-lab/decumulation-risk` GPL-3.0 2★ (UNSW)
+- **No licence file of any name:** `openfisca/openfisca-france` **320★** ·
+  `joaofranciscocp/BRASMOD` 2★ (Brazil microsimulation) ·
+  `pravinva/superannuation-agent-multi-country` 1★ ·
+  `BATCHSURE/Pension_Portfolio_Optimization_Black_Litterman_and_Optimal_Execution` 43★
+
+### 🔴 A NEW TRAP SHAPE: THE LICENCE IS DECLARED IN THE LANGUAGE'S MANIFEST, NOT IN A LICENCE FILE
+
+`miraisolutions/SmaRP` (22★, R, 2026-01-06, branch **`develop`**) — "SmaRP: Smart
+Retirement Planning", a Shiny app that calculates total pension fund, Swiss. It
+is the most on-plane EMEA artefact the `pension` query returned at double-digit
+stars.
+
+- The GitHub API reports its licence as **`NONE`**.
+- A LICENSE / LICENSE.md / LICENSE.txt / LICENCE / COPYING probe finds **nothing**.
+- Its `DESCRIPTION` file declares **`License: GPL-3`**.
+
+**Both of this KB's established licence channels returned a false "unlicensed"
+for a repository that is licensed — and licensed copyleft.** The failure mode is
+dangerous in both directions: read as unlicensed it gets discarded (losing a real
+artefact), and read as "no licence file, therefore permissive by omission" it
+gets adopted (importing GPL-3.0).
+
+**RULE ADDED: WHEN THE LICENCE PROBE AND THE API BOTH SAY "NONE", READ THE
+LANGUAGE'S MANIFEST BEFORE CONCLUDING ANYTHING.** The manifest is
+ecosystem-specific: **R → `DESCRIPTION`**, Julia → `Project.toml`,
+Node → `package.json` (`license` field), Rust → `Cargo.toml`,
+Python → `pyproject.toml` / `setup.cfg`, .NET → `.csproj`,
+Java → `pom.xml`. This is the **7th shape of search false absence** and the
+first caused by a **packaging convention** rather than by naming, scope or
+vocabulary.
+
+### Branch names, a fourth shape
+
+`thepensionsregulator/govuk-frontend-aspnetcore-extensions` and
+`miraisolutions/SmaRP` both default to **`develop`**. N84 recorded `main`,
+`master` and `gh-pages`; `develop` is new. Running tally across tabled artefacts
+on this plane: **`main` 14, `master` 7, `develop` 2, `gh-pages` 0**. Still never
+assume `main` when building a raw URL — this pass would have produced 9 dead
+URLs if it had.
 
 ## 2026-11-29 (pass 12)
 

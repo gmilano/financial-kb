@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Financial Services AI — Market Intelligence
@@ -609,6 +609,68 @@ arithmetic, and the artefact is testable before anyone trusts it — which is th
 posture this KB has found sells in NA on every plane where governance leads.
 Build the fair-lending test on `cfpb/proxy-methodology` so the oracle is the
 supervisor's own (P37).
+
+#### Retirement income & decumulation — North America (2026-11-30, pass 13)
+
+**The dated obligation: SECURE 2.0's Roth catch-up mandate took effect
+1 January 2026, and strict enforcement begins 1 January 2027.** 2026 is an
+explicit **good-faith compliance** transition year, with IRS final regulations
+applying from 2027. One month of that transition remains.
+
+| Item | Detail | Status |
+|---|---|---|
+| Roth catch-up mandate | High earners' catch-up contributions must be Roth | **In force 1 Jan 2026**; good-faith compliance through 2026; **strict enforcement 1 Jan 2027** |
+| Wage threshold | $145,000 statutory, indexed. Sources give **$150,000 for 2026** (on 2025 wages) and **$155,000 for 2027** (on 2026 wages) | ⚠️ **Figures conflict across advisory sources — verify against the IRS indexed limits before use** |
+| Plan-design trap | A plan with **no Roth option** can block affected participants from making **any** catch-up contribution | Reported consistently; a real remediation driver |
+| Mandatory auto-enrolment | New 401(k)/403(b) plans established after 29 Dec 2022; auto-escalation **1%/yr to ≥10%, ≤15%** | In force since 1 Jan 2025; pre-existing plans grandfathered |
+| RMD change | Roth sources excluded from RMD calculations | **From 1 Jan 2027** |
+
+⚠️ **Sourcing caution, and it is the same contamination N88 measured:** the
+US retirement-rules record returned **almost entirely advisory, payroll-vendor
+and lender blogs** (`humaninterest.com`, `papertrails.com`, `bluewavehr.com`,
+`moorecolson.com`, `clearvaluelending.com`, `beancount.io`, `myretiremetrics.com`,
+`cpavalidated.com`). They disagree on thresholds. **The IRS final regulations and
+the indexed limits are the only authority; everything above is labelled
+accordingly.**
+
+##### Supply — the region's asset is a public-domain macro model, not a product
+
+North America holds the plane's most valuable permissive artefacts, and **three
+of the four are invisible to an SPDX licence filter**:
+
+| Artefact | Licence | ★ | Note |
+|---|---|---|---|
+| `PSLmodels/Tax-Calculator` | **CC0** (1,299 B prose) | **324** | API reports `NOASSERTION`. Federal income + **payroll/Social Security contribution base** microsimulation |
+| `PSLmodels/OG-Core` + `OG-USA` | **CC0** (7,047 B) | 87 + 32 | Overlapping-generations GE — the standard apparatus for **Social Security reform analysis** |
+| `wichtounet/swr-calculator` | **MIT** | 74 | Safe-withdrawal-rate engine, C++ — highest-starred genuinely on-plane artefact found anywhere |
+| `JoeRegnier/retiree-plan` | **MIT** | 19 | **Canada.** Self-hosted, explicitly built to match advisor-gated commercial software |
+| `dma9527/irs-taxpayer-mcp` | **MIT** | 15 | 45 MCP tools, deterministic, **"never calls a model"** |
+| `codeforboston/anypia-js` | **CC0** | 5 | Third-party JS port of SSA's ANYPIA benefit calculator. Stale 2021 |
+| `engineerinvestor/monteplan` · `Beliavsky/RetirementSpending` · `dcaddick/retirement-simulator` | Apache-2.0 / **Unlicense** / Apache-2.0 | 5 / 3 / 3 | Decumulation simulators, all small |
+
+**🔴 The supervisor's org was enumerated and it has no pension software in it.**
+Per pass 12's rule, `org:SSAgov` was enumerated: **11 repositories**, top repo
+`ANDI` at **410★** — **a web accessibility / Section 508 testing tool** — plus a
+prototyping kit, VS Code snippet extensions and a MongoDB wrapper. **Zero benefit
+calculation.** SSA's actual calculator (ANYPIA) is published as a **download from
+ssa.gov, not as a GitHub repository**. See `repos/trending.md` for why this is a
+predictable result rather than a surprise.
+
+##### Opportunity
+
+1. **Roth catch-up remediation, with one month of transition left and a hard
+   1 Jan 2027 enforcement date.** Deterministic, statute-fixed, testable —
+   exactly the computation class **P38** is built for. The plan-design trap (no
+   Roth option ⇒ no catch-up at all) makes this a remediation engagement, not an
+   advisory one.
+2. **Reform-impact analysis on CC0 assets.** `OG-USA` + `Tax-Calculator` let a
+   studio answer "what does this contribution or benefit change do to the
+   system" with **no licence obligations whatsoever** and a 324★/87★ provenance.
+   This is the strongest adopt-not-build position on the plane.
+3. **Canada is served by one 19★ volunteer project.** `retiree-plan`'s own
+   framing — individual investors lack access to advisor-gated planning depth —
+   is a market statement. Canada has no CC0 equivalent of `OG-USA` and
+   `policyengine-canada` is AGPL-3.0.
 
 ### EMEA
 
@@ -1263,6 +1325,79 @@ servicer authorised under 2021/2167 operates across exactly these registers) and
 the raw material (five worked client examples, MIT). The schema is the product;
 the clients are nearly free. Time it against the Art. 31 evaluation.
 
+#### Retirement income & decumulation — EMEA (2026-11-30, pass 13)
+
+**🔴 The region's dated item has just passed, and it leaves the most unusual
+opening this KB has recorded: the UK's statutory pensions-dashboard connection
+deadline was 31 October 2026 — one month ago — and the consumer product does not
+launch until FY 2027/28.**
+
+| Item | Detail |
+|---|---|
+| UK connection deadline | **31 October 2026**, a single statutory deadline introduced by 2023 amending regulations. The deferral-application window **has closed** |
+| Staged timetable | TPR "connect by" dates by scheme size — e.g. 750–999 members by 31 Jan 2026; 100–124 members by 30 Sep 2026. ⚠️ TPR's two published versions **disagree on the 125–154 band** (31 Jul vs 31 Aug 2026) — check the current official table |
+| FCA | Parallel deadline, **same date**; DWP dates not mandatory for FCA firms but its rules require regard to the guidance |
+| Progress | MaPS reported **~85% of pension records available** through dashboards and on course for the deadline |
+| **Consumer launch** | **MoneyHelper dashboard not expected to open to the public until FY 2027/28** (MaPS CEO, May 2026) |
+
+**The EU adopted the same instrument with the opposite legal force.** Commission
+supplementary-pensions package, **20 November 2025**: two legislative proposals —
+an **IORP II amendment (COM(2025) 842)** and a **PEPP review** — plus
+**non-binding recommendations** to member states on pension tracking systems,
+dashboards and auto-enrolment.
+
+| EU item | Detail | Status |
+|---|---|---|
+| IORP II amendment | Would replace the **prudent person *rule*** with a **prudent person *principle*** — investment in any asset class provided risks can be identified, measured, monitored, managed and reported. Also a benchmarking / underperformance-explanation duty | **Proposal**, heading to Parliament. ⚠️ No 2026 adoption confirmed |
+| PEPP review | Commission proposes **scrapping the 1% PEPP fee cap**, following EIOPA advice | Proposal |
+| Pension tracking | **Non-binding recommendations only.** BETTER FINANCE publicly doubts they will yield comprehensive planning tools | Recommendation |
+| Cross-border reality | EIOPA: cross-border IORPs remain a niche — **28 IORPs, €11.3bn** | Measured |
+| Industry pushback | Dutch Pensioenfederatie warns benchmarking **could discourage illiquid-asset investment**; PensionsEurope wants a member-state opt-out if PEPP extends to second-pillar schemes | Position papers |
+
+##### Supply — the region holds the only open pension provider in the world
+
+| Artefact | Licence | ★ | Note |
+|---|---|---|---|
+| `TulevaEE/onboarding-service` | **MIT** | 33 | 🔴 **Estonia — the live production backend of a member-owned pension fund cooperative.** Pushed **2026-11-30**. The only open pension-administration codebase that exists |
+| `Sergey-Bar/Penny` | **MIT** | 29 | Israel — household money app with **tax and pension tools**, Hebrew-first RTL, 18 bank integrations. Pushed **2026-11-30** |
+| `thepensionsregulator/govuk-frontend-aspnetcore-extensions` | **MIT** | 18 | UK — **the supervisor's own** frontend extensions. Branch **`develop`** |
+| `dwp/nino-format-validation` | **MIT** | 11 | UK — **National Insurance Number validation**, the pension identity key. The one piece of domain logic in DWP's 636 repos |
+| `grahamstark/ScottishTaxBenefitModel.jl` | **MIT** | 8 | 🔴 **The only permissive member-level tax-benefit rules engine found on this plane, anywhere** |
+| `PSLmodels/OG-UK` | **CC0** | 8 | OG-Core calibrated to the UK. API reports `NOASSERTION` |
+
+**Two supervisor orgs enumerated, neither holds pension logic.**
+`org:thepensionsregulator` = **15 repos, MIT throughout, entirely web frontend**
+(design system, GOV.UK prototypes, Umbraco tooling). `org:dwp` = **636 repos**,
+languages sampled per N80 and it is genuinely DWP — `govuk-casa` ISC 40★,
+`accessibility-manual` MIT 37★, Terraform modules — but **no benefit
+calculation**. The regulator that administers the dashboard regime publishes a
+design system and zero pension logic.
+
+⚠️ **A trap recorded in full in `repos/trending.md`:** `miraisolutions/SmaRP`
+(22★, R, Swiss, "Smart Retirement Planning") reports licence **`NONE`** to the
+API **and has no LICENSE file of any name** — but its R `DESCRIPTION` declares
+**`License: GPL-3`**. Both standard channels returned a false "unlicensed" for a
+copyleft repository.
+
+##### Opportunity
+
+1. **🔴 Build on the substrate the law just finished and the market has not yet
+   used.** The UK has a mandated, enforced, ~85%-complete, standardised pension
+   data substrate and **no member-facing product on it until FY 2027/28**. Every
+   scheme above threshold is obliged to be connected. This is a window, not a
+   gap, and it closes when MoneyHelper launches.
+2. **Decumulation guidance on top of dashboard data.** The dashboards show what a
+   member *has*; nothing in the regime computes what they can safely *draw*.
+   `swr-calculator` (MIT) and `cashflower` (MIT) are the engines; **P38** is the
+   architecture.
+3. **Read Tuleva before quoting a pension build.** A 33★ MIT production backend
+   from a real cooperative is the only honest reference for what a pension
+   provider's software actually contains. Its limit is equally honest: one fund,
+   one country, Estonian II-pillar rules.
+4. **IORP II's prudent-person *principle* creates a reporting obligation, not an
+   investment freedom.** "Identify, measure, monitor, manage and report" is a
+   systems requirement. ⚠️ Still a proposal — do not sell it as law.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -1893,6 +2028,88 @@ architectural defect** (the handoff), and **two published ASIC reports as the
 test fixture**. Sell P35 with the carry-forward vulnerability flag as the
 headline control, and sell conduct monitoring (the stale notebook's territory,
 rebuilt) as the evidence ASIC's review will ask for.
+
+#### Retirement income & decumulation — APAC (2026-11-30, pass 13)
+
+**🔴 The region has written the defect down, and it is the same defect this KB
+measured in APAC one pass ago on a different plane.**
+
+Australia's **retirement income covenant** has applied since **1 July 2022**:
+every RSE licensee must formulate, implement and regularly review a retirement
+income strategy for its members. ASIC and APRA administer it jointly.
+
+| Instrument / finding | Date | What it says |
+|---|---|---|
+| Retirement income covenant | In force **1 Jul 2022** | Formulate, implement and **regularly review** a retirement income strategy |
+| **REP 766** — joint APRA/ASIC thematic review | **18 Jul 2023** | First assessment of how licensees implemented the covenant |
+| Joint ASIC–APRA **Retirement Pulse Check** | **Nov 2025** | A **widening gap between compliant and proactive trustees** |
+| 🔴 **ASIC REP 818** | — | Some trustees used **one-size-fits-all retirement communications**, and **none had developed tailored communications for vulnerable members** |
+| Treasury **Best Practice Principles** | **Feb 2026** | Policy direction for retirement income strategies |
+| APRA consultation — Retirement Reporting Framework | **Mar/Apr 2026** | Proposes **annual publication of retirement data from 2028**, covering retirement product types **including lifetime income products**; ASIC to use it to track licensee progress |
+| Enforcement posture | 2026–27 | Advisers report ASIC and APRA both intend to enforce; **failing to *operationalise* a strategy — not merely document it — may breach SIS Act covenants** |
+| Scale | — | **>1.5M accounts already in the retirement phase; ~2.5M more expected over the next decade** |
+
+> **🔴 THE CROSS-PASS CONVERGENCE, AND IT IS THE MOST REUSABLE FINDING OF THIS
+> PASS.** Pass 12's APAC leg recorded a consumer-advocate submission that once an
+> account is referred back to other collections teams there is **much less regard
+> to the vulnerability and extra-care obligations** — labelled then as advocacy,
+> not regulator finding. This pass, **the regulator itself** writes down the same
+> shape: **no trustee had built tailored communications for vulnerable members.**
+> Two consecutive financial passes, two unrelated planes, one region, one failure:
+> **vulnerability status is known somewhere in the institution and does not reach
+> the point of member contact.** The retirement instance is a **regulator's own
+> finding**, which is stronger evidence than the collections one. Recorded as
+> **P39**.
+
+Wider APAC regulatory frame on AI (from the mandated regional leg, all labelled
+secondary): **South Korea's Basic Act on AI** — the region's first comprehensive
+binding, risk-based AI statute — passed **January 2026**; **MAS** requires key
+financial institutions to run **AI-assisted red teaming on critical
+internet-facing systems from 1 July 2026**; **China** issued a national standard
+in **June 2026** giving every AI agent a **verifiable identity**; the
+**Philippines** has a proposed AI Regulation Act creating a National AI
+Commission; **APRA** has told banks, insurers **and superannuation trustees** to
+strengthen board oversight of AI risk. ⚠️ Assurance lags adoption:
+ComplyAdvantage reports only **54% of APAC firms** have a fully established AI
+assurance programme versus **59% globally**.
+
+##### Supply — the region's largest pension artefact is copyleft and the rest are 1–2★
+
+| Artefact | Licence | ★ | Note |
+|---|---|---|---|
+| `rishikeshsreehari/npsnav` | **AGPL-3.0** (35,183 B) | 32 | **India NPS NAV** tracker. The region's largest, and **not embeddable** |
+| `Kaoriefly/TDF-Design` | **MIT** | 2 | **China — the only permissive worked glide-path/target-date example in existence.** Human capital + Ibbotson + risk parity. Stale 2024 |
+| `GarrickBee/kwsp-calculator` | **MIT** | 2 | **Malaysia EPF/KWSP** contribution calculator. Stale 2023 |
+| `open-source-modelling/ranking_aus_super` | **MIT** | 1 | **Australia** — superannuation fund ranking |
+| `agi-lab/decumulation-risk` | **GPL-3.0** | 2 | UNSW decumulation-risk notebooks — academically on-plane, copyleft |
+| `pravinva/superannuation-agent-multi-country` | **none** | 1 | Multi-country superannuation agent, **no licence file of any name** |
+
+**Measured: no permissive APAC pension artefact exceeds 2★.** For a region
+containing Australia's A$-trillions of superannuation, Japan's GPIF, India's NPS
+and Singapore's CPF, the entire permissive open-source estate on this plane is
+**five repositories totalling 8 stars**. Searched: `superannuation`,
+`national pension system`, `provident fund`, `pension fund management`, plus the
+mandated regional leg. ⚠️ `national pension system` returns **nothing above 0★** —
+the query is dominated by student projects and an unrelated NHS take-home-pay
+calculator.
+
+##### Opportunity
+
+1. **🔴 Build the vulnerable-member communication path ASIC says nobody has
+   built.** This is a named regulator finding against an obligation in force
+   since 2022, with enforcement signalled and **>1.5M accounts already in the
+   retirement phase**. **P39** is the pattern; it is the P35 carry-forward flag
+   generalised from collections to member communications.
+2. **Operationalisation, not documentation.** The stated breach risk is failing
+   to *put a strategy into operation*. That is a systems-and-evidence engagement
+   — logging that a strategy executed per member — and it is testable in a way an
+   advisory model is not.
+3. **The 2028 reporting framework is a build-ahead.** APRA proposes annual
+   publication of retirement data from 2028 covering lifetime income products.
+   Data lineage built now is the deliverable; the deadline is far enough out to
+   win the work and near enough to be budgeted.
+4. **Australia's trustees have 1★ of open tooling.** `ranking_aus_super` is the
+   whole permissive estate. There is nothing to adopt; the honest pitch is build.
 
 ### LATAM
 
@@ -2544,6 +2761,75 @@ the primary control. Then build the missing register client (P36) for
 *recuperação judicial*, because it does not exist and the statute guarantees
 demand for it.
 
+#### Retirement income & decumulation — LATAM (2026-11-30, pass 13)
+
+**🔴 The sharpest dated, placed gap of this pass: Chile's Ley 21.735 requires
+every AFP to replace its five multifunds with AT LEAST TEN GENERATIONAL
+(TARGET-DATE) FUNDS FROM 1 APRIL 2027 — four months out — and the permissive
+open-source supply for that artefact is one stale 2★ repository written in
+Chinese.**
+
+Chile is mid-way through the deepest pension restructuring in the region in forty
+years. The phase-in is dated and public.
+
+| Milestone | Date | Detail |
+|---|---|---|
+| State-funded defined benefits phase-in begins | **1 Jan 2026** | New mixed system's benefit leg starts |
+| Centralised collection system | **Jun 2026** | Scheduled |
+| Fee cap published | **1 Apr 2026** | Becomes **effective 1 Nov 2026** |
+| Law 21.818 amendment | **1 Sep 2026** | Modifications in force through Sep 2026 |
+| 🔴 **Generational funds replace the 5 multifunds** | **1 Apr 2027** | **At least TEN generational (target-date) funds per AFP** |
+| Employer contribution ramp | Aug 2025 → Aug 2035 | **1.0%** (Aug 2025) → **3.5%** (Aug 2026) → **8.5%** (Aug 2035) |
+| Biennial portfolio tender | Ongoing | **10% of affiliates' portfolios tendered every 24 months**; new entrants and members without a chosen AFP assigned to the lowest-commission bidder |
+| **FAPP / APPF** | — | A **parallel collective fund with its own assets, managed by an autonomous entity**, financing the new benefits alongside individual accounts |
+
+⚠️ **Dates conflict across secondary sources** on the end-state year (2032 vs
+2033 vs 2035 for completion) and on the employer-contribution path. The
+**Superintendencia de Pensiones (spensiones.cl)** and the **Ministerio de
+Previsión Social** technical note are the authorities; the table above reports
+the points on which sources agreed and flags the rest. The "will there be a
+state AFP" question was **not** resolved by the available record — recorded as
+open rather than answered.
+
+##### Supply — the region's most on-plane artefact is copyleft, and the rest are ≤5★
+
+| Artefact | Licence | ★ | Note |
+|---|---|---|---|
+| `cpatrickalves/simprev` | **GPL-3.0** (35,140 B) | 4 | 🔴 **Brazil — RGPS social-security projection simulator. The single most on-plane LATAM artefact in existence, and it is copyleft** |
+| `neimaciel/previdenciario-inss` | **MIT** | 5 | **Brazil — INSS** benefit calculations |
+| `rpmunoz/afp_chile` | **MIT** | 4 | **Chile — AFP** fund analysis. **Stale 2020 — and the reform has since rewritten the system it models** |
+| `Rxyxs/chile-pension-fund-switching-cost` | **MIT** | 1 | **Chile** — AFP fund-switching cost. Directly relevant to the biennial tender. Pushed 2026-10-19 |
+| `estadao/reforma-previdencia-2019-calculadora` | **GPL-3.0** | 24 | A newspaper's **2019** reform calculator — highest-starred LATAM pension repo and seven years stale |
+| `joaofranciscocp/BRASMOD` | **none** | 2 | Brazil microsimulation — **no licence file of any name** |
+| `Contadoria/IndicesPrevidenciarios` · `CalculosPrevidenciarios` | **MIT** | 4 / 3 | Brazilian social-security indices and calculations. Stale 2017/2019 |
+
+**Measured absences, searched this pass:** `AFORE pension` returns **nothing
+above 1★ and nothing permissive and on-plane** — for Mexico's entire AFORE
+system, the best hit is a 0★ MIT `pension-imss` repo. `AFP pensiones` tops at
+**4★**. `jubilacion` returns student projects. **No Mexican AFORE artefact, no
+Peruvian or Colombian AFP artefact, and no target-date/generational-fund
+implementation from any LATAM author at any star level.**
+
+##### Opportunity
+
+1. **🔴 The generational-fund mandate is the clearest build-now engagement this
+   KB has recorded on any plane.** A hard statutory date (**1 Apr 2027**), an
+   entire national industry obliged to act, every incumbent AFP needing the same
+   artefact, and an open-source supply of **one stale 2★ Chinese repository**. You
+   cannot adopt; you must build — and **the glide-path specification is the
+   product**, not the optimiser. Recipe: **P40**.
+2. **`afp_chile` is stale by design now, and that is the opening.** The only
+   Chilean AFP analysis artefact models the **five-multifund world the law is
+   abolishing**. Anything built against the generational structure is first.
+3. **Brazil's most useful asset is GPL-3.0 — decide the licence posture before
+   quoting.** `simprev` is a working RGPS projection model. Reading it is free;
+   shipping a derivative is not. The MIT `previdenciario-inss` (5★) is the
+   permissive but much smaller alternative.
+4. **Mexico is an informed gap, not an absence of demand.** AFORE covers tens of
+   millions of workers and the permissive estate is a 0★ repository. Stated as
+   measured so the next pass does not re-probe it: searched `AFORE pension`,
+   `AFP pensiones`, `jubilacion`, `previdencia`.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -3073,6 +3359,134 @@ right*.**
 | No standard message format for the collections/hardship handoff | No ACORD-equivalent located; the handoff defect APAC measured has no schema to fix it |
 | No LATAM-origin permissive artefact, and no Brazilian or Mexican insolvency register client | The region leading on the law has zero open supply |
 | No APAC-origin register client | Sole APAC-adjacent artefact is a stale conversation-analysis notebook |
+
+#### Retirement income & decumulation — Global / cross-region (2026-11-30, pass 13)
+
+##### Sizing — refuse a single number, for the fourth consecutive pass
+
+Published 2026 estimates for **pension administration software** span **2.7×**,
+which is wider than any range this KB has recorded. The spread is the finding.
+
+| Source | 2026 figure | Growth | Note |
+|---|---|---|---|
+| Markwide Research | **USD 3.8B** | 11.2% CAGR | Low end |
+| Mordor Intelligence | **USD 5.33B** (from 4.93B in 2025) | → 7.87B by 2031 | Mid |
+| Maximize Market Research | 6.14B (**2025**) | 12.1% CAGR to 2034 | Mid, different base year |
+| GlobalGrowthInsights / allied | **USD 7.52B** (from 6.73B in 2025) | 11.65% → **20.26B by 2035** | High |
+| Unnamed forecast (via aggregator) | **~USD 10.4B** | — | ⚠️ Single source, highest |
+
+**The defensible statement: the 2026 base clusters at roughly USD 3.8–7.5B, with
+the ~10.4B high end resting on a single source, and CAGRs clustering tightly at
+11–12% regardless of base.** The CAGR agreement alongside a 2.7× base
+disagreement is itself diagnostic — the firms agree on the *growth* story and
+disagree on what they are counting.
+
+**Three segment facts the sources do agree on**, and all three are commercially
+load-bearing:
+
+1. **Public-sector plans are the majority** — Mordor puts public plans at
+   **51.05% of 2025 market size**.
+2. **On-premises still dominates deployment** — unusual for a 2026 software
+   category.
+3. **North America is the largest regional market.**
+
+⚠️ **No independent 2026 vendor-share ranking was located.** Recorded as an
+informed gap rather than filled from a directory. This differs from pass 12,
+where a vendor list (FICO, Experian, CGI, Katabat/Finvi…) was at least
+nameable from secondary sources; here the sizing reports returned **market-size
+estimates only and no vendor landscape at all**.
+
+The on-prem + public-plan + long-liability combination explains the shape of the
+opportunity: pension administration is dominated by **long-lived, heavily
+customised, on-premises systems carrying 30-to-70-year obligations**. That is a
+**modernisation and integration** market, not a replacement market — which is
+why the useful open-source play is adapters, calculators and assurance harnesses
+*around* an incumbent, and why no open platform has ever displaced one.
+
+##### Global AI-in-finance context (from the four mandated global legs, all run)
+
+Unchanged in substance from pass 12 and re-confirmed, so stated briefly: CCAF /
+Cambridge **2026 Global AI in Financial Services Report** (628 institutions, 151
+jurisdictions) — **81% adopting AI at some level, 40% advanced, fintechs lead
+incumbents 47% v 30%**, four of the top five use cases **back-office**, **55% of
+industry and 63% of regulators find AI value hard to measure**, data privacy the
+top risk at **73%**. Regulators trail industry: **only 20% at advanced adoption**.
+Deloitte (Mar 2026) more cautious: **21%** at least moderate *agentic* adoption;
+CCAF puts fintech agentic adoption at **57% v 45%** for incumbents. Advanced
+economies are **~7× more likely** to reach the "transforming" stage than EMDEs.
+One market-intelligence estimate reported via Khaleej Times puts sector AI
+investment **above USD 75B in 2026, rising to 125.13B by 2028** (⚠️ single
+source).
+
+##### The cross-region law of this plane
+
+**🔴 THE SAME INSTRUMENT, BINDING IN ONE REGION AND ADVISORY IN ANOTHER, AND THE
+OUTCOMES DIVERGE AS THIS KB'S OWN THESIS PREDICTS.**
+
+Every prior pass found supply following obligation, but always across *different*
+instruments. This plane supplies the control group: a **pension dashboard /
+tracking service** was adopted in the UK and proposed in the EU within twelve
+months, with opposite legal force.
+
+| | UK | EU |
+|---|---|---|
+| Force | **Binding**, deadline **31 Oct 2026** | **Non-binding recommendation**, 20 Nov 2025 |
+| Outcome | **~85% of pension records connected** | **28 cross-border IORPs, €11.3bn** — still a niche |
+| Product | None until **FY 2027/28** | None scheduled |
+
+**Binding force produced a near-complete national data substrate in about three
+years. Advisory force produced position papers.** And the UK outcome leaves the
+window: **the plumbing is legally finished and nothing consumer-facing runs on it
+for another financial year.**
+
+##### The licence law of this plane, and it is a new cause
+
+**Every artefact encoding statutory member-level pension rules is AGPL-3.0;
+every adapter around it is MIT.** Measured: `policyengine-us` 179★,
+`policyengine-uk` 53★, `policyengine-core` 22★, `policyengine-canada` 20★,
+`openfisca-core` 252★, `npsnav` 32★ — all AGPL-3.0, byte-confirmed where
+fetched. Against: `policyengine-claude` 31★, `policyengine-taxsim` 19★,
+`microdf` 16★ — all MIT.
+
+**The cause is new to this KB.** N79 explained *missing* licences by the authors'
+users being compliance officers, not engineers. Here the publishers are
+**policy-research and transparency organisations whose mission is that public
+rules be publicly inspectable** — AGPL is the mission expressed as a licence, not
+an oversight. **Predictor: expect strong copyleft wherever the artefact encodes
+public law and the publisher is a research or advocacy body, and expect
+permissive licences on its adapters, because adapters serve adoption.**
+
+The sole exception confirms the rule by its scale:
+`grahamstark/ScottishTaxBenefitModel.jl` (**MIT, 8★**) is the only permissive
+member-level rules engine on the plane — one academic, one devolved
+administration, in Julia.
+
+**Consequence for Globant, stated plainly: on this plane you may wrap, you may
+not embed. The CC0 macro tier (`OG-Core` 87★, `Tax-Calculator` 324★) and the MIT
+adapter tier are yours with no obligations; the member-level rules engine is not,
+in any jurisdiction except Scotland.**
+
+##### The oracle boundary, one plane further out
+
+Pass 12 (N90) established that supply accumulates where a **publishable oracle**
+exists. Retirement extends that from *absent* to *impossible*:
+
+- Credit scorecard — oracle in **months** (did they default) ⇒ dense library tier.
+- Collections treatment — oracle **absent but constructible** by a willing
+  institution ⇒ popular but unlicensed tier (N79).
+- **Decumulation — oracle arrives after the member is dead.** Realised **once,
+  per person, decades later, never published** ⇒ **no library tier at any star
+  level**, and the member-side estate is a graveyard of 0–2★ unlicensed
+  calculators.
+
+**What survives is the arithmetic statute fixes** — caps, thresholds, RMD
+factors, benefit formulas — because that is **computed, not inferred**, and
+testable against the statute today. The plane's own best artefact agrees:
+`dma9527/irs-taxpayer-mcp` presents 45 MCP tools and **"never calls a model"**.
+
+**Sales consequence: an advisory retirement model's accuracy claim is
+unfalsifiable by construction — not merely unverified. A computation's is
+testable. Sell the computation and say why.**
 
 ## Regional asymmetry — the summary
 
