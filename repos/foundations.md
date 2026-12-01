@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Foundational Repositories — Financial Services
@@ -1538,3 +1538,116 @@ II pillar = Estonia.
   consecutive pass). The ERP/CRM leg returned the same generic set every pass
   gets — OFBiz, Huly, Krayin, ERPNext, Dolibarr — and **no pension-specific
   permissive ERP exists**. **P210 holds 53-for-53.**
+
+---
+
+## Pass 14 (2026-12-01) — the catastrophe-modelling foundation stack
+
+Every licence below was read **byte-for-byte** from `raw.githubusercontent`
+after resolving the default branch with `ls-remote --symref`; every URL was
+re-resolved after writing. The four-layer permission gradient that organises
+this plane is set out in `repos/trending.md` this pass.
+
+### Layer 1 — the engine and framework (BSD, build on this)
+
+| Repo | ★ | Licence (bytes / digest) | Lang | Pushed | Branch | What it is |
+|---|---|---|---|---|---|---|
+| https://github.com/OasisLMF/OasisLMF | 174 | BSD-3-Clause (1,530 B / `6d9ed30bf300`) | Python | 2026-11-30 | `main` | The reference implementation of the Oasis Loss Modelling Framework — model execution, financial module, CLI. The anchor of the whole plane |
+| https://github.com/OasisLMF/OasisPlatform | 47 | BSD-3-Clause (1,534 B / `b7f93b56d77e`) | Python | 2026-11-28 | `main` | The API/server deployment of Oasis — Kubernetes-oriented, multi-model, job orchestration |
+| https://github.com/OasisLMF/OasisPiWind | 34 | **BSD-2-Clause** (1,335 B / `5ba4d224aba4`) | Python | 2026-11-26 | `main` | The worked reference model (probabilistic wind). The canonical example of how a model plugs into Oasis |
+| https://github.com/OasisLMF/ktools | 29 | BSD-3-Clause (1,494 B / `238e5389059b`) | C++ | 2026-09-28 | **`develop`** | The C++ computational kernels Oasis calls — ground-up loss, financial module. Branch is `develop`, not `main` |
+| https://github.com/OasisLMF/OasisUI | 18 | BSD-3-Clause (1,530 B / `6d9ed30bf300`) | R | 2026-11-28 | `main` | Shiny front end for the platform |
+| https://github.com/OasisLMF/OasisModels | 6 | BSD-3-Clause (1,517 B / `1c0b7c65e232`) | Python | 2026-11-30 | `main` | Model repository scaffolding |
+
+### Layer 2 — the data vocabulary (CC0 / CC-BY-SA, build on this)
+
+| Repo | ★ | Licence | Lang | Pushed | Branch | What it is |
+|---|---|---|---|---|---|---|
+| https://github.com/OasisLMF/ODS_OpenExposureData | 86 | **Split grant, README-only**: schema + docs **CC0-1.0**, code/SQL/tools **BSD-3**. No LICENSE file exists | TSQL | 2026-09-17 | `main` | Open Exposure Data (OED) + Open Results Data (ORD) — the industry schema for insurance exposure and model results. Governance moved from NASDAQ to Oasis |
+| https://github.com/GFDRR/rdl-standard | 24 | CC-BY-SA-4.0 (20,138 B / `c84e2c7bb60b`) | Python | 2026-11-25 | **`1.0`** | The **World Bank/GFDRR Risk Data Library Standard** — a schema for hazard, exposure, vulnerability and loss datasets |
+| https://github.com/GFDRR/rdl-stac | 0 | Apache-2.0 (11,357 B / `86d3f3a95c32`) | — | 2025-11-11 | `main` | STAC profile for RDL, for cataloguing risk datasets |
+| https://github.com/sr-murthy/oedtools | 3 | BSD-3-Clause (1,523 B / `b73d92dfc423`) | Python | 2020-05-19 | `master` | OED schema validation and column introspection. **Stale since 2020** and the only open OED validator there is |
+
+### Layer 3 — reinsurance and treaty pricing (BSD/MIT, build on this)
+
+This layer is **distinct from reserving**, which this KB already holds across
+twelve `casact/*` repos (`chainladder-python`, `reinspy`, `tryangle`, `PCDM`,
+`FASLR`). Reserving answers *what do we owe on claims already incurred*; these
+answer *what does this treaty structure cost*.
+
+| Repo | ★ | Licence (bytes / digest) | Lang | Pushed | What it is |
+|---|---|---|---|---|---|
+| https://github.com/gpitt71/gemact-code | 33 | BSD-3-Clause (1,569 B / `9e2036d2003f`) | HTML/Python | 2026-07-29 | GEMAct — aggregate loss distributions, excess-of-loss and stop-loss structures, risk measures |
+| https://github.com/ProteusLLP/proteusllp-actuarial-library | 11 | MIT (1,100 B / `15e46a51ff96`) | Python | **2026-12-01** | General actuarial library; pushed the day of this pass |
+| https://github.com/pythactuary/rippy | 7 | MIT (1,067 B / `956b641a219e`) | Python | 2025-03-18 | Reinsurance pricing — layer and programme modelling |
+| https://github.com/rdj09/pyre | 4 | MIT (1,105 B / `4548fcb322c7`) | Python | 2026-11-03 | Reinsurance structures in Python |
+
+### Layer 4 — permissive satellites of copyleft projects
+
+| Repo | ★ | Licence | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/GFDRR/caribbean-rooftop-classification | 22 | MIT (1,116 B / `a2af80ec2fa2`) | 2026-01-17 | Rooftop material/type classification from imagery — **the one permissive LATAM-placed artefact on the plane**, and rooftop type is a direct vulnerability input |
+| https://github.com/CLIMADA-project/climada-snippets | 0 | MIT (1,088 B / `8e5a76e2fc3a`) | 2026-10-29 | Worked examples; MIT even though CLIMADA itself is GPL-3.0 |
+| https://github.com/CLIMADA-project/climada-dsge-cotedivoire | 0 | Apache-2.0 (11,357 B / `86d3f3a95c32`) | 2026-10-21 | Macro-economic coupling case study, Apache-2.0 inside a GPL org |
+
+### Reference only — read the science, do not link the code
+
+`CLIMADA-project/climada_python` 500★ **GPL-3.0**;
+`gem/oq-engine` (OpenQuake) 473★ **AGPL-3.0**;
+`CLIMADA-project/climada_petals` 41★ GPL-3.0;
+`GFDRR/thinkhazard` 46★ GPL-3.0; `GFDRR/CCDR-tools` 35★ GPL-3.0;
+`gem/gem_taxonomy` 14★ AGPL-3.0; `IDF-RMSG/DisasterRiskPooling` GPL-3.0.
+These are the scientifically authoritative artefacts on the plane and the two
+largest are the two most-starred things on it. Treat them as **published
+method**, the way pass 12 treated `cfpb/proxy-methodology`, not as dependencies.
+
+### Commercially barred — NonCommercial, named so nobody vendors them by accident
+
+`gem/global_exposure_model` 31★, `gem/global_vulnerability_model` 10★ and
+`gem/risk-profiles` 27★ are all **CC-BY-NC-SA-4.0**, byte-identical at
+20,848 B / `5d4469701edb`, and GitHub reports all three merely as
+`NOASSERTION`. GEM's own product page states commercial use **requires a
+specific licence agreement**. `OasisLMF/UCLFitter` 6★ is **also**
+CC-BY-NC-SA-4.0 (20,851 B / `1a6599373e73`) — a NonCommercial repo sitting
+inside a BSD-3 org, so an org-level licence assumption fails exactly on the
+repo that bars commercial use. `zhu-xlab/GlobalBuildingAtlas` says **"MIT
+License with Commons Clause Restriction"** at 1,913 B.
+
+### Unlicensed — live code, no grant
+
+`OasisLMF/OasisEvaluation` 14★, `OasisLMF/ODS_OpenResultsData` 6★,
+`OasisLMF/ODS_Tools` 4★ (**and PyPI `ods-tools` 5.0.11 carries no licence
+metadata either**), `IDF-RMSG/CatRiskTools` 0★, `gem/treq-riesgo-urbano` 8★
+(GitHub claims CC-BY-SA-4.0; no licence file exists under 8 probed names).
+
+### Measured absences — write down, do not re-search
+
+- **No open-source catastrophe-modelling AI agent exists.** Five GitHub query
+  families and a web leg; detail in `agents/top.md` this pass.
+- **No commercially usable global vulnerability / damage-function dataset
+  exists.** Exposure is solved commercially (Microsoft Building Footprints ODbL;
+  **OpenBuildingMap** ODbL v1.0 with occupancy, height and floor area; Google
+  Open Buildings 2.5D Temporal, dual-licensed, covering LATAM/Caribbean, Africa,
+  South and SE Asia). **None ships damage functions.** This is the sharpest open
+  gap on the plane.
+- **No cross-vendor cat-model result comparison harness.** `OasisEvaluation`
+  exists for exactly this and carries no licence.
+- **The Insurance Development Forum's `IDF-RMSG` org holds 2 repositories**, one
+  unlicensed and one GPL-3.0 — the CatRiskTools "catalogue" is a website. An
+  org's repo count is not an ecosystem size (N80), confirmed again by sampling
+  the `language` field.
+- **No LATAM-origin permissive artefact except** `GFDRR/caribbean-rooftop-classification`;
+  the one Spanish-language GEM artefact (`treq-riesgo-urbano`) is unlicensed.
+
+### The mandated global legs, 14th consecutive pass
+
+The four mandated global legs returned **zero new unheld repos** again —
+FinRobot, FinGPT, OpenBB, Kronos, LangAlpha, Vibe-Trading and
+`awesome-ai-in-finance` are all already held or generic, and the ERP/CRM leg
+returned the identical generic set (OFBiz, Odoo, Dolibarr, ERPNext, Tryton,
+opentaps) with **no insurance-specific permissive ERP in existence**.
+**All 21 artefacts tabled this pass came from plane-specific org enumeration and
+domain vocabulary** — `org:OasisLMF`, `org:GFDRR`, `org:CLIMADA-project`,
+`org:gem`, `org:IDF-RMSG`, plus `reinsurance python`, `OED exposure insurance`
+and `hazard vulnerability exposure loss`. **P210 holds 54-for-54.**
+

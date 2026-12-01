@@ -1,13 +1,159 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-01 (pass 14)
+
+### 🔴 The headline: on this plane the permission gradient runs *opposite* to the scientific-authority gradient
+
+Four layers, one plane, every licence read **byte-for-byte** from
+`raw.githubusercontent` after resolving the default branch with `ls-remote`:
+
+| Layer | Artefacts | Licence | ★ | Can Globant build on it? |
+|---|---|---|---|---|
+| Engine / framework | `OasisLMF` 174★, `OasisPlatform` 47★, `OasisPiWind` 34★, `ktools` 29★, `OasisUI` 18★ | **BSD-3** (BSD-2 for PiWind) | 302 combined | **Yes** |
+| Data vocabulary | `ODS_OpenExposureData` 86★, `GFDRR/rdl-standard` 24★ | **CC0-1.0** (schema) / CC-BY-SA-4.0 | 110 | **Yes**, with attribution for RDL |
+| Peril science engines | `climada_python` 500★, `gem/oq-engine` (OpenQuake) 473★ | **GPL-3.0 / AGPL-3.0** | 973 | **No** — reference only |
+| Calibrated global exposure + vulnerability **data** | `gem/global_exposure_model` 31★, `gem/global_vulnerability_model` 10★, `gem/risk-profiles` 27★ | **CC-BY-NC-SA-4.0** | 68 | **No — NonCommercial** |
+
+**Stars rise as permission falls.** The two most-starred artefacts on the plane
+are copyleft, and the data without which none of it produces a number is
+NonCommercial — GEM's own product page states commercial use **requires a
+specific licence agreement**. A star-ranked scan hands a developer, in order: a
+GPL engine, an AGPL engine, then an NC dataset. **The first three things anyone
+would reach for are all unusable in a client deliverable**, and the fourth —
+Oasis — is the one that is fine.
+
+**The binding constraint on this plane is not code and not models. It is the
+right to use the calibration data commercially.**
+
+### Mechanism, and it is testable: the licence follows the *funder*, not the artefact type
+
+Oasis is an **insurer-funded industry consortium** whose purpose is commercial
+adoption → BSD. CLIMADA is **ETH Zurich**, OpenQuake is the **GEM Foundation**,
+GlobalBuildingAtlas is **TUM** → research licences that reserve commercial
+rights. The split is not sloppiness; it is each publisher's funding model
+expressed as a licence. Prediction: wherever a cat-risk artefact is funded by
+insurers it will be permissive, and wherever it is funded by a research council
+or hazard foundation it will be copyleft or NonCommercial.
+
+**Falsifier pre-registered and tested.** A permissively licensed, globally
+calibrated hazard **and** vulnerability dataset usable commercially would refute
+this. Result: **partially met on exposure, not met on vulnerability.**
+Commercially usable exposure exists — Microsoft Building Footprints (ODbL),
+**OpenBuildingMap** (ODbL v1.0, merges Google + Microsoft + OSM and adds
+occupancy, height and floor area), Google Open Buildings 2.5D Temporal
+(dual-licensed, and its coverage is Africa, South Asia, SE Asia **and LATAM /
+the Caribbean**). **None of them ships damage functions.** So the gap is not
+"exposure data" in general — it is specifically the **vulnerability / damage
+function layer**, and that is the sharpest open gap this plane has.
+
+### New this week — permissive supply, all licences byte-read, all URLs resolved
+
+| Repo | ★ | Licence (bytes / digest) | Lang | Pushed | Branch |
+|---|---|---|---|---|---|
+| https://github.com/OasisLMF/OasisLMF | 174 | BSD-3-Clause (1,530 B / `6d9ed30bf300`) | Python | 2026-11-30 | `main` |
+| https://github.com/OasisLMF/ODS_OpenExposureData | 86 | **README-only split grant** — schema+docs CC0-1.0, code/SQL/tools BSD-3; **no LICENSE file** | TSQL | 2026-09-17 | `main` |
+| https://github.com/OasisLMF/OasisPlatform | 47 | BSD-3-Clause (1,534 B / `b7f93b56d77e`) | Python | 2026-11-28 | `main` |
+| https://github.com/OasisLMF/OasisPiWind | 34 | **BSD-2-Clause** (1,335 B / `5ba4d224aba4`) | Python | 2026-11-26 | `main` |
+| https://github.com/gpitt71/gemact-code | 33 | BSD-3-Clause (1,569 B / `9e2036d2003f`) | HTML/Python | 2026-07-29 | `main` |
+| https://github.com/OasisLMF/ktools | 29 | BSD-3-Clause (1,494 B / `238e5389059b`) | C++ | 2026-09-28 | **`develop`** |
+| https://github.com/GFDRR/rdl-standard | 24 | CC-BY-SA-4.0 (20,138 B / `c84e2c7bb60b`) | Python | 2026-11-25 | **`1.0`** |
+| https://github.com/GFDRR/caribbean-rooftop-classification | 22 | MIT (1,116 B / `a2af80ec2fa2`) | Jupyter | 2026-01-17 | `master` |
+| https://github.com/OasisLMF/OasisUI | 18 | BSD-3-Clause (1,530 B / `6d9ed30bf300`) | R | 2026-11-28 | `main` |
+| https://github.com/OasisLMF/OpenDataTransform | 13 | BSD-3-Clause (1,530 B / `6d9ed30bf300`) | Python | 2024-03-04 (stale) | **`master`** |
+| https://github.com/ProteusLLP/proteusllp-actuarial-library | 11 | MIT (1,100 B / `15e46a51ff96`) | Python | **2026-12-01 (today)** | `main` |
+| https://github.com/pythactuary/rippy | 7 | MIT (1,067 B / `956b641a219e`) | Python | 2025-03-18 | `main` |
+| https://github.com/OasisLMF/OasisModels | 6 | BSD-3-Clause (1,517 B / `1c0b7c65e232`) | Python | 2026-11-30 | `main` |
+| https://github.com/rdj09/pyre | 4 | MIT (1,105 B / `4548fcb322c7`) | Python | 2026-11-03 | `main` |
+| https://github.com/sr-murthy/oedtools | 3 | BSD-3-Clause (1,523 B / `b73d92dfc423`) | Python | 2020-05-19 (stale) | `master` |
+| https://github.com/GFDRR/rdl-stac | 0 | Apache-2.0 (11,357 B / `86d3f3a95c32`) | — | 2025-11-11 | `main` |
+| https://github.com/CLIMADA-project/climada-snippets | 0 | MIT (1,088 B / `8e5a76e2fc3a`) | Jupyter | 2026-10-29 | `main` |
+| https://github.com/CLIMADA-project/climada-dsge-cotedivoire | 0 | Apache-2.0 (11,357 B / `86d3f3a95c32`) | Python | 2026-10-21 | `main` |
+
+`oasislmf` **2.5.10 on PyPI carries `BSD-3-Clause`** in its metadata, so the
+engine's grant survives the packaging boundary.
+
+### Rejected, with the evidence, so no future pass re-probes these
+
+| Repo | ★ | Why rejected |
+|---|---|---|
+| https://github.com/CLIMADA-project/climada_python | 500 | **GPL-3.0** (35,149 B / `1ebbd3e34237`). Most-starred artefact on the plane; reference only |
+| https://github.com/gem/oq-engine | 473 | **AGPL-3.0** (34,520 B / `73f1eb20517c`), branch `master` |
+| https://github.com/GFDRR/thinkhazard | 46 | GPL-3.0 (35,141 B / `84dcc94da3ad`) — note **different digest** from CCDR-tools' GPL |
+| https://github.com/GFDRR/CCDR-tools | 35 | GPL-3.0 (35,149 B / `1ebbd3e34237`) |
+| https://github.com/gem/global_exposure_model | 31 | **CC-BY-NC-SA-4.0** (20,848 B / `5d4469701edb`) — NonCommercial |
+| https://github.com/gem/risk-profiles | 27 | **CC-BY-NC-SA-4.0**, same digest, branch `master` |
+| https://github.com/gem/gem_taxonomy | 14 | AGPL-3.0 (34,523 B / `4ae09d45eac4`) |
+| https://github.com/OasisLMF/OasisEvaluation | 14 | **No licence file** under 8 probed names |
+| https://github.com/gem/global_vulnerability_model | 10 | **CC-BY-NC-SA-4.0**, same digest — this is the damage-function layer, and it is barred |
+| https://github.com/gem/treq-riesgo-urbano | 8 | GitHub reports CC-BY-SA-4.0 but **no licence file exists** under 8 probed names. LATAM-relevant and ungrantable |
+| https://github.com/OasisLMF/UCLFitter | 6 | **CC-BY-NC-SA-4.0** (20,851 B / `1a6599373e73`) — a NonCommercial repo *inside a BSD-3 org* |
+| https://github.com/OasisLMF/ODS_OpenResultsData | 6 | No licence file |
+| https://github.com/OasisLMF/ODS_Tools | 4 | No licence file, **and PyPI `ods-tools` 5.0.11 carries no licence metadata either** |
+| https://github.com/zhu-xlab/GlobalBuildingAtlas | — | **"MIT License with Commons Clause Restriction"** (1,913 B / `8666de739811`) — reads as MIT, bars commercial use |
+| https://github.com/IDF-RMSG/CatRiskTools | 0 | No licence file. The Insurance Development Forum's tool catalogue is a website, not software — the org holds **2 repos**, not an ecosystem |
+| https://github.com/IDF-RMSG/DisasterRiskPooling | 0 | GPL-3.0 (35,149 B / `1ebbd3e34237`) |
+
+### Four method findings, each a new instrument
+
+**1. The README-only split grant.** `ODS_OpenExposureData` has 86★, is the
+single most important standards artefact on the plane, and has **no licence file
+under any of 17 probed names and paths**. GitHub reports `license: null`. The
+grant is real but lives in README prose at line 236, and it is **split by
+artefact type inside one repo**: *"The content of ODS including the documentation
+and the schema … are licensed under the CC0 1.0 Universal license. Any code, MS
+SQL scripts or the development of tools are licensed under BSD 3-clause."*
+This is a fifth shape of licence-detection failure — not absent (N79), not
+wrong-at-org-scale (N80), not a duplicate (N81), not an excluded family (N82),
+but **unparseable location plus split scope**. *Rule: when SPDX is null on a
+high-star standards repo, read the README before rejecting.* The sting:
+`ODS_Tools` is the repo that *implements* the tools that README grants BSD-3 to,
+and it is a **different repository with no grant of its own** — so
+**a licence grant does not cross a repository boundary.**
+
+**2. MIT length is a restriction detector.** Canonical MIT measured five times
+this pass at **1,067–1,116 B** (`rippy` 1,067, `climada-snippets` 1,088,
+`proteusllp` 1,100, `pyre` 1,105, `caribbean-rooftop` 1,116).
+`GlobalBuildingAtlas` claims MIT in its first line at **1,913 B** — and the
+~800 excess bytes *are* the Commons Clause. T89 said length is not identity; the
+converse now holds for MIT specifically: **an MIT file materially longer than
+~1.2 kB is a modified MIT and must be read.** The same instrument separates
+CC-BY-SA-4.0 (20,138 B) from CC-BY-NC-SA-4.0 (20,848 B): the **710-byte
+difference is the NonCommercial clause**.
+
+**3. A rename caught by HEAD SHA, where a licence digest could not reach.**
+`OasisLMF/OpenDataStandards` and `OasisLMF/ODS_OpenExposureData` both return
+HEAD `07fc27ae38c8` — **one repository, two names**, and it would have been
+tabled twice. N81 caught a duplicate with a licence digest; that instrument is
+**blind here because the repo has no licence file at all**. `git ls-remote`
+HEAD SHA is the stronger dedup: it works on unlicensed repos and catches
+renames and redirects that name comparison misses. **Add it to the pre-tabling
+dedup step.**
+
+**4. Branch shape #5 — a version number as the default branch.**
+`GFDRR/rdl-standard` defaults to **`1.0`**. Tally across the 34 artefacts
+resolved this pass: `main` ×25, `master` ×7, **`develop`** ×1 (ktools),
+**`1.0`** ×1, plus `gh-pages` from pass 12. A raw URL built on `main` would 404
+on both ktools and rdl-standard. **Never assume `main`** — now five shapes deep.
+
+### Channel note for the next pass
+
+`gh api repos/{owner}/{repo}` remains scope-gated in this harness, 8th
+consecutive pass. The three substitutes all held again: `search/repositories`
+with `q=org:NAME` for stars/SPDX/language/pushed/archived (and **the `language`
+field is what showed IDF-RMSG was a website, not an ecosystem**),
+`raw.githubusercontent` for licence bytes, `ls-remote --symref` for existence
+and default branch. New this pass: **`ls-remote` HEAD SHA for deduplication**,
+and **PyPI `/pypi/{pkg}/json` as a second place a grant may or may not live** —
+it confirmed `oasislmf` and came up empty for `ods-tools`.
 
 ## 2026-11-30 (pass 13)
 

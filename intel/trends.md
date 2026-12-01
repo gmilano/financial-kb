@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Financial Services AI — Current Trends
@@ -1596,3 +1596,85 @@ the collections plane**, and it is recorded as **P39**. The Australian retiremen
 income covenant has applied since **1 July 2022** and both ASIC and APRA have
 signalled they intend to enforce implementation rather than documentation — so
 the defect sits against a live obligation, not a proposal.
+
+---
+
+## Pass 14 (2026-12-01) — the catastrophe-modelling trend line, and the first plane where the licence tracks the funder
+
+### 30. 🔴 The permission gradient runs opposite to the scientific-authority gradient
+
+Measured on one plane, four layers deep: the **engine** is BSD-3 (Oasis, 302★
+combined), the **vocabulary** is CC0 (OED, 86★), the **science engines** are
+copyleft (CLIMADA GPL-3.0 500★, OpenQuake AGPL-3.0 473★), and the **calibrated
+global exposure and vulnerability data** is CC-BY-NC-SA-4.0 — commercially
+barred. Stars rise as permission falls. A star-ranked scan returns, in order, a
+GPL engine, an AGPL engine and an NC dataset: **the first three artefacts anyone
+would reach for are all unusable in a client deliverable, and the fourth is
+fine.** This is the inverse of the usual open-source worry. The code is not the
+problem; the **right to use the calibration data commercially** is the binding
+constraint.
+
+### 31. The mechanism is the funder, and it predicts the licence
+
+Oasis is an insurer-funded industry consortium whose purpose is commercial
+adoption → BSD-3. CLIMADA is ETH Zurich, OpenQuake is the GEM Foundation,
+GlobalBuildingAtlas is TUM → licences that reserve commercial rights. **The
+licence follows the funder, not the artefact type.** This is a falsifiable
+heuristic and it is cheap to apply before any licence probe: find out who paid.
+Prediction for future passes on any science-adjacent financial plane —
+insurer-, bank- or exchange-funded artefacts will be permissive; research-council
+and foundation artefacts will be copyleft or NonCommercial.
+
+### 32. The gap is narrower than "data" — it is the damage function
+
+The pre-registered falsifier was *a permissively licensed, globally calibrated
+hazard **and** vulnerability dataset usable commercially*. Tested, and it came
+back **partially met**: commercial exposure data genuinely exists (Microsoft
+Building Footprints ODbL; **OpenBuildingMap**, which merges Google + Microsoft +
+OSM and adds occupancy, height and floor area, ODbL v1.0; Google Open Buildings
+2.5D Temporal, dual-licensed). **Not one of them ships damage functions.** So
+the open gap is not exposure and not hazard — both are substantially solved —
+it is specifically the **vulnerability layer that converts hazard intensity into
+a loss ratio**. A gap stated that precisely is a buildable scope.
+
+### 33. 🔴 The regional order inverts *again*, and this pass it inverts within one region
+
+Pass 12 found LATAM leading on law while holding zero artefacts. Here the
+inversion lands inside **North America**: the US state with the deepest
+commercial cat-model market has legislated a **publicly owned open wildfire
+model** (California SB 429, 2025), funded from an October 2026 grant and at RFP
+stage now, while the three models actually certified for rate filings are all
+proprietary (Verisk, Karen Clark & Co, Moody's). **The most commercially mature
+market is the one building the public alternative** — because maturity produced
+an availability crisis, and the crisis produced a public-interest model. EMEA
+regulates the *capital charge* (EIOPA recalibrated the Solvency II nat-cat
+standard formula and consulted on adaptation measures in 2026) and holds the
+strongest open science but licenses it copyleft. APAC and LATAM lead on
+**parametric instruments** precisely because their protection gaps are widest
+(Philippines ~98%, LATAM ~81%). Four regions, four different layers of the same
+stack.
+
+### 34. Where the artefact must be filed with a regulator, the primary-source record is thick
+
+Pass 12 (N88) measured a plane where vendors owned the search index because the
+buyers were compliance officers and the primary-source record was thin. This
+pass is the clean counter-case: the North America leg returned a **regulation
+with a section number** (10 CCR §2644.4.5), **three named certified models with
+approval dates**, and a **statute creating a public model**. The mechanism is
+that cat models enter **rate filings, which are public regulatory acts**.
+Generalising both observations into one usable predictor: **the primary-source
+record is thick exactly where the artefact must be filed with a regulator, and
+thin where it only informs an internal operational decision.** Use it to decide
+how much search budget a plane deserves before spending it.
+
+### 35. Counter-trend: the platform tier exists here, and the contrast is the point
+
+Two passes, same method, opposite conclusions. Pass 12: *no open-source
+loan-servicing or collections platform exists*. Pass 14: a deployable,
+permissively licensed vertical platform exists with an API, a Kubernetes
+deployment, a UI, a published schema and 300+ models built against it. The
+difference is not maturity of AI — it is that **cat modelling had a
+standard-setting consortium with insurer money and collections did not**. When
+assessing a new plane, the question that predicts platform supply is not "how
+much AI is here" but **"did this plane ever have a funded standards body?"**
+

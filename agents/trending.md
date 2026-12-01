@@ -1,13 +1,64 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-01 (pass 14)
+
+### New this week — the agent tier on this plane is empty, and that is the finding
+
+Plane this pass: **catastrophe and natural-peril loss modelling for insurance**
+(exposure → hazard → vulnerability → loss → reinsurance/capital). Control-grepped
+virgin before searching, on anchor names and not only topic words:
+`oasislmf` 0, `openquake` 0, `climada` 0, `ktools` 0, `exceedance` 0, `OED` 0,
+`nat cat` 0, `flood model` 0, `earthquake` 0, `treaty` 0, `retrocession` 0,
+`cat bond` 0, `exposure data` 0, `Lloyd's` 0, `GFDRR` 0, `rdl-standard` 0.
+
+Two neighbours were checked by anchor and **excluded the obvious plane**:
+`os-climate` 97 / `physrisk` 44 means the climate-portfolio layer is held, and
+`casact` 52 across twelve named repos means the **reserving** layer is held
+(`chainladder-python`, `reinspy`, `tryangle`, `PCDM`, `FASLR` all already
+tabled). Two fragment traps were caught and discarded rather than read as
+coverage: `Solvency` 61 is almost entirely **in**solvency from pass 12, and
+`ILS` 60 is *details*/*utils*/*fails*.
+
+**There is no open-source catastrophe-modelling AI agent. Zero rows below,
+stated rather than padded.** Queries run: `InsurAgent flood insurance`
+(**zero results, not merely zero relevant**), `underwriting agent langgraph`,
+`insurance underwriting multi-agent LLM`, `climate risk agent LLM`,
+`cat modelling copilot`, plus a global web leg. Everything returned fell into
+exactly three classes:
+
+| Class of result | What it actually was | Why it is not a finding |
+|---|---|---|
+| Credit/loan underwriting agents | `SayamAlt/AI-Credit-Underwriting-Engine-using-FastMCP-LangGraph` (Apache-2.0, 6★), `leduykhuong-daniel/agentic-los` (Apache-2.0, 10★), `shadrach-tayo/underwriting-agent` (MIT, 1★) | Lending, not peril. That axis is **held in depth** by this KB (scorecardpy, optbinning, toad) and decides whether to lend, not what a windstorm costs |
+| 0–2★ coursework | `manyavangimalla/Urth-Agent` (0 licence, 2★), `diegomerchanm/catastrophes-climatiques-rag` (MIT, 0★), `GowriSankarTatipathi/Aurora-BindOS` (MIT, 0★) | No calibration, no event set, no licence discipline. A RAG notebook over climate PDFs is not a cat model |
+| arXiv papers with no released code | 2607.11999 (an eight-component "AI insurance stack" blueprint that *proposes* cat-modelling AI risk), 2609.37454 (LangGraph multi-agent commercial P&C underwriting, **synthetic scenarios** by the authors' own admission), 2602.00456 (underwriting-agent benchmark), 2511.02119 InsurAgent (LLM agent simulating an individual's flood-insurance purchase) | Proposals and benchmarks, not artefacts. Nothing to clone |
+
+One result from the benchmark paper is worth carrying even though no code
+shipped: among open models it reports **DeepSeek-V3.1 and Qwen3-Coder-480B as
+competitive**, and that models **hallucinate domain-specific information even
+when given tool and data access**. On a plane whose outputs enter a regulatory
+rate filing, that last clause is the whole reason the agent tier should stay
+empty for now.
+
+### Why the tier is empty here, when it was merely ungrantable on the collections plane
+
+Pass 12 (N79) found a decision tier that was *popular and unlicensed*. This is a
+different emptiness: the **framework** tier is abundant, permissive and pushed
+within days (see `repos/trending.md` this pass), while the agent tier does not
+exist at all. The reason is that a cat model's output is a number that goes into
+a **filed rate**, and the filing names the model and version. An agent that
+cannot be named and versioned in a filing has nowhere to sit. The composable
+surface on this plane is therefore the **pipeline**, not the conversation —
+which is why pass 14's patterns (41–43) wire frameworks and schemas, and none
+of them puts a language model on the critical path to a loss number.
 
 ## 2026-11-30 (pass 13)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Vertical Platforms — Financial Services
@@ -1078,3 +1078,68 @@ months out. The open-source supply for the required artefact is **one stale 2★
 repository** (`Kaoriefly/TDF-Design`, MIT, 2024, Chinese-language). There is no
 platform, no library and no reference implementation. Detail in
 `intel/market.md` under LATAM; the build recipe is **P40** in `compose/patterns.md`.
+
+---
+
+## Pass 14 (2026-12-01) — the catastrophe-modelling platform tier exists, and it is BSD-3
+
+Pass 12 had to report honestly that **no open-source loan-servicing or
+collections platform exists**. This plane is the opposite case and it is worth
+stating plainly, because the two conclusions came from the same method: a real,
+deployable, permissively licensed vertical platform is sitting here with an API,
+a Kubernetes deployment, a UI and 300+ models built against its schema.
+
+### The platform — Oasis, the Odoo-equivalent of this plane
+
+| Component | Repo | ★ | Licence | Role |
+|---|---|---|---|---|
+| Framework / engine | https://github.com/OasisLMF/OasisLMF | 174 | BSD-3-Clause | Model execution, financial module, CLI |
+| Deployable platform | https://github.com/OasisLMF/OasisPlatform | 47 | BSD-3-Clause | REST API, job orchestration, multi-model server. **This is the installable product** |
+| Compute kernels | https://github.com/OasisLMF/ktools | 29 | BSD-3-Clause (branch `develop`) | C++ ground-up loss and financial module |
+| Web UI | https://github.com/OasisLMF/OasisUI | 18 | BSD-3-Clause | R/Shiny front end |
+| Reference model | https://github.com/OasisLMF/OasisPiWind | 34 | BSD-2-Clause | The worked example a new model is cloned from |
+| Data standard | https://github.com/OasisLMF/ODS_OpenExposureData | 86 | Schema CC0-1.0 / code BSD-3 (README-only) | OED exposure + ORD results schema |
+| Format conversion | https://github.com/OasisLMF/OpenDataTransform | 13 | BSD-3-Clause (branch `master`) | Maps between OED and vendor formats such as Verisk/AIR CEDE. **Stale since 2024-03-04** |
+
+**Why this is a genuine platform and not a library collection:** it has a
+server, a job model, a UI, a published schema with independent adopters, and a
+plug-in contract for models (PiWind is the worked example). Oasis is
+insurer-funded, which is exactly why it is permissive — see the funder/licence
+mechanism in `repos/trending.md`.
+
+**Vendor-reported adoption, labelled as such:** a Moody's/RMS marketing page
+states the OED standard is "utilized by 300 models on the Oasis Loss Modeling
+Framework". ⚠️ Vendor source, not independently verified. Independently
+corroborated adoption: **PERILS** publishes its industry exposure data in OED,
+and **Verisk/AIR** made its CEDE exposure schema publicly available as an open
+standard, which is what `OpenDataTransform` bridges to.
+
+### What you still cannot get from the platform
+
+The platform is the pipes. It ships **no calibrated hazard or vulnerability
+data**, and the authoritative open datasets for those are either copyleft
+(CLIMADA GPL-3.0, OpenQuake AGPL-3.0) or **NonCommercial** (GEM's global
+exposure and vulnerability models, CC-BY-NC-SA-4.0). So an Oasis deployment is
+a working engine with **no fuel that is free to use commercially** —
+specifically no damage functions. A client engagement must therefore arrive
+with one of: the client's own claims history, a licensed vendor model, a
+negotiated GEM commercial licence, or a peril model built from public hazard
+data and the client's own loss experience. **Say this at the start of an
+engagement, not after the platform is stood up.**
+
+### Adjacent platforms, placed honestly
+
+| Platform | Licence | Region bias | Why it is on this list |
+|---|---|---|---|
+| https://github.com/GFDRR/thinkhazard | GPL-3.0, 46★ | Global, development-finance framing | World Bank hazard screening web application. **GPL-3.0 — deployable as-is, not embeddable in a proprietary product** |
+| https://github.com/GFDRR/CCDR-tools | GPL-3.0, 35★ | Global South | Country Climate and Development Report analytics; the World Bank's own risk-screening notebooks |
+| https://github.com/CLIMADA-project/climada_python | GPL-3.0, 500★ | Global, EMEA-origin (ETH Zurich) | The most complete open impact-modelling platform in existence, and the reason it is not the recommendation above is solely its licence |
+
+### The substrate question, answered the same way as pass 12
+
+For the **policy, claims and billing** systems that sit around a cat model,
+there is still no insurance-specific permissive ERP — the mandated ERP/CRM leg
+returned the generic set (OFBiz Apache-2.0, Odoo, Dolibarr, ERPNext, Tryton
+GPL-3.0, opentaps GPLv2) for the 14th pass running. Oasis replaces the
+**modelling** platform, not the policy administration system.
+

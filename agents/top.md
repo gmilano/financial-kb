@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -1620,3 +1620,52 @@ star filter. This adds: read the description before the star filter.**
 | https://github.com/miraisolutions/SmaRP | **GPL-3** — and declared only in the R `DESCRIPTION` file, not in any LICENSE file. See the manifest trap in `repos/trending.md` |
 | https://github.com/openfisca/openfisca-france | **320★ and no licence file of any name** |
 | https://github.com/iiinkston/Multi-agent_financial_advisor | 83★, **no licence**, and off-plane |
+
+---
+
+## Pass 14 (2026-12-01) — catastrophe & natural-peril loss modelling: a measured empty agent tier
+
+**Plane:** catastrophe and natural-peril loss modelling for insurance
+(exposure → hazard → vulnerability → loss → reinsurance/capital).
+Control-grepped virgin on **anchor names**, not topic words, before any search:
+`oasislmf` 0, `openquake` 0, `climada` 0, `ktools` 0, `exceedance` 0, `OED` 0,
+`nat cat` 0, `peril` 1, `treaty` 0, `retrocession` 0, `cat bond` 0,
+`exposure data` 0, `Lloyd's` 0, `GFDRR` 0, `rdl-standard` 0, `gemact` 0,
+`rippy` 0, `pyre` 0, `oedtools` 0.
+
+### There is no open-source catastrophe-modelling AI agent. Zero rows, and the zero is the finding.
+
+This KB's minimum of five agent rows applies **when they exist**. Here they do
+not, so nothing is tabled and the search is recorded instead. Five GitHub query
+families plus a global web leg returned three classes of non-finding:
+
+| Class | Representative results | Why not a finding |
+|---|---|---|
+| Credit/loan underwriting agents | `SayamAlt/AI-Credit-Underwriting-Engine-using-FastMCP-LangGraph` Apache-2.0 6★; `leduykhuong-daniel/agentic-los` Apache-2.0 10★; `sujit428755/loan-underwriting-agent` MIT 1★ | Lending, not peril — and the lending axis is already held in depth by this KB |
+| 0–2★ coursework and RAG notebooks | `manyavangimalla/Urth-Agent` 2★ no licence; `diegomerchanm/catastrophes-climatiques-rag` MIT 0★; `EngAnsar/Climate-Health-Risk-Intelligence-Agent` 1★ no licence | No event set, no calibration, no licence. Retrieval over climate PDFs is not a loss model |
+| Papers without code | arXiv 2607.11999; 2609.37454; 2602.00456; 2511.02119 (InsurAgent) | Proposals and benchmarks. `InsurAgent` as a GitHub query returns **zero repositories at all** |
+
+### The structural reason, and it is not "too early"
+
+A cat model's output is a number that enters a **filed rate**, and the filing
+names the model and its version — California's three certified wildfire models
+are named and dated in `intel/market.md` under North America. An agent that
+cannot be named and version-pinned in a regulatory filing has no seat at the
+table. Compounding it, the one benchmark that exists reports that models
+**hallucinate domain-specific information even with tool and data access**.
+
+**So the composable surface on this plane is the pipeline, not the
+conversation.** Patterns **P41–P43** this pass wire frameworks, schemas and
+pricing libraries; **none of them places a language model on the critical path
+to a loss number**, and that is a deliberate refusal, not an omission.
+
+### Where an agent *is* defensible on this plane — the narrow opening
+
+One role survives the filing constraint: **exposure data preparation**, upstream
+of the model and outside the filed calculation. OED conformance is a
+schema-validation problem with 15 occupancy/construction code lists, and
+`sr-murthy/oedtools` (BSD-3, 3★, stale since 2020) is the only open validator.
+An LLM that maps a client's messy exposure spreadsheet onto OED columns, emitting
+a **diff a human approves**, never touches the loss number. That is P41's
+scope and its stop line.
+

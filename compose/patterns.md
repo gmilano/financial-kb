@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Composition Patterns — Financial Services
@@ -2595,3 +2595,152 @@ mandated lifecycle default; **APAC is the natural second** (Australia's
 MySuper-style defaults, and `Kaoriefly/TDF-Design` is the region's own worked
 example), **not** NA, where target-date funds are a mature commercial product
 with no open gap to fill.
+
+---
+
+## Pattern 41 — The OED conformance gate, with the model kept out of the loss path
+
+**The problem it solves.** Every Oasis-based engagement begins with a client
+exposure file that is nearly, but not quite, OED. Occupancy and construction
+codes are free text, geocoding precision is inconsistent, financial terms sit in
+the wrong columns, and currency is implied. This is weeks of manual work, and it
+is the one place on this plane where a language model earns its keep **without
+touching a filed number**.
+
+### Wiring
+
+| Step | Component | Licence | Why this one |
+|---|---|---|---|
+| 1. Schema truth | https://github.com/OasisLMF/ODS_OpenExposureData | Schema **CC0-1.0** (README-only grant) | The OED/ORD column definitions and code lists. CC0 means the vocabulary itself carries no obligation |
+| 2. Validation | https://github.com/sr-murthy/oedtools | BSD-3-Clause, 3★ | The only open OED validator. **Stale since 2020 — fork it and expect to maintain it** |
+| 3. Format bridging | https://github.com/OasisLMF/OpenDataTransform | BSD-3-Clause, branch `master` | Maps vendor formats (Verisk/AIR CEDE) to OED. Also stale (2024-03-04) |
+| 4. The LLM step | Any model; nothing to clone | — | Maps messy client columns onto OED columns and proposes code-list values |
+| 5. Execution | https://github.com/OasisLMF/OasisLMF + `ktools` (branch **`develop`**) | BSD-3-Clause | Consumes the conformant file |
+
+### The architectural rule
+
+The model emits a **proposed mapping as a diff**, which a human approves before
+anything is written. The loss calculation then runs on an approved, validated,
+schema-conformant file. **The language model is upstream of the model boundary
+and never inside it** — so no filed number is traceable to a non-deterministic
+step.
+
+### Four written refusals
+
+1. **Does not estimate a loss.** It prepares an input; `ktools` computes.
+2. **Does not invent missing exposure attributes.** An unmapped occupancy code
+   is returned as *unmapped*, not guessed into the nearest OED value — a guessed
+   construction class silently changes the vulnerability curve and therefore the
+   loss.
+3. **Does not geocode.** Coordinate precision is an OED field with audit
+   consequences; a model that improves precision without a source is fabricating
+   evidence.
+4. **Does not write to the exposure file.** It proposes; the pipeline writes
+   only what a human approved, and the approval is retained with the run.
+
+### Stop line
+
+Hands over a **conformant OED file plus a validation report plus the approved
+mapping diff**. Everything downstream of that file is deterministic.
+
+---
+
+## Pattern 42 — The permission-partitioned cat pipeline: BSD pipes, copyleft science behind a process boundary
+
+**The problem it solves.** The scientifically authoritative artefacts on this
+plane are GPL-3.0 and AGPL-3.0, and the best global exposure/vulnerability data
+is NonCommercial. Teams discover this *after* building, and the usual outcome is
+either a licence violation or a thrown-away prototype. This pattern fixes the
+partition before any code is written.
+
+### The partition
+
+| Zone | Contents | Licence posture | Rule |
+|---|---|---|---|
+| **Product zone** | `OasisLMF`, `OasisPlatform`, `ktools`, `OasisUI`, `OasisPiWind`, `oedtools`, `gemact-code`, `rippy`, `pyre`, `proteusllp-actuarial-library` | BSD-2 / BSD-3 / MIT | Link freely, ship in the deliverable |
+| **Vocabulary zone** | OED/ORD schema (**CC0-1.0**), `GFDRR/rdl-standard` (CC-BY-SA-4.0) | Public domain / attribution-sharealike | Adopt as the interchange format. **Attribute RDL; CC0 needs nothing** |
+| **Science zone** | `climada_python` (GPL-3.0), `oq-engine` (AGPL-3.0), `thinkhazard`, `CCDR-tools` | Copyleft | **Separate process, invoked across a data boundary (files/CLI/container), never linked.** AGPL additionally reaches network use — if OpenQuake is exposed as a service, that service is AGPL |
+| **Barred zone** | `gem/global_exposure_model`, `gem/global_vulnerability_model`, `gem/risk-profiles`, `OasisLMF/UCLFitter`, `zhu-xlab/GlobalBuildingAtlas` | CC-BY-NC-SA-4.0; MIT **+ Commons Clause** | **Do not ingest at all in commercial work.** Commercial use of GEM data requires a negotiated licence from GEM |
+
+### The substitution that makes it work
+
+Replace the barred exposure data with commercially usable sources —
+**OpenBuildingMap** (ODbL v1.0; carries occupancy, height and floor area, which
+are the attributes a vulnerability curve actually needs), Microsoft Building
+Footprints (ODbL), or Google Open Buildings 2.5D Temporal (dual-licensed,
+covering LATAM/Caribbean, Africa, South and SE Asia). Note ODbL's share-alike
+reaches the **derived database**, not the client's loss results — scope that
+boundary explicitly in the contract.
+
+**The damage functions remain the gap.** No permissive global vulnerability
+dataset exists. The honest options are the client's own claims history
+(preferred, and it is also the only defensible calibration in a filing), a
+licensed vendor model, or a negotiated GEM licence. **The deliverable is the
+partition plus a calibration sourced from client data** — not a pretence that
+open data closes this.
+
+### Stop line
+
+Produces a **loss pipeline and a written licence partition** naming every
+artefact and its zone. It does **not** certify a model for a rate filing; that
+is P43.
+
+---
+
+## Pattern 43 — Filing-ready model provenance, built for California's §2644.4.5 and reusable under Solvency II
+
+**The problem it solves.** On this plane a model's output is only worth what its
+provenance is worth, because the output enters a **regulatory filing that names
+the model and its version**. California made this concrete: 10 CCR §2644.4.5
+(effective 2 January 2025) created the first legal basis for using cat-model
+output in a California rate filing, and the burden of showing the model meets
+§2644.4.5(f) sits with the **insurer**. An open-source model has no vendor to
+carry that burden, so the engagement must manufacture it.
+
+### What the artefact is
+
+A **model provenance record**, emitted by the pipeline and versioned with it:
+
+| Field | Content | Why a regulator needs it |
+|---|---|---|
+| Model identity | Name, version, commit SHA, **default branch** | Filings name a version. Note `ktools` lives on `develop` and `GFDRR/rdl-standard` on `1.0` — a provenance record that assumes `main` is wrong |
+| Licence basis | SPDX + **byte digest** of the licence file as used | Establishes the right to use it commercially, which for this plane is the live question |
+| Event set | Source, period, regeneration method | The loss distribution is an artefact of the event set |
+| Vulnerability basis | Damage functions and **what they were calibrated on** | The disclosable weak point; California additionally requires models to **credit mitigation at property, community and landscape level** |
+| Exposure basis | Dataset, licence, geocoding precision distribution | Precision drives loss; licence drives admissibility |
+| Result schema | ORD version | Makes the output comparable across runs |
+
+### Wiring
+
+`OasisLMF` + `ktools` for execution; **ORD** (CC0) as the result schema;
+`gemact-code`/`rippy` for the treaty layer so gross-to-net is reproducible;
+the P42 partition record as the licence section. `OasisLMF/OasisEvaluation`
+exists for cross-model comparison and is **unlicensed** — reimplement, do not
+vendor it.
+
+### Written refusals
+
+1. **Does not assert the model is adequate.** It evidences what the model is and
+   how it was built; adequacy is the regulator's finding.
+2. **Does not produce a rate.** It produces the cat load's provenance; rate
+   construction is the actuary's filing.
+3. **Does not claim a licence the artefact does not grant.** The digest is
+   recorded so a reviewer can check — and where no grant exists
+   (`ODS_Tools`, `OasisEvaluation`, `CatRiskTools`) the record says *no grant*.
+4. **Does not present open-source provenance as equivalent to a certified
+   vendor model.** Three wildfire models cleared California's pre-application
+   review in 2025 — Verisk (24 July), Karen Clark & Co v3.0 (1 August), Moody's
+   v2.0 (4 August) — and **none is open source.**
+
+### Sequencing, and why it is not the US first
+
+Build it **EMEA first**: Solvency II internal-model documentation is a
+standing, well-specified obligation, EIOPA recalibrated the nat-cat standard
+formula and ran a 2026 consultation on adaptation measures, so the evidentiary
+format is already understood by the buyer. **California is the second and the
+larger prize** — SB 429 (2025) created a state-owned open wildfire model now at
+RFP stage, funded from an October 2026 grant, and a public model will need
+exactly this provenance apparatus with no vendor to supply it. **LATAM third,
+where parametric structures make provenance simpler** (a published index rather
+than a vulnerability curve) and the protection gap guarantees demand.
+

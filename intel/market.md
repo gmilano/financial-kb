@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Financial Services AI — Market Intelligence
@@ -672,6 +672,55 @@ predictable result rather than a surprise.
    is a market statement. Canada has no CC0 equivalent of `OG-USA` and
    `policyengine-canada` is AGPL-3.0.
 
+
+#### Catastrophe & nat-peril risk modelling — North America
+
+🔴 **The opportunity is a publicly owned cat model, and it is at RFP stage
+right now.** California's **SB 429 (2025)** created a state-owned, open wildfire
+catastrophe model. An **October 2026 grant funds the start of development, not a
+finished model**, and on the reported trajectory nothing reaches a rate filing
+before the early 2030s. This is the single most consequential open-source
+opportunity this KB has found in North America on any plane: a US state needs a
+cat model built in the open, with provenance an insurer can file, and there is
+**no vendor whose business model is building one openly**.
+
+**The regulatory frame is unusually concrete** — see trend 34 on why this plane
+researches well:
+
+| Instrument | Content | Date |
+|---|---|---|
+| 10 CCR **§2644.4.5** | First legal basis in California history for using catastrophe-model output in a residential property rate filing | Effective **2 January 2025** |
+| 10 CCR **§2644.4.8** | The insurer's written commitment to write coverage in CDI-designated wildfire-distressed ZIP codes, as the condition of using a model | In force |
+| §2644.4.5(f) | **The burden of showing the model qualifies sits with the insurer**, not the model's author | In force |
+| Mitigation credit | Models must credit wildfire mitigation at **property, community and landscape** level | In force |
+| **SB 429 (2025)** | Creates a state-owned public wildfire model; Oct 2026 grant begins development | 2025 → RFP 2026 |
+| SB 254 | CDI contribution to a Natural Catastrophe Resiliency Study | 2026 |
+
+**Three models cleared CDI pre-application review in 2025, none of them open
+source:** Verisk's Wildfire Model for the United States (**24 July**), Karen
+Clark & Company's US Wildfire Reference Model v3.0 (**1 August**), and Moody's
+Analytics' North America Wildfire Model v2.0 (**4 August**).
+
+⚠️ **Labelled as contested:** the "85% of statewide market share in
+wildfire-distressed ZIP codes" threshold is reported by one secondary source and
+**contradicted by another**, which answers "no" to whether every insurer must
+meet it. Do not quote a number here without reading 10 CCR §2644.4.8 directly.
+⚠️ **Trade-press, not verified:** the California FAIR Plan's April 2026 filing
+reportedly requested 35.8% and was granted 29%, with territory movements from
+−78% in parts of the Central Valley to above +300% in the highest-hazard Sonoma
+and Sierra Nevada zones.
+
+**Where Globant fits.** The certified-model market is closed to open source, but
+the **provenance apparatus** around a public model is not, and a public model
+cannot buy it from a vendor. **P43** is built for exactly this filing regime.
+The near-term, fundable version is narrower: OED-conformant exposure preparation
+(**P41**) for carriers who must now justify model inputs under §2644.4.5(f).
+
+**Measured gap:** no US federal or state agency publishes an open catastrophe
+model today. Unlike pass 12's finding that a federal *supervisor* publishes 321
+repositories (`org:cfpb`), **the cat-model supervisors publish regulation and
+certifications, not code** — so the "enumerate the supervisor's org" rule found
+nothing here, and that absence is itself the reason SB 429 exists.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1398,6 +1447,51 @@ copyleft repository.
    investment freedom.** "Identify, measure, monitor, manage and report" is a
    systems requirement. ⚠️ Still a proposal — do not sell it as law.
 
+
+#### Catastrophe & nat-peril risk modelling — EMEA
+
+**EMEA holds the best open science on the plane and licenses it copyleft, while
+regulating the capital charge rather than the model.** Both halves of that
+sentence are the opportunity.
+
+**The science is here and it is GPL.** `CLIMADA-project/climada_python`
+(ETH Zurich, **GPL-3.0**, 500★, pushed 2026-11-30) is the most complete open
+impact-modelling platform in existence and the most-starred artefact on this
+plane. `gem/oq-engine` (OpenQuake, GEM Foundation, Pavia, **AGPL-3.0**, 473★) is
+the reference seismic engine. Neither can be linked into a proprietary
+deliverable — **P42** puts both behind a process boundary, and notes that
+AGPL additionally reaches **network use**, so exposing OpenQuake as a service
+makes that service AGPL.
+
+**The regulator is moving on the capital charge, with dates:**
+
+| Instrument | Content | Date |
+|---|---|---|
+| EIOPA Opinion on the 2023/2024 reassessment | Reassessment of the **nat-cat standard formula** under Solvency II, prompted by climate change and recent catastrophe experience; recalibration where a significant discrepancy was found | 2023/2024 exercise |
+| Recalibration | EIOPA states it **recently recalibrated** the nat-cat capital charges under the standard formula | Reported on its protection-gap page, **16 April 2026** |
+| EIOPA consultation | Whether **adaptation measures** need dedicated prudential treatment under Solvency II beyond regular recalibration | Opened **4 February 2026**, responses due **17 April 2026** |
+| Actuarial Association of Europe response | Proposes **wildfire as a standalone peril** in the standard formula | **6 April 2026** |
+| Insurance Europe response | Argues the standard formula **overestimates** some nat-cat risks | 2026 |
+
+⚠️ **Not confirmed:** whether EIOPA has published its feedback statement or
+final opinion on adaptation measures. The recalibrated parameter values were not
+located and are **not reproduced here**.
+
+⚠️ **Search-snippet only, and a session limit worth recording:** EIOPA maintains
+a page of *open-source tools for the modelling and management of climate change
+risks* and reportedly released a new **CLIMADA-App version in June 2026** — i.e.
+a prudential regulator distributing a build of a GPL-3.0 academic model, a
+fourth kind of open-source publisher after foundations, standards bodies and
+supervisors-who-write-code. **This could not be primary-verified:
+`eiopa.europa.eu` does not resolve in this session** (outside the allowed
+network domains), so it is recorded as a lead, not a fact.
+
+**Where Globant fits.** Solvency II internal-model documentation is a standing,
+well-specified obligation and the buyer already understands the evidentiary
+format — which is why **P43 should be built EMEA-first and California second**.
+The adaptation-measures consultation is the live commercial hook: an insurer
+that wants capital credit for adaptation must *evidence the risk reduction*, and
+that is a modelling-and-provenance problem, not a policy one.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -2111,6 +2205,50 @@ calculator.
 4. **Australia's trustees have 1★ of open tooling.** `ranking_aus_super` is the
    whole permissive estate. There is nothing to adopt; the honest pitch is build.
 
+
+#### Catastrophe & nat-peril risk modelling — APAC
+
+**APAC has the widest measured gap and the most active parametric instruments,
+and it originates almost no open artefacts on this plane.**
+
+| Datapoint | Figure | Source quality |
+|---|---|---|
+| APAC nat-cat losses 2025 | **≥US$76bn economic, ~US$7bn insured** — roughly 91% uninsured | S&P Global via trade press |
+| Philippines protection gap | **~98%** | GlobalData via BusinessWorld |
+| Philippines parametric cover | **30 November 2026** — two **three-year** parametric disaster policies backed by Swiss Re, combining **population-based triggers with catastrophe modelling**, extended to cumulative disaster impacts | Trade press, dated |
+| Pacific drought pilot | **ADB + Japan**, up to **US$6m** parametric drought cover for the Federated States of Micronesia, Marshall Islands and Nauru; policies active since **September 2026** | ADB-reported via trade press |
+
+The Philippines policy is the most interesting technical object in the region:
+**population-based triggers combined with cat modelling** is a hybrid of the
+parametric and indemnity worlds, and it is a three-year structure, so it will be
+re-underwritten with evidence.
+
+**The AI-governance frame that any engagement here lands inside:**
+**MAS** requires key financial institutions to run **AI-assisted red teaming on
+critical internet-facing systems from 1 July 2026**; **APRA** has asked banks,
+insurers and superannuation trustees to strengthen **board oversight of AI
+risk**; **South Korea** introduced a comprehensive, legally binding risk-based
+**AI statute in January 2026**; the **Philippines** has a proposed AI Regulation
+Act that would create a National AI Commission. ⚠️ A ComplyAdvantage survey
+reports only **54% of APAC firms** have a fully established AI assurance
+programme against **59% globally** — vendor-authored, treat as directional.
+
+**Measured absence, stated rather than left silent:** **no APAC-origin
+permissive artefact was found on this plane at any star level.** The region
+consuming the most catastrophe risk transfer publishes none of the modelling
+code. Searches run: the four mandated regional legs plus
+`org:gem`, `org:OasisLMF`, `org:GFDRR`, `org:CLIMADA-project`, `org:IDF-RMSG`,
+`catastrophe model insurance`, `parametric insurance trigger`,
+`hazard vulnerability exposure loss`. The nearest APAC-relevant hits were
+`lixunnan/typhoon-cat-model` (MIT, **1★**) and `NavneetK04/odisha-cyclone-risk`
+(MIT, **0★**) — real licences, no substance.
+
+**Where Globant fits.** Parametric structures need **basis-risk quantification**
+— the gap between the index payout and the actual loss — and that is a cat
+modelling problem with a published trigger, which makes provenance far simpler
+than a vulnerability curve (see **P43** sequencing). The BIS notes basis risk,
+product complexity and regulatory barriers as the three brakes on parametric
+adoption; the first is directly addressable with the BSD-3 Oasis stack.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -2830,6 +2968,55 @@ implementation from any LATAM author at any star level.**
    measured so the next pass does not re-probe it: searched `AFORE pension`,
    `AFP pensiones`, `jubilacion`, `previdencia`.
 
+
+#### Catastrophe & nat-peril risk modelling — LATAM
+
+**LATAM is where the parametric market is actually moving, where the one
+permissive artefact on this plane is placed, and where the commercially usable
+exposure data happens to have coverage.**
+
+| Datapoint | Figure | Source quality |
+|---|---|---|
+| Climate-disaster protection gap | **81%** — about 19% of losses insured | **MAPFRE Economics, presented at COP30** |
+| LatAm nat-cat losses 2024 | **US$11.6bn** of losses against **US$1.5bn** covered | AM Best via trade press. ⚠️ One source words this ambiguously as "insured losses totaled $11.6bn but only $1.5bn covered"; the economic-vs-insured reading is the only coherent one, flagged rather than silently corrected |
+| Mexico parametric programme | Doubled to **~US$575m (10bn pesos)** at the **June 2026** mid-year renewal; total parametric stack **~US$1.17bn** including World Bank cat bonds | Trade press (Insurabeat) |
+| LatAm property cat XL pricing | Rates **−15% to −20%** at the **1 July 2026** renewals, with **parametric products gaining significant traction** across the market | **Howden Re** |
+
+The Howden Re datapoint matters commercially: softening rates plus rising
+parametric interest means buyers are **restructuring**, not just renewing, and
+restructuring is when modelling work gets commissioned.
+
+**The supply position, and it is better than pass 12 found on its plane.**
+`GFDRR/caribbean-rooftop-classification` (**MIT**, 1,116 B / `a2af80ec2fa2`,
+22★, 2026-01-17) is **the one permissive LATAM-placed artefact on this plane**,
+and it is substantively relevant rather than incidental: rooftop material and
+type is a **direct vulnerability input**, and roof performance dominates
+windstorm damage functions in Caribbean building stock. The World Bank/GFDRR
+org (71 repositories, **zero prior mentions in this KB**) is the publisher.
+
+⚠️ **Ungrantable and placed here so nobody adopts it by accident:**
+`gem/treq-riesgo-urbano` (8★, Spanish-language urban risk work) is reported by
+GitHub as CC-BY-SA-4.0 but **has no licence file under any of 8 probed names**.
+
+🔴 **The licence geography is a genuine regional advantage, and it is an
+accident worth exploiting.** The commercially usable exposure datasets that
+replace the NonCommercial GEM data in **P42** — Google Open Buildings 2.5D
+Temporal in particular — cover **Africa, South Asia, Southeast Asia and Latin
+America & the Caribbean**, and *not* North America or Europe. So the regions with
+the **widest protection gaps are precisely the regions where open, commercially
+usable exposure data exists**. LATAM is the one place on this plane where the
+open stack is not missing its fuel.
+
+**Where Globant fits.** Parametric and sovereign-risk-pooling work, where the
+trigger is published and the modelling question is basis risk; plus exposure
+construction from Open Buildings + rooftop classification, which is a buildable
+deliverable with a permissive licence chain end to end. **P42 is LATAM's
+pattern**, and unlike every other region it can be executed without a vendor
+data licence.
+
+**Measured absence:** no LATAM-origin cat-modelling framework or vulnerability
+library exists at any star level; the Brazilian and Mexican catastrophe
+programmes are served by brokers and the World Bank, not by regional open code.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -3488,6 +3675,64 @@ testable against the statute today. The plane's own best artefact agrees:
 unfalsifiable by construction — not merely unverified. A computation's is
 testable. Sell the computation and say why.**
 
+
+#### Catastrophe & nat-peril risk modelling — Global / cross-region
+
+**The standard is the one genuinely global artefact on this plane, and it is
+CC0.** Open Exposure Data (OED) and Open Results Data (ORD), curated by Oasis
+under the ODS initiative with **governance handed over from NASDAQ**, give the
+industry a common format for exposure and model results. The schema and
+documentation are **CC0-1.0**; code, MS SQL scripts and tools are **BSD-3** —
+a split grant stated only in README prose, with **no LICENSE file in the
+repository at all** (method detail in `repos/trending.md`).
+
+Independent adoption, which is what distinguishes a standard from a proposal:
+**PERILS** publishes its industry exposure data in OED, and **Verisk/AIR** made
+its CEDE exposure schema publicly available as an open standard, which
+`OasisLMF/OpenDataTransform` bridges to. ⚠️ A Moody's/RMS marketing page claims
+OED is "utilized by 300 models on the Oasis Loss Modeling Framework" —
+vendor-reported, not independently verified. An OED **cyber** extension was
+released in February 2023, so the standard already crosses perils.
+
+A second, independent global schema exists and is newer:
+**`GFDRR/rdl-standard`**, the World Bank's Risk Data Library Standard
+(CC-BY-SA-4.0, 24★, default branch **`1.0`**), with an Apache-2.0 STAC profile
+(`GFDRR/rdl-stac`). OED is **insurance-industry** vocabulary; RDL is
+**development-finance** vocabulary. They are not competitors and a sovereign or
+multilateral engagement will meet RDL, not OED.
+
+**The cross-region structural finding** (full argument in `intel/trends.md`
+trends 30–32): the permission gradient runs opposite to the scientific-authority
+gradient. Engine BSD-3, vocabulary CC0, science copyleft, calibration data
+NonCommercial. The binding constraint globally is **the right to use the
+calibration data commercially**, and the gap narrows precisely to the
+**vulnerability / damage-function layer** — exposure is commercially solved
+(Microsoft Building Footprints ODbL; OpenBuildingMap ODbL v1.0 with occupancy,
+height and floor area; Google Open Buildings 2.5D Temporal, dual-licensed), and
+**none of those ships damage functions.**
+
+**Global AI-in-finance context this plane sits inside**, from the mandated global
+legs: the **CCAF/University of Cambridge 2026 Global AI in Financial Services
+Report** (628 institutions, AI vendors and regulators across **151
+jurisdictions**, with the IDB, CGAP and the Arab Monetary Fund) finds **81%
+adopting AI at some level, 40% advanced**, fintechs ahead of incumbents **47% v
+30%**, regulators at only **20% advanced** with **48% of 130 authorities still
+exploring or not engaged**, **55% of industry and 63% of regulators find AI
+value hard to measure** (rising to **76%** at large institutions), and **data
+privacy the top perceived risk at 73%**. Four of the top five use cases are
+back-office. Deloitte's March 2026 survey puts **47%** of financial services
+firms as highly prepared for AI adoption.
+
+**Primary source worth keeping:** BIS FSI Insights **No. 62**, *"Uncertain
+waters: can parametric insurance help bridge NatCat protection gaps?"*, which
+names **basis risk, product complexity and regulatory barriers** as the three
+constraints on parametric adoption. That list is the global agenda for this
+plane, and the first item is a modelling problem the BSD-3 stack can address.
+
+**Global measured absences:** no open-source catastrophe-modelling AI agent; no
+permissive global vulnerability dataset; no cross-vendor cat-model comparison
+harness that carries a licence (`OasisLMF/OasisEvaluation` exists for it and has
+none); no insurance-specific permissive ERP, 14th consecutive pass.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -3802,3 +4047,26 @@ AFORE/AFP reform — not mortality maths. Also still open: `insider` 1 /
 `Mojaloop` 10 / `Tazama` 18 / `Fineract` 37 first, because the **financial
 inclusion rail is already held** and that was confirmed by control grep this
 pass before the plane was rejected.
+
+### Gap register — pass 14 additions (2026-12-01)
+
+**Plane:** catastrophe and natural-peril loss modelling for insurance. Virgin on
+anchor names before searching (`oasislmf` 0, `openquake` 0, `climada` 0,
+`ktools` 0, `exceedance` 0, `OED` 0, `treaty` 0, `cat bond` 0, `GFDRR` 0).
+
+| Gap | Status after this pass | Evidence |
+|---|---|---|
+| Permissive cat-modelling framework | **CLOSED** | Oasis stack, BSD-2/BSD-3, 302★ combined, pushed within days of this pass |
+| Open insurance exposure/results schema | **CLOSED** | OED/ORD, schema CC0-1.0 (README-only split grant), 86★; independently adopted by PERILS and bridged to Verisk/AIR CEDE |
+| Deployable modelling platform | **CLOSED** | `OasisPlatform` BSD-3, 47★ — API, orchestration, UI, model plug-in contract |
+| Reinsurance/treaty pricing libraries | **CLOSED** | `gemact-code` BSD-3 33★, `proteusllp-actuarial-library` MIT 11★, `rippy` MIT 7★, `pyre` MIT 4★ — distinct from the already-held `casact/*` reserving layer |
+| Development-finance risk data schema | **CLOSED** | `GFDRR/rdl-standard` CC-BY-SA-4.0 24★ + `rdl-stac` Apache-2.0 |
+| **Commercially usable global vulnerability / damage functions** | **OPEN — the sharpest gap on the plane** | GEM's global exposure *and* vulnerability models are CC-BY-NC-SA-4.0; commercial use requires a negotiated GEM licence. Exposure is solved commercially (OpenBuildingMap, MS Footprints, Google Open Buildings); **none ships damage functions** |
+| Open-source cat-modelling AI agent | **OPEN, and structurally so** | Five GitHub query families + a web leg returned credit-underwriting agents, 0–2★ coursework and arXiv papers without code. `InsurAgent` returns zero repositories |
+| Cross-vendor cat-model comparison harness | **OPEN** | `OasisLMF/OasisEvaluation` 14★ exists for exactly this and carries **no licence file** |
+| Publicly owned wildfire cat model (US) | **OPEN, funded, at RFP** | California SB 429 (2025); Oct 2026 grant starts development; no rate filing before the early 2030s |
+| APAC-origin permissive artefact | **OPEN** | None found at any star level; nearest were 1★ and 0★ |
+| LATAM-origin permissive artefact | **PARTIALLY CLOSED** | `GFDRR/caribbean-rooftop-classification` MIT 22★ — substantively a vulnerability input, not incidental. No LATAM-origin *framework* exists |
+| Insurance-specific permissive ERP | **OPEN** | 14th consecutive pass; ERP/CRM leg returns the same generic set |
+| EIOPA's open-source tools page as a primary source | **BLOCKED, not open** | `eiopa.europa.eu` does not resolve in this session (outside allowed network domains). Recorded as a lead; needs the domain allowed to verify |
+
