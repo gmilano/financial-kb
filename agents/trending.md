@@ -9,6 +9,72 @@ updated: 2026-12-01
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-01 (pass 15)
+
+### New this week — the LC document-checking agent cluster, and it is the youngest permissive cluster this KB has found
+
+Plane this pass: **trade finance digitisation and electronic transferable
+records** — the documentary layer (letter of credit, bill of lading, UCP 600
+discrepancy checking), not securities trading and not payments messaging.
+
+Virgin by anchor census **before** searching, over 15,372 lines of this KB:
+`MLETR` 0, `bill of lading` 0, `eBL` 0, `ETDA` 0, `letter of credit` 0,
+`factoring` 0, `forfaiting` 0, `DCSA` 0, `supply chain finance` 0, `CSDR` 0,
+`ICC DSI` 0. Declared **not** virgin instead of resold: `ISO 20022` 64 (the
+payments-messaging plane is held — this pass does not touch it),
+`settlement` 14, `corporate actions` 4. The two `trade finance` hits are a
+use-case word inside the Hyperledger Fabric row of `verticals/solutions.md`
+and a "not for single-institution builds" caveat in `compose/patterns.md`:
+the phrase was present, the plane was not.
+
+**The cluster.** Eight repos implement UCP 600 / letter-of-credit document
+checking. Six are permissive and **all six were pushed in the last eight
+weeks**; two pushed on the day of this pass. Every licence below is a
+byte-read from `raw.githubusercontent`, not an API label.
+
+| Agent / repo | Licence (bytes, sha256-12) | Stars | Pushed | Lang | What it does |
+|---|---|---|---|---|---|
+| [PerryLink/dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check) | Apache-2.0 (11,338 B `476c9e32fbd5`) | 3 | 2026-12-01 | TypeScript | Checks an LC document set against UCP 600: document types, copy counts, deadlines, discrepancy list. Chinese-language UI, aimed at export documentation clerks and bank international-business desks |
+| [trafttt1-crypto/danzhitong](https://github.com/trafttt1-crypto/danzhitong) | MIT (1,061 B `2108bb0ba8a1`) | 4 | 2026-10-11 | Python | Encodes UCP 600 + ISBP as **60 executable rules** checked one by one against the document set. Flask + DeepSeek. The only repo here that treats the rulebook as data rather than as a prompt |
+| [portable-genai/trade-finance-checker](https://github.com/portable-genai/trade-finance-checker) | Apache-2.0 (11,343 B `0000378f6d11`) | 0 | 2026-11-27 | Python | LC-versus-UCP-600 discrepancy detection across the whole document set |
+| [hpratik2004/tradecheck-ai](https://github.com/hpratik2004/tradecheck-ai) | MIT (1,075 B `51ed650bc82d`) | 0 | 2026-11-26 | HTML | Checks shipment documents and **suggests** HS codes for a customs broker to review — the scope line is in the repo's own description |
+| [jeonghoheo/lc-checker](https://github.com/jeonghoheo/lc-checker) | MIT (1,067 B `49de9aa202ea`) | 0 | 2026-11-13 | TypeScript | Extracts fields from an **MT700** LC and pre-checks them. The only one anchored on the SWIFT message rather than on the PDF |
+| [Alpha-Park/genpark-…-discrepancy-curator-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-cross-border-letter-of-credit-discrepancy-curator-skill) | **MIT** (642 B `9eaa00de058a`) — API label says `NOASSERTION` | 0 | 2026-10-20 | Python | UCP 600 documentary-LC compliance auditing packaged as an agent skill |
+
+Unlicensed in the same cluster, so **not** deliverable:
+[junesong685/lc-verifier](https://github.com/junesong685/lc-verifier)
+(pushed 2026-12-01) and
+[komalkashyaprana/UCP600Compliance](https://github.com/komalkashyaprana/UCP600Compliance)
+(2026-06-29) — no licence file on 2 branches × 10 filename spellings.
+
+### Three findings worth carrying forward
+
+**1. `NOASSERTION` resolved to MIT again, and the 642-byte MIT is a new size.**
+The GenPark skill's API label is `NOASSERTION`; the file is a complete MIT
+grant at **642 B** — the shortest MIT this KB has byte-read. Running total of
+what that one label has meant across recent passes: BSL-1.1, "all rights
+reserved", vendor-proprietary, LGPL, and now MIT twice. The label is not a
+prior, in either direction.
+
+**2. The agent layer is permissive and the *standard* it implements is not.**
+Six permissive implementations check a rulebook (UCP 600) that is ICC
+copyright, against a data standard that is either unlicensed
+([FIATA/eFBL](https://github.com/FIATA/eFBL), below) or paywalled
+(ISO 5909:2026, CHF 204). The code can be shipped; the specification it
+conforms to cannot be redistributed with it. For a client engagement that
+means the conformance text is a **procurement line item**, not a dependency
+you can vendor.
+
+**3. The domain homonym, and this one is inside the same industry.**
+`trade finance` as a GitHub query returns **algorithmic trading**:
+QuantConnect/Lean (22,810★), machine-learning-for-trading (22,173★),
+backtesting.py, vectorbt. Prior passes in this fleet caught metaphor
+appropriation across industries (AI-agent observability borrowing "fleet" and
+"tachograph"). This is narrower and harder: "trade" means *securities
+trading* and *documentary trade* in the **same industry**, so an
+industry-scoped filter does not help and `\b` word boundaries do not either.
+Only the description read separates them.
+
 ## 2026-12-01 (pass 14)
 
 ### New this week — the agent tier on this plane is empty, and that is the finding

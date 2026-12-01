@@ -1678,3 +1678,110 @@ standard-setting consortium with insurer money and collections did not**. When
 assessing a new plane, the question that predicts platform supply is not "how
 much AI is here" but **"did this plane ever have a funded standards body?"**
 
+
+## Pass 15 (2026-12-01) — the trade-documents trend line, and the first plane where the *specification* is the unfree layer
+
+### 36. 🔴 Publishing a format is necessary but not sufficient — the format must itself be licensed for reuse
+
+A sister KB's pass-19 lesson was *"the published format is the moat, and only a
+format invites open source"*: regulators that publish a **file format** grow a
+volunteer implementation ecosystem, while regulators that publish a *registry*
+or a *certificate gate* produce nothing open, regardless of how severe the rule
+is. This plane is the clean test of that claim, because here **three different
+bodies all publish a format for the same artefact** — and only one of them has
+an implementation ecosystem.
+
+| Body | What it publishes | Licence of the specification | Open implementations located |
+|---|---|---|---|
+| **DCSA** | eBL data standard + open APIs (Issuance, Surrender, PINT) + conformance tools | Free and open; its own code is byte-verified Apache-2.0 | Yes — `dcsaorg/*`, plus five platforms implementing interoperability v2 in June 2026 |
+| **FIATA** | eFBL data standard (UN/CEFACT MMT-based) | **No licence file, no README grant** — verified, see `repos/foundations.md` | None located, despite 22★ on the standard's own repo |
+| **ISO** | ISO 5909:2026, *Business processes and data interchange of electronic bill of lading based on DLT* (published January 2026) | **CHF 204 paywall** | One, unlicensed: `SymboleoAC-ISO5909` |
+
+So the refinement is sharp and it is a correction, not a restatement:
+**publishing the format is the entry condition, and licensing the format is
+what actually buys the ecosystem.** FIATA published a format and got zero
+implementations. ISO published a format behind a paywall and got one
+unlicensed academic formalisation. DCSA published a format under an open
+licence with conformance tooling and got the whole ecosystem. A body can
+publish a complete, well-designed schema and still produce an empty commons
+if the schema is not redistributable.
+
+### 37. The maintenance gradient runs opposite to the mandate gradient
+
+Every prior supply story in this KB has had obligation and open-source supply
+moving in the same direction. Here they diverge:
+
+- **The obligation is tightening.** DCSA member CEOs committed to 50% of bills
+  of lading issued digitally within five years and **100% by 2030**
+  (commitment dated February 2023). France fully transposed MLETR by Decree
+  No. 2025-811. The Netherlands' eBL Act entered into force 1 July 2026.
+  China's revised Maritime Code, in force 1 May 2026, addresses electronic
+  transport records in Articles 82–86.
+- **The reference code is being switched off.** Five of the seven
+  standards-adjacent repos on this plane are **archived**, including the
+  TradeTrust title-transfer contracts and both DCSA eBL Java repos. The two
+  live ones are a website and a list of codes.
+
+The mandate is being satisfied by proprietary platforms. This inverts the
+pass-14 finding (where permissiveness tracked the funder) and the pass-12/13
+findings (where a permissive substrate sat under an unlicensed domain layer):
+here the substrate is permissive, well-designed, **and unmaintained**, which is
+a third failure mode and the most expensive one to discover late.
+
+### 38. The agent tier is young, permissive and dense — and it clusters on the one task with a priced rulebook
+
+Eight repos implement UCP 600 / LC document checking; six are permissive and
+all six were pushed within eight weeks of this pass (two on the day). This is
+the youngest permissive agent cluster this KB has tabled. The clustering is not
+random: documentary examination is the highest-volume, highest-labour,
+most rule-dense task in trade finance, and the rules are **enumerable**.
+`trafttt1-crypto/danzhitong` makes the point by encoding UCP 600 + ISBP as 60
+executable rules rather than prompt text — which is also the only form in which
+a bank's reviewer can be shown *which clause fired*.
+
+### 39. The regional order on this plane is EMEA first, and NA is last for a reason that looks like progress
+
+EMEA has the law (UK ETDA 2023 in force 20 September 2023; France Decree
+2025-811; Netherlands 1 July 2026), APAC has the largest single reform
+(China's Maritime Code, 1 May 2026) plus a draft Indian bill that follows
+MLETR closely, and **North America has neither**. The US has no MLETR
+adoption, and the reform that generated the digital-trade headlines —
+UCC Article 12, effective in New York 3 June 2026 — **expressly excludes
+electronic bills of lading**, which remain under Article 7.
+
+That exclusion is the trap. A 2026 trade-press headline reads *"The US opens
+its doors to digital trade finance with Article 12"*, and for this plane it is
+wrong: Article 12 governs controllable electronic records, a different asset
+class. An engagement scoped off that headline would build against a statute
+that does not cover the document.
+
+### 40. LATAM's defect is structural rather than legal, and it is the first region in this KB where the gap is *connectivity between neighbours*
+
+No LATAM jurisdiction was confirmed as an MLETR adopter this pass (Paraguay is
+named in one ADB brief without enough text to tell enactment from intent;
+Brazil, Chile, Peru and Mexico returned nothing). But the reported constraint
+is not the statute: it is that LATAM markets are **walled off from each
+other** — patchwork regulation, no interoperable infrastructure, financial
+exchange lagging between neighbouring countries — while Mexico and Brazil
+together take 62% of FDI inflows. Global banks are reported as retreating from
+secondary trade corridors across Africa, Latin America and South Asia under
+compliance overheads and Basel IV capital treatment.
+
+The asymmetry matters commercially: elsewhere on this plane the opportunity is
+*conformance with a new duty*; in LATAM it is **standardising a trade product
+across the region before the law arrives**, which is a greenfield-integration
+sale rather than a compliance sale.
+
+### 41. Counter-trend: the global trade finance gap stopped growing
+
+ADB's January 2026 survey — the only global benchmark of unmet demand, based on
+data collected 2023–2025 from more than 110 trade finance providers — puts the
+gap at **US$2.5 trillion in 2025, unchanged from 2023**, and at about 10% of
+global trade, down from 10.6%. For the first time the SME rejection rate (41%)
+has fallen to nearly the level of large and mid-cap corporates (40%); earlier
+surveys reported SME rejection as high as 56%. ADB itself cautions the
+flattening may be **cyclical** — falling commodity and energy prices since 2023
+would reduce working-capital requirements, especially for SMEs — rather than
+evidence of improved access. Recorded here because the gap figure is the
+number most often used to justify a digitisation business case, and its
+direction has changed.

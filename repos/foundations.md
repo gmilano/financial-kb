@@ -1651,3 +1651,125 @@ domain vocabulary** — `org:OasisLMF`, `org:GFDRR`, `org:CLIMADA-project`,
 `org:gem`, `org:IDF-RMSG`, plus `reinsurance python`, `OED exposure insurance`
 and `hazard vulnerability exposure loss`. **P210 holds 54-for-54.**
 
+
+## Pass 15 (2026-12-01) — the electronic-trade-documents foundation stack
+
+Plane: **trade finance digitisation and electronic transferable records**.
+Every licence below is a byte-read from `raw.githubusercontent` with sha256,
+after resolving the branch and probing 2 branches × 10 filename spellings.
+`archived` is the GitHub repository flag read per repo, not inferred from the
+push date — and on this plane it is the single most important column.
+
+### Layer 1 — the title-transfer substrate (Apache-2.0, but mostly switched off)
+
+| Repo | Licence (bytes, sha256-12) | Stars / forks | Pushed | State |
+|---|---|---|---|---|
+| https://github.com/TradeTrust/tradetrust-website | Apache-2.0 (11,368 B `ba8a3bc2d14a`) | 18 / 48 | 2026-12-01 | **LIVE** — TradeTrust reference implementation; the one actively maintained open eBL artefact located this pass |
+| https://github.com/Open-Attestation/token-registry | Apache-2.0 (11,356 B `43070e2d4e53`) | 14 / 28 | 2024-06-21 | **ARCHIVED** — the eBL title-transfer smart contracts themselves |
+| https://github.com/Open-Attestation/oa-verify | Apache-2.0 (11,369 B `27d7813f0864`) | 7 / 23 | 2025-09-19 | **ARCHIVED** — document verification library |
+
+### Layer 2 — the carrier/platform data standards (Apache-2.0, two of three archived)
+
+| Repo | Licence (bytes, sha256-12) | Stars / forks | Pushed | State |
+|---|---|---|---|---|
+| https://github.com/dcsaorg/DCSA-Code-Lists | Apache-2.0 (11,356 B `43070e2d4e53`) | 0 / 0 | 2026-10-12 | **LIVE** — source of truth for DCSA's official code lists |
+| https://github.com/dcsaorg/DCSA-EBL | Apache-2.0 (11,345 B `1608d42f4f3e`) | 5 / 5 | 2022-07-29 | **ARCHIVED** |
+| https://github.com/dcsaorg/DCSA-Edocumentation | Apache-2.0 (11,356 B `43070e2d4e53`) | 4 / 0 | 2023-11-03 | **ARCHIVED** — Booking + eBL |
+
+### Layer 3 — the 2026 newcomers (permissive, 0★, each solving one MLETR property)
+
+| Repo | Licence (bytes, sha256-12) | Pushed | Lang | Why it is here |
+|---|---|---|---|---|
+| https://github.com/vishnugovind10/cargo-anchor | Apache-2.0 (10,759 B `7c551cfd3495`) | 2026-08-01 | TypeScript | Deterministic **uniqueness and divergence enforcement** — the singularity-of-control property MLETR requires and that is hardest to assert in code |
+| https://github.com/mystiquemide/CargoDeed | Apache-2.0 (11,357 B `58d1e17ffe51`) | 2026-12-01 | TypeScript | Post-quantum eBL: ML-DSA-87-signed title and title transfer |
+| https://github.com/xpallares1987-ai/Atlas-Logistics | MIT (1,088 B `0fa9f97667ac`) | 2026-12-01 | TypeScript | Freight-forwarding platform carrying a DCSA eBL title-transfer and MLETR endorsement-chain module (2★) |
+| https://github.com/TrusTrove/TrusTrove-contract | MIT (1,065 B `8f9bbf0b4eb2`) | 2026-12-01 | Rust | SME trade-finance protocol on Stellar. 16★ / **186 forks** — read the forks as farming, not adoption |
+
+### Layer 4 — reference and teaching only (Apache-2.0, do not mistake for a product)
+
+| Repo | Licence (bytes, sha256-12) | Stars / forks | Pushed | What it actually is |
+|---|---|---|---|---|
+| https://github.com/HyperledgerHandsOn/trade-finance-logistics | Apache-2.0 (11,336 B `fe8bf94762a2`) | 194 / **1,453** | 2026-03-29 | LC + proof-of-shipment on Hyperledger Fabric. Highest-starred genuine artefact on the plane, but it is the companion repo to a book — the 1,453 forks are **coursework**, not deployments |
+| https://github.com/ac12644/Smart-Bank-LC-Workflow | MIT (1,072 B `ee6f85b28e8d`) | 10 / 4 | 2023-08-13 | **ARCHIVED** — LC smart-contract workflow |
+
+### Unlicensed — live code, no grant, and one of them is the plane's flagship standard
+
+| Repo | Licence state | Stars | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/FIATA/eFBL | **No licence file AND no grant in the README** | 22 | 2026-03-25 | The FIATA electronic House Bill of Lading data standard, UN/CEFACT MMT-based. **Most-starred genuine artefact on the plane and not deliverable.** See the warning below |
+| https://github.com/Smart-Contract-Modelling-uOttawa/SymboleoAC-ISO5909 | **No licence file** | 0 | 2026-07-23 | Formalises ISO 5909:2026 eBL as an executable Symboleo contract — the most interesting unlicensed thing here |
+| https://github.com/hdezhi/CLEARBL | **No licence file** | 0 | 2026-10-02 | CLEAR-BL: control, encumbrance and release protocol for eBL |
+| https://github.com/smeneguz/portus | **No licence file** | 0 | 2026-03-27 | eBL protocol on IOTA |
+| https://github.com/itlogilink/blockchain_bl | **No licence file** | 0 | 2026-11-05 | Indonesian-language eBL prototype (Laravel) explicitly targeting the MLETR properties — uniqueness, exclusive control, integrity |
+| https://github.com/Une-education/trade-oracle-mcp | **No licence file** | 0 | 2026-11-25 | Deterministic MCP server for EU/US/PRC customs tariffs (TARIC) |
+| https://github.com/TradeTrust/documentation | **No licence file** | 2 | 2026-11-26 | docs.tradetrust.io source |
+| https://github.com/adelaparras/eu-logistics-compliance-resources | **No licence file** | 2 | 2026-11-06 | Curated EU logistics digitalisation regulatory material |
+
+### 🔴 The warning: "published as open source" is a claim about intent, not a grant
+
+Secondary sources describe FIATA's eFBL data standard as made *"available
+through its GitHub repository as open source for software providers and
+industry stakeholders to implement."* The repository carries **no licence
+file** — probed on `main` and `master` across `LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `LICENCE`, `LICENCE.md`, `License`, `license`, `COPYING`,
+`LICENSE-APACHE` and `NOTICE` — and its README contains **no licence,
+copyright, permission or terms-of-use line at all** (grepped case-insensitively
+for `licen[cs]`, `copyright`, `open source`, `permission`, `terms of use`:
+zero hits).
+
+This is the **inverse** of the rescue case a sister KB recorded, where a
+94-star repo with no LICENSE file turned out to carry a complete MIT grant in
+README lines 60–66 and was therefore usable. The remedy "check the README"
+worked there and **fails here**. The lesson is the calibration, not the
+remedy: reading the README is a test with a hit rate, not a guarantee, and a
+missing grant stays missing until a rights-holder supplies one. For an
+engagement, eFBL conformance is reachable by **implementing the published
+schema from the specification**, not by vendoring this repository.
+
+### Byte-control observations
+
+Seven Apache-2.0 files on this plane, **six distinct hashes**: 10,759 /
+11,336 / 11,338 / 11,343 / 11,345 / 11,356 (×3) / 11,357 / 11,368 / 11,369 B.
+The 11,356 B `43070e2d4e53` triple is byte-identical across
+`Open-Attestation/token-registry`, `dcsaorg/DCSA-Code-Lists` and
+`dcsaorg/DCSA-Edocumentation` — two different organisations. None of these
+match the 11,358 B `cfc7749b96f6` Apache-2.0 that sister KBs recorded as
+canonical across five repos and two industries, so **that canonical chain does
+not extend onto this plane**. The `cargo-anchor` file is ~600 B shorter than
+its siblings and still a valid Apache-2.0 grant (appendix trimmed).
+
+Six MIT files, **six distinct hashes**, sizes 642 → 1,088 B. The 642 B
+`9eaa00de058a` grant is the shortest MIT this KB has read and it is complete
+(permission clause and warranty disclaimer both present). Neither label nor
+byte count identifies a grant — only the title line plus holder line plus hash.
+
+### Measured absences — write down, do not re-search
+
+- **`eFTI freight electronic information` as a GitHub query returns literally
+  nothing.** Not "nothing good" — an empty result set. The EU's electronic
+  freight transport information regime has an authority-side acceptance duty
+  dated 9 July 2027 and **no open-source implementation layer whatsoever**.
+- No open-source implementation of the **DCSA PINT** (platform-to-platform
+  transfer) standard was located; the five platforms that implemented
+  interoperability v2 in June 2026 are all proprietary.
+- `DCSA bill of lading API` as a query: empty.
+- No open-source **MLETR jurisdiction/enactment tracker** was found, although
+  UNESCAP and the ICC Digital Standards Initiative are cited as running one as
+  a web resource.
+
+### The mandated global legs, 15th consecutive pass
+
+Ran `top open source AI agents financial 2026 github MIT`, `github trending
+financial AI 2026`, `open source platform financial ERP CRM MIT Apache` and
+`AI financial industry trends 2026`, plus the four regional legs. The global
+agent/trending legs again returned **aggregator and SEO listings** rather than
+repositories — FinGPT, FinRobot, OpenBB, `virattt/ai-financial-agent`,
+`anthropics/financial-services` — all of which this KB already holds from
+earlier passes, with licences stated only by the aggregators and not by the
+repos. The ERP/CRM leg returned Apache OFBiz, ERPNext (GPL-3.0), Dolibarr,
+Flectra (GPL-3.0) and Gauzy (AGPL-3.0): general business suites, none of them
+a trade-documents system. **Nothing tabled this pass came from the four global
+legs.** All 30 artefacts came from plane-specific vocabulary — `bill of
+lading`, `electronic bill of lading`, `MLETR`, `UCP600`, `letter of credit`,
+`tradetrust`, `org:dcsaorg`, `org:Open-Attestation`, `trade document AI agent
+customs` — probed under **both** `sort=stars` and `sort=updated`.

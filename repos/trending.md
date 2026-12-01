@@ -9,6 +9,80 @@ updated: 2026-12-01
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-01 (pass 15)
+
+### 🔴 The headline: the open-source eBL layer is *archived* while the mandate it serves is still tightening
+
+This is the inverse of every supply story this KB has recorded so far. On the
+catastrophe plane (pass 14) the permission gradient ran opposite to the
+scientific-authority gradient. Here the **maintenance** gradient runs opposite
+to the **mandate** gradient: the obligation is growing and the reference code
+is being switched off.
+
+`archived` below is the GitHub repository flag, read per repo, not inferred
+from the push date. Licences are byte-reads from `raw.githubusercontent` with
+sha256, after probing 2 branches × 10 filename spellings.
+
+| Repo | Licence (bytes, sha256-12) | Stars / forks | Pushed | State |
+|---|---|---|---|---|
+| [Open-Attestation/token-registry](https://github.com/Open-Attestation/token-registry) | Apache-2.0 (11,356 B `43070e2d4e53`) | 14 / 28 | 2024-06-21 | **ARCHIVED** — the TradeTrust eBL title-transfer contracts |
+| [Open-Attestation/oa-verify](https://github.com/Open-Attestation/oa-verify) | Apache-2.0 (11,369 B `27d7813f0864`) | 7 / 23 | 2025-09-19 | **ARCHIVED** — the verification library |
+| [dcsaorg/DCSA-EBL](https://github.com/dcsaorg/DCSA-EBL) | Apache-2.0 (11,345 B `1608d42f4f3e`) | 5 / 5 | 2022-07-29 | **ARCHIVED** |
+| [dcsaorg/DCSA-Edocumentation](https://github.com/dcsaorg/DCSA-Edocumentation) | Apache-2.0 (11,356 B `43070e2d4e53`) | 4 / 0 | 2023-11-03 | **ARCHIVED** — Booking + eBL |
+| [ac12644/Smart-Bank-LC-Workflow](https://github.com/ac12644/Smart-Bank-LC-Workflow) | MIT (1,072 B `ee6f85b28e8d`) | 10 / 4 | 2023-08-13 | **ARCHIVED** |
+| [TradeTrust/tradetrust-website](https://github.com/TradeTrust/tradetrust-website) | Apache-2.0 (11,368 B `ba8a3bc2d14a`) | 18 / 48 | 2026-12-01 | **LIVE** — reference implementation, pushed the day of this pass |
+| [dcsaorg/DCSA-Code-Lists](https://github.com/dcsaorg/DCSA-Code-Lists) | Apache-2.0 (11,356 B `43070e2d4e53`) | 0 / 0 | 2026-10-12 | **LIVE** — the only live DCSA repo located; code lists, not the eBL engine |
+
+So of the seven standards-adjacent repos on this plane, **five are archived**
+and the two live ones are a website and a list of codes. Meanwhile: DCSA
+member CEOs committed to 50% of bills of lading issued digitally within five
+years and **100% by 2030** (commitment dated February 2023), and in June 2026
+five platforms — CargoX, edoxOnline, TradeGo, WaveBL, eTEU — implemented
+version 2 of the DCSA Standard Annex for eBL platform interoperability. The
+mandate is being met by **proprietary platforms**, and the open reference
+implementations underneath it have stopped moving.
+
+### The new 2026 layer, all of it tiny and all of it permissive
+
+`sort=stars` cannot see any of this — every row is 0★. This KB's standing rule
+to probe `sort=updated` as well is what surfaced them.
+
+| Repo | Licence (bytes, sha256-12) | Pushed | Lang | What it is |
+|---|---|---|---|---|
+| [mystiquemide/CargoDeed](https://github.com/mystiquemide/CargoDeed) | Apache-2.0 (11,357 B `58d1e17ffe51`) | 2026-12-01 | TypeScript | Post-quantum eBL: ML-DSA-87-signed title, payment and title transfer |
+| [vishnugovind10/cargo-anchor](https://github.com/vishnugovind10/cargo-anchor) | Apache-2.0 (10,759 B `7c551cfd3495`) | 2026-08-01 | TypeScript | Deterministic **uniqueness and divergence enforcement** for trade-finance RWA — i.e. the one MLETR property (singularity of control) that is hardest to assert |
+| [xpallares1987-ai/Atlas-Logistics](https://github.com/xpallares1987-ai/Atlas-Logistics) | MIT (1,088 B `0fa9f97667ac`) | 2026-12-01 | TypeScript | Multimodal freight-forwarding super-app carrying a DCSA eBL title-transfer and MLETR endorsement-chain module (2★) |
+
+### Three instrument defects, recorded so the next pass does not pay for them again
+
+**1. `openEBL` is an exact acronym collision, and every automated signal
+points the wrong way.** On this plane eBL = *electronic Bill of Lading*. In
+silicon photonics openEBL = *open Electron Beam Lithography*, and
+[SiEPIC/openEBL-2026-10](https://github.com/SiEPIC/openEBL-2026-10) is
+**MIT (1,062 B `33c964e839a6`), 8★, 177 forks, pushed 2026-12-01** — it
+outranks every genuine eBL repo on stars *and* on recency *and* passes a
+permissive-licence filter. A pipeline that screens on licence + freshness +
+popularity selects it. Only the domain read rejects it. This sharpens the
+prior fleet note that this false-positive class cannot be automated away: here
+the strongest signals are not merely unhelpful, they are **actively
+inverted**.
+
+**2. Forks are an enrolment signal on this plane, not an adoption signal.**
+Three repos have forks ≫ stars and in all three the forks mean coursework or
+farming, not use: `HyperledgerHandsOn/trade-finance-logistics` 194★ / **1,453
+forks** (the hands-on repo of a Hyperledger Fabric book),
+`SiEPIC/openEBL-2026-10` 8★ / **177 forks** (a student tapeout run),
+`TrusTrove/TrusTrove-contract` 16★ / **186 forks** (a Stellar protocol).
+Reading fork count as traction would rank a textbook exercise above the live
+reference implementation.
+
+**3. `MLETR` as a query returns a musicians' app.**
+[belicongroup/mletras-connect](https://github.com/belicongroup/mletras-connect)
+(MIT, 2026-11-19) is "MLetras Connect — community app for musicians"; also
+`kopi-mletre` and an empty `mletr` repo whose description is the word
+"content". Ordinary acronym noise, cheap to filter, logged only so the count
+is not mistaken for supply.
+
 ## 2026-12-01 (pass 14)
 
 ### 🔴 The headline: on this plane the permission gradient runs *opposite* to the scientific-authority gradient

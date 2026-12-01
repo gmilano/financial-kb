@@ -1669,3 +1669,63 @@ An LLM that maps a client's messy exposure spreadsheet onto OED columns, emittin
 a **diff a human approves**, never touches the loss number. That is P41's
 scope and its stop line.
 
+
+## Pass 15 (2026-12-01) — trade documents: the youngest permissive agent tier this KB has tabled
+
+Plane: **trade finance digitisation and electronic transferable records** —
+letter of credit, bill of lading, UCP 600 discrepancy checking. Virgin by
+anchor census before searching (`MLETR` 0, `bill of lading` 0, `eBL` 0,
+`letter of credit` 0, `ETDA` 0, `factoring` 0, `DCSA` 0, `supply chain
+finance` 0). `ISO 20022` 64 — the payments-messaging plane is already held and
+this pass does not touch it.
+
+Unlike pass 14, where the agent tier was measurably **empty**, this tier is
+full, young and permissive. Eight repos implement UCP 600 / LC document
+checking; six carry a permissive grant and all six were pushed within eight
+weeks of this pass. Every licence is a byte-read from `raw.githubusercontent`
+with sha256, after probing 2 branches × 10 filename spellings.
+
+### The agent tier — six grantable rows
+
+| Agent | Repo | Licence (bytes, sha256-12) | Stars | Pushed | Description |
+|---|---|---|---|---|---|
+| dsh-lc-doc-check | https://github.com/PerryLink/dsh-lc-doc-check | Apache-2.0 (11,338 B `476c9e32fbd5`) | 3 | 2026-12-01 | Checks an LC document set against UCP 600 — document types, copy counts, deadlines, discrepancy list. Built for export-documentation clerks and bank international-business desks; Chinese-language UI |
+| danzhitong | https://github.com/trafttt1-crypto/danzhitong | MIT (1,061 B `2108bb0ba8a1`) | 4 | 2026-10-11 | UCP 600 + ISBP encoded as **60 executable rules**, each checked against the document set. Flask + DeepSeek. The only repo on the plane that treats the rulebook as data rather than as prompt text |
+| trade-finance-checker | https://github.com/portable-genai/trade-finance-checker | Apache-2.0 (11,343 B `0000378f6d11`) | 0 | 2026-11-27 | Letter-of-credit versus UCP 600 discrepancy detection across the full document set |
+| tradecheck-ai | https://github.com/hpratik2004/tradecheck-ai | MIT (1,075 B `51ed650bc82d`) | 0 | 2026-11-26 | Checks shipment documents and **suggests** HS codes for a customs broker to review — the human-decides scope is stated in the repo's own description |
+| lc-checker | https://github.com/jeonghoheo/lc-checker | MIT (1,067 B `49de9aa202ea`) | 0 | 2026-11-13 | Extracts fields from an **MT700** LC and pre-checks them — the only one anchored on the SWIFT message rather than on a scanned PDF |
+| genpark LC discrepancy curator | https://github.com/Alpha-Park/genpark-agentic-commerce-cross-border-letter-of-credit-discrepancy-curator-skill | **MIT** (642 B `9eaa00de058a`); API label says `NOASSERTION` | 0 | 2026-10-20 | UCP 600 documentary-LC compliance auditing packaged as a reusable agent skill |
+
+### Unlicensed on this tier — live code, no grant, not deliverable
+
+| Repo | Licence state | Pushed | Note |
+|---|---|---|---|
+| https://github.com/junesong685/lc-verifier | **No licence file** (2 branches × 10 names probed) | 2026-12-01 | LC Verifier — item-by-item UCP 600 review of LC terms against the document set |
+| https://github.com/komalkashyaprana/UCP600Compliance | **No licence file** (2 branches × 10 names probed) | 2026-06-29 | UCP 600 compliance agent plus a quality-evaluation hub |
+
+### The ceiling on this tier is not the model, it is the rulebook
+
+All six grantable agents check conformance against texts that **cannot be
+redistributed with the code**: UCP 600 and ISBP are ICC copyright, and
+ISO 5909:2026 — the international eBL standard, published January 2026 as
+*"Business processes and data interchange of electronic bill of lading based
+on distributed ledger technology"* — sells for CHF 204. The permissive licence
+covers the implementation, never the specification. On an engagement the
+conformance text is a **procurement line item**, and a client who expects the
+rulebook to arrive with the repo has mispriced the build.
+
+This is also why `danzhitong`'s shape matters more than its 4 stars: encoding
+the rulebook as 60 addressable rules makes each check **auditable against a
+clause**, which is the form a bank's reviewer can sign. The repos that put the
+rulebook in a prompt cannot show which clause fired.
+
+### Where the agent stops
+
+Bank practice as reported for 2026 keeps final validation human: HSBC built
+*Smart Checking* in-house; JPMorgan and Lloyds use Cleareye; Deutsche Bank and
+SMBC use Traydstream; BNP Paribas and ING use Conpend (trade-press sourced —
+see the grading block in `intel/market.md`). Across those deployments the
+agent drafts, extracts and flags discrepancies, and an experienced documentary
+examiner issues the decision. **The agent checks; the examiner refuses.**
+A discrepancy notice is a legal act with a deadline attached, and nothing on
+this plane changes who may send one.

@@ -17,6 +17,37 @@ updated: 2026-12-01
 > yesterday, is closed in the North America section and turns out to hold the
 > strictest binding model-risk rule in the Americas.
 
+> ### ⚠️ Sourcing warning for the pass-15 (trade documents) material — sixth consecutive pass
+>
+> **Every legal date, deadline and figure added by pass 15 is
+> secondary-grade.** Not one primary text was read. All of the following were
+> attempted and refused at the network layer: `uncitral.un.org`,
+> `www.mddi.gov.sg`, `dcsa.org`, `iccwbo.org`, `www.iso.org` and
+> `eur-lex.europa.eu` — HTTP 000 / `CONNECT tunnel failed, response 403` via
+> curl, and `ENOTFOUND` via the fetch tool. Both network paths were tried.
+>
+> Consequences, stated so nobody re-derives them:
+> - MLETR adoption status per country is from trade press, law-firm briefings
+>   and vendor blogs. The authoritative UNCITRAL status table was **not read**.
+> - The Singapore commencement date is **in open conflict** (2021 vs
+>   February 2026) and is printed both ways in the APAC block.
+> - The FIT Alliance 2026 adoption decimals (51.1% / 22.2% / 21.1%) are
+>   **single-sourced** and a second search could not reproduce them; one
+>   similar "only a fifth of banks" article appears to date from 2023. The
+>   *shape* of the finding reproduces across sources; the decimals do not.
+> - The eFTI 9 July 2027 date is reported by vendor guides that disagree about
+>   how the date is derived, and one source claims application since
+>   August 2024.
+> - Bank-to-vendor mappings (Cleareye, Traydstream, Conpend, Smart Checking)
+>   are trade-press attributions, not disclosures.
+> - The "45–65% reduction in manual processing time" figure circulating in 2026
+>   enterprise guides names **no banks and cites no source**. Not used here.
+>
+> `github.com` and `raw.githubusercontent.com` **do** resolve, so every
+> licence, star count, fork count, archived flag and push date in this pass is
+> **first-hand**. The split is: code facts are verified, legal facts are not.
+> Where sources disagree, the disagreement is printed rather than resolved.
+
 ## The one number that matters
 
 The **2026 Global AI in Financial Services Report** — produced by the Cambridge
@@ -721,6 +752,64 @@ model today. Unlike pass 12's finding that a federal *supervisor* publishes 321
 repositories (`org:cfpb`), **the cat-model supervisors publish regulation and
 certifications, not code** — so the "enumerate the supervisor's org" rule found
 nothing here, and that absence is itself the reason SB 429 exists.
+#### Trade documents & electronic transferable records — North America (2026-12-01, pass 15)
+
+**The legal position: there is none, and the reform that made the headlines
+does not apply.** The United States has no MLETR adoption. The 2026
+development widely reported as opening US digital trade finance is **UCC
+Article 12**, effective in New York on **3 June 2026** under S.B. 10075
+(signed 5 December 2025). Article 12 governs *controllable electronic records*
+and, per the commentary located, **expressly excludes electronic trade
+documents** — electronic bills of lading and electronic promissory notes —
+which continue to be governed primarily under **UCC Article 7** (documents of
+title).
+
+A 2026 trade-press headline reads *"The US opens its doors to digital trade
+finance with Article 12."* For this plane that is misleading, and an
+engagement scoped from it would build against a statute that does not cover
+the document. Flagged because the error is one a client is likely to arrive
+holding.
+
+**Disputed, printed rather than resolved.** State adoption counts for the 2022
+UCC amendments conflict: one low-reliability source names New York, Nebraska,
+Iowa, New Hampshire and Indiana as confirmed; another claims "more than 30
+other states", which appears to conflate the broader 2022 amendment package
+with Article 12 specifically. A ULC legislative report is cited as last
+updated **8 June 2026**. No state was found to have enacted MLETR-based eBL
+legislation.
+
+**What is actually running.** The bank-side document-checking tier is live and
+proprietary: HSBC built *Smart Checking* in-house; JPMorgan and Lloyds use
+Cleareye. J.P. Morgan Payments is reported to have brought the electronic bill
+of exchange to the US (via Enigio). Evident's AI Index ranks JPMorganChase,
+Capital One and Royal Bank of Canada as the three leading banks on AI
+adoption.
+
+**Opportunities — North America**
+
+1. **The choice-of-law layer, and it is the region-specific sale.** Because US
+   law does not make an eBL a document of title, US parties transact on
+   digital-trade corridors under **English or Singapore law** instead. The
+   deliverable is a document-set builder that records, per transaction, which
+   law governs the instrument and whether the chosen law supports the transfer
+   being attempted — then refuses the combinations that do not work. Nothing
+   open source does this; see Pattern 46.
+2. **Documentary examination, sold as operations rather than compliance.**
+   With no statutory duty, the NA business case is cost and cycle time on LC
+   checking, where the open agent cluster (six permissive repos, see
+   `agents/top.md`) is genuinely usable and the incumbents are three named
+   vendors. The buyer is operations, not legal.
+3. **Article 7 / Article 12 boundary advisory as a wedge.** The exclusion above
+   is poorly understood and cheap to establish authoritatively. A short
+   engagement that maps a client's instruments onto the correct article is a
+   credible entry to a larger build.
+
+**Declared gap.** Canadian and Mexican positions on electronic transferable
+records were **not located**; the sources retrieved for this region are
+US-centric. Mexico appears in this KB's LATAM section on AI-fintech adoption
+but nothing was found on its trade-documents law. This is an informed gap, not
+coverage.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1492,6 +1581,72 @@ format — which is why **P43 should be built EMEA-first and California second**
 The adaptation-measures consultation is the live commercial hook: an insurer
 that wants capital credit for adaptation must *evidence the risk reduction*, and
 that is a modelling-and-provenance problem, not a policy one.
+#### Trade documents & electronic transferable records — EMEA (2026-12-01, pass 15)
+
+**The region with the law, and the region where the law has not yet produced
+transactions.** EMEA holds the deepest legal stack on this plane:
+
+| Jurisdiction | Instrument | Date | Note |
+|---|---|---|---|
+| United Kingdom | Electronic Trade Documents Act 2023 | Commenced **20 September 2023** | Gives specified electronic trade documents, bills of lading included, the same legal effect as paper under English law |
+| France | Decree No. **2025-811** | 2025 | Reported by FIATA as the **first EU member state to fully transpose MLETR** into domestic law |
+| Netherlands | Electronic bill of lading Act | In force **1 July 2026** | Covers **only** eBLs; noted as *not* appearing on UNCITRAL's indicative list, so MLETR-influenced rather than MLETR-based |
+| Bahrain | MLETR-based legislation | Early adopter, ahead of Singapore | Consistently named as the first adopter |
+| UAE | ADGM and DIFC frameworks | — | Free-zone frameworks exist; **federal position not established** by the sources retrieved |
+
+**The EU's other dated duty, and it has no open-source layer at all.**
+Regulation (EU) **2020/1056** on electronic freight transport information
+(eFTI): from **9 July 2027**, every member-state competent authority must
+accept freight transport information shared electronically through a
+*certified* eFTI platform. The duty falls on **authorities, not operators** —
+economic operators may keep presenting paper, and moving to electronic form is
+voluntary at this stage. Sources disagree on how the date is fixed: most cite
+Article 5(1) running 30 months from entry into force of the first delegated and
+implementing acts, one states the date is not written into the regulation
+itself, and one claims the regulation "has applied since August 2024". The
+2027 date is the one attached to the acceptance obligation. **Discrepancy
+printed, not resolved.**
+
+A GitHub query for `eFTI freight electronic information` returns an **empty
+result set** — not thin results, none. A dated statutory acceptance duty with
+zero open-source implementation layer is the cleanest greenfield this pass
+found.
+
+**Why the law has not converted.** A Global Trade Review piece from early 2026
+reports that despite supportive legislation in the key trade-finance and legal
+hubs — France, the UK and Singapore — transactions using digital trade
+documents along those corridors appear limited, and that banks are
+*"increasingly sitting back and adopting a wait-and-see approach"*. The
+constraint named by the FIT Alliance 2026 survey is interoperability: banks
+need assurance that an eBL's control, status and transfer can be verified
+**across** the ecosystem, not within one platform. In June 2026 five platforms
+(CargoX, edoxOnline, TradeGo, WaveBL, eTEU) implemented v2 of the DCSA
+Standard Annex for eBL platform interoperability — the supply side moving
+first.
+
+Bank-side checking in this region: Deutsche Bank and SMBC use Traydstream;
+BNP Paribas and ING use Conpend.
+
+**Opportunities — EMEA**
+
+1. **The eFTI platform-certification build (highest conviction on this plane).**
+   A dated duty (9 July 2027), a certification regime, an authority-side
+   acceptance requirement, and **no open-source implementation whatsoever**.
+   The sellable artefact is the operator-side bundle that produces
+   authority-acceptable eFTI datasets plus the evidence that the platform
+   it goes through is certified. Scope per member state, because the
+   competent authority differs.
+2. **Cross-platform eBL verification — build to the FIT Alliance's own brief.**
+   The survey states the requirement in verifiable terms: control, status and
+   transfer, checkable across platforms. DCSA's **PINT** standard is the
+   published surface and has **no open implementation**. See Pattern 44.
+3. **The trade-document agent, deployed where the statute already works.**
+   EMEA is where a document-checking agent's output can actually close a
+   transaction, because English and French law recognise the instrument. Pair
+   the permissive LC cluster with the ETDA/MLETR conformance question — but
+   note the rulebook is purchased, not vendored (UCP 600 is ICC copyright,
+   ISO 5909:2026 is CHF 204).
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -2249,6 +2404,78 @@ modelling problem with a published trigger, which makes provenance far simpler
 than a vulnerability curve (see **P43** sequencing). The BIS notes basis risk,
 product complexity and regulatory barriers as the three brakes on parametric
 adoption; the first is directly addressable with the BSD-3 Oasis stack.
+#### Trade documents & electronic transferable records — APAC (2026-12-01, pass 15)
+
+**The largest single reform on this plane is Chinese, and it is already in
+force.** China's Maritime Code, as revised **28 October 2025 and in force
+1 May 2026**, addresses electronic transport records in **Articles 82–86**,
+giving statutory force to eBLs that meet the technical requirements.
+Commentary is consistent that this is **not a full MLETR adoption**: one
+briefing judges the provision unlikely to constitute full adoption, and an
+academic source attributes the drafting lineage to the Rotterdam Rules' ECC,
+MLES and MLEC rather than to MLETR. For an engagement that distinction is
+operational, not academic — a document valid under Chinese law is not
+automatically a document whose transfer an English-law counterparty can rely
+on.
+
+**Singapore — a date conflict this pass did not resolve.** Two readings
+appeared and both are printed:
+
+- Singapore's MLETR-based amendments to the Electronic Transactions Act came
+  into operation **19 March 2021** — supported by a Singapore government
+  (MDDI) newsroom item stating the ETA was amended to adopt MLETR with
+  modifications so that it applies to instruments such as bills of lading, and
+  by academic sources.
+- A February 2026 trade-press article is titled *"Singapore Goes Live with
+  MLETR"* and a second source describes amendments taking effect **February
+  2026**, calling Singapore the first major shipping hub to adopt MLETR.
+
+The 2021 reading has the better sourcing (a government page plus academic
+literature); the 2026 articles may describe an operational go-live rather than
+the legislative act. **Not cited as settled either way.** Any engagement that
+turns on the Singapore commencement date must read the gazetted text.
+
+**India — the draft, and it is close.** The commerce ministry published a
+**draft electronic trade documents bill on 9 February**, stating that *"the
+existing legal framework does not fully recognise electronic trade documents
+or provide a comprehensive basis for cross-border digital trust services."*
+It follows the UNCITRAL model law closely and would recognise digital trade
+documents **even when created abroad**. It is **not confirmed as passed**. A
+Commonwealth Secretariat report notes only six Commonwealth countries had
+MLETR-aligned legislation by 2025, India not among them.
+
+**Not adopted, per the sources retrieved:** Malaysia, Thailand, Vietnam,
+Indonesia. **Japan:** a bill was expected with implementation around fiscal
+2026; **no confirmation of enactment was found.**
+
+**Adjacent AI-governance dates that bear on deploying an agent here.**
+Singapore's MAS requires key financial institutions to run **AI-assisted red
+teaming on critical, internet-facing systems from 1 July 2026**. South Korea
+passed a comprehensive binding AI statute in January 2026. APRA (Australia)
+has pressed banks, insurers and superannuation trustees on board-level AI
+oversight. Aurionpro reports *Fintra* pilots with banks in **India, the Middle
+East and Southeast Asia**.
+
+**Opportunities — APAC**
+
+1. **The China Articles 82–86 conformance build, and it is the biggest
+   addressable item on the plane.** In force since 1 May 2026, covering the
+   world's largest container-shipping flows, with a *partial* MLETR alignment
+   that creates genuine cross-border ambiguity. The deliverable is a
+   dual-qualification check: does this record satisfy Articles 82–86, and
+   separately, will the counterparty's governing law treat the transfer as
+   effective? See Pattern 46.
+2. **India pre-legislative positioning.** The draft follows MLETR closely and
+   recognises foreign-created documents. Building the conformance layer against
+   the draft, with the enactment date as a configuration value rather than a
+   hardcoded assumption, is the low-regret move — and this KB has recorded the
+   cost of the opposite in other industries.
+3. **Agent deployment under the MAS red-teaming duty.** From 1 July 2026 an
+   AI-assisted red-teaming obligation attaches to critical internet-facing
+   systems at key institutions. A trade-document agent at a Singapore bank
+   inherits that duty, so the sellable artefact includes the adversarial test
+   harness, not only the checker.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -3017,6 +3244,77 @@ data licence.
 **Measured absence:** no LATAM-origin cat-modelling framework or vulnerability
 library exists at any star level; the Brazilian and Mexican catastrophe
 programmes are served by brokers and the World Bank, not by regional open code.
+#### Trade documents & electronic transferable records — LATAM (2026-12-01, pass 15)
+
+**The legal finding is a measured absence.** No Latin American jurisdiction
+was confirmed as an MLETR adopter this pass. Specifically searched and
+**not** found: Brazil, Chile, Peru, Mexico, Colombia, Argentina. **Paraguay**
+is named in an ADB brief alongside Singapore and the UK, but the retrieved
+text is fragmentary and does not distinguish enactment from work-in-progress —
+so it is recorded as unresolved, not as an adopter. Belize appears in some
+secondary lists of MLETR adopters but was **not confirmed** by any source
+retrieved this pass.
+
+For scale: UNCITRAL is reported to list legislation based on or influenced by
+MLETR in **13 states as of 17 October 2026** — out of ~195 — with five of
+those enacted in 2021. MLETR has no force of its own; it operates only through
+national legislation. So LATAM's absence is the global norm rather than a
+regional failure, which is the opposite of how this region usually reads in
+this KB.
+
+**The real constraint here is not the statute — it is that the neighbours are
+not connected.** Reporting from Sibos 2026 (held in Miami) describes LATAM
+markets as **walled off from each other**: patchwork regulations, absent
+interoperable infrastructure, and financial exchange lagging *between* LATAM
+countries. Mexico and Brazil together account for **62% of all FDI** inflows
+to the region. Global banks are reported to have pulled back from secondary
+trade corridors across Africa, Latin America and South Asia under compliance
+overheads and Basel IV capital treatment — the corridors where a digital
+instrument would help most are the ones losing correspondent coverage.
+
+A CGI executive at the event framed the gating problem as interoperability
+rather than technology: legal frameworks, data standards and **trust in the
+source** determine whether digitised trade can scale, and the next step is
+moving beyond digitising paper toward data participants can trust at origin.
+Pix is cited as the regional proof that shared infrastructure can be built
+fast when a mandate exists.
+
+**Regional AI capacity, for staffing the build.** Mexico's AI adoption in
+fintech rose from 60% (2025) to **77% (2026)**; Colombia was at 66% in 2025
+(Finnovista Fintech Radar, via Finnosummit). Evident published a LATAM Banking
+AI Index in July 2026 ranking 20 major banks on transparency, leadership,
+innovation and talent. Barriers named: infrastructure gaps, implementation
+cost, talent retention, regulatory uncertainty.
+
+**Opportunities — LATAM**
+
+1. **Standardise the trade product across the region *before* the law
+   arrives — and this is the inverted sale.** Everywhere else on this plane the
+   pitch is conformance with a new duty. Here there is no duty, so the pitch is
+   greenfield integration: one document model, one data standard (DCSA's, which
+   is openly licensed), applied across a client's multi-country footprint. The
+   Sibos reporting makes the upside explicit — banks that build fresh can
+   standardise trade products across the region, because there is no legacy
+   regional standard to displace.
+2. **Correspondent-retreat substitution on secondary corridors.** Where global
+   banks have withdrawn, the buyer is a regional bank needing to evidence
+   document integrity and control to a counterparty that no longer has a
+   correspondent relationship to lean on. Build to **DCSA PINT** semantics so
+   the artefact is verifiable by a foreign bank, under a foreign governing law.
+3. **MLETR-readiness as a cheap, dated deliverable.** With 13 adopters
+   globally and regional law absent, a readiness assessment — which of a
+   client's instruments *would* qualify, and what would have to change — is
+   low-cost, has a long shelf life, and positions the studio for the enactment
+   whenever it comes. Do **not** sell it as compliance; there is nothing to
+   comply with yet, and saying so is the credibility.
+
+**Declared gaps.** No LATAM-specific eBL or trade-document open-source project
+was located. No Brazilian, Mexican or Chilean instrument on electronic
+transferable records was located. These are informed gaps: the searches ran
+(`MLETR Latin America Paraguay Belize Brazil Chile Peru electronic
+transferable records adoption 2026`, plus the mandated LATAM regional leg) and
+returned no regional legal instrument.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -4070,3 +4368,43 @@ anchor names before searching (`oasislmf` 0, `openquake` 0, `climada` 0,
 | Insurance-specific permissive ERP | **OPEN** | 14th consecutive pass; ERP/CRM leg returns the same generic set |
 | EIOPA's open-source tools page as a primary source | **BLOCKED, not open** | `eiopa.europa.eu` does not resolve in this session (outside allowed network domains). Recorded as a lead; needs the domain allowed to verify |
 
+
+### Gap register — pass 15 additions (2026-12-01)
+
+Plane: trade finance digitisation and electronic transferable records.
+
+**Closed this pass**
+- The documentary trade-finance plane itself, virgin before this pass
+  (`MLETR` 0, `bill of lading` 0, `eBL` 0, `letter of credit` 0, `ETDA` 0,
+  `factoring` 0, `DCSA` 0, `supply chain finance` 0 across 15,372 lines).
+- The UCP 600 / LC document-checking agent tier: 8 repos located, 6 permissive
+  and byte-verified, 2 unlicensed. Youngest permissive cluster this KB holds.
+- The eBL substrate's **maintenance** state: 5 of 7 standards-adjacent repos
+  are `archived`, established per repo from the GitHub flag.
+- The licence state of the plane's flagship data standard: `FIATA/eFBL` has
+  **no grant at all** — no licence file across 2 branches × 10 spellings, and
+  no licence/copyright/permission line anywhere in its README.
+- The North American legal position, including the **Article 12 exclusion**
+  that makes the widely-cited 2026 US reform inapplicable to eBLs.
+- The global trade finance gap direction: flat at US$2.5tn (ADB, Jan 2026),
+  SME rejection 41% versus 40% for large corporates.
+
+**Still open, and now measured**
+- **Canada and Mexico**: no position on electronic transferable records
+  located. Searched via the NA regional leg; sources returned were US-centric.
+- **LATAM legal instruments**: none confirmed in Brazil, Chile, Peru, Mexico,
+  Colombia or Argentina. Paraguay unresolved (named in an ADB brief without
+  enough text to distinguish enactment from intent). Belize unconfirmed.
+- **Japan**: a bill was expected around fiscal 2026; enactment not confirmed.
+- **Singapore commencement date**: unresolved conflict, 19 March 2021 versus
+  February 2026. Printed both ways; needs the gazetted text.
+- **UAE federal position**: only ADGM and DIFC free-zone frameworks located.
+- **eFTI implementation layer**: a GitHub query returns an empty result set.
+  A statutory acceptance duty dated 9 July 2027 with no open-source code.
+- **DCSA PINT**: no open implementation of the platform-to-platform transfer
+  standard located, although it is the published surface the FIT Alliance's
+  cross-platform verification requirement depends on.
+- **MLETR enactment tracker**: no open-source tracker found; UNESCAP and the
+  ICC Digital Standards Initiative reportedly run one as a web resource.
+- **Primary sources**: unread for the sixth consecutive pass. See the sourcing
+  warning at the top of this file.

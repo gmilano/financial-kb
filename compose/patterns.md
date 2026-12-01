@@ -13,6 +13,42 @@ updated: 2026-12-01
 > Licence rule applied throughout: the **base platform and every agent is
 > MIT / Apache-2.0 / BSD**, so the client owns the result outright.
 
+
+> ### ⚠️ Duplicate pattern IDs — documented, deliberately NOT renumbered
+>
+> **`Pattern 12`, `Pattern 13`, `Pattern 14` and `Pattern 15` each appear
+> twice in this file.** An earlier pass restarted the sequence at 12 instead of
+> continuing it, so there are two batches:
+>
+> - **First occupants** (lines ~553–697): back-office agent pilot,
+>   bank-statement reconciliation, Verification of Payee, second-line
+>   governance pack.
+> - **Second occupants** (lines ~1945–2068): counterparty-emissions estimation
+>   for EBA Pillar 3, physical-risk valuation on `physrisk`, Brazil GRSAC
+>   open-data publisher, ESRS/CSRD filing validation.
+>
+> They are **not renumbered here**, because five existing cross-references
+> already resolve to specific occupants and silently shifting the IDs would
+> break them. Each reference is disambiguated by its own wording — resolved
+> and recorded so nobody has to re-derive it:
+>
+> | Reference | Resolves to |
+> |---|---|
+> | `compose/patterns.md:638` — "Pattern 13 … close calendar / CCAF AI value" | **First** Pattern 13 (reconciliation) |
+> | `compose/patterns.md:1989` — "Pattern 12" in the physrisk block | **Second** Pattern 12 (counterparty emissions) |
+> | `compose/patterns.md:2050` — "Pattern 13's `physrisk` stack" | **Second** Pattern 13 (physical-risk valuation) |
+> | `compose/patterns.md:2051` — "Pattern 12's extraction chain" | **Second** Pattern 12 (counterparty emissions) |
+> | `intel/market.md:1338` — "Pattern 12" in the EBA Pillar 3 / emissions context | **Second** Pattern 12 (counterparty emissions) |
+>
+> `Pattern 24` is **not** a duplicate: it has three `addendum` headings
+> (`## Pattern 24 addendum`, `addendum 2`, `addendum 3`) that a naive
+> `grep -oE '^## Pattern [0-9]+'` truncates to look like repeats.
+>
+> **Numbering rule for future passes:** take the maximum with a *numeric*
+> sort, never file order —
+> `grep -oE '^## Pattern [0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`.
+> A `tail -3` on file order reports 43 as the last heading only by accident of
+> layout; pass 15 numbered 44–47 from the true maximum of 43.
 ---
 
 ## Pattern 1 — Agentic lending assistant on an open core
@@ -2744,3 +2780,227 @@ exactly this provenance apparatus with no vendor to supply it. **LATAM third,
 where parametric structures make provenance simpler** (a published index rather
 than a vulnerability curve) and the protection gap guarantees demand.
 
+
+## Pattern 44 — Cross-platform eBL verification, built to the FIT Alliance's own requirement
+
+**Region:** EMEA primary; reusable wherever the instrument is legally
+recognised. **Plane:** electronic transferable records.
+
+**The requirement, quoted from the demand side.** The FIT Alliance 2026 eBL
+survey (published 21 October 2026, 190 cleaned records from the ICC, BIMCO,
+DCSA, FIATA and Swift networks) names interoperability and platform
+fragmentation as the most-cited concern, and states what banks need: assurance
+that an eBL's **control, status and transfer can be verified across the
+ecosystem, not just within one platform.** That sentence is the acceptance
+criterion for this pattern.
+
+**Why it is a gap and not a product.** In June 2026 five platforms — CargoX,
+edoxOnline, TradeGo, WaveBL, eTEU — implemented v2 of the DCSA Standard Annex
+for eBL platform interoperability. All five are proprietary. **No open
+implementation of DCSA PINT** (the platform-to-platform transfer standard) was
+located. So the standard is published and openly licensed, the platforms have
+adopted it, and the verifier that a bank would trust *because it is not a
+platform* does not exist.
+
+**Wiring.**
+
+1. **Standard surface** — build against DCSA's open APIs: **Issuance** and
+   **Surrender** (carrier ↔ platform) and **PINT** (platform → platform).
+   DCSA publishes conformance tools and sandboxes; use them as the test oracle.
+   Code lists come from
+   [`dcsaorg/DCSA-Code-Lists`](https://github.com/dcsaorg/DCSA-Code-Lists)
+   (Apache-2.0, 11,356 B `43070e2d4e53`, live as of 2026-10-12) — the only
+   live DCSA repo, so pin it and vendor the lists rather than calling them.
+2. **Document framework** — OpenAttestation/TradeTrust for the document and
+   proof format:
+   [`TradeTrust/tradetrust-website`](https://github.com/TradeTrust/tradetrust-website)
+   (Apache-2.0, 11,368 B `ba8a3bc2d14a`, pushed 2026-12-01) as the live
+   reference. ⚠️ **Treat
+   [`Open-Attestation/token-registry`](https://github.com/Open-Attestation/token-registry)
+   and [`oa-verify`](https://github.com/Open-Attestation/oa-verify) as
+   reference only — both are `archived`.** Fork, do not depend.
+3. **Uniqueness enforcement** — the MLETR property that is hardest to assert
+   is singularity of control.
+   [`vishnugovind10/cargo-anchor`](https://github.com/vishnugovind10/cargo-anchor)
+   (Apache-2.0, 10,759 B `7c551cfd3495`) does exactly this — deterministic
+   uniqueness and divergence enforcement — and is 0★, so read it as a design
+   sketch to absorb, not a dependency to carry.
+4. **The verifier** — the deliverable. Given a reference to an eBL, report:
+   who holds control, what the current status is, the transfer history, and
+   **which of those facts the platform could not prove**. The fourth output is
+   the product; the first three are available from any single platform already.
+
+**Stop line.** The verifier reports; it does not transfer. Issuing, endorsing
+and surrendering stay with the platform of record and the parties. Also: a
+verification failure must be reported as *unproven*, never as *invalid* — the
+two have opposite legal consequences and only one of them is a statement this
+system is entitled to make.
+
+---
+
+## Pattern 45 — UCP 600 discrepancy checking, with the rulebook as data and the examiner as issuer
+
+**Region:** Global; deploy first where documentary volume is highest (EMEA,
+APAC). **Plane:** letter-of-credit documentary examination.
+
+**The opening.** Documentary examination is the highest-volume, most
+labour-intensive and most rule-dense task in trade finance, and the rules are
+**enumerable**. Six permissive, byte-verified agents already exist (see
+`agents/top.md`), all pushed within eight weeks of this pass. The incumbents
+are three named vendors — Cleareye (JPMorgan, Lloyds), Traydstream (Deutsche
+Bank, SMBC), Conpend (BNP Paribas, ING) — plus HSBC's in-house *Smart
+Checking*.
+
+**Wiring.**
+
+1. **Rules as data, not as prompt.** Start from
+   [`trafttt1-crypto/danzhitong`](https://github.com/trafttt1-crypto/danzhitong)
+   (MIT, 1,061 B `2108bb0ba8a1`), which encodes UCP 600 + ISBP as **60
+   executable rules** checked individually. This is the only shape in which a
+   reviewer can be shown *which clause fired*, and therefore the only shape a
+   bank's second line can sign off. Every other repo on the plane puts the
+   rulebook in a prompt and cannot answer that question.
+2. **Message-level intake** —
+   [`jeonghoheo/lc-checker`](https://github.com/jeonghoheo/lc-checker)
+   (MIT, 1,067 B `49de9aa202ea`) extracts fields from an **MT700**. Prefer the
+   structured SWIFT message over OCR of a scanned LC wherever the client has
+   it; this KB already holds the ISO 20022 / MT–MX plane, so the message layer
+   is a known quantity here.
+3. **Document-set discrepancy pass** —
+   [`portable-genai/trade-finance-checker`](https://github.com/portable-genai/trade-finance-checker)
+   (Apache-2.0, 11,343 B `0000378f6d11`) for LC-versus-UCP-600 detection
+   across the set, or
+   [`PerryLink/dsh-lc-doc-check`](https://github.com/PerryLink/dsh-lc-doc-check)
+   (Apache-2.0, 11,338 B `476c9e32fbd5`) which additionally checks document
+   types, copy counts and deadlines.
+4. **Skill packaging** —
+   [`Alpha-Park/genpark-…-discrepancy-curator-skill`](https://github.com/Alpha-Park/genpark-agentic-commerce-cross-border-letter-of-credit-discrepancy-curator-skill)
+   is **MIT by byte-read** (642 B `9eaa00de058a`) despite a `NOASSERTION` API
+   label — usable, and a reminder to read the file.
+5. **HS-code adjacency, kept advisory** —
+   [`hpratik2004/tradecheck-ai`](https://github.com/hpratik2004/tradecheck-ai)
+   (MIT, 1,075 B `51ed650bc82d`) suggests HS codes *for a broker to review*.
+   Keep that scope; tariff classification is a declaration with penalties
+   attached.
+
+**Budget the rulebook as a line item.** UCP 600 and ISBP are ICC copyright;
+ISO 5909:2026 is CHF 204. The permissive licences cover the implementations,
+never the specification. Price the texts into the SOW on day one — this KB has
+recorded the cost of discovering a commercial-licence dependency late on
+another plane.
+
+**Stop line, and it is a legal one.** The agent drafts, extracts and flags.
+A **discrepancy notice is a legal act with a deadline**, and the experienced
+documentary examiner issues it. Reported bank practice in 2026 keeps final
+validation human across every deployment located. The agent checks; the
+examiner refuses.
+
+---
+
+## Pattern 46 — The governing-law gate: refusing the transfers the chosen law will not carry
+
+**Region:** North America primary (because US law does **not** support the
+instrument); APAC secondary (because China's alignment is partial).
+**Plane:** electronic transferable records, choice of law.
+
+**The problem nobody open source has touched.** Whether an electronic transfer
+of title is *effective* depends on the governing law, and the map is ragged:
+
+| Jurisdiction | Position | Consequence for a transfer |
+|---|---|---|
+| UK | ETDA 2023, commenced 20 September 2023 | Supported |
+| France | Decree No. 2025-811, full MLETR transposition | Supported |
+| Netherlands | eBL Act in force 1 July 2026, eBLs only | Supported, narrow scope |
+| China | Maritime Code in force 1 May 2026, Arts 82–86 | Supported **but not full MLETR** — lineage traced to Rotterdam Rules ECC/MLES/MLEC |
+| USA | **No MLETR.** UCC Article 12 (NY, 3 June 2026) **excludes** electronic trade documents; they stay under Article 7 | **Not supported** as a document of title |
+| India | Draft bill published 9 February, follows MLETR closely, recognises foreign-created documents | **Not yet law** |
+| Malaysia, Thailand, Vietnam, Indonesia | Not adopted | Not supported |
+
+Globally, UNCITRAL is reported to list MLETR-based or MLETR-influenced
+legislation in only **13 states as of 17 October 2026**.
+
+**Wiring.**
+
+1. **Jurisdiction table as versioned, dated data** — one row per jurisdiction,
+   each carrying the instrument, its commencement date, its scope limits, and
+   a **source grade**. Every row in this pass is secondary-grade; the schema
+   must carry that field, because the Singapore commencement date is in open
+   conflict (2021 vs February 2026) and the India bill may become law at any
+   time. A hardcoded date is the defect; a dated, graded row is the design.
+2. **Transfer pre-flight** — before an endorsement or transfer is attempted,
+   evaluate: governing law of the instrument, law of each party, scope limits
+   (the Dutch act covers eBLs only), and whether the transfer type is within
+   the recognised set. Emit **allow / refuse / unproven**, never a silent pass.
+3. **Document-model anchor** — DCSA's openly licensed data standard for the
+   document itself, so the gate's inputs are standard-shaped, and
+   [`xpallares1987-ai/Atlas-Logistics`](https://github.com/xpallares1987-ai/Atlas-Logistics)
+   (MIT, 1,088 B `0fa9f97667ac`) as a worked reference for DCSA title transfer
+   plus MLETR endorsement chains — 2★, so a reference, not a dependency.
+4. **The NA-specific output.** For a US party, the gate's most valuable answer
+   is often *"this transfer does not work under US law; it works under English
+   law, and here is what the document set must say for that choice to hold."*
+   That is a sellable artefact in a region with no statute.
+
+**Why this is Globant-shaped.** It is pure integration and domain
+encoding — no model risk, no regulated decision — and it is the one layer that
+a platform vendor **cannot** sell, because the answer frequently is "not on
+this platform, not under this law."
+
+**Stop line.** The gate is a pre-flight check, not legal advice, and it says
+so in its output. A refusal routes to counsel; it does not substitute for
+counsel.
+
+---
+
+## Pattern 47 — The eFTI acceptance pack: a dated duty with no open-source layer
+
+**Region:** EMEA (EU member states). **Plane:** electronic freight transport
+information. **Highest-conviction greenfield located this pass.**
+
+**Why this one is unusual.** Three conditions hold simultaneously: a
+**dated statutory duty** (from 9 July 2027, every member-state competent
+authority must accept freight transport information shared electronically
+through a *certified* eFTI platform), a **certification regime** that makes
+platform choice legally material, and **zero open-source supply** — a GitHub
+query for `eFTI freight electronic information` returns an *empty result set*,
+and no implementation was found under any adjacent vocabulary.
+
+**The subtlety that defines the scope.** The duty falls on **authorities, not
+operators.** Economic operators may keep presenting paper; going electronic is
+voluntary at this stage. So this is **not** a compliance sale to hauliers and
+forwarders — it is an *option* sale: the operator who can produce
+authority-acceptable eFTI data gets faster roadside and border handling, and
+the one who cannot is unaffected legally. Pricing it as mandatory compliance
+would be dishonest and would not survive the first client question.
+
+**Wiring.**
+
+1. **Dataset builder** — map the client's existing transport documents onto
+   the eFTI dataset. Where the consignment note is the anchor, the eCMR is the
+   neighbouring artefact and the same mapping serves both.
+2. **Certified-platform adapter, with certification as state.** The duty
+   attaches to data arriving *through a certified platform*, so the adapter
+   must record **which platform, certified on what date, under which member
+   state's competent authority** — and alert when a certification lapses. This
+   is the same failure shape a sister KB recorded on another plane: equipment
+   working while its certificate had expired, with nothing watching the
+   certificate.
+3. **Per-state scope, not per-region.** The competent authority differs by
+   member state. Build the authority as a configuration dimension from the
+   start; retrofitting it is the expensive version.
+4. **Regulatory source register** — carry
+   [`adelaparras/eu-logistics-compliance-resources`](https://github.com/adelaparras/eu-logistics-compliance-resources)
+   as a reading list only (**no licence file**, 2★, 2026-11-06). Do not vendor
+   it.
+
+**Print the date dispute in the deliverable.** Sources disagree on how
+9 July 2027 is derived — most cite Article 5(1) running 30 months from entry
+into force of the first delegated and implementing acts, one says the date is
+not in the regulation at all, and one claims application since August 2024.
+No primary text was readable this pass (see the sourcing warning in
+`intel/market.md`). A build that depends on the date must verify it against
+EUR-Lex before a milestone is contracted.
+
+**Stop line.** The pack produces and evidences data. It does not certify a
+platform, and it does not assert that an authority will accept a dataset —
+only that the dataset conforms to the specification the client was given.

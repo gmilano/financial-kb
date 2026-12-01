@@ -1143,3 +1143,86 @@ returned the generic set (OFBiz Apache-2.0, Odoo, Dolibarr, ERPNext, Tryton
 GPL-3.0, opentaps GPLv2) for the 14th pass running. Oasis replaces the
 **modelling** platform, not the policy administration system.
 
+
+## Pass 15 (2026-12-01) — the trade-documents platform tier: the standards are open, the platforms are not
+
+Plane: **trade finance digitisation and electronic transferable records**.
+This is the first plane in this KB where the *standards body* ships
+Apache-2.0 code and the *operating platforms* are uniformly proprietary.
+
+### The open tier — a standards body behaving like an open-source project
+
+**DCSA (Digital Container Shipping Association)** publishes its standards and
+APIs free and open, and its GitHub artefacts are byte-verified Apache-2.0
+(`dcsaorg/DCSA-Code-Lists`, `DCSA-EBL`, `DCSA-Edocumentation` — see
+`repos/foundations.md`). The standard set that matters for an eBL build is
+three modules: **Issuance** and **Surrender** (carrier ↔ platform) and
+**PINT** (platform → platform transfer). DCSA also publishes conformance tools
+and sandboxes for testing.
+
+**TradeTrust** (`TradeTrust/tradetrust-website`, Apache-2.0, pushed
+2026-12-01) is the live reference implementation, built on the
+OpenAttestation document framework. Its title-transfer contracts
+(`Open-Attestation/token-registry`) are **archived**, which is the central
+caveat for anyone planning to build on it.
+
+### The proprietary tier — what an engagement will actually integrate with
+
+| Platform | Role | Standards position |
+|---|---|---|
+| CargoX | eBL platform | Implemented DCSA Standard Annex for eBL platform interoperability **v2**, reported June 2026 |
+| edoxOnline | eBL platform | Implemented interoperability v2, June 2026 |
+| TradeGo | eBL platform | Implemented interoperability v2, June 2026 |
+| WaveBL | eBL platform | Implemented interoperability v2, June 2026 |
+| eTEU | eBL platform | Implemented interoperability v2, June 2026 |
+
+And the bank-side document-checking tier, which is the layer a studio is most
+likely asked to replace or wrap:
+
+| Vendor | Reported users | Function |
+|---|---|---|
+| Cleareye | JPMorgan, Lloyds | LC/trade document checking |
+| Traydstream | Deutsche Bank, SMBC | LC/trade document checking |
+| Conpend | BNP Paribas, ING | LC/trade document checking |
+| Aurionpro *Fintra* | Pilots reported with banks in India, the Middle East and Southeast Asia | AI-native trade finance platform; vendor describes six autonomous workers with human oversight at defined checkpoints |
+| HSBC *Smart Checking* | HSBC | Built in-house |
+
+(Vendor-to-bank mappings are trade-press sourced — see the grading block in
+`intel/market.md`. Treat them as directional, not contractual.)
+
+### There is no Odoo for trade documents, and the shape of the gap is specific
+
+The pattern this KB uses — take a permissive vertical platform, customise, put
+AI on top — **has no candidate here**. There is no open-source trade-finance
+back office. What exists instead is:
+
+1. **Open standards with archived reference code** (DCSA, OpenAttestation).
+2. **A live reference website** (TradeTrust) that demonstrates the document
+   format rather than running a bank's operation.
+3. **Proprietary platforms** holding the actual transactions.
+
+The useful consequence is that the integration surface is *published*: DCSA's
+Issuance, Surrender and PINT are open APIs with conformance tooling, so a
+studio can build against the standard without licensing a platform, then
+certify against whichever platform the client's counterparties use. That is a
+materially better position than the fleet-telematics plane, where the
+equivalent surface was a vendor SDK under NDA.
+
+### The constraint is not the platform tier, it is the bank
+
+The FIT Alliance 2026 eBL survey (published 21 October 2026; 190 cleaned
+records drawn from the ICC, BIMCO, DCSA, FIATA and Swift member networks)
+found that a majority of respondents now use eBLs in some capacity, and that
+**interoperability and platform fragmentation** are the most-cited concern.
+Its stated requirement is the design brief for this plane: banks need
+assurance that an eBL's **control, status and transfer can be verified across
+the ecosystem**, not merely within one platform.
+
+One widely-repeated framing of the 2026 numbers puts overall adoption at 51.1%
+against bank adoption of 22.2% (21.1% in 2024). Those decimals are
+**single-sourced** and a second search could not reproduce them; one article
+carrying a similar "only a fifth of banks" line appears to date from 2023.
+What is robust across sources is the *shape*: roughly half of firms are
+eBL-ready, bank uptake is far lower and roughly flat, and the constraint on a
+digital-trade transaction is the counterparty's bank rather than the carrier.
+Carrier capability is no longer the binding constraint.
