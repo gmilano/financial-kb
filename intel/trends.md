@@ -1984,3 +1984,184 @@ The opportunity is therefore **integration and assurance around a bought
 engine, or a client-owned build on validated substrate** — not "there is no
 competition here". Stated explicitly because an empty GitHub result on a
 regulated duty is the most over-read signal this KB handles.
+
+## Pass 18 (2026-12-02) — the depositor-file trend line, and the first plane where the *computation* moves from the bank to the regulator
+
+The plane: **deposit insurance payout and bank resolution** — the file a
+failing bank must hand its deposit insurer so depositors can be paid. Census
+before opening it returned zero hits on all eleven probe terms (`SCV`,
+`Part 370`, `CDIC`, `DGSD`, `DICJ`, `DICGC`, `IPAB`, `FGC`, `bail-in`,
+`resolution authority`, `single customer view`).
+
+**T99 — The architectural inversion, and it is live right now.** Under FDIC
+**12 CFR Part 370**, the *bank* computes the answer: a covered institution's IT
+system must calculate insured and uninsured amounts by ownership right and
+capacity, and emit four linked pipe-delimited ASCII tables with a unique
+identifier present in all four. Under the FDIC's **proposed rule published in
+the Federal Register on 4 November 2026** (doc 2026-22495), the **FDIC
+calculates coverage on its own systems**, and the bank's duty collapses to
+supplying **26 required data fields** plus the ability to place and release
+**provisional holds** on accounts while the determination runs. **The
+computation moves out of the regulated firm and into the regulator.** That
+changes what is worth building: not a determination engine, but a
+field-completeness system and a hold capability. Comments close **4 January
+2027**; if finalised as proposed, larger covered institutions get **6 months**
+for the data fields and **18 months** for provisional holds. The new tier
+"**larger covered institution**" is defined as **≥ $2 billion in deposits and
+≥ 2 million deposit accounts**. Of the 26 fields, **21 are already required** in
+Part 370 output files; the other five come from existing § 360.9 and the 2008
+rule — so the delta is smaller than the rewrite looks, and that is the useful
+part to tell a client.
+
+**T100 — The duty is suspended while the rule is rewritten, and almost nobody
+has priced this in.** The FDIC Board **waived Part 370 annual certification and
+reporting requirements through 31 December 2027**. So for roughly the next
+thirteen months, the *attestation* duty is lifted while the *recordkeeping*
+duty continues and its successor is being drafted. That is a rare and precisely
+dated window: remediation work that would normally be driven by a looming
+certification can be done deliberately, and a client told "we must certify in
+Q2" is working from stale information. **Verify against the FDIC board
+materials before it enters a deliverable** — this came from secondary legal
+reporting, not from the waiver instrument itself.
+
+**T101 — Eight jurisdictions, and the thing that differs is _when the file must
+exist_.** This is a new axis for this KB. Earlier planes differed by *what* the
+legal object was; here the object is nearly identical everywhere — a list of
+depositors and balances — and the divergence is the **clock**, measured from
+different events:
+
+| Regime | The clock | Who computes |
+|---|---|---|
+| **US** — 12 CFR Part 370 | Continuously computable on demand; annual certification (waived to 2027-12-31) | The bank (today); the FDIC under the 2026-11-04 proposal |
+| **Canada** — CDIC Data and System Requirements By-law | Pre-positioned, plus an **annual de-identified full production extract**, compressed and encrypted over SFTP, tested by CDIC | The bank |
+| **UK** — PRA Depositor Protection 12.1/12.2 | **24 hours** from a deposit becoming unavailable or from a PRA/FSCS request, clock starting at the **end of the business day** of the request | The bank |
+| **Australia** — APRA APS 910 | **48 hours** to generate the SCV, with regular testing, external audits and **CEO attestation** | The bank |
+| **Japan** — Deposit Insurance Act | A **standing database**, maintained routinely, submitted in the DICJ's **prescribed format**; DICJ checks submissions against its designated format and runs training | The bank, checked by DICJ |
+| **India** — DICGC Act s.18A r/w s.16 | **45 days** for the bank to file the depositor list after All-Inclusive Directions, inside a statutory **90-day** total (DICGC verifies in 30, pays in 15) | The bank, after the trigger |
+| **EU** — DGSD as amended by Dir. (EU) 2026/804 | Applies from **2028**; the aggregation *rule itself* changes, and the EBA standard defining it is not yet written | The DGS |
+| **Brazil** — FGC | **After failure**, from the liquidator's consolidated creditor list grouped by taxpayer ID, ~**30 business days** | The liquidator |
+
+**In five regimes the file is pre-positioned; in three it does not exist until
+the bank is already dead.** That single distinction organises the whole plane,
+and it has a measured consequence — see T102.
+
+**T102 — The number that settles the argument.** The **IADI 2026 Global Trends
+Report**: deposit insurers with access to depositor records **before** failure
+begin reimbursement within seven days in **72%** of cases, versus **64%** for
+those who get access only after the resolution process starts. An eight-point
+spread is modest — which is itself worth saying honestly rather than
+overselling — but it runs in the predicted direction and it is the only
+quantification of pre-positioning this plane has. Against it: **IADI Core
+Principle 15 retains the seven-working-day standard** as an essential
+criterion. The Core Principles were revised **September 2025** (review launched
+2024, which is why some sources date the revision to 2024). A **three-day
+aspirational best practice** is reported as added; **not verified against the
+IADI text and not asserted here.**
+
+**T103 — The EU is changing the aggregation rule, and the standard that defines
+it is a year away.** **Directive (EU) 2026/804** amends the DGSD: in force
+**10 May 2026**, applying/transposed by **11 May 2028**. It extends protection
+to deposits of specified public authorities, and adds **Article 8b on "client
+funds deposits"** under which the DGS **does not aggregate a client's own
+deposits held at the same credit institution** — an explicit carve-out from the
+single-customer-view aggregation principle. The operational condition is that
+each client be **identified or identifiable**, which means omnibus safeguarding
+accounts holding only aggregate records may fail the test. And the **EBA
+implementing technical standard under Article 16a(7) is due to the Commission
+only by 11 May 2027.** So the rule binds in 2028 and the spec arrives in 2027:
+**2026–2027 is a design window, not an implementation window**, and anyone
+selling an EU DGSD build today is selling against an unwritten standard. Source
+dates differ slightly (one gives OJ publication 20 April 2026, the Commission's
+own page gives entry into force 10 May 2026) — **read the Official Journal text
+before citing either.**
+
+**T104 — The UK raised the limit, and the disclosure deadline has already
+passed.** PRA policy statement **PS24/25**, 18 November 2025: the FSCS deposit
+protection limit rose **£85,000 → £120,000** for firm failures occurring on or
+after **1 December 2025**, with the temporary high balance limit **£1m →
+£1.4m**. The PRA's March 2025 consultation (CP4/25) had proposed £110,000, so
+the final figure came in *above* consultation — unusual, and worth noting to
+anyone modelling future limits. Firms were required to update disclosure
+materials and deposit compensation information by **31 May 2026**, a date now
+six months past: any UK client whose branch and digital disclosures still say
+£85,000 is in breach today, and that is a trivially checkable finding to open a
+conversation with.
+
+**T105 — Two neighbours, two objects — the NA pattern this KB first recorded on
+the legal plane, reproduced.** The US certifies **the computation** (Part 370:
+the bank's system must calculate coverage by ownership capacity, and emit the
+result). Canada's **CDIC Data and System Requirements By-law** prescribes
+**the data**, not the answer: identify, capture, organise and produce deposit
+liability data, in defined tables (0130 Deposit Account Data, 0237 Trust
+Account Type), tested annually against a **de-identified full production
+extract**. A US-built product does not satisfy Canada and vice versa. Note one
+asymmetry with consequences: a CDIC Q&A states there are **no retention
+requirements** in the DSR By-law. And the FDIC's 2026 proposal moves the US
+*towards* the Canadian model — regulator computes, bank supplies data.
+
+**T106 — LATAM: the file is built after the funeral, and one deadline has
+already closed.** **Brazil's FGC** is a **private-law entity funded by banks**,
+not a state agency — a structural difference from the FDIC, CDIC, FSCS and IPAB
+that changes who you are actually selling to. Coverage **R$250,000 per CPF/CNPJ
+per institution**; BIS FSI classes it "paybox plus". Payout cannot begin until
+the Central Bank's liquidator delivers a consolidated creditor list grouped by
+taxpayer ID, typically **~30 business days** (Banco Master liquidation, 2025).
+The IMF's Brazil FSAP found the FGC **"cannot prepare for payout because it
+does not receive adequate deposit information in a timely manner"** — that is a
+2018 finding and **it was not re-verified as current**, but it names the gap
+precisely. **Mexico's IPAB** pays up to **400,000 UDIS** per person per
+institution (~MXN 3.57m at 2026 values) within **90 natural days**, and
+critically **without requiring any application from the depositor — payment is
+made on the basis of the information in the bank's own systems.** That is the
+strongest dependency on bank-side data quality of any regime measured, with the
+least prescription about its shape. Live case: **CIBanco** — licence revoked,
+IPAB liquidator from **10 October 2025**, and the one-year window to file a
+Solicitud de Pago **closed 10 October 2026**, now past. **Disputed and marked
+as such:** sources disagree whether IPAB's 90 days run from intervention, from
+liquidation, or from licence revocation — CONDUSEF says intervention, IPAB's own
+text says entry into liquidation.
+
+**T107 — APAC: three regimes, three clocks, and a counterexample that should be
+quoted to clients.** Australia is the fastest formal deadline on the plane
+(**48 hours**, APS 910) and the only one requiring **CEO attestation** —
+personal accountability, which changes who signs off a Globant engagement.
+Japan's duty is the most continuous: a standing database the DICJ inspects
+against its own designated format, with DICJ-run training — the regulator is
+effectively a participant in the bank's data quality, not just a consumer.
+India's is the only one where the bank's deadline is a **statutory sub-clock**
+(45 days) inside the regulator's total (90 days). And the counterexample
+matters more than the statute: **PMC Bank depositors are reported to have
+waited around 2.5 years** for the initial ₹5 lakh. Reported in secondary
+sources and **not verified against a primary record** — but it is the honest
+answer to "what does the 90-day rule actually deliver", and a deadline in a
+statute is not a deadline in practice. **Measured gaps in APAC:** no usable
+instrument located for **South Korea, Singapore, Hong Kong, China or
+Indonesia** on depositor-file prescription. In this plane, APAC is Australia,
+Japan and India, and saying so is information.
+
+**T108 — Where the AI actually goes, and it is not the payout.** IADI's own
+digitalisation paper says automation can streamline assessment of depositor
+eligibility and speed payout preparation, while flagging that failure itself
+makes accurate, timely depositor information harder to obtain. Both halves
+point the same way: **the product is not an agent that pays depositors — it is
+an agent that keeps the data payable.** Every one of the eight regimes obliges
+a bank to keep depositor data fit to produce; three require periodic testing or
+attestation that it is. A monitoring agent running the jurisdiction's own
+validation rules continuously against production — and opening a ticket when a
+field that *would* be required goes null — is the buildable, recurring-revenue
+product on a plane whose headline event happens once. Note also where the
+vendors land: Macro Global sells **SCV Alliance**, an audit-evidence product
+(run logs, file hashes, sign-offs), **separately from** its file generator.
+The market has already priced the insight that proving how the file was made is
+worth more than making it.
+
+**T109 — The cross-plane cross-reference, and it closes a gap this KB measured
+itself.** IADI and the IFSB jointly published **Core Principles for Effective
+Islamic Deposit Insurance Systems (July 2021)**. This KB measured
+**takaful / Islamic insurance as empty** (355 GitHub results, best relevant
+4★) and classed it a monopoly-jurisdiction format. The deposit-insurance side
+of Islamic finance therefore **has a published international standard while the
+insurance side has no open code at all** — the same split this KB has now found
+on five planes: the specification is free, the implementation is not. Sharia
+compliance remains a declared virgin plane on this KB (`sharia` 0, `AAOIFI` 0,
+`sukuk` 0) and is a candidate for a future pass.

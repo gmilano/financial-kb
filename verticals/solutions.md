@@ -1359,3 +1359,57 @@ rule, so the firm must own it, not inherit it from a repository.
   is a specification to study and **never** a component to ship.
 - **`ConductionNL/shillinq`** holds the only CbCR generator located and is
   **EUPL-1.2**: run it across a process boundary, do not vendor it.
+
+## Pass 18 (2026-12-02) — the depositor-file plane: the platform tier is proprietary, and the customisable surface is the core banking system
+
+On the trade-documents plane (pass 15) this KB found open standards and closed
+platforms. On the surveillance plane (pass 16) it found supervisors running
+platforms and vendors selling them. The depositor-file plane is the starkest
+yet: **the standards are published by regulators, the platforms are entirely
+proprietary, and open source has nothing — not a product, not a component.**
+
+### The real platform tier — all proprietary, named so the market map is honest
+
+| Platform | Vendor / origin | Jurisdiction | What it does | Licence |
+|---|---|---|---|---|
+| SCV Forza | Macro Global (UK) | UK (PRA/FSCS) | Generates the FSCS **SCV and Exclusions View** files from any core banking system; scheduled runs, controlled re-runs, validations, reconciliation workflows | Proprietary |
+| SCV Alliance | Macro Global (UK) | UK (PRA/FSCS) | The audit companion: evidence packs with run logs, **file hashes**, sign-offs, exception reports. Aimed at the PRA/FSCS review programme | Proprietary |
+| IRIS iDEAL | IRIS RegTech | South Africa (CODI) | Aggregates depositor data across multiple core banking systems into a unified depositor view for South Africa's deposit insurance scheme reporting | Proprietary |
+| IRIS DIS | IRIS RegTech | Multi-jurisdiction | Deposit-insurance platform marketed end-to-end from data ingest to payout. **Vendor claim, not independent evidence** | Proprietary |
+
+Two observations that matter for positioning. First, **Macro Global sells the
+audit trail as a separate product from the file generator** — which tells you
+where the client's actual pain is: not producing the file once, but *proving*
+how it was produced. Second, these vendors target **smaller institutions,
+credit unions included**, because large banks build in-house. That splits the
+market cleanly and the open-source-plus-services play sits on the small end.
+
+### The customisable surface: there is no vertical platform to extend, so extend the core
+
+With no open platform for deposit protection, the surface a studio can
+customise is the **core banking system that holds the deposit records** — and
+on that, this KB already has a verified permissive asset tier. `Fineract`
+(already tabled on this KB, 47 hits across six files) is the relevant one: an
+open core whose deposit tables you control, which is exactly what you need to
+emit a prescribed depositor file without fighting a vendor's data model.
+
+**The honest architecture, and it is the inverse of the usual advice:** do not
+look for a deposit-insurance platform to fork. Build a thin, jurisdiction-aware
+**emitter + validator** on top of whatever core the client already runs, using
+the permissive record-linkage and validation stack in `repos/foundations.md`.
+The domain logic that matters is small — aggregation rules, exclusion rules,
+field maps — and it is *published by the regulator for free*. What is expensive
+is the data quality underneath it, and that is a generic problem with excellent
+permissive tooling.
+
+### Why no open-source platform will appear here, stated as a prediction
+
+A vertical platform needs recurring revenue or recurring use. The depositor
+file has neither: a bank runs it in anger once, and the rest is testing. The
+*testing* is recurring — annually in the US and Canada, continuously in Japan,
+with CEO attestation in Australia — which is why the proprietary products that
+do exist (SCV Forza, SCV Alliance) are **sold as assurance tooling, not as
+payout tooling**. If an open-source project ever appears on this plane, expect
+it to be a **validator** rather than a generator, because the validator is the
+part that runs every month. That is the shape to build, and the shape to watch
+for.

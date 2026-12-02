@@ -2105,3 +2105,77 @@ paths and MDES-XML-Studio's zero. Default branches were resolved with
 and an AI-session branch for one, so an assumption of `main` would have
 produced four spurious "no licence" results. `curl -sI` against github.com
 remains useless (it returns the proxy's CONNECT 200).
+
+## Pass 18 (2026-12-02) — the depositor-file foundation stack, and the plane that breaks this KB's own supply clause
+
+The plane: **deposit insurance payout and bank resolution** — the file a failing
+bank must hand its deposit insurer so that depositors can be paid. Virgin on
+this KB before this pass, by case-insensitive census across all eight files
+*before* opening it: `SCV` 0 hits, `Part 370` 0, `CDIC` 0, `DGSD` 0, `DICJ` 0,
+`DICGC` 0, `IPAB` 0, `FGC` 0, `bail-in` 0, `resolution authority` 0,
+`deposit insurance` 0, `single customer view` 0.
+
+### The supply clause this KB has repeated since pass 5 does not hold here
+
+The clause, as written in pass 6: *open source follows the file that more than
+one party must read.* The depositor file satisfies every visible condition. Two
+parties must read it — the bank writes it, the insurer consumes it. It has a
+legal deadline. It is prescribed field by field. It exists in at least eight
+jurisdictions.
+
+**And the open-source supply is zero.** Searched and measured empty: no payout
+engine, no SCV generator, no Part 370 output-file writer, no DGSD aggregation
+library, under any licence, permissive or copyleft. The only GitHub hits for
+"single customer view" are an insurance-sector portfolio project
+(`ElliottFairhall/securelife-database`) and a core-insurance platform
+(`aposin/openinsuranceplatform`) — neither is deposit protection.
+
+**The refinement the clause needs, and it is the finding of this pass:** the
+file must be read repeatedly by more than one party **in normal operation**.
+The depositor file is submitted *once*, by an institution that is ceasing to
+exist, to a counterparty it will never deal with again. No recurring exchange,
+so no community, so no parser. ISO 20022 has thousands of readers on both sides
+every day; a Part 370 output file has one reader, once, ever. That asymmetry
+predicts where else to expect nothing, and it is a sharper tool than the
+original clause.
+
+### What the stack actually is
+
+Because no domain library exists, the foundation for this plane is the
+**generic layer the domain file is assembled from**: probabilistic record
+linkage (the real technical core — aggregating accounts to one depositor
+without a shared key) and file-shape validation (proving the emitted file
+matches a prescribed schema before a regulator rejects it).
+
+Every row below was verified this pass: existence by `git ls-remote`, licence
+by **bytes read from the repository tree** (size + sha256-12), last commit by
+`git log -1` on a blobless clone. No star counts are claimed — `gh api` is
+denied for repositories outside this session.
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Why it is on this plane |
+|---|---|---|---|
+| https://github.com/moj-analytical-services/splink | **MIT** (1,076 B, `b985d2c0fca6`) | 2026-11-30 | Fellegi–Sunter probabilistic linkage at scale, multiple SQL backends (DuckDB, Spark, Athena). **Published by the UK Ministry of Justice** — the same state whose regulator invented the 24-hour SCV deadline. The single most apt asset on this plane |
+| https://github.com/dedupeio/dedupe | **MIT** (1,118 B, `b56e9035c983`) | 2025-07-28 | Active-learning dedup and linkage; trains on human-labelled pairs, which maps onto the "reasonable steps to ensure SCV accuracy" duty in PRA rule 12.8 |
+| https://github.com/J535D165/recordlinkage | **BSD-3** (1,499 B, `2418e3a4fda0`) | 2023-07-20 | Indexing, comparison and classification toolkit. Dormant ~29 months, but it is a *method* library, which ages better than a product |
+| https://github.com/anhaidgroup/py_entitymatching | **BSD-3** (1,486 B, `6e1caf0004d0`) | 2024-02-07 | Academic end-to-end entity-matching pipeline (blocking → matching → evaluation). Useful as the evaluation harness, not the runtime |
+| https://github.com/Bergvca/string_grouper | **MIT** (1,075 B, `49a43f6d7e27`) | 2026-07-26 | TF-IDF cosine similarity over strings at scale; the cheap first-pass blocker ahead of splink |
+| https://github.com/rapidfuzz/RapidFuzz | **MIT** (1,092 B, `f34ccdffdff5`) | 2026-12-01 | C++-backed fuzzy string metrics. The permissive replacement for the GPL-era fuzzywuzzy lineage |
+| https://github.com/seatgeek/thefuzz | **MIT** (1,064 B, `ae7c790614bb`) | 2025-03-03 | The relicensed successor to fuzzywuzzy. Named here because the *old* name is still GPL in many dependency trees — check which one you actually have |
+| https://github.com/great-expectations/great_expectations | **Apache-2.0** (11,357 B, `b40930bbcf80`) | 2026-11-17 | Declarative data-quality suites. **Default branch is `develop`, not `main`** — pin accordingly in CI |
+| https://github.com/unionai-oss/pandera | **MIT** (1,071 B, `142d0a4e2b2a`) | 2026-11-24 | Typed dataframe schemas. The closest thing to a compile-time check on a prescribed output file |
+| https://github.com/frictionlessdata/frictionless-py | **MIT** (1,097 B, `5f9048803ee2`) | 2026-11-24 | Table Schema / Data Package validation. Fits the pipe-delimited flat-file world Part 370 actually lives in |
+| https://github.com/duckdb/duckdb | **MIT** (1,072 B, `075c33400ffc`) | 2026-12-02 | In-process analytical engine; splink's default backend. Lets a 2-million-account aggregation run without a cluster |
+| https://github.com/dbt-labs/dbt-core | **Apache-2.0** (11,343 B, `aaec0fc491a8`) | 2026-12-02 | Versioned, tested SQL transformations — the audit trail a regulator asks for when it asks how a field was derived |
+| https://github.com/awslabs/deequ | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | 2026-09-16 | Spark-scale data-quality constraints for banks already on Spark |
+| https://github.com/capitalone/datacompy | **Apache-2.0** (11,357 B, `58d1e17ffe51`) | 2026-12-01 | Dataframe comparison with human-readable diff reports. **Published by a bank** — reconciliation between a re-run and a prior submission is exactly the Part 370 iterative-resubmission problem |
+| https://github.com/dedupeio/csvdedupe | **MIT** (1,180 B, `de243def9525`) | 2020-03-31 | CLI wrapper over dedupe. Dormant ~6.7 years; listed for completeness, **do not start here** |
+
+Fifteen permissive repositories, all verified alive and read by bytes.
+
+### Flagged — real, measured, and not permissive
+
+| Repo | Licence (bytes, sha256-12) | Last commit | The problem |
+|---|---|---|---|
+| https://github.com/sodadata/soda-core | **Elastic License 2.0** (3,804 B, `572dca2c34e2`) | 2026-12-02 | **Not open source, and routinely assumed to be.** Read verbatim this pass: *"You may not provide the software to third parties as a hosted or managed service, where the service provides users with access to any substantial set of the features or functionality of the software"*, plus a bar on circumventing the licence-key functionality. For a services company that builds **and operates** a client's reporting platform, that first limitation is the one that bites. Keep it out of the permissive tier |
+| https://github.com/zinggAI/zingg | **AGPL-3.0** (34,523 B, `8486a10c4393`) | 2026-12-02 | Capable Spark-native entity resolution, but AGPL reaches a hosted service. `python/LICENSE` was checked for a split grant and is the **identical sha** — a duplicate, not a second regime. Measured and declared, not a finding |
+| https://github.com/kosukeimai/fastLink | **GPL(>= 3)** — declared only in `DESCRIPTION` (1,508 B, `4ec39b50b81b`) | 2023-11-17 | **No licence file anywhere in the tree.** A ladder of conventional filenames returns nothing and an SPDX scanner marks it unlicensed; the grant is in the R package manifest, spelled `License: GPL(>= 3)` (no space before the parenthesis). splink's own paper credits fastLink as its R predecessor — so the method's origin is GPL while splink is MIT |

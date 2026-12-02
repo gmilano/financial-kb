@@ -9,6 +9,49 @@ updated: 2026-12-02
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-02 (pass 18)
+
+**Plane: the depositor file — deposit insurance payout and bank resolution.**
+
+- **The agent tier for this plane is empty, and structurally so.** No agent,
+  MCP server or framework addresses deposit-insurance payout, single customer
+  view production, FDIC Part 370 output files or resolution data submission.
+  Fourth measured-empty agent tier on this KB (after passes 14, 15, 16). The
+  cause is not immaturity: the artefact is produced **once**, by a bank that is
+  failing, for **one** reader. Nobody builds an agent for a one-shot artefact.
+- **Four generic agent-layer entries verified by bytes** and tabled in
+  `agents/top.md` as the layer you compose, explicitly *not* as agents for this
+  plane: `Algiras/agentum-skills` (MIT, 1,088 B `225d5e078c0b`, 2026-11-18),
+  `motherduckdb/mcp-server-motherduck` (MIT, 1,067 B `4e3ebcc3d8c2`,
+  2026-11-11), `dbett4/regulated-reporting-mcp` (MIT, 1,069 B `fb7f4d7cd700`,
+  2026-09-13) and `MammothGrowth/dbt-cli-mcp` (MIT, 1,071 B `ee6184bcff5b`,
+  2025-04-16, dormant ~20 months). **Four is what exists; four is what was
+  tabled.**
+- **One agent design worth copying, not depending on:**
+  `regulated-reporting-mcp` gates **writes behind explicit confirmation by
+  default**. For an agent that can touch a regulatory submission, that is the
+  correct default and it is rarer than it should be.
+- ★ **Form 8 — the first false-positive licence mechanism in eighteen passes.**
+  `wdavalos/compliance-intelligence-mcp` has **5,815 files with
+  `node_modules/` committed and no licence of its own**; the only licence
+  documents in its tree belong to vendored `@apify/*` dependencies
+  (Apache-2.0, 11,355 B, `3034918b01d6`). A tree-walking scanner reports
+  **Apache-2.0 for a repository whose author granted nothing.** Forms 6 and 7
+  were false negatives — a real grant hidden from the scanner. This is the
+  inverse, and the inverse is the more dangerous direction. **Rule: a licence
+  document speaks only for the directory it governs; confirm the file is at the
+  root and not under `node_modules/`, `vendor/`, `third_party/` or
+  `thirdParty/`.**
+- **Rejected and recorded so it is not re-trusted:** `ereezyy/proofchain-mcp`
+  is a three-file stub (`README.md`, `index.js`, `package.json`), no licence.
+- **The agentic opportunity on this plane is not the payout.** It is the
+  **standing data-quality duty** that precedes it: every one of the eight
+  regimes measured this pass obliges a bank to keep depositor data fit to
+  produce on demand, and three of them (US, Canada, Australia) require periodic
+  *testing or attestation* that it is. A monitoring agent that runs the
+  jurisdiction's own validation continuously, against production, is the
+  buildable product — not an agent that pays depositors.
+
 ## 2026-12-02 (pass 17)
 
 ### New this week — the generic finance-agent surface is saturated; the new agents were found by naming the *duty*

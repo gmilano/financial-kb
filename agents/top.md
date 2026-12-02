@@ -1937,3 +1937,55 @@ human certifies the residence determination and submits.** No pattern in this
 KB permits an agent to submit an AEOI return, and none permits a residence
 determination to be inferred from an address field alone — that is precisely
 the inference the self-certification form exists to displace.
+
+## Pass 18 (2026-12-02) — the depositor-file plane: four generic agents, zero domain agents, and a new way a licence scanner lies
+
+**The agent tier for this plane is empty, and the measurement is the point.**
+No agent, MCP server or agentic framework addresses deposit insurance payout,
+SCV production, Part 370 output files or resolution data. This is the fourth
+measured-empty agent tier this KB has tabled (passes 14, 15 and 16 were the
+others) and the cause here is structural, not immaturity: the artefact is
+produced once, by a bank that is failing, for one reader. Nobody builds an
+agent for a thing that runs once.
+
+What follows is therefore labelled honestly: **the generic agent layer you
+would compose to build this**, not agents for this plane. Four entries, all
+verified by bytes this pass. Four is what exists and four is what is tabled —
+no padding.
+
+| Agent / server | Repo | Licence (bytes, sha256-12) | Last commit | Role on this plane |
+|---|---|---|---|---|
+| Agentum entity resolver | https://github.com/Algiras/agentum-skills | **MIT** (1,088 B, `225d5e078c0b`) | 2026-11-18 | Resolves corporate entities across national registries and screens sanctions lists. The *exclusions view* side of the UK file is partly a screening question, which is what this does. Monorepo ships three identical MIT copies (same sha) — duplicates, not split grants |
+| MotherDuck MCP server | https://github.com/motherduckdb/mcp-server-motherduck | **MIT** (1,067 B, `4e3ebcc3d8c2`) | 2026-11-11 | Gives an agent SQL access to DuckDB/MotherDuck — the same engine splink runs on. Vendor-backed, so the most maintained of the four |
+| regulated-reporting-mcp | https://github.com/dbett4/regulated-reporting-mcp | **MIT** (1,069 B, `fb7f4d7cd700`) | 2026-09-13 | Reporting-API tools for agents, with **writes gated behind explicit confirmation by default** — the right default for any agent touching a regulatory submission. Small and single-author; use as a pattern, not a dependency |
+| dbt CLI MCP | https://github.com/MammothGrowth/dbt-cli-mcp | **MIT** (1,071 B, `ee6184bcff5b`) | 2025-04-16 | Lets an agent run and inspect dbt models, i.e. interrogate how a required field was derived. **Dormant ~20 months** |
+
+### Rejected after measurement — stated so they are not re-found and re-trusted
+
+| Candidate | What the measurement showed | Verdict |
+|---|---|---|
+| https://github.com/wdavalos/compliance-intelligence-mcp | **5,815 files, with `node_modules/` committed, and no licence of its own.** The only licence documents in the tree belong to vendored dependencies (three `@apify/*` packages, Apache-2.0, 11,355 B, `3034918b01d6`) | **Excluded.** Resolves a company name to an SEC CIK, which is genuinely useful, but there is no grant from the author |
+| https://github.com/ereezyy/proofchain-mcp | Three files total — `README.md`, `index.js`, `package.json` — and no licence file | **Excluded.** A stub, not a project |
+
+### ★ Form 8 — a new mechanism class, and the first *false positive* in eighteen passes
+
+Forms 6 and 7 (recorded on the legal KB) were false **negatives**: a real grant
+hidden where scanners do not look — in a document named `LICENSE-2.0.txt`, or
+split across paths by a `licenses/README.md` map. Both make a licensed project
+look unlicensed, and the failure mode is that you walk away from something you
+could have used.
+
+`compliance-intelligence-mcp` is the inverse. **The grant in the tree is not
+the project's — it belongs to a vendored dependency.** A scanner that walks the
+tree and reports the licences it finds will report **Apache-2.0** for a
+repository whose author has granted nothing at all. The failure mode is the
+dangerous direction: it invites you to assume permission that was never given,
+and committed `node_modules/` is common enough in hackathon-grade MCP servers
+that this will recur.
+
+**The rule that follows:** a licence document only speaks for the directory it
+governs. Before trusting a scanner's verdict, check that the licence file is at
+the **root** and is not inside `node_modules/`, `vendor/`, `third_party/` or
+`thirdParty/`. Note that `zinggAI/zingg` — tabled in `repos/foundations.md`
+this pass — carries exactly such a `thirdParty/` set alongside its real root
+AGPL, so the two cases sit side by side in this pass's evidence.

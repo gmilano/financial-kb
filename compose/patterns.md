@@ -3438,3 +3438,178 @@ this one — cite patterns *by number* ("generalises Pattern 42", "see Pattern
 which is a worse defect than the duplication. A fix must renumber **and** update
 every inbound reference in the same change, and should be its own pass with the
 reference graph verified before and after.
+
+## Pattern 56 — The standing depositor-file monitor (the product on this plane, not the payout)
+
+**The insight from pass 18:** every deposit-insurance regime obliges a bank to
+keep depositor data *fit to produce*, and three (US, Canada, Australia) require
+periodic testing or attestation. The payout happens once; the readiness duty is
+continuous. Build for the duty.
+
+**Wire it up:**
+
+1. **Extract** from the core. On `Fineract` (already tabled on this KB) read the
+   deposit tables directly; elsewhere land a daily snapshot.
+2. **Land it in `duckdb/duckdb`** (MIT, 1,072 B `075c33400ffc`). A 2-million-account
+   aggregation — the exact Part 370 "larger covered institution" threshold —
+   runs in-process without a cluster.
+3. **Resolve depositors with `moj-analytical-services/splink`** (MIT, 1,076 B
+   `b985d2c0fca6`), DuckDB backend. This is the core step: accounts → one
+   depositor, with no shared key. Pre-block with
+   `Bergvca/string_grouper` (MIT, 1,075 B `49a43f6d7e27`) to keep candidate
+   pairs tractable, and score with `rapidfuzz/RapidFuzz` (MIT, 1,092 B
+   `f34ccdffdff5`).
+4. **Declare the output shape as a schema, per jurisdiction**, in
+   `unionai-oss/pandera` (MIT, 1,071 B `142d0a4e2b2a`) for typed dataframe
+   contracts, and `frictionlessdata/frictionless-py` (MIT, 1,097 B
+   `5f9048803ee2`) for the flat-file layer — Part 370 output files are
+   **pipe-delimited ASCII with no padding of leading/trailing spaces or zeros**,
+   which is a Table Schema problem, not a dataframe problem.
+5. **Assert the standing duty with `great-expectations/great_expectations`**
+   (Apache-2.0, 11,357 B `b40930bbcf80` — **pin the `develop` branch, not
+   `main`**). The suite encodes "fields that *would* be required are populated
+   today", and runs nightly. This is the part that is worth money every month.
+6. **Diff each run against the last with `capitalone/datacompy`** (Apache-2.0,
+   11,357 B `58d1e17ffe51`). Part 370 expects **multiple sequential submissions
+   with iterative recalculation as information arrives** — so run-to-run
+   reconciliation is a first-class requirement, not a nicety. Using a bank's own
+   library for it is also an easy thing to defend in a procurement review.
+7. **Make derivation auditable with `dbt-labs/dbt-core`** (Apache-2.0, 11,343 B
+   `aaec0fc491a8`). When the regulator asks how a field was derived, the answer
+   is a versioned, tested model — which is also, in substance, what Macro
+   Global sells separately as "SCV Alliance".
+8. **Agent layer, gated.** Expose steps 5–7 to an agent via
+   `motherduckdb/mcp-server-motherduck` (MIT, 1,067 B `4e3ebcc3d8c2`) and
+   `MammothGrowth/dbt-cli-mcp` (MIT, 1,071 B `ee6184bcff5b`, dormant ~20 mo —
+   vendor it). Copy the write-gating default from
+   `dbett4/regulated-reporting-mcp` (MIT, 1,069 B `fb7f4d7cd700`): **the agent
+   investigates and drafts; a human confirms anything that writes or submits.**
+
+**Do not use `sodadata/soda-core`** here however well it fits: Elastic License
+2.0 (3,804 B, `572dca2c34e2`) forbids providing the software to third parties as
+a hosted or managed service. If Globant operates the platform for the client,
+that is the prohibited shape. `great_expectations` and `deequ` do the same job
+under Apache-2.0.
+
+---
+
+## Pattern 57 — The jurisdiction emitter: one engine, eight clocks
+
+**The pass-18 finding this implements:** the depositor file is nearly the same
+artefact everywhere; what differs is **when it must exist and who computes it**.
+So build one resolution engine and treat the regime as configuration.
+
+**Shape:** a shared core (Pattern 56 steps 1–3) plus a per-regime emitter
+module. Each module declares three things, and only three:
+
+- **The trigger and the clock.** `US`: on demand, continuously computable.
+  `UK`: 24h from unavailability or PRA/FSCS request, clock starting at **end of
+  the business day of the request**. `AU`: 48h. `IN`: 45 days post-All-Inclusive
+  Directions. `BR`: on the liquidator's list, ~30 business days. Encode the
+  clock as data — it is the field most likely to be wrong in a hand-built
+  system.
+- **The aggregation rule.** Not uniform, and about to be less so: under
+  **Directive (EU) 2026/804 Article 8b** a DGS **does not aggregate a client's
+  own deposits held at the same institution**, conditional on each client being
+  *identified or identifiable*. Model aggregation as a predicate over
+  (depositor, capacity, product), never as a `GROUP BY` on a customer id.
+- **The file shape.** `US`: four linked pipe-delimited ASCII tables with the
+  unique identifier present in **all four**, plus an Appendix C credit-balance
+  file. `UK`: **two** files — SCV **and Exclusions View** — plus an SCV
+  Effectiveness Report. `CA`: CDIC tables including 0130 Deposit Account Data
+  and 0237 Trust Account Type. `JP`: the DICJ's prescribed format.
+
+**Build order, driven by where the money and the deadlines actually are:**
+**UK first** (hardest live deadline at 24h, largest addressable set of small
+institutions, and the £120,000 disclosure deadline of 31 May 2026 is already
+past, so there is a live finding to lead with). **US second**, but build to the
+**4 November 2026 proposal**, not to Part 370 as it stands — 21 of the 26
+proposed fields are already required, so the delta is modest and the client who
+builds to the old rule rebuilds. **Canada third** (closest to the US target
+model). **EU last**: the EBA technical standard under Article 16a(7) is not due
+until **11 May 2027** and the rule applies from **2028** — anything built now
+is built against an unwritten spec.
+
+---
+
+## Pattern 58 — The licence-truth gate, extended for Form 8 (vendored-licence false positives)
+
+Pattern 53 on this KB built a CI step that reads licence bytes rather than
+badges. Pass 18 found a failure mode it does not catch, so extend it.
+
+**The gap:** Pattern 53 asks "what licence does this repo have?" A tree-walking
+scanner answered **Apache-2.0** for `wdavalos/compliance-intelligence-mcp`,
+whose author granted **nothing** — the only licence documents in its 5,815-file
+tree belong to vendored `@apify/*` dependencies (11,355 B, `3034918b01d6`),
+because `node_modules/` is committed. Forms 6 and 7 were false negatives, where
+a real grant hid from the scanner. **This is the inverse, and the inverse is
+worse: it manufactures permission that was never given.**
+
+**The added checks, in order:**
+
+1. **Enumerate licence paths without downloading blobs:**
+   `git clone --depth 1 --filter=blob:none --no-checkout <url>` then
+   `git ls-tree -r HEAD --name-only | grep -iE 'licen[cs]e|copying|notice'`.
+   Cheap, definitive, and it does not guess filenames.
+2. **Reject any grant not at the repository root.** A licence under
+   `node_modules/`, `vendor/`, `third_party/` or `thirdParty/` speaks only for
+   that directory. **Fail the build if the *only* licence found is nested.**
+   (`zinggAI/zingg` legitimately carries both: a real root AGPL-3.0 **and** a
+   `thirdParty/` set. Root presence is the discriminator.)
+3. **Read the package manifest before declaring a gap.** `kosukeimai/fastLink`
+   has **no licence file at all**; its grant is `License: GPL(>= 3)` in the R
+   **`DESCRIPTION`** (1,508 B, `4ec39b50b81b`). Check `DESCRIPTION` (R),
+   `Cargo.toml` (Rust), `pom.xml` (Maven), `package.json`, `pyproject.toml`.
+   Three ecosystems have now produced manifest-only grants on this fleet.
+4. **Extend the filename ladder** with `LICENCE` (British spelling, which is how
+   the legal KB found `WithSecureLabs/chainsaw`), `LICENSE.txt`, `LICENSE.md`
+   and `LICENSE-2.0.txt`.
+5. **Record `(size, sha256-12)`, and trust only the sha.** Measured this pass:
+   two Apache-2.0 files of **exactly 11,357 bytes with different sha**
+   (`b40930bbcf80`, `58d1e17ffe51`), and two MIT files of **exactly 1,071 bytes
+   with different sha** (`142d0a4e2b2a`, `ee6184bcff5b`). **Size never
+   identifies a file.**
+6. **Classify by family before worrying about the delta.** For **Apache-2.0**
+   the varying bytes are whitespace and `{}`-vs-`[]` placeholder style and mean
+   nothing. For **MIT** the varying bytes are the copyright line and mean
+   everything. So an Apache size mismatch is noise; an MIT size mismatch is a
+   different owner. Encode that distinction or the gate will cry wolf.
+7. **Fail on source-available licences explicitly, by name.** Elastic License
+   2.0, BUSL, SSPL and the Confluent Community Licence are not open source.
+   `sodadata/soda-core` is the live example on this plane: its
+   no-hosted-or-managed-service limitation is incompatible with Globant
+   operating the platform for a client.
+
+---
+
+## Pattern 59 — The disclosure-drift check: a one-day engagement opener for UK deposit takers
+
+**Why this exists:** PRA **PS24/25** (18 November 2025) raised the FSCS limit
+**£85,000 → £120,000** for failures on or after **1 December 2025**, with the
+temporary high balance limit **£1m → £1.4m**, and required firms to update
+disclosure materials and deposit compensation information by **31 May 2026** —
+**six months ago as of this pass.** Stale disclosure is a breach that is
+cheap to find and embarrassing to leave.
+
+**The recipe, deliberately small:**
+
+1. Crawl the client's public surfaces — product pages, PDF terms, branch
+   posters, in-app compensation screens, onboarding flows — and extract every
+   monetary figure near deposit-protection language.
+2. Flag any surviving `£85,000` or `£1 million`, and any missing FSCS
+   information sheet. Use `rapidfuzz/RapidFuzz` (MIT) for the near-miss
+   phrasings; the figures themselves need no model.
+3. Cross-check the **Exclusions View** logic while you are in there: the same
+   PRA Depositor Protection part governs both, and a firm whose disclosures
+   drifted has usually not revisited its exclusions mapping either.
+4. Deliver a findings list mapped to PRA rule references, then propose
+   Pattern 56 as the standing control that prevents recurrence.
+
+**Why it opens doors:** it is verifiable from outside the client, needs no data
+access, no procurement and no NDA to *produce*, and it lands on the desk of the
+person who owns the 24-hour SCV obligation. Then note the second, larger fact:
+the **FDIC's 4 November 2026 proposal** moves the US to the same
+regulator-computes model, so a group with UK and US entities has one programme,
+not two. **Check the current FSCS SCV guide and the PRA Rulebook before the
+deliverable goes out** — the FSCS guide was revised in December 2025 and this
+pass read it only through secondary sources.

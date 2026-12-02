@@ -9,6 +9,90 @@ updated: 2026-12-02
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-02 (pass 18)
+
+**Plane: the depositor file — deposit insurance payout and bank resolution.**
+
+- **Zero domain repositories exist.** No deposit-insurance payout engine, no
+  SCV generator, no Part 370 output-file writer, no DGSD aggregation library,
+  under any licence. Searched and measured empty. The only GitHub hits for
+  "single customer view" are an insurance-sector portfolio project
+  (`ElliottFairhall/securelife-database`) and a core-insurance platform
+  (`aposin/openinsuranceplatform`) — neither is deposit protection.
+- ★ **This plane breaks this KB's own supply clause, and the break is the
+  finding.** The clause since pass 5: *open source follows the file that more
+  than one party must read.* The depositor file meets every visible condition —
+  two readers, a legal deadline, field-by-field prescription, eight
+  jurisdictions — and the supply is nil. **The clause needs a fifth condition:
+  the file must be read repeatedly by more than one party _in normal
+  operation_.** This one is submitted once, by an institution ceasing to exist,
+  to a counterparty it will never deal with again. No recurring exchange, no
+  community, no parser. ISO 20022 has thousands of daily readers on both sides;
+  a Part 370 output file has one reader, once, ever.
+- **Fifteen permissive repositories verified by bytes** as the real stack —
+  probabilistic record linkage plus file-shape validation. Full table in
+  `repos/foundations.md`. Headline: **`moj-analytical-services/splink` (MIT,
+  1,076 B `b985d2c0fca6`, 2026-11-30)**, Fellegi–Sunter linkage at scale,
+  **published by the UK Ministry of Justice** — the same state whose regulator
+  invented the 24-hour SCV deadline. And
+  **`capitalone/datacompy` (Apache-2.0, 11,357 B `58d1e17ffe51`, 2026-12-01)**,
+  dataframe diffing **published by a bank**, which is precisely the Part 370
+  iterative-resubmission reconciliation problem.
+- ★★ **The sharpest licence measurement this KB has made: two Apache-2.0 files
+  of _exactly_ 11,357 bytes with different sha, and the difference measured
+  with `diff`.** `great_expectations` (`b40930bbcf80`) vs `capitalone/datacompy`
+  (`58d1e17ffe51`). Four deltas, two of which cancel in the byte count:
+  datacompy has a **leading blank line** (+1) and **no trailing newline** (−1);
+  and the appendix boilerplate differs `"{}"` vs `"[]"` — brace versus bracket
+  placeholders, **byte-neutral**. Net: 11,357 both ways. Strictly stronger than
+  the legal KB's MISP/TheHive case, which was one moved space: here the
+  compensation is *structural*, a newline added at the top and removed at the
+  bottom.
+- ★ **And the rule that falls out of it, which generalises across the fleet.**
+  For **Apache-2.0** the varying bytes are whitespace and placeholder style and
+  carry **no information** — the licence text does not embed the holder. For
+  **MIT** the varying bytes *are* the copyright line, so they carry meaning.
+  Measured both ways in one pass: `unionai-oss/pandera` (1,071 B
+  `142d0a4e2b2a`) and `MammothGrowth/dbt-cli-mcp` (1,071 B `ee6184bcff5b`) are
+  the same size with different sha, and `diff` gives exactly one hunk —
+  `Copyright (c) 2018 Niels Bantilan` versus
+  `Copyright (c) 2025 Mammoth Growth`, nineteen characters each by coincidence.
+  **So: an Apache-2.0 size difference tells you nothing; an MIT size difference
+  tells you the holder's name changed length.** Five distinct Apache-2.0
+  variants were seen this pass alone (11,343 / 11,355 / 11,357 ×2 distinct sha
+  / 11,358).
+- ★ **Cross-KB calibration, fourth and fifth of the series — both confirmed.**
+  `awslabs/deequ` carries Apache-2.0 at **11,358 B `cfc7749b96f6`** = byte-for-byte
+  the file the legal KB measured on timesketch, plaso, turbinia, grr and
+  autopsy, and that gaming measured on projectfluent/fluent. And
+  `zinggAI/zingg` carries AGPL-3.0 at **34,523 B `8486a10c4393`** = byte-for-byte
+  gaming's LibreTranslate measurement. **The legal pass recorded that its AGPL
+  variants did _not_ cross to gaming; this pass shows gaming's AGPL _does_ cross
+  to financial.** Independent industries, independent measurements, identical
+  sha. A prior record on another KB is a calibration standard — keep using it.
+- **`sodadata/soda-core` is NOT Apache-2.0. It is Elastic License 2.0**
+  (3,804 B, `572dca2c34e2`, 2026-12-02), read verbatim this pass: *"You may not
+  provide the software to third parties as a hosted or managed service, where
+  the service provides users with access to any substantial set of the features
+  or functionality of the software"*, plus a bar on circumventing the
+  licence-key functionality. **For a services company that builds and then
+  operates a client's reporting platform, that clause is the engagement.**
+  Widely cited as open source; it is source-available. Removed from
+  consideration, not merely flagged.
+- **`kosukeimai/fastLink` has no licence file anywhere in its tree** — the
+  grant is `License: GPL(>= 3)` in the R package **`DESCRIPTION`** manifest
+  (1,508 B, `4ec39b50b81b`). **Third ecosystem for manifest-only grants**,
+  after Maven `pom.xml` (legal pass 18) and Rust `Cargo.toml` (legal pass 22).
+  **The ladder of filenames is not enough: read the package manifest before
+  declaring a gap.** Note the lineage: splink's own paper credits fastLink as
+  its R predecessor, so the method's origin is GPL while splink is MIT.
+- **Verification:** 24 repositories probed, **24/24 alive** by `git ls-remote`,
+  with 3/3 negative controls correctly dead
+  (`splink-nonexistent`, `dedupe-toolkit`, `datacompy-core`). Licence filenames
+  enumerated with `git clone --depth 1 --filter=blob:none --no-checkout` +
+  `git ls-tree`, then bytes read from the tree. `great_expectations` default
+  branch is **`develop`**, not `main` — pin accordingly.
+
 ## 2026-12-02 (pass 17)
 
 ### 🔴 The headline: a G7 tax authority publishes its live AEOI service, and the IRS dedicates its filer tool to the public domain
