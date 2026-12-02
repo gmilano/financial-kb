@@ -1413,3 +1413,73 @@ payout tooling**. If an open-source project ever appears on this plane, expect
 it to be a **validator** rather than a generator, because the validator is the
 part that runs every month. That is the shape to build, and the shape to watch
 for.
+
+## Pass 19 (2026-12-02) — the dormant-money plane: a free closed incumbent is sitting on the floor of the market
+
+The platform tier on this plane is proprietary, and for once the *reason* is
+measurable rather than inferred. It is not immaturity and it is not a missing
+format — the format is public and has been stable since 2004. It is that **the
+entry-level product is already free, already endorsed by the states, and
+closed.**
+
+### The incumbent that explains the absence
+
+| Platform | What it is | Licence / model | Why it matters to the open-source question |
+|---|---|---|---|
+| **HRS Pro** (`hrspro.unclaimedproperty.com`) | Holder reporting software that emits the NAUPA standard electronic format | **Closed source. Basic/Standard edition free; Enterprise paid (desktop or web)** | The National Association of State Treasurers' unclaimed-property network states that state programs **accept the free HRS Pro basic version**. A free, state-blessed tool occupies exactly the slot an open-source NAUPA writer would occupy. The free tier is capped — reported as one company and one user, ~100 properties, no export — so the paid upgrade path, not an open competitor, is the designed exit |
+| **Kelmar, Sovos, Tracker (Eagle Technology Group)** | Enterprise unclaimed-property compliance suites, multi-state, audit-facing | **Proprietary, commercial** | These sell the thing that does not commoditise: 50+ jurisdictions of rule drift, and audit defence |
+
+**The encryption detail is the real moat, and it is concrete.** HRS Pro's own
+documentation describes producing an **encrypted `.hde` file** for states able
+to accept encrypted submissions; Mississippi's treasury describes the tool as
+creating "a naupa-encrypted hde file". An open-source project can emit the plain
+fixed-width NAUPA record from a published layout. It cannot unilaterally emit a
+proprietary encrypted envelope that a state system will accept. **The open part
+of the pipeline ends exactly where the submission channel begins** — which is
+the same shape pass 18 found on the depositor-file plane and the same shape
+pass 15 found where the specification was the unfree layer.
+
+### The customisable surfaces that do exist
+
+There is no platform to fork here, so the engagement attaches to something else.
+Three real surfaces, in order of how much of the work they carry:
+
+1. **The core banking system** — the dormancy flag, the last-contact date and
+   the balance all originate here, and pass 18 reached the same conclusion from
+   the depositor-file side. For a client on an open core, `apache/fineract`
+   (already tabled in this KB) is the integration point: dormancy is a field and
+   a clock, not a product.
+2. **The owner-resolution stack** — the eight permissive repositories in
+   `repos/foundations.md`. This is where a differentiated deliverable is
+   actually built, because matching owners is the part that is both hard and
+   unserved.
+3. **The public discovery portals** — these are **government services, not
+   platforms**, and cannot be customised. They are listed because they define
+   the integration contract on the owner's side, and because the per-region
+   differences in `intel/market.md` are visible in them:
+
+| Jurisdiction | Portal | What it actually does |
+|---|---|---|
+| US (multi-state) | `missingmoney.com` | NAUPA-affiliated multi-state search |
+| Canada | `unclaimedproperties.bankofcanada.ca` | Central-bank register, name search |
+| Switzerland | `dormantaccounts.ch` | Publication platform — publication is a *legal step* here, not a convenience |
+| India | RBI **UDGAM** | Search only. Explicitly **not** a claim-settlement portal |
+| Brazil | **SVR** (`valoresareceber.bcb.gov.br`) | Search plus redemption request; money never leaves the institution |
+| Australia | ASIC **Moneysmart** unclaimed money | Search against ASIC's national register |
+
+### The shape to build, and the shape to expect
+
+Pass 18 predicted that if open source ever appears on a plane like this it will
+be a **validator rather than a generator**, because the validator is the part
+that runs every month. This plane gives the prediction its first test and the
+result is mixed in an informative way: the one substantial repository on the
+plane (`escheat-agent`, unlicensed) contains **both** a writer and a validator
+plus versioned per-state rule packs — so the generator *was* built — but it was
+built as a hackathon entry and never licensed, which leaves the validator
+prediction intact in practice if not in intent.
+
+**For a Globant engagement the product is the assurance layer, not the filer.**
+The client keeps HRS Pro or Kelmar for submission. What they cannot buy is proof
+that the owner search and the statutory notice were done properly — and that is
+precisely the claim that survived dismissal in *Knellinger v. Young*
+(`intel/trends.md` T110). Sell the evidence trail, not the file.

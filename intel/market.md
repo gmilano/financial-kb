@@ -994,6 +994,87 @@ UK/South-Africa-centric (`verticals/solutions.md`).
 **Measured gap, NA:** no open-source implementation of Part 370 output files or
 CDIC DSR tables exists under any licence. Searched this pass and empty.
 
+
+#### Dormant accounts & unclaimed property — North America (2026-12-02, pass 19)
+
+**N91 — The United States: a holder obligation whose counterparty has budgeted
+the proceeds.** Unclaimed property in the US is **escheat**: after a dormancy
+period the holder transfers the balance to a **state** treasury, the owner's
+claim survives indefinitely, and the state spends the float in the meantime.
+The uniform text is the ULC's **Revised Uniform Unclaimed Property Act (RUUPA,
+finalised 2016)**, the fourth iteration of a uniform act — but adoption is
+partial and **deliberately non-uniform**: one practitioner survey counts ~13
+jurisdictions having adopted a version, with dormancy periods, triggers,
+owner-notification duties and reporting requirements commonly modified, and
+notes the push for full adoption has declined in recent years. Illinois' code
+states outright that it is not identical to the ULC version. Maine amended its
+RUUPA-based provisions in April 2026, and digital assets are being handled by
+state-by-state legislation because RUUPA left a gap.
+
+**The reporting artefact is a fixed-width file and it is stable:** all 50 states
+have used the **NAUPA standard electronic file format since 2004**, and
+**NAUPA II** is the version in production. See `intel/trends.md` T114 for the
+NAUPA III transition, which is this region's dated opportunity.
+
+**N92 — Delaware is the economic engine, and the numbers are specific.**
+Unclaimed property is the **third-largest source of Delaware state revenue**.
+In the FY2027 budget package the Office of Management and Budget proposed
+raising the **statutory cap on unclaimed-property revenue available for
+spending from US$554m to US$614m** (≈US$60m more); the June 2026 DEFAC forecast
+expects roughly **US$554m in gross collections in FY2027** and about the same in
+FY2028; and the bond bill relies on a **one-time US$328m appropriation** from
+the escheat special fund. A proposed **US$65.8m** of escheat-backed special
+funds for retiree health benefits drew objections because state code is reported
+to permit escheat funds only for education and employee benefits. Its share of
+the state budget is given as **3-5%** by one economist and **~7%** by another
+tracker; the sources do not reconcile and both figures are recorded with that
+caveat.
+
+**Why a services company should care about a state budget line:** a compliance
+obligation whose counterparty has *appropriated* the money is an obligation that
+gets audited, and Delaware's audit practice is the reason the US holder-side
+market exists at all.
+
+**N93 — The litigation is the opportunity, because of which claim survived.**
+*Knellinger v. Young* (10th Cir., No. 23-1018, 11 April 2025) revived takings
+claims against Colorado's program and held that **owners need not exhaust
+administrative claims** before suing under the Takings Clause. On remand, the
+District of Colorado (**February 2026**) dismissed the **Takings claim under the
+Eleventh Amendment** — money damages being the "functional equivalent of
+impermissible retrospective relief" — while allowing the claim that officials
+**failed to follow the statutory notification process** to proceed. A footnote
+acknowledged but did not decide whether a state may defeat a takings claim by
+characterising itself as holding property "in trust". A separate 2024 suit
+challenges Delaware's revenue practice.
+
+**The opportunity, stated as a product:** the surviving legal theory is about
+**notice**, and notice is software. Nobody sells proof that the owner search and
+the statutory notice were performed correctly — see Pattern 60. This applies to
+both sides: holders defending an audit, and administrators defending a program.
+
+**N94 — Canada: central-bank custody, with the term set by the size of the
+balance.** Federally regulated institutions must transfer balances unused for
+**10 years** to the **Bank of Canada**, after attempting to contact the owner.
+The Bank then holds balances **under C$1,000 for 30 years** and balances of
+**C$1,000 or more for 100 years**. The register is publicly searchable by name
+at `unclaimedproperties.bankofcanada.ca`. Reported holdings: **C$1.60bn across
+roughly 3.6 million accounts as at 31 December 2025**.
+
+⚠️ **Conflicting figure, recorded as such:** an April 2026 guide puts the total
+at "over C$900m across more than 2.4 million accounts". The two cannot both be
+current; the C$1.60bn/3.6m figure is cited by two independent secondary sources
+and is the one used here, but **neither was confirmed against the Bank of
+Canada's own page**. A reported change of the small-balance threshold from C$500
+to C$1,000 **could not be verified against the Bank Act**.
+
+**Opportunity, NA.** Two distinct buyers. (1) **Holders** — banks, insurers,
+transfer agents, and any corporate with unclaimed payroll or AP — needing the
+Pattern 60 evidence pack and the Pattern 61 NAUPA II→III harness. The US is the
+only jurisdiction on this plane with a tooling market at all, and the open-source
+supply is **six unlicensed repositories** (`agents/top.md`), so there is no
+incumbent open alternative to displace. (2) **Administrators** — states and the
+Bank of Canada — whose exposure after *Knellinger* is procedural: notification
+evidence, not valuation.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1990,6 +2071,78 @@ DGSD aggregation library exists. The only GitHub hits for "single customer view"
 are an insurance-sector portfolio project and a core-insurance platform —
 neither is deposit protection.
 
+
+#### Dormant accounts & unclaimed property — EMEA (2026-12-02, pass 19)
+
+**N95 — The UK: the money is spent on public causes and the reclaim right
+survives anyway, carried by a fund.** The **Dormant Assets Act 2022** extended a
+scheme that began in 2011 under the Dormant Bank and Building Society Accounts
+Act 2008. **Reclaim Fund Ltd (RFL)** — incorporated August 2010, not-for-profit,
+in UK government ownership — takes in dormant balances, retains a reserve
+against future reclaims and releases the surplus to good causes via The National
+Lottery Community Fund. The 2022 Act widened scope from bank and building
+society accounts to **insurance and pension policies, investment and wealth
+management products, and shares in UK-listed companies**.
+
+Measured state of the scheme, from RFL's 2025/26 annual report and press
+materials: **62 participating firms** across all sectors; **more than £2.4bn
+transferred to RFL since inception**; **£208m reunited with owners across
+243,000 reclaims**; and a **record £370m released** for distribution in 2025/26,
+passing a £1bn cumulative distribution milestone. The investment and wealth
+management sector went live with Jupiter, Schroders, J.P. Morgan and Janus
+Henderson as the first four participants.
+
+**The structural fact that distinguishes the UK from every other jurisdiction on
+this plane: participation is VOLUNTARY.** There is no statutory compulsion to
+transfer. That inverts the sales motion — in the US the buyer is compelled and
+buys audit defence; in the UK the buyer **opts in** and therefore needs a
+business case, onboarding and owner-tracing performance. Estimates of the
+expansion's further yield differ across RFL's own materials (**£240m** in one,
+**£880m** in a later press pack) and are recorded as inconsistent rather than
+averaged.
+
+**N96 — Switzerland: publication is a legal step, and the clock is 60 years.**
+Treatment is governed by **Swiss Bankers Association guidelines approved by
+FINMA** — self-regulation given supervisory force, in place since 1995, current
+version May 2022 — rather than by a statute specific to dormancy. An account
+becomes **dormant after 10 years without client contact**. It is then held for a
+**further 50 years**, after which the assets are **published on the
+`dormantaccounts.ch` platform**. If no legitimate claimant comes forward
+**within one year of publication**, the bank transfers the assets to the Swiss
+Confederation.
+
+Two band rules, both consequential: publication applies only to assets **worth
+more than CHF 500 or of unknown value**, and assets **worth no more than CHF
+500 are transferred without publication at all**. A five-year publication window
+applied to assets already dormant for more than 50 years when the rules took
+effect on **1 January 2015**.
+
+**N97 — Declared gaps for EMEA, searched rather than assumed.**
+
+- **No EU-level instrument.** Dormant assets are regulated nationally in the EU.
+  The European instruments this KB already tracks (DGSD on the depositor-file
+  plane, PSD2/PSR on payments) do not address abandonment. Searched, not found —
+  an informed gap, not coverage.
+- **Ireland's Dormant Accounts Act 2001** is known to exist and was searched for
+  in the same query as the Swiss regime; the search **returned nothing usable**
+  about its provisions. It is named here as unverified and **its contents are
+  not described**, because they were not read.
+- **Nothing located for the Gulf states, Israel, Türkiye or South Africa** on
+  this plane.
+
+**On this plane EMEA is the UK and Switzerland. Saying so is information** — a
+region with two verified instruments and the rest declared is not the same as a
+region with two instruments and silence.
+
+**Opportunity, EMEA.** The two verified regimes need opposite products. The UK's
+voluntary scheme makes **owner tracing a competitive feature**, not a compliance
+chore: a firm joining the scheme wants to reunite accounts before transferring
+them, which is exactly the Pattern 60 stack and is the strongest commercial fit
+for it anywhere on this plane. Switzerland's 60-year clock plus a **mandatory
+publication step with a CHF 500 band** is a Pattern 62 routing problem and a
+records-retention problem measured in generations — the assets outlive every
+core banking system that will ever hold them, which is a migration-assurance
+engagement, not a reporting one.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -2978,6 +3131,83 @@ Japan and India.** Also unlocated: the DICJ's field-level prescribed format
 (Japanese-language sources not read), and any open-source implementation of
 APS 910 SCV aggregation or DICGC list production — zero under any licence.
 
+
+#### Dormant accounts & unclaimed property — APAC (2026-12-02, pass 19)
+
+**N98 — Japan: the state repurposes the money through a designated private
+body, and the owner can still reclaim it.** The **Act on Utilization of Funds
+from Dormant Deposits to Promote Public Interest Activities by the Private
+Sector** was **enacted in 2016 and came into force in 2018** (an amending act is
+dated December 2018; sources differ on which year to call the enactment, and
+both are recorded). Deposits with **no transaction for ten years or more** are
+transferred via the **Deposit Insurance Corporation of Japan** to **JANPIA**, a
+general incorporated foundation established in 2018 through Keidanren
+initiatives and **designated as the "designated utilization organization" in
+January 2019**.
+
+Distribution is **three-layered** — JANPIA → fund distribution organizations →
+implementing organizations — and **NPOs cannot apply to JANPIA directly**; they
+apply to fund distribution organizations' open calls. Three statutory focus
+areas: children and youth, people facing difficulties in daily or social life,
+and regions facing social challenges. Scale is reported at **¥130-160bn
+generated annually**. Grant guidelines require buildings to be **leased as a
+rule**, with purchase or construction an exception allowed only where
+indispensable.
+
+**The institutional point for Globant:** Japan is the only jurisdiction on this
+plane where the money's destination is a **private grant-making pipeline with
+its own reporting obligations**. That pipeline — applications, fund
+distribution, outcome reporting across three layers — is a workflow product, and
+it is a different buyer from the bank.
+
+**N99 — India: the deposit moves to the central bank, but the CLAIM routes back
+through the bank, and this is the thing systems get wrong.** Unclaimed deposits
+transfer to the RBI's **Depositor Education and Awareness (DEA) Fund**. The
+**UDGAM** portal is a **centralised search facility covering 30 banks that
+account for roughly 90% of DEA Fund value** — and the government states
+explicitly that **UDGAM is not a claim-settlement portal**. The claim is lodged
+with the **individual bank**, which settles it and is then **reimbursed by the
+RBI** from the Fund.
+
+⚠️ **The headline figure is disputed and is recorded as disputed.** Reported
+totals transferred to the DEA Fund: **₹98,073 crore as at 31 January 2026**;
+**₹86,917.08 crore as at 30 June 2026**; and **₹72,454 crore as at 28 January
+2026**. The June figure is the later date yet lower than the January one, and
+**no source explains the gap**. A Parliament reply put public-sector banks'
+share at **₹62,683.19 crore as at 30 June 2026**. None of these was verified
+against an RBI publication or the Parliament record. **Do not put a single
+number in a client deliverable without confirming it at source.**
+
+**N100 — Australia: the regulator is the custodian, above a threshold.**
+Financial institutions, including banks and insurers, must hand balances to
+**ASIC** when the account holder cannot be located after **seven years**. The
+band rule: claims on old bank accounts **under A$500 are made with the bank**,
+while **anything A$500 or more sits with ASIC**. ASIC reported (May 2026)
+approximately **A$2.7bn** waiting to be reunited with owners, with visits to the
+Moneysmart unclaimed money page **up 74% year-on-year to March 2026**. Each
+state and territory runs its **own separate scheme** for other asset classes —
+unpaid wages, share dividends, deceased-estate and trust-account distributions —
+so Australia is federal in the same way the US is, one layer down.
+
+**N101 — Declared gap, and it repeats pass 18's exactly.** **No nameable
+dormant-asset instrument was located for South Korea, Singapore, Hong Kong,
+China or Indonesia.** These are the **same five countries** pass 18 could not
+place on the depositor-file plane. Two independent planes, the same five
+absences, is no longer a coincidence: it should be read as a **limit of
+English-language search** — these are sophisticated banking jurisdictions and
+the law very likely exists — rather than as an absence of regulation. Resolving
+it needs Korean-, Chinese- and Bahasa-language primary sources.
+
+**On this plane APAC is Japan, India and Australia.**
+
+**Opportunity, APAC.** India is the largest measurable pool and the clearest
+structural gap: **UDGAM finds the deposit but cannot settle it**, so the
+owner-to-bank-to-RBI reimbursement path is manual at every bank, 30 banks cover
+only ~90% of value, and the public figures do not reconcile — which is itself a
+reconciliation product. Japan's three-layer grant pipeline is a workflow
+engagement with a non-bank buyer. Australia's split at A$500 between bank-held
+and ASIC-held claims makes Pattern 62 directly applicable, and the 74% rise in
+search traffic is demand the institutions have to absorb on the servicing side.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -3995,6 +4225,87 @@ depositor-file instrument located this pass — **not filled, and not inferred
 from regional commentary.** No open-source tooling for FGC or IPAB processes
 exists under any licence.
 
+
+#### Dormant accounts & unclaimed property — LATAM (2026-12-02, pass 19)
+
+**N102 — Brazil: the only jurisdiction measured on this plane where title never
+moves.** The **Sistema de Valores a Receber (SVR)**, operated by the **Banco
+Central do Brasil**, is a central index over balances that **remain with the
+institution that holds them**. There is no escheat, no transfer to the state and
+no forfeiture clock: the central bank runs discovery and the redemption request,
+and the bank pays.
+
+Measured scale, from BCB communications: **more than R$16.4bn returned to
+citizens by August 2026, with R$5.7bn still available**; an earlier official
+post (May 2026 base date) gave **R$6.24bn available and R$15.47bn returned**.
+Consultation at `valoresareceber.bcb.gov.br` uses CPF and date of birth with no
+login; **requesting the money requires a gov.br account at silver or gold level
+and a Pix key**, and a CPF-type Pix key can be registered inside the service.
+FGTS, PIS/PASEP and income-tax refunds are **out of scope** and run through their
+own channels. One third-party guide states institutions have **12 business days
+to pay**; not verified against the BCB norm.
+
+**The integration contract exists and is published.** The BCB publishes
+institution-facing guidance for the SVR under its *leiaute de documentos*
+(the institutions' FAQ is at **v13**), which means the inbound side of this
+system is a **specified file that more than one party must read** — the exact
+condition under which this KB has repeatedly found that open-source supply
+appears. Here it has **not** appeared, and the asymmetry is worth stating: a
+published layout with a mandatory counterparty and **zero open tooling**.
+
+**N103 — Mexico: donates the small balances and keeps the large ones.** Under
+**art. 61 of the Ley de Instituciones de Crédito**, balances in chequing,
+savings and investment accounts with **no movement for three years** are moved
+to a **cuenta global**; if unclaimed for a **further three years** they pass to
+the **beneficencia pública** — but **only amounts not exceeding 300 days of
+minimum wage** (an equivalent of **MXN 315.04 per day** is cited for 2026).
+**Larger balances remain in the cuenta global** and are not donated. Banks must
+notify the holder at the registered address **at least 90 days in advance**.
+
+**This is the inverse of every other threshold on the plane** (see
+`intel/trends.md` T112): Mexico forfeits small money irrevocably and protects
+large money indefinitely. ⚠️ Timing is **contested in the sources**: Condusef's
+own press release describes six years to the beneficencia, its consumer page
+describes 3 + 3, and several outlets describe three years total — conflating the
+cuenta global stage with the final donation. A 2022 reform passed by the Chamber
+of Deputies and awaiting the Senate **could not be confirmed as published in the
+DOF**. Condusef is treated as the most reliable of the available sources and
+**the statute itself was not read**.
+
+**N104 — Colombia: the balance is lent to a state education fund and the claim
+survives.** **Ley 1777 de 2016** defines an account as abandoned where there has
+been no deposit, withdrawal, transfer or any debit or credit affecting it for
+**three uninterrupted years** at an entity supervised by the Superintendencia
+Financiera. Balances exceeding **322 UVR** are transferred to **ICETEX** — the
+state student-loan institute — explicitly **"a título de mutuo"**, i.e. as a
+loan, and **entities must send ICETEX listings of those accounts**. The holder
+**retains the right to claim**, and the Constitutional Court upheld the law in
+**sentencia C-347 de 2017**. The Superintendencia has separately held that
+abandoned/inactive accounts are **not subject to extinctive prescription**.
+
+⚠️ **Material amendment, flagged for verification:** one source reports that
+**art. 126 of Ley 2294 de 2023** (the National Development Plan 2022-2026)
+**cut the inactivity period from three years to one**, effective 19 May 2023,
+while financial-education material still cites three years. **The current period
+must be confirmed against the text of Ley 2294 before use** — a threshold that
+moved from 3 years to 1 year triples the affected population and is exactly the
+kind of date this KB has learned not to assert (T17: a date is not a durable
+fact).
+
+**N105 — Declared gap.** No nameable instrument located for **Chile, Peru or
+Argentina**. Not inferred from regional commentary.
+
+**Opportunity, LATAM.** Brazil is the standout and for a structural reason: the
+**obligation is on the institution and the money stays there**, so the bank
+carries both the reputational exposure and the servicing cost with no escheat
+deadline to force prioritisation — and the inbound layout is published while
+open tooling is nil. Mexico's indexed threshold (300 days of minimum wage) and
+Colombia's indexed threshold (322 UVR) are both **revalued units, not fixed
+amounts**, which makes Pattern 62's "store the unit and the multiplier, resolve
+the rate at evaluation time" rule mandatory rather than stylistic. Colombia's
+disputed 3-year/1-year change is a live advisory opening: a bank that is still
+operating on three years, if the one-year rule is in force, is **under-reporting
+to ICETEX by two years of population**.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -4772,6 +5083,89 @@ EU's revised regime does not apply until 2028). A global bank therefore cannot
 run one depositor-file programme; it can run one **identity-resolution**
 programme and eight emitters (Pattern 57).
 
+
+#### Dormant accounts & unclaimed property — Global / cross-region (2026-12-02, pass 19)
+
+**N106 — Nine instruments, one fact, nine fates. This is the widest regional
+divergence this KB has recorded on a single plane.** The triggering fact is
+identical everywhere: an account with no owner contact for a period. What
+happens next is not a variation in drafting — it is a different legal
+disposition of the money. The comparison table is in `intel/trends.md` T111;
+the summary is that the same dormant balance will, depending on jurisdiction,
+be **held in custody by a state** (US), **held by a central bank for a term set
+by its size** (Canada), **spent on public causes with a fund carrying the
+reclaim liability** (UK), **channelled into a private grant pipeline** (Japan),
+**published and then forfeited** (Switzerland), **donated irrevocably if small
+and protected if large** (Mexico), **lent to a student-loan institute** (Colombia),
+**moved to a central-bank fund with the claim routed back through the bank**
+(India), **held by the market regulator above a threshold** (Australia), or
+**never moved at all** (Brazil).
+
+**Consequence for any cross-border product:** jurisdiction is not a
+configuration value on this plane, it selects the **object** being computed.
+Pattern 57 established one engine over eight clocks; this plane needs one engine
+over **ten dispositions**, and Pattern 62 adds the balance-band axis that four
+jurisdictions require.
+
+**N107 — Supply exists; permission does not.** Six repositories address this
+plane. **All six carry no licence file anywhere in their trees**, and the two
+that have a `package.json` declare `"private": true` with no `license` field —
+the manifest was read and it **affirmatively withholds**. The usable count is
+therefore **zero**, and the only lawful use of all six is as specification and
+prior art. Full evidence in `agents/top.md`; the ladder correction that was
+needed to measure it honestly is in `agents/trending.md`.
+
+Meanwhile the **adjacent** stack — owner resolution, the part that is actually
+hard — has **eight permissive repositories**, all measured by bytes, in
+`repos/foundations.md`. The two facts together are the whole commercial reading
+of this plane: **open source accumulated where the problem was hard and nobody
+was giving the answer away, and stayed absent where a free closed incumbent
+already occupied the floor** (`verticals/solutions.md`; `intel/trends.md` T115).
+
+**N108 — The one dated, global opportunity: NAUPA III.** NAUPA II is in
+production across all 50 US states and has been the standard since 2004;
+**NAUPA III is reported as expected within the coming year and as co-existing
+with NAUPA II during the transition.** Co-existence is the billable window —
+every holder must emit both and prove they agree — and that is a
+differential-oracle problem, this KB's most reused shape (Pattern 48, now
+Pattern 61). Recorded with its limits: the timing is from a reporting summary,
+**not** from the primary page, and an org named `NAUPAIII` appeared in a search
+listing with **no repository resolving under five plausible names**.
+
+**N109 — The cross-plane cross-reference, and it closes a loop pass 18 opened.**
+Pass 18 mapped the **depositor file** — the regulator's demand to identify every
+depositor within days so they can be **paid out**. This plane is the mirror
+image: the depositor who **cannot be found at all**. The two share the same
+source data (the core banking customer record, the last-contact date, the
+balance) and the same failure mode (an identity that cannot be resolved), but
+they are driven by opposite clocks: the depositor file is measured in **working
+days** under IADI Principle 15, while dormancy is measured in **years to
+decades** — up to 100 years in Canada and 60 before publication in Switzerland.
+
+**The reusable asset is therefore the same asset.** A client that has built a
+single customer view for deposit-insurance readiness has already built most of
+the owner-resolution substrate this plane needs, and vice versa. Pass 18 found
+the depositor-file tooling tier **structurally empty**; this plane finds its
+tooling tier **populated but ungranted**. Two adjacent planes, two different
+ways of arriving at zero usable open source — and the same Pattern 60 evidence
+ledger serves both.
+
+**N110 — What this plane says about the KB's own supply thesis.** This KB's
+standing rule is that **open-source supply follows the file that more than one
+party must read**. This plane is the first clean *counter-example with a
+mechanism*: NAUPA II is a published format read by 50 state administrators and
+every holder — maximal multi-party readership — and the open supply is **nil**.
+Brazil's SVR has a published institution-facing layout at v13 and the open supply
+is **nil**. The thesis does not fail; it gains a necessary condition:
+
+> Supply follows a multi-party file **only where no free, incumbent-blessed tool
+> already occupies the entry tier, and where the submission channel is open.**
+
+Here the entry tier is occupied by free closed software that the state treasurers'
+network tells holders is accepted, and the channel for several states is an
+**encrypted proprietary envelope**. A format being public is not sufficient: the
+*channel* has to be reachable too. That refinement should be carried to every
+future plane in this KB before an empty tier is called immature.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -5269,3 +5663,74 @@ Virgin before this pass by census of eleven terms across all eight files (`SCV`,
   pass. `gh api` is denied for repositories outside this session, so popularity
   was recorded as unavailable rather than estimated. Last-commit dates **are**
   claimed, because they were read from the repository tree with `git log -1`.
+
+### Gap register — pass 19 additions (2026-12-02)
+
+Plane: **dormant accounts and unclaimed property — the money whose owner cannot
+be found.** Nominated by pass 18's own gap register. Virgin before this pass by
+a census of **twenty** terms across all eight files: 19 at exactly zero, the
+single hit being pass 18's nomination line itself.
+
+**Closed this pass:**
+
+- **Nine jurisdictions' instruments named with their clocks, thresholds and the
+  legal fate of the money** (US, Canada, UK, Switzerland, Japan, India,
+  Australia, Brazil, Mexico, Colombia) — `intel/trends.md` T111 carries the
+  comparison table, each region's block carries the detail.
+- **The balance-band finding** (T112): five jurisdictions make the legal
+  consequence depend on the size of the balance and **do not agree on the
+  direction**. Pattern 62 implements it.
+- **The litigation that defines the product** (T110): *Knellinger v. Young*, and
+  the fact that the **notification claim survived** while the takings claim fell
+  to the Eleventh Amendment.
+- **The licence state of the plane**: six repositories, zero grants, and a new
+  form of absence (`"private": true` with no `license` field) — `agents/top.md`.
+- **The owner-resolution foundation stack**: eight permissive repositories
+  verified by bytes, with a 4-for-4 self-calibration against this KB's own
+  earlier records — `repos/foundations.md`.
+- **The structural explanation for the empty tooling tier** (T115), and the
+  resulting refinement to this KB's supply thesis (N110).
+
+**Open, and each was searched this pass rather than assumed:**
+
+| Gap | What was searched and found | Status |
+|---|---|---|
+| **Any licensed open-source tooling on this plane** | Six repositories exist; all six have no licence file anywhere in the tree; the two with a `package.json` declare `"private": true` and no `license`. Probed under the corrected anchored ladder | **Measured: supply exists, permission does not. Not re-searching unless an author adds a licence** |
+| **NAUPA III timing and spec** | Reported as "expected in the coming year", co-existing with NAUPA II, from a summary of the state treasurers' network | **Unverified. `www.unclaimed.org` does not resolve from this session's network policy, so the primary page is unread. Confirm before any SOW** |
+| **`NAUPAIII` GitHub org contents** | Org name appeared in a search listing; five plausible repo names probed, **all dead**; org cannot be enumerated — `gh api` returns HTTP 403 *"sessions are bound to their configured repositories"* | **Unverified. Not presented as a finding** |
+| **India DEA Fund total** | ₹98,073 crore (31 Jan 2026), ₹86,917.08 crore (30 Jun 2026) and ₹72,454 crore (28 Jan 2026) all reported; the later date is lower than the earlier and no source explains it | **Disputed. Recorded as disputed; no single figure asserted** |
+| **Colombia inactivity period** | Ley 1777/2016 says 3 years; one source reports art. 126 of Ley 2294 de 2023 cut it to 1 year from 19 May 2023; other material still says 3 | **Disputed, and material — it triples the population. Confirm against Ley 2294 text** |
+| **Mexico art. 61 LIC timing** | Condusef's press release says 6 years to beneficencia; its consumer page says 3 + 3; several outlets say 3 total, conflating the cuenta global stage with the donation | **Disputed. Statute not read. Condusef treated as most reliable available** |
+| **Mexico 2022 reform** | A reform passed by the Chamber of Deputies awaiting the Senate, per a 2022 report | **Not confirmed as published in the DOF** |
+| **Canada unclaimed-balance total** | C$1.60bn / ~3.6m accounts at 31 Dec 2025 (two sources) vs "over C$900m / 2.4m accounts" (April 2026 guide) | **Conflicting. Neither confirmed against the Bank of Canada's own page** |
+| **Canada small-balance threshold** | A change from C$500 to C$1,000 is described by a secondary source | **Not verified against the Bank Act** |
+| **Brazil SVR payment deadline** | "12 business days" from a third-party guide | **Not verified against the BCB norm** |
+| **UK expansion yield** | RFL's own materials give **£240m** in one place and **£880m** in a later press pack | **Inconsistent within one publisher. Both recorded, neither averaged** |
+| **Ireland Dormant Accounts Act 2001** | Searched alongside the Swiss regime; nothing usable returned on its provisions | **Open. Named as existing; contents deliberately not described** |
+| **EU-level instrument** | No bloc-level dormant-asset instrument; the plane is national within the EU | **Informed gap, not coverage** |
+| **APAC beyond three countries** | Nothing nameable for South Korea, Singapore, Hong Kong, China, Indonesia — **the same five pass 18 could not place** | **Informed gap. Two planes, same five absences ⇒ read as a limit of English-language search, not an absence of law** |
+| **LATAM beyond three countries** | Nothing nameable for Chile, Peru, Argentina | **Informed gap. Not inferred from regional commentary** |
+| **Open death-register matching** | US SSA Death Master File is a paid NTIS product with a certification requirement; no open equivalent in any of the nine jurisdictions | **Measured closed everywhere. Structural** |
+| **Open change-of-address data** | USPS NCOALink is vendor-licensed. An open address *parser* exists; an open forwarding *dataset* does not | **Measured closed** |
+
+**Stated limits, not findings:**
+
+- **Primary sources unread for the ninth consecutive pass, and this time one
+  reason is mechanical rather than editorial.** RUUPA's text, the eCFR, the Bank
+  Act, the Dormant Assets Act 2022, the SBA/FINMA guidelines, Japan's Act, the
+  DEA Fund scheme, art. 61 LIC, Ley 1777/2016 and Ley 2294/2023 were all read
+  through summaries, regulator press material or law-firm commentary. Separately,
+  **`www.unclaimed.org` — the authoritative NAUPA format page — does not resolve
+  from this session**, which is a network-policy limit, not a sourcing choice.
+  It needs to be allowed in the session's network settings before the NAUPA II
+  layout or the NAUPA III timing can be verified here.
+- **No star or fork counts are claimed** for any repository this pass. `gh api`
+  is bound to this session's configured repositories and returns HTTP 403 for
+  anything else; the 403 text is quoted above. Last-commit dates **are** claimed,
+  because they were read from the tree with `git log -1`.
+- **The pre-existing duplicate Pattern numbers flagged by pass 18 were NOT
+  touched.** `## Pattern 12`, `13`, `14`, `15` and `24` still each appear twice.
+  Renumbering another pass's patterns would break existing cross-references; pass
+  18's instruction was to fix it in a dedicated pass and that instruction is
+  honoured. This pass's additions are **Patterns 60-62** and were checked unique
+  before writing.

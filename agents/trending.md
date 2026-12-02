@@ -9,6 +9,61 @@ updated: 2026-12-02
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-02 (pass 19)
+
+**Plane: dormant accounts and unclaimed property — the money whose owner cannot
+be found.** Virgin before this pass: a 20-term census returned 19 at exactly
+zero (`NAUPA`, `UDGAM`, `Dormant Assets`, `Reclaim Fund`, `DEA Fund`, `UFAA`,
+`valores a receber`, `SVR`, `unclaimed property`, `dormant account`, `dormant
+deposit`, `escheat`, `holder report`, `due diligence letter`, `abandoned
+property`, `inactive account`, `lost account`, `mylostaccount`, `unclaimed
+money`, `unclaimed balances`), the single hit being pass 18's own nomination of
+this plane.
+
+**New this week on this plane — six agents, zero grants.** Every repository
+below resolves with `git ls-remote` and was opened with a blob-less clone. Not
+one has a licence file anywhere in its tree.
+
+| Agent | Shape | Licence | Last commit |
+|---|---|---|---|
+| https://github.com/RonKat2008/escheat-agent | 1,656 files; versioned per-state rule packs `rules/{CA,DE,TX}.json` + `rules/history/DE/2026.10.0-draft.json`; `docs/naupa-format.md`; replica state portals. Hackathon entry, synthetic data | **NONE** | 2026-11-09 |
+| https://github.com/eakarsu/ai-unclaimed-property-escheat-compliance | React/Express/Postgres/OpenRouter compliance app | **NONE** | 2026-10-23 |
+| https://github.com/MAKaminski/Reclaimed | Georgia claimant representative; statutory guardrails (O.C.G.A. § 44-12-239.2) as runtime invariants with statute-citing tests | **NONE** | 2026-09-21 |
+| https://github.com/rohanpradyumna/naupa2-report-standards-skill | Agent *skill*, not an agent: `SKILL.md` + a bundled NAUPA spec PDF. Reference/checklist, not a generator | **NONE** | 2026-09-25 |
+| https://github.com/stevenhallen/unclaimedproperty | Rails API over California's unclaimed-property search | **NONE** | 2013-06-10 |
+| https://github.com/mathieu-clement/california-claimit | Python scraper, CA claim status | **NONE** | 2022-03-12 |
+
+**The new mechanism, and it is the inverse of a rule this KB already had.**
+Passes 17-18 established *read the package manifest before declaring a licence
+gap*, because the grant sometimes lives only there (`Cargo.toml`, `pom.xml`, R
+`DESCRIPTION`). Followed here, it returns the opposite. `escheat-agent` and
+`Reclaimed` both **have** a `package.json`; both were read; both say
+`"private": true` with **no `license` field**. `private: true` is npm's
+publish-blocker and an absent `license` field conventionally means
+`UNLICENSED`. **The manifest is present, was read, and affirmatively
+withholds** — a grant declined in a conventional place, not a grant hidden in an
+unconventional one. Recorded as form 8 in this KB's licence-evidence ladder.
+
+**Probe defect found and fixed mid-pass — and it is systematic on this plane.**
+The first run reported licence files for `escheat-agent` and `unclaimedproperty`.
+Wrong: the ladder regex contained `notice`, which matched **source files**
+(`src/lib/outreach/notice.ts`, `app/models/notice.rb`,
+`src/app/(app)/approvals/NoticeItems.tsx`). On the dormant-money plane *notice*
+is the central domain noun — the statutory due-diligence notice — so this
+collision is guaranteed here and invisible elsewhere. Corrected ladder, anchored
+to a path segment and end-of-name:
+`(^|/)(licen[cs]e|copying|unlicense)([.-][a-z0-9]+)?$`. Had it not been caught,
+two repositories with no grant would have been tabled as licensed — the
+header-as-data error class arriving through a new door.
+
+**Not tabled, deliberately:** `CEOFOUNDER/test` resolves and a roundup described
+it as holding NAUPA fixtures. Opened; it is a scratch repository. A live URL is
+not a finding.
+
+**Agent tier verdict:** nothing enters a permissive table this pass, because
+nothing qualifies. Six real repositories, zero usable, and the only lawful use
+of all six is as specification and prior art.
+
 ## 2026-12-02 (pass 18)
 
 **Plane: the depositor file — deposit insurance payout and bank resolution.**

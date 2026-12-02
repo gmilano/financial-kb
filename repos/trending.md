@@ -9,6 +9,90 @@ updated: 2026-12-02
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-02 (pass 19)
+
+**Plane: dormant accounts and unclaimed property.** The agent tier is six
+unlicensed repositories (`agents/trending.md`, same date). The *foundation* tier
+is the opposite — deep, permissive, maintained — because the hard problem here
+is not writing a fixed-width record, it is **deciding who the owner is and where
+to send the notice**. That is record linkage and address hygiene.
+
+**Trending/tabled this pass — 8 permissive repos, every licence read as bytes:**
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Role |
+|---|---|---|---|
+| https://github.com/rapidfuzz/RapidFuzz | **MIT** (1,092 B, `f34ccdffdff5`) | 2026-12-01 | String distance; blocking layer. **Two copyright holders** in one MIT: Max Bachmann (2020-) and Adam Cohen (2011) — the fuzzywuzzy lineage |
+| https://github.com/moj-analytical-services/splink | **MIT** (1,076 B, `b985d2c0fca6`) | 2026-11-30 | Primary probabilistic matcher (Fellegi-Sunter, DuckDB/Spark) |
+| https://github.com/jamesturk/jellyfish | **MIT** (1,067 B, `684bda4f0009`) | 2026-10-15 | Phonetic keys (NYSIIS/Metaphone) — catches transcription-era misspellings in old dormant records |
+| https://github.com/openvenues/libpostal | **MIT** (1,078 B, `ec06571cf67b`) | 2025-12-06 | Statistical address parsing, OSM-trained; the non-US path |
+| https://github.com/datamade/usaddress | **MIT** (2,123 B, `151548d98dab`) | 2025-08-07 | CRF US address parser |
+| https://github.com/datamade/probablepeople | **MIT** (2,123 B, `151548d98dab`) | 2025-05-15 | Parses person/company names and classifies which — the NAUPA owner-name problem |
+| https://github.com/dedupeio/dedupe | **MIT** (1,118 B, `b56e9035c983`) | 2025-07-28 | Active-learning review queue for human sign-off |
+| https://github.com/J535D165/recordlinkage | **BSD-3-Clause** (1,499 B, `2418e3a4fda0`) | 2023-07-20 | Independent second implementation for the differential oracle |
+
+**The licence-evidence finding this week: six MIT files, six different files.**
+This KB's standing rule — *(label, size) does not identify a file; the sha
+identifies the file and not the grant* — was previously proved by a leading
+blank line and by a moved line break. A third cause now:
+
+```
+1,067  684bda4f0009  jellyfish
+1,076  b985d2c0fca6  splink
+1,078  ec06571cf67b  libpostal
+1,092  f34ccdffdff5  RapidFuzz
+1,118  b56e9035c983  dedupe
+2,123  151548d98dab  usaddress  AND  probablepeople   (byte-identical)
+```
+
+The 2,123 B outlier is ~double a normal MIT and the cause was **measured, not
+guessed**: the permission paragraph and the warranty disclaimer each appear
+**twice** in the file, under one title and one copyright line (`Copyright (c)
+2014 The Atlanta Journal Constitution`) — a duplicated body, propagated
+byte-for-byte across two repositories. SPDX still answers "MIT", correctly; any
+size heuristic reads it as a different licence class.
+
+**Self-calibration, 4 for 4.** Four of the eight were already recorded in this
+KB on other planes and were re-measured here independently: splink 1,076 B
+`b985d2c0fca6`, RapidFuzz 1,092 B `f34ccdffdff5`, dedupe 1,118 B
+`b56e9035c983`, recordlinkage BSD-3 1,499 B `2418e3a4fda0` — **all four exact on
+both size and hash** against the existing records. First deliberate four-way
+calibration run in this KB; the byte method is stable. New shas this pass:
+`684bda4f0009`, `ec06571cf67b`, `151548d98dab`.
+
+**Death and rename controls, run on purpose (8 live / 5 dead of 13 probed):**
+
+- `dedupeio/usaddress` **DEAD** → `datamade/usaddress` **LIVE**
+- `dedupeio/probablepeople` **DEAD** → `datamade/probablepeople` **LIVE**
+- `dedupeio/parserator` **DEAD**, no live successor under that name
+- `dedupeio/dedupe` **LIVE** — *the control that matters*: the same owner is live
+  for one repo and dead for three. The org moved **some** repositories, not all.
+  Resolving an owner is not enough; resolve every address
+- `NAUPAIII/{NAUPAIII,naupa-iii,spec,.github,naupa3-spec}` — **5 × DEAD**
+
+**The counter-trend to watch, and it has a date: NAUPA III.** All 50 states have
+used the NAUPA electronic format since 2004; **NAUPA II is in production and
+NAUPA III is reported as expected within the coming year, co-existing with
+NAUPA II during the transition.** A versioned prescribed format with a stated
+co-existence window is Pattern 48's shape, and it is the most durable
+opportunity on this plane *because it has not happened yet* — during
+co-existence every holder must emit both and prove they agree. Pattern 61 this
+pass builds that harness.
+
+Honest about the evidence: an org named `NAUPAIII` appeared in a search listing,
+**no repository resolves under five plausible names**, and the org cannot be
+enumerated from this session — `gh api` returns HTTP 403, *"sessions are bound
+to their configured repositories"*. Unverified, not a finding. The NAUPA III
+timing is from a reporting summary, **not the primary page**: `www.unclaimed.org`
+does not resolve from this session's network policy, so the authoritative spec
+page remains unread.
+
+**Measured absences in the data layer, declared rather than left silent:** no
+open death-register matcher (the US SSA Death Master File is a paid NTIS product
+with a certification requirement; no open equivalent found in any of the nine
+jurisdictions on this plane) and no open change-of-address layer (USPS NCOALink
+is vendor-licensed). An open address *parser* exists; an open address
+*forwarding dataset* does not, anywhere measured.
+
 ## 2026-12-02 (pass 18)
 
 **Plane: the depositor file — deposit insurance payout and bank resolution.**

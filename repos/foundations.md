@@ -2179,3 +2179,120 @@ Fifteen permissive repositories, all verified alive and read by bytes.
 | https://github.com/sodadata/soda-core | **Elastic License 2.0** (3,804 B, `572dca2c34e2`) | 2026-12-02 | **Not open source, and routinely assumed to be.** Read verbatim this pass: *"You may not provide the software to third parties as a hosted or managed service, where the service provides users with access to any substantial set of the features or functionality of the software"*, plus a bar on circumventing the licence-key functionality. For a services company that builds **and operates** a client's reporting platform, that first limitation is the one that bites. Keep it out of the permissive tier |
 | https://github.com/zinggAI/zingg | **AGPL-3.0** (34,523 B, `8486a10c4393`) | 2026-12-02 | Capable Spark-native entity resolution, but AGPL reaches a hosted service. `python/LICENSE` was checked for a split grant and is the **identical sha** — a duplicate, not a second regime. Measured and declared, not a finding |
 | https://github.com/kosukeimai/fastLink | **GPL(>= 3)** — declared only in `DESCRIPTION` (1,508 B, `4ec39b50b81b`) | 2023-11-17 | **No licence file anywhere in the tree.** A ladder of conventional filenames returns nothing and an SPDX scanner marks it unlicensed; the grant is in the R package manifest, spelled `License: GPL(>= 3)` (no space before the parenthesis). splink's own paper credits fastLink as its R predecessor — so the method's origin is GPL while splink is MIT |
+
+## Pass 19 (2026-12-02) — the owner-resolution stack, and six MIT files that are not the same file
+
+On the dormant-money plane the agent tier is six unlicensed repositories
+(`agents/top.md`). The foundation tier is the opposite: deep, permissive and
+maintained. The reason is that **the hard problem on this plane is not the
+file, it is the person.** A holder does not fail its escheat obligation because
+it cannot write a fixed-width record; it fails because it cannot decide whether
+*R. Gonzales, 14 Oak St* and *Roberto Gonzalez, 14 Oak Street Apt 2* are one
+owner, and because the statutory notice went to an address nobody lives at.
+That is record linkage and address hygiene, and both are well served.
+
+### Verified permissive — 8 repositories, measured by bytes
+
+Every licence below was read as a file from the repository tree
+(`git cat-file` over a `--filter=blob:none` clone), not inferred from a badge.
+Size is `wc -c` on the file; the hash is the first 12 hex of its sha256.
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Why it is on this plane |
+|---|---|---|---|
+| https://github.com/openvenues/libpostal | **MIT** (1,078 B, `ec06571cf67b`) | 2025-12-06 | C library for parsing and normalising street addresses, trained on OpenStreetMap. The piece that decides whether two addresses are one address. Statistical, not a regex table, and it handles non-US forms — which matters the moment the plane leaves the US |
+| https://github.com/datamade/usaddress | **MIT** (2,123 B, `151548d98dab`) | 2025-08-07 | CRF-based US address parser into labelled components. The right granularity for a due-diligence mailing: it tells you *which* part is missing |
+| https://github.com/datamade/probablepeople | **MIT** (2,123 B, `151548d98dab`) | 2025-05-15 | Parses **person and company names** into components, and distinguishes a person from a company. Directly the NAUPA owner-name problem: `OWNER_LAST_NAME` cannot be filled from a string you have not segmented |
+| https://github.com/moj-analytical-services/splink | **MIT** (1,076 B, `b985d2c0fca6`) | 2026-11-30 | Probabilistic record linkage at scale (DuckDB/Spark backends), Fellegi-Sunter with unsupervised EM. Already tabled in this KB for other planes; re-measured here and unchanged. The owner-matching engine of choice |
+| https://github.com/dedupeio/dedupe | **MIT** (1,118 B, `b56e9035c983`) | 2025-07-28 | Active-learning dedupe/linkage. Its labelling loop is the honest fit where a human reviewer must sign off on a match — which, on this plane, they must |
+| https://github.com/J535D165/recordlinkage | **BSD-3-Clause** (1,499 B, `2418e3a4fda0`) | 2023-07-20 | Classical linkage toolkit with comparison/indexing primitives. Useful as the **independent second opinion** in a differential oracle. Oldest commit in the set — tabled for the oracle role, not as a platform |
+| https://github.com/rapidfuzz/RapidFuzz | **MIT** (1,092 B, `f34ccdffdff5`) | 2026-12-01 | Fast string distance (Levenshtein, Jaro-Winkler, token set). The cheap blocking/scoring layer under the above |
+| https://github.com/jamesturk/jellyfish | **MIT** (1,067 B, `684bda4f0009`) | 2026-10-15 | Phonetic coding (Soundex, Metaphone, NYSIIS, Match Rating) plus distances. Phonetics is what catches the transcription-era misspellings that dominate genuinely old dormant records |
+
+All eight resolve, all eight are permissive, and the two copyleft traps a
+services company would expect here were checked and are **not** present in this
+set: `zinggAI/zingg` (AGPL) was already flagged by pass 18 and is deliberately
+excluded.
+
+### Six MIT files, six different files — a new cause for this KB's own rule
+
+This KB has an established rule: **the pair (label, size) does not identify a
+file; the sha identifies the file and not the grant.** Prior passes proved it
+with a leading blank line (Apache-2.0, `1d0 < $`) and with a moved line break
+(two AGPL files at 34,520 B exactly, different shas). This pass reproduces it in
+a third way, with **MIT** across seven repositories:
+
+| Bytes | sha256-12 | Repos |
+|---|---|---|
+| 1,067 | `684bda4f0009` | jellyfish |
+| 1,076 | `b985d2c0fca6` | splink |
+| 1,078 | `ec06571cf67b` | libpostal |
+| 1,092 | `f34ccdffdff5` | RapidFuzz |
+| 1,118 | `b56e9035c983` | dedupe |
+| 2,123 | `151548d98dab` | **usaddress AND probablepeople — byte-identical** |
+
+Six distinct shas across seven repositories, and one byte-identical pair.
+
+**The 2,123 B outlier's cause was measured, not guessed.** It is almost exactly
+double a normal MIT, and the reason is that **the permission paragraph and the
+warranty disclaimer appear twice in the file**, under a single title and a
+single copyright line (`Copyright (c) 2014 The Atlanta Journal Constitution`).
+The body is duplicated wholesale. An SPDX scanner still answers "MIT", and
+correctly — but any heuristic that classifies by size would read 2,123 B as a
+different licence class, and the duplication has been **propagated byte-for-byte
+across two repositories**.
+
+So the rule gains a third cause: a licence file of the same name and the same
+licence can differ by **a blank line, a moved line break, or a duplicated
+body.** Only the sha settles it.
+
+**RapidFuzz carries two copyright lines** — `Max Bachmann (2020-present)` and
+`Adam Cohen (2011)` — the fuzzywuzzy lineage preserved inside an MIT grant. The
+label is MIT; the attribution obligation covers two holders, not one.
+
+### Self-calibration — 4 for 4 against this KB's own earlier records
+
+Four of the eight repositories above were already measured in earlier passes of
+this same KB, on other planes. They were re-measured independently this pass
+without consulting the prior figures, and then compared:
+
+| Repo | This pass | Already in KB | Match |
+|---|---|---|---|
+| splink | MIT 1,076 B `b985d2c0fca6` | MIT 1,076 B `b985d2c0fca6` | ✅ |
+| RapidFuzz | MIT 1,092 B `f34ccdffdff5` | MIT 1,092 B `f34ccdffdff5` | ✅ |
+| dedupe | MIT 1,118 B `b56e9035c983` | MIT 1,118 B `b56e9035c983` | ✅ |
+| recordlinkage | BSD-3 1,499 B `2418e3a4fda0` | BSD-3 1,499 B `2418e3a4fda0` | ✅ |
+
+**4/4 exact, on size and on hash.** Pass 22 of the legal KB established that a
+prior record of this KB's own is a usable calibration pattern; this is the first
+time it has been run as a deliberate four-way check, and the method is stable.
+New to the KB this pass: `684bda4f0009` (jellyfish), `ec06571cf67b` (libpostal),
+`151548d98dab` (usaddress + probablepeople).
+
+### Rename and death controls, run on purpose
+
+A probe that only ever returns LIVE is not measuring anything. Controls:
+
+| Probed | Result | What it shows |
+|---|---|---|
+| `dedupeio/usaddress` | **DEAD** | Renamed. `datamade/usaddress` is LIVE — the live one is tabled above |
+| `dedupeio/probablepeople` | **DEAD** | Renamed. `datamade/probablepeople` is LIVE |
+| `dedupeio/parserator` | **DEAD** | No live successor located under that name |
+| `dedupeio/dedupe` | **LIVE** | **The control that matters:** the same owner is live for this repo and dead for the three above. The org did not simply move — it moved *some* repositories. Resolving an owner is not enough; resolve every address |
+| `NAUPAIII/{NAUPAIII,naupa-iii,spec,.github,naupa3-spec}` | **5 × DEAD** | See the NAUPA III note in `repos/trending.md`. An org name appeared in a search listing; no repository resolves under five plausible names |
+
+**8 of 13 addresses probed this pass are live; 5 are dead.** Every URL written
+above was re-resolved with `git ls-remote` at the time of writing.
+
+### What is deliberately NOT in this tier
+
+- **No NAUPA writer, validator or holder-report generator**, because none exists
+  under a licence. The only candidate is inside an unlicensed repository and is
+  recorded in `agents/top.md`, not here.
+- **No death-register matcher.** The US Social Security Death Master File is a
+  paid NTIS product with a certification requirement, not an open dataset, and
+  no open equivalent was located for any of the nine jurisdictions on this
+  plane. Matching against death records is a real step in dormant-account
+  servicing and its data layer is **closed everywhere measured**.
+- **No NCOA / change-of-address layer.** USPS NCOALink is licensed through
+  certified vendors. An open address *parser* exists (above); an open address
+  *forwarding* dataset does not.

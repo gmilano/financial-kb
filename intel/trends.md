@@ -2165,3 +2165,149 @@ insurance side has no open code at all** — the same split this KB has now foun
 on five planes: the specification is free, the implementation is not. Sharia
 compliance remains a declared virgin plane on this KB (`sharia` 0, `AAOIFI` 0,
 `sukuk` 0) and is a candidate for a future pass.
+
+## Pass 19 (2026-12-02) — the dormant-money trend line, and the first plane where the same fact has nine different legal fates
+
+**T110 — The litigated failure is the notice, not the taking. This is the
+product thesis, and it is load-bearing.** *Knellinger v. Young* is the live US
+constitutional challenge to state unclaimed property, and its procedural history
+is the most useful thing on this plane. The **Tenth Circuit (No. 23-1018, 11
+April 2025)** revived the plaintiffs' takings claims, holding that they had
+plausibly alleged Colorado took their property for public use without just
+compensation, and — the part that matters operationally — that **owners need not
+file an administrative claim with the state before suing** under the Takings
+Clause. On remand, the **District of Colorado (February 2026, Judge Sweeney)**
+then dismissed most of it on immunity grounds: the **Takings claim fell to the
+Eleventh Amendment**, because a request for money damages was the "functional
+equivalent of impermissible retrospective relief". What **survived** was the
+allegation that officials **did not follow the notification process required by
+state law before taking the property**. A footnote acknowledged, without
+deciding, whether a state can defeat a takings claim by characterising itself as
+merely holding property "in trust".
+
+Read that sequence as an engineer and it says something precise: **the courts
+have made the constitutional question hard and the procedural question easy.**
+The surviving theory is about notice — whether the letter was sent, to which
+address, when, and with what proof. Notice is software. A holder's
+due-diligence mailing and an administrator's pre-escheat notice are both
+ordinary, auditable, provable artefacts, and the one thing no incumbent product
+sells is **evidence that the owner search and the statutory notice were done
+properly.** That is the deliverable on this plane, in every jurisdiction, and it
+is derived from the litigation rather than assumed from the technology.
+
+**T111 — Nine instruments, and they are not nine wordings of one rule. They are
+different legal fates for the same money.** This is the richest regional spread
+this KB has recorded on any plane, and the differences are structural, not
+drafting. The full per-region detail is in `intel/market.md`; the taxonomy:
+
+| Fate of the money | Jurisdiction | Mechanism |
+|---|---|---|
+| **State custody, perpetual claim, state spends the float** | **US** | Escheat to the state treasury. RUUPA (ULC, 2016) is the uniform text; adoption is partial and non-uniform. All 50 states have used the NAUPA electronic format since 2004 |
+| **Central-bank custody, term set by size** | **Canada** | 10 years → Bank of Canada. Held **30 years if under C$1,000, 100 years if C$1,000 or more**, then to the Receiver General |
+| **Repurposed for public benefit, reclaim guaranteed by a fund** | **UK** | Dormant Assets Act 2022; Reclaim Fund Ltd carries the reclaim liability. Participation is **voluntary** |
+| **Repurposed for public-interest activity via a designated body** | **Japan** | Act on Utilization of Funds from Dormant Deposits (enacted 2016, in force 2018); JANPIA designated January 2019; 10 years; three-layer distribution |
+| **Publication, then forfeiture to the state** | **Switzerland** | 10 years dormant, then **a further 50 years**, then publication on `dormantaccounts.ch`; forfeited to the Confederation if unclaimed one year after publication |
+| **Irrevocable donation, bounded by amount** | **Mexico** | Art. 61 LIC: 3 years → *cuenta global*; +3 years → *beneficencia pública*, **but only balances at or under 300 days of minimum wage** |
+| **Loan to a state education fund, claim preserved** | **Colombia** | Ley 1777/2016: balances above **322 UVR** transferred to **ICETEX** *a título de mutuo*; upheld in C-347/2017 |
+| **Central-bank fund, claim routed back through the bank** | **India** | DEA Fund; **UDGAM is a search portal and explicitly not a claim-settlement portal** — the claim goes to the bank, which the RBI then reimburses |
+| **Discovery only, no transfer of title at all** | **Brazil** | SVR: the money **never leaves the institution**; the central bank operates the index and the redemption request |
+| **Regulator custody above a threshold** | **Australia** | 7 years → ASIC; **under A$500 claim at the bank, A$500 or more sits with ASIC** |
+
+**T112 — Three jurisdictions independently decided the rule should depend on the
+size of the balance, and two of them point in opposite directions.** Canada
+holds small balances for **30** years and large ones for **100**: the larger the
+sum, the longer the state preserves the claim. Australia keeps anything **at or
+above A$500** at ASIC and pushes smaller claims back to the bank. Switzerland
+publishes only assets **over CHF 500** and transfers smaller ones **without
+publication at all**. Mexico inverts it outright: it donates balances **at or
+under 300 days of minimum wage** (≈MXN 315.04/day in 2026) to public charity and
+**keeps the larger ones in the global account indefinitely** — so Mexico escheats
+the *small* money and never escheats the *large*. Colombia sets its threshold
+the other way again, transferring only balances **above 322 UVR**.
+
+Five thresholds, no agreement on direction. For a product this is the single
+most important design consequence on the plane: **a balance band is not a
+presentation detail, it selects the legal regime**, and a system that treats
+amount as metadata rather than as a routing key will be wrong in four of these
+five countries.
+
+**T113 — Supply exists and permission does not, and the manifest proves it was
+deliberate.** Six repositories address this plane; **all six have no licence
+file anywhere in their trees**, and the two carrying a `package.json` declare
+`"private": true` with **no `license` field**. Pass 17 and pass 18 established
+*read the manifest before declaring a gap*, because the grant is sometimes only
+there. Followed here, the rule returns the inverse: the manifest is present, was
+read, and **affirmatively withholds**. Unlicensed is not a licence, and
+`"private": true` is npm's publish-blocker.
+
+This is a new tier in this KB's licence-evidence ladder, and it is worth naming
+because the previous tiers were all about *finding* a grant that existed in an
+unexpected place. This one is about a grant that was **declined in a
+conventional place**. Full detail in `agents/top.md`.
+
+**T114 — The counter-trend, and it has a date: NAUPA III.** All 50 states have
+used the NAUPA standard electronic file format since 2004 and **NAUPA II is the
+version in production**. A successor, **NAUPA III, is reported as expected
+"in the coming year" and will co-exist with NAUPA II during the transition.**
+
+A prescribed file format changing version, with a stated co-existence window, is
+exactly the shape this KB already has a pattern for — Pattern 48, the CAT
+dual-regime reconciliation harness, built for a transition that had not happened
+yet. It is the most durable opportunity on this plane precisely because it has
+not happened: during co-existence, **every holder must be able to produce and
+reconcile both formats and prove they agree**, and that is a differential-oracle
+problem, which is this KB's most reused shape.
+
+Recorded honestly: the NAUPA III timing comes from a reporting summary of the
+state treasurers' network, **not from the primary page, which could not be
+fetched** (see the stated limits). A GitHub organisation named `NAUPAIII`
+appeared in a search listing; **no repository resolves under five plausible
+names**, and the org cannot be enumerated from this session — `gh api` returned
+HTTP 403, *"sessions are bound to their configured repositories"*. Treated as
+unverified, not as a finding.
+
+**T115 — The structural reason for the empty tier is a free closed incumbent,
+not immaturity.** Pass 18 refined "measured empty" into "structural, not
+immature". This plane sharpens the mechanism: the floor of the market is
+occupied by **HRS Pro's free basic edition, which state programs accept**, and
+the submission artefact for several states is an **encrypted `.hde` envelope**.
+A public format with a free accepted tool above it and a proprietary encrypted
+channel below it leaves an open-source writer with no slot: it cannot win on
+price against free, and it cannot reach the channel. Where the open stack *is*
+deep — owner resolution — there is no incumbent and no encryption, and that is
+exactly where the eight permissive repositories in `repos/foundations.md` sit.
+**Open source accumulated on the half of the pipeline nobody was giving away.**
+
+**T116 — The money is a state revenue line, which is why the audit pressure is
+real.** In **Delaware**, unclaimed property is the **third-largest source of
+state revenue**. The FY2027 budget proposal raises the statutory cap on
+unclaimed-property revenue available for spending from **US$554m to US$614m**,
+the June 2026 DEFAC forecast expects roughly **US$554m in gross collections in
+FY2027**, and the bond bill relies on a **one-time US$328m appropriation** from
+the escheat special fund. Estimates of its share of the state budget range from
+**3-5% to about 7%** and the sources do not reconcile; state code is reported to
+permit escheat funds only for education and employee benefits, and a proposed
+US$65.8m use for retiree health drew objections on that basis.
+
+The trend reading: a holder-side compliance obligation whose counterparty has
+**budgeted** the proceeds is an obligation that gets audited. That is the
+commercial engine of the US side of this plane, and it is also why the
+constitutional challenge in T110 exists at all.
+
+**T117 — Measured gaps, declared rather than left silent.**
+
+- **No instrument located for the EU as a bloc.** Dormant assets are national
+  here, and the European instruments this KB already tracks (DGSD, PSD2/PSR)
+  address the depositor-file and payments planes, not abandonment. Searched,
+  not found — recorded as an informed gap, not as coverage.
+- **Ireland's Dormant Accounts Act 2001** was searched for in the same query as
+  the Swiss regime and **returned nothing usable**. It is known to exist; it is
+  not described here because it was not verified. On this plane EMEA is the
+  **UK and Switzerland**, and saying so is information.
+- **APAC is Japan, India and Australia.** Nothing nameable was located for South
+  Korea, Singapore, Hong Kong, China or Indonesia — the same five countries pass
+  18 could not place on the depositor-file plane. Two independent planes, the
+  same five absences: that is now a pattern in the sourcing, and it should be
+  read as a limit of English-language search rather than as an absence of law.
+- **LATAM is Brazil, Mexico and Colombia.** Nothing located for Chile, Peru or
+  Argentina.

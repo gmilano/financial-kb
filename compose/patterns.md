@@ -3613,3 +3613,153 @@ regulator-computes model, so a group with UK and US entities has one programme,
 not two. **Check the current FSCS SCV guide and the PRA Rulebook before the
 deliverable goes out** — the FSCS guide was revised in December 2025 and this
 pass read it only through secondary sources.
+
+## Pattern 60 — The owner-search evidence pack: build the proof, not the filer
+
+**Plane:** dormant accounts / unclaimed property. **Regions:** all; the
+evidence obligation differs per jurisdiction but the artefact does not.
+
+**Why this and not a NAUPA writer.** The client already has a filer — HRS Pro
+free, or Kelmar/Sovos/Tracker paid (`verticals/solutions.md`). Competing with
+free closed software to emit a fixed-width file is a losing engagement. What
+nobody sells, and what *Knellinger v. Young* made legally salient
+(`intel/trends.md` T110), is **proof that the owner search and the statutory
+notice were actually performed**. The surviving claim in that litigation is that
+officials did not follow the statutory notification process. Build the evidence.
+
+**The stack — all MIT/BSD, all measured by bytes in `repos/foundations.md`:**
+
+1. **Normalise the owner name.** `datamade/probablepeople` (MIT, 2,123 B
+   `151548d98dab`) parses the owner string into components *and* classifies
+   person vs company. Do this first: the NAUPA owner-name fields cannot be
+   populated from an unsegmented string, and a company is not a missing person.
+2. **Normalise the address.** `datamade/usaddress` (MIT, same 2,123 B file) for
+   US records; `openvenues/libpostal` (MIT, 1,078 B `ec06571cf67b`) for anything
+   non-US — it is trained on OpenStreetMap and handles non-US address forms,
+   which is what lets this pattern leave the United States.
+3. **Block cheaply.** `rapidfuzz/RapidFuzz` (MIT, 1,092 B `f34ccdffdff5`) for
+   candidate generation, plus `jamesturk/jellyfish` (MIT, 1,067 B
+   `684bda4f0009`) for phonetic keys (NYSIIS/Metaphone). Phonetics earns its
+   place here specifically: genuinely old dormant records carry
+   transcription-era misspellings that edit distance alone misses.
+4. **Link probabilistically.** `moj-analytical-services/splink` (MIT, 1,076 B
+   `b985d2c0fca6`) as the primary matcher — Fellegi-Sunter with unsupervised EM,
+   DuckDB backend for a single-node engagement.
+5. **Second opinion, independent implementation.** `J535D165/recordlinkage`
+   (BSD-3, 1,499 B `2418e3a4fda0`) scores the same candidate pairs. **Disagree →
+   human review.** This is the differential-oracle discipline this KB has used
+   since Pattern 20; here the oracle protects against a false *negative*, which
+   is the expensive direction: a missed match becomes an escheated account.
+6. **Human sign-off where the law expects a person.** `dedupeio/dedupe` (MIT,
+   1,118 B `b56e9035c983`) for the active-learning review queue. Keep the
+   reviewer's decision, the model version and the timestamp.
+
+**The deliverable is the ledger, not the match.** Emit one immutable record per
+owner per cycle: input record hash, parser versions, candidate set, both
+scores, the disagreement flag, the reviewer identity if any, the address the
+notice was sent to, the send date, and the return/undeliverable outcome. That
+ledger is what answers a *Knellinger*-shaped question, an escheat audit, and a
+Brazilian or Colombian claimant query, from one artefact.
+
+**Keep the model out of the decision path.** The agent drafts the notice and
+ranks candidates; it does not decide that an owner is unreachable. Same
+boundary as Patterns 41 and 51.
+
+**What you may not do.** Do not fork `RonKat2008/escheat-agent` or any of the
+six repositories in `agents/top.md`. They have **no licence**, and two
+affirmatively declare `"private": true`. Read them as specification — the
+`docs/naupa-format.md` and `rules/{CA,DE,TX}.json` layout is genuinely
+instructive — and write your own.
+
+---
+
+## Pattern 61 — The NAUPA II → NAUPA III co-existence harness (build it before the transition, not during)
+
+**Plane:** US unclaimed property. **Region:** North America.
+
+**The dated opening.** NAUPA II is the format in production and every state has
+used the NAUPA standard since 2004. **NAUPA III is reported as expected within
+the coming year, and as co-existing with NAUPA II through the transition.**
+A versioned prescribed format with a stated co-existence window is Pattern 48's
+exact shape (CAT dual-regime), and the engagement window opens *before* the
+cutover, not after.
+
+**The recipe.**
+
+1. **One canonical internal model**, holder-side, version-free. Owner, property
+   type, dormancy trigger date, amount, relationship, last-contact evidence.
+   Neither NAUPA version is the internal model — both are emitters.
+2. **Two emitters, one source.** `emit_naupa2()` and `emit_naupa3()` over the
+   same canonical record.
+3. **The differential oracle is the whole product.** For every holder record,
+   emit both, parse both back into the canonical model, and **assert the
+   round-trips are equal**. Any field that cannot survive both round-trips is a
+   migration finding — and migration findings are the billable output during a
+   co-existence window, because every holder has to produce them and none of
+   them has tooling.
+4. **Pin the rules per state, per version, with history.** The one substantial
+   (unlicensed) repository on this plane got this part right and it is worth
+   copying as a *design*: versioned per-state rule packs with a history
+   directory. Reimplement it; do not copy the files.
+5. **Gate in CI** with Pattern 53's licence-truth step and Pattern 58's
+   vendored-licence false-positive extension — and with this pass's correction:
+   the licence ladder must anchor to a path segment, `(^|/)(licen[cs]e|copying|
+   unlicense)([.-][a-z0-9]+)?$`, never a substring, because on this plane
+   `notice.ts` is domain code and will otherwise be reported as a licence file.
+
+**Do not assert the NAUPA III date to a client.** It is from a reporting summary;
+the primary page could not be fetched from this session. Confirm it at
+`unclaimed.org` before it enters a statement of work.
+
+---
+
+## Pattern 62 — The balance-band router: amount is a routing key, not a column
+
+**Plane:** dormant accounts, cross-border. **Regions:** all four.
+
+**The finding this implements.** `intel/trends.md` T112: five jurisdictions
+independently made the legal fate of dormant money depend on **how much of it
+there is**, and they do not agree on the direction. A system that stores the
+balance as a display field will be wrong in most of them.
+
+**The routing table — encode it as data, verify each row against primary
+sources before use:**
+
+| Jurisdiction | Band | Consequence |
+|---|---|---|
+| **Canada** | < C$1,000 | Bank of Canada holds **30 years** |
+| **Canada** | ≥ C$1,000 | Bank of Canada holds **100 years** |
+| **Australia** | < A$500 | Claim is made **at the bank** |
+| **Australia** | ≥ A$500 | Held by **ASIC** |
+| **Switzerland** | ≤ CHF 500 | Transferred **without publication** |
+| **Switzerland** | > CHF 500 or unknown value | **Published** on `dormantaccounts.ch`; publication is a legal step |
+| **Mexico** | ≤ 300 days of minimum wage | **Donated** to *beneficencia pública* |
+| **Mexico** | > 300 days of minimum wage | **Stays in the *cuenta global*** — never donated |
+| **Colombia** | > 322 UVR | Transferred to **ICETEX** *a título de mutuo* |
+
+**Build it as Pattern 57's jurisdiction emitter plus a band dimension.** Pattern
+57 established one engine over eight clocks; this adds the second axis. The
+engine takes `(jurisdiction, last_contact_date, balance, currency, as_of)` and
+returns the regime, the clock, the next statutory action and **the citation**.
+
+**Three mechanical traps, all real:**
+
+- **Two of the thresholds are indexed, not fixed.** Mexico's is *300 days of
+  minimum wage* (≈MXN 315.04/day in 2026) and Colombia's is *322 UVR* — a
+  daily-revalued unit. Hardcoding a peso figure silently decays. Store the
+  **unit and the multiplier**, resolve the rate at evaluation time, and keep the
+  rate's as-of date in the output. This is the same discipline as Pattern 25
+  (no figure without a key).
+- **Mexico's direction is inverted** relative to intuition and to its
+  neighbours: the small balances leave and the large ones stay. Any shared
+  "escheat threshold above which money is taken" abstraction encodes the wrong
+  sign for Mexico.
+- **Brazil and India have no band because they have no transfer of title.**
+  Brazil's SVR leaves the money at the institution entirely; India's UDGAM is a
+  search portal and **not** a claim-settlement portal, so the claim routes back
+  through the bank. Model "no transfer" as a first-class regime, not as a
+  threshold of infinity.
+
+**Deliverable.** A rules library plus a conformance fixture per jurisdiction —
+and per Pattern 29, the **fixture is the deliverable**: a client's second line
+will accept a dated, cited fixture set and will not accept a model's assurance.

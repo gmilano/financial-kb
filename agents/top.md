@@ -1989,3 +1989,107 @@ the **root** and is not inside `node_modules/`, `vendor/`, `third_party/` or
 `thirdParty/`. Note that `zinggAI/zingg` — tabled in `repos/foundations.md`
 this pass — carries exactly such a `thirdParty/` set alongside its real root
 AGPL, so the two cases sit side by side in this pass's evidence.
+
+## Pass 19 (2026-12-02) — the dormant-money plane: six agents exist, six are unlicensed, and the manifest says so on purpose
+
+**Plane:** dormant accounts and unclaimed property — the money whose owner
+cannot be found. Chosen because `intel/market.md`'s pass-18 gap register
+nominated it, and re-verified virgin before opening: a census of twenty terms
+(`NAUPA`, `UDGAM`, `Dormant Assets`, `Reclaim Fund`, `DEA Fund`, `UFAA`,
+`valores a receber`, `SVR`, `unclaimed property`, `dormant account`, `dormant
+deposit`, `escheat`, `holder report`, `due diligence letter`, `abandoned
+property`, `inactive account`, `lost account`, `mylostaccount`, `unclaimed
+money`, `unclaimed balances`) returned **19 at exactly zero**, and the single
+hit was the pass-18 nomination line itself.
+
+### The headline, and it is not an empty tier
+
+Pass 18 called the depositor-file agent tier *measured empty*. This plane is
+different and the difference matters: **the agents exist.** Six of them
+resolve, one is substantial, and **not one carries a licence.**
+
+| Agent | What it actually is (read from the tree, not from a roundup) | Licence | Last commit |
+|---|---|---|---|
+| https://github.com/RonKat2008/escheat-agent | **The most complete thing on this plane.** 1,656 files. Next.js + drizzle. Versioned per-state rule packs `rules/CA.json`, `rules/DE.json`, `rules/TX.json` with a history directory (`rules/history/DE/2026.10.0-draft.json`), `docs/naupa-format.md`, `docs/rules-research.md`, and replica state portals at `src/app/replica/{ca,de,tx}/route.ts`. Self-described hackathon entry, synthetic data, replica portals only | **NONE — no licence file anywhere in the tree** | 2026-11-09 |
+| https://github.com/eakarsu/ai-unclaimed-property-escheat-compliance | React + Express + PostgreSQL + OpenRouter application, described by its author as 16 compliance capabilities | **NONE — no licence file anywhere in the tree** | 2026-10-23 |
+| https://github.com/MAKaminski/Reclaimed | Georgia claimant-representative workflow. Interesting shape: it ships statutory guardrails (O.C.G.A. § 44-12-239.2) as runtime invariants with tests that cite the statute. An application, not a reusable library | **NONE — no licence file anywhere in the tree** | 2026-09-21 |
+| https://github.com/rohanpradyumna/naupa2-report-standards-skill | An agent-shaped artefact rather than an agent: `skills/naupa2-report-standards/SKILL.md` plus `reference/NAUPA-Standard-Electronic-File-Format-2019.pdf`. A reference and self-audit checklist, **not** a generator | **NONE — and it redistributes a third-party spec PDF, so the absence compounds** | 2026-09-25 |
+| https://github.com/stevenhallen/unclaimedproperty | Ruby/Rails API exposing California's unclaimed-property search | **NONE — no licence file anywhere in the tree** | 2013-06-10 |
+| https://github.com/mathieu-clement/california-claimit | Python scraper for California Controller claim status | **NONE — no licence file anywhere in the tree** | 2022-03-12 |
+
+**Six rows, six real repositories, zero usable.** Nothing is tabled in a
+permissive tier this pass because there is nothing to put in it. That is the
+finding, and padding it would destroy it.
+
+### The new form of licence absence — form 8, and it is the inverse of form 5
+
+Earlier passes of this KB established that **the grant can live in the package
+manifest and nowhere else**: `Cargo.toml` in Rust, `pom.xml` in Maven, `License:
+GPL(>= 3)` in an R `DESCRIPTION`. The standing rule that came out of it was
+*always read the manifest before declaring a gap.* It was followed here, and it
+produced the opposite result.
+
+`escheat-agent` and `Reclaimed` both **have** a `package.json`. Both were read.
+Both contain:
+
+```
+"name": "escheat-agent",
+"version": "0.1.0",
+"private": true,
+```
+
+— `"private": true` and **no `license` field at all**. In npm, `private: true`
+is a publish-blocker, and the convention for an absent `license` field is
+`UNLICENSED`. So the manifest is not silent by oversight: **it is present, it
+was read, and it affirmatively withholds.** This is the mirror image of the
+manifest findings in passes 17 and 18 — same file, same place to look, opposite
+inference — and it is why "no licence file" and "no grant" had to be measured
+separately here rather than assumed to be the same thing.
+
+**The operational consequence for a Globant engagement.** Unlicensed is not
+"permissive by default" and it is not a formality. No licence means no grant of
+copyright permission: the default is that nobody may copy, modify or
+redistribute the work. On this plane the *only* lawful uses of all six
+repositories are **reading them as specification and citing them as prior art**.
+`escheat-agent`'s `docs/naupa-format.md` and its three versioned rule packs are
+genuinely informative about the shape of the problem; none of it may be lifted.
+If one of these is wanted as a starting point, the action is to **ask the author
+for a licence**, not to fork it.
+
+### Probe defect found and fixed inside this pass
+
+The first licence probe reported licence files for `escheat-agent` and
+`unclaimedproperty`. It was wrong, and the way it was wrong is worth recording
+because it is systematic on **this** plane specifically. The ladder regex
+included `notice`, which matched **source files**: `src/lib/outreach/notice.ts`,
+`src/lib/outreach/notice.test.ts`, `src/app/(app)/approvals/NoticeItems.tsx`,
+`app/models/notice.rb`. On the dormant-money plane *notice* is the core domain
+noun — the statutory due-diligence notice — so a ladder containing `notice` will
+collide with domain code **every time** here, while passing unnoticed on other
+planes.
+
+The corrected ladder, used for every measurement above, anchors to a path
+segment and an end-of-name:
+
+```
+(^|/)(licen[cs]e|copying|unlicense)([.-][a-z0-9]+)?$
+```
+
+**Rule:** a licence ladder must match licence-*shaped names*, anchored, not
+substrings anywhere in a path. The uncorrected run would have put "has a
+licence" in a table for two repositories that have none — the exact
+header-as-data class of error, arriving through a different door.
+
+### What was searched and not found
+
+- **No licensed agent of any kind on this plane**, under any licence, permissive
+  or copyleft. The absence is of *grants*, not of *code*.
+- **No agent outside the United States.** All six repositories address US state
+  escheat. Nothing exists for the UK Dormant Assets Scheme, Japan's JANPIA
+  pipeline, Brazil's SVR, India's UDGAM/DEA Fund, Mexico's art. 61 LIC
+  *cuenta global*, Colombia's ICETEX transfer, Switzerland's publication regime
+  or Canada's Bank of Canada transfer — nine instruments, zero tools. See
+  `intel/market.md` for each instrument by region.
+- **`CEOFOUNDER/test`** resolves and a roundup described it as holding NAUPA
+  fixture files. It was opened and it is a scratch repository. **Deliberately
+  not tabled** — it is not a finding.
