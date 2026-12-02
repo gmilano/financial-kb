@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Vertical Platforms — Financial Services
@@ -1226,3 +1226,60 @@ What is robust across sources is the *shape*: roughly half of firms are
 eBL-ready, bank uptake is far lower and roughly flat, and the constraint on a
 digital-trade transaction is the counterparty's bank rather than the carrier.
 Carrier capability is no longer the binding constraint.
+
+## Pass 16 (2026-12-02) — the surveillance platform tier: the supervisors run platforms, the vendors sell them, open source has none
+
+Pattern of this KB's platform tiers so far: a real customisable system exists
+(Odoo, OpenMRS, Moodle, Hyperledger Fabric) and AI goes on top. **On the
+market-abuse surveillance plane there is no such system.** Ten distinct query
+formulations returned no open-source surveillance platform at any level of
+adoption. This is recorded as a measured absence, not a silence.
+
+### What occupies the platform slot instead
+
+| Layer | Who owns it | Open source? | Engagement consequence |
+|---|---|---|---|
+| Detection + case management | Vendors: Nasdaq SMARTS, NICE Actimize, Eventus, Steeleye | **None found** | The client already has one. Do not propose replacing it |
+| Supervisory surveillance | **BSM (Brazil), SEBI (India)** — built in-house | No | The supervisor is the counterparty, not the competitor |
+| Order-book / market-data plane | Open source, permissive | **Yes, abundant** | This is where a deliverable is built |
+| Trading engine | `nautilus_trader` (LGPL-3.0, 31,972★) | Yes, copyleft | Likely already in the client's stack |
+
+### The one platform-shaped open-source asset, and its licence
+
+`https://github.com/nautechsystems/nautilus_trader` — **LGPL-3.0** (7,651 B
+`ee907919ec88`), **31,972★ / 4,390 forks, pushed 2026-12-01**. A
+production-grade, Rust-native, event-driven trading platform with
+deterministic replay. Deterministic replay is exactly what a surveillance
+reconstruction needs, which makes it the closest thing to a customisable
+platform on this plane.
+
+**Licence boundary, stated plainly.** LGPL-3.0 permits *use and linking* in a
+proprietary deliverable; it constrains *modification* of the library itself,
+which must stay LGPL and be shipped as such. So: build adapters and
+configuration around it, keep client logic in separate modules, and do not
+carry patches to Nautilus internals into a closed deliverable. If a change to
+the engine is genuinely required, upstream it.
+
+### What the Brazilian supervisor's own platform tells a member firm
+
+BSM, B3's market supervisor, reports running **41 alert and ranking processes,
+60 algorithms and 63 standardised queries, of which 11 use machine learning
+and AI** — with one ML model cutting false positives **50%** and one AI tool
+reducing an investor-behaviour analysis **from four hours to one**. It operates
+**MC²D**, continuous monitoring fed by **standardised submissions from
+participating institutions**.
+
+A member firm's customisable surface is therefore the **submission**, not the
+surveillance: field-level conformance, completeness, timeliness and the
+ability to reproduce any submitted figure on request. That is a platform
+integration problem with a specification attached — the shape this KB has
+repeatedly found to be fundable (pass 9's supervisory-reporting asset, pass
+15's eFTI acceptance pack).
+
+### Honest gap
+
+No open-source equivalent of a surveillance **case-management** system was
+located either: `case management` returns nothing on this plane. Firms use the
+vendor's case module or a generic ticketing system. If a client needs an
+auditable case trail, it is a build on a generic workflow engine, not a
+customisation of a surveillance platform — because none exists to customise.

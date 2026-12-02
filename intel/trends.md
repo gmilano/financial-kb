@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Financial Services AI — Current Trends
@@ -1785,3 +1785,73 @@ would reduce working-capital requirements, especially for SMEs — rather than
 evidence of improved access. Recorded here because the gap figure is the
 number most often used to justify a digitisation business case, and its
 direction has changed.
+
+## Pass 16 (2026-12-02) — the surveillance trend line, and the first plane where the *supervisor* is the one adopting AI
+
+Every prior pass in this KB measured AI adoption on the regulated firm's side
+and treated the authority as the party that writes rules and lags. **This
+plane inverts that**, and it is the first time the inversion is documented
+with numbers from two regions.
+
+### The inversion, with figures
+
+- **Brazil — BSM (B3's market supervisor).** 41 alert and ranking processes,
+  60 algorithms, 63 standardised queries; **11 of them use machine learning
+  and AI**. One ML model **cut false positives by 50%**. One AI tool reduced an
+  investor-behaviour analysis **from four hours to one**. Continuous monitoring
+  runs as **MC²D**, fed by standardised participant submissions.
+- **India — SEBI.** Secondary reporting describes AI across surveillance and
+  investigation, including action against a JPMorgan unit **six days** after
+  its systems flagged activity in a newly launched closing-auction mechanism.
+  In the Jane Street matter SEBI applied the **existing PFUTP** framework
+  rather than legislating a separate algorithmic-manipulation offence. A SEBI
+  executive director said in September 2026 that AI should **assist**
+  regulators rather than lead supervision.
+- **Against the global baseline.** The Cambridge CCAF 2026 report (April 2026,
+  628 institutions, vendors and authorities across 151 jurisdictions) finds
+  only **20% of regulators** at advanced AI adoption versus **40% of industry**
+  — so BSM and SEBI are the exception that this plane happens to select for.
+
+**Why this plane selects for it.** A market supervisor sits on the complete,
+centralised order book of its venue. The regulated firm sees only its own
+flow. Cross-market manipulation is only visible from the centre, so the centre
+is where detection pays — and it is also the one place where the data is not
+somebody else's property.
+
+### The regulatory trend line, by region (all secondary — see grade note)
+
+| Region | Direction in 2026 | The dated item |
+|---|---|---|
+| North America | **Re-plumbing, not tightening** | SEC proposed **20 Nov 2026** to rescind Rule 613 + the CAT NMS Plan and adopt **Rule 17a-26**, making CAT a direct Commission obligation. Federal Register **24 Nov 2026** |
+| EMEA | **Steady growth in a stable duty** | ESMA's fourth annual STOR report, **14 Oct 2026**: **7,179** STORs and related notifications in 2025 vs **6,763** in 2024, ≈**+6%** |
+| APAC | **Supervisor-side AI plus algo rules landing** | SEBI 2026 surveillance master circular (order spoofing, algo IDs, quarterly member reporting); retail algo framework fully in force **1 Apr 2026**; MAS AI-assisted red teaming on critical internet-facing systems from **1 Jul 2026** |
+| LATAM | **Supervisor-side AI, quantified** | BSM's 41/60/63 figures with 11 ML/AI processes; CVM modernisation including AI in supervision and a tokenisation working group |
+
+### Three trends worth holding across passes
+
+1. **The volume trend is mild, the cost trend is not.** +6% STORs year on year
+   is not an explosion. The pressure on compliance desks comes from false
+   positives, which is why BSM's **50% false-positive reduction** is the single
+   most quotable number on this plane: it is a *cost* result, not a *detection*
+   result, and cost results are what fund an engagement.
+2. **US obligations are being moved, not relaxed — and one safeguard loosens.**
+   Secondary reporting on the proposal: substantially the same data, but
+   clock-synchronisation log retention drops from **five years to three**, and
+   where the CAT NMS Plan set a **5% maximum error rate**, proposed Rule
+   17a-26 contains **no error-rate threshold**. The proposal is **not final**;
+   Rule 613 and FINRA's 6800 series still govern. Any 2027 roadmap must be
+   written to work under either regime.
+3. **"Agentic" has not arrived on this plane and should not be sold as if it
+   had.** The global trend lines (CCAF: 81% adopting AI at some level, four of
+   the top five use cases in the back office; Deloitte: ~21% at moderate
+   agentic adoption) describe pilots elsewhere. On surveillance the open-source
+   agent tier is **one repository with a demo mode**. The honest 2026 offer is
+   reconstruction, measurement and evidence assembly — not autonomous
+   detection.
+
+> **Source grade for this section.** Every regulatory date, figure and
+> statement above is **secondary**: all eight primary sources attempted
+> returned HTTP 000 from this environment (ESMA PDF, federalregister.gov,
+> govinfo.gov, sec.gov, catnmsplan.com, bsmsupervisao.com.br,
+> eur-lex.europa.eu, sebi.gov.in). Verify against the primary text before any
+> figure here reaches client material.

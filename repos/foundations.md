@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Foundational Repositories — Financial Services
@@ -1773,3 +1773,77 @@ legs.** All 30 artefacts came from plane-specific vocabulary — `bill of
 lading`, `electronic bill of lading`, `MLETR`, `UCP600`, `letter of credit`,
 `tradetrust`, `org:dcsaorg`, `org:Open-Attestation`, `trade document AI agent
 customs` — probed under **both** `sort=stars` and `sort=updated`.
+
+## Pass 16 (2026-12-02) — the market-microstructure foundation stack
+
+The surveillance plane's foundations are **not** the detectors (see
+`agents/top.md`: the accusation tier tops out at 8★). They are the order-book
+and market-data layer, which is permissive and maintained.
+
+### Tier 1 — permissive, adopted, usable as substrate
+
+| Repo | Licence (bytes, sha256-12) | ★ | Forks | Pushed | Role |
+|---|---|---|---|---|---|
+| https://github.com/Crypto-toolbox/HFT-Orderbook | MIT (1,072 `1d9b1b228924`) | 1,392 | 310 | 2026-11-26 | Limit order book (WK Selph design), C + Python |
+| https://github.com/Kautenja/limit-order-book | MIT (1,073 `f9d7389616b3`) | 315 | 72 | 2026-10-19 | Header-only C++ LOB, price-time priority, C API |
+| https://github.com/da4089/simplefix | MIT (1,036 `508a77d2e7b5`) | 255 | 66 | 2026-06-01 | FIX message encode/decode in Python |
+| https://github.com/brprojects/Limit-Order-Book | MIT (1,074 `095576619fc7`) | 224 | 58 | 2024-06-12 | Low-latency LOB + matching engine, C++ |
+| https://github.com/adwhit/itchy-rust | MIT (1,055 `a27a0edc59e3`) | 50 | 15 | 2025-01-07 | NASDAQ ITCH parser, Rust. **See licence note** |
+| https://github.com/bbalouki/itchcpp | MIT (1,096 `d08e5db6abff`) | 17 | 5 | 2026-11-08 | TotalView-ITCH 5.0 parser, C++ |
+| https://github.com/truefix-labs/truefix | **MIT OR Apache-2.0** (1,069 `16131726f7fd` / 11,342 `633629358516`) | 10 | 0 | 2026-08-13 | Rust FIX engine, claims QuickFIX/J parity |
+
+Seven repos, seven grants read by bytes. Together they cover the whole
+plumbing path: **wire format (FIX/ITCH) → book reconstruction → replay.**
+
+> **Licence note — `adwhit/itchy-rust` is the twelfth licence form in this
+> fleet's register: the *untitled MIT*.** The 1,055-byte LICENSE
+> (`a27a0edc59e3`) is a genuine MIT permission body, and the GitHub API labels
+> it `MIT`, but **the file never contains the word "MIT"** —
+> `grep -oE '\bMIT\b'` returns 0. A loose `grep -ci mit` returns 2, both from
+> `LIMITED` and `limitation`/`permit`. The loose test is a false positive and
+> the word-boundary test is a false negative: **both fail on the same file in
+> opposite directions.** Identify a grant by its permission body, never by its
+> name.
+
+### Tier 2 — copyleft: usable, but only out of process
+
+| Repo | Licence (bytes, sha256-12) | ★ | Pushed | Why it is Tier 2 |
+|---|---|---|---|---|
+| https://github.com/nautechsystems/nautilus_trader | **LGPL-3.0** (7,651 `ee907919ec88`) | 31,972 | 2026-12-01 | Production-grade Rust event-driven trading engine. LGPL: linking is manageable, modification is not |
+| https://github.com/yt-feng/VPIN | **AGPL-3.0** (32,341 `2fe22e66f66e`) | 105 | 2026-04-30 | The order-flow-toxicity reference. **Network clause reaches a hosted surveillance desk** |
+| https://github.com/markuskimius/catviewer | **GPL-2.0** (17,984 `edaef632cbb6`) | 0 | 2026-10-14 | Consolidated Audit Trail file viewer — the only real CAT tool found |
+| https://github.com/Lunyn-HFT/lunary | **AGPL-3.0** (34,523 `8486a10c4393`) | 41 | 2026-02-10 | ITCH parser; AGPL rules it out where `itchcpp` (MIT) does the same job |
+| https://github.com/mbattyani/sub-25-ns-nasdaq-itch-fpga-parser | **GPL-3.0** (35,149 `3972dc9744f6`) | 97 | 2021-03-25 | FPGA ITCH parser, sub-25 ns. Research reference; stale |
+
+`nautilus_trader` at **31,972★ / 4,390 forks, pushed 2026-12-01** is by far
+the largest asset on this plane and the most likely thing a client already
+runs. Its LGPL-3.0 is workable for *use* and hostile to *forking*: treat it as
+a dependency, never as a codebase to modify in a deliverable.
+
+### Tier 3 — not usable, and one of them looks usable
+
+| Repo | State | ★ | Forks |
+|---|---|---|---|
+| https://github.com/mkipnis/DistributedATS | **No terms located — treat as all rights reserved** | 120 | 28 |
+| https://github.com/jcape/cat-refdata | No licence file (10 names × 2 branches) | 0 | 0 |
+| https://github.com/Sankartk/market-microstructure | No licence file (10 names × 2 branches) | 0 | 0 |
+
+`mkipnis/DistributedATS` is the trap: a FIX-based multi-matching-engine CLOB
+exchange at **120★ / 28 forks**, which the GitHub API describes as
+`{"key":"other","spdx_id":"NOASSERTION","url":null}` — a label that *suggests
+terms exist*. None were located: no licence file at 10 names × 2 branches nor
+at 5 further paths, and a 10,903-byte README containing no occurrence of
+`licens`, `copyright`, `apache`, `gpl` or `mit`. **Default copyright applies.**
+Stated with the limit legal pass 21 required: the contents API is not readable
+from this session, so this is *no terms located*, **not** *proven absent*.
+
+### Method
+
+27 URLs probed, **27 resolved** with `git ls-remote`, zero dead. 22 grants read
+by bytes (23 licence files; `truefix` carries two). Queries were
+single-concept, per legal pass 21's rule that a long AND-restrictive GitHub
+query returning zero is a bad query rather than a gap: `Consolidated Audit
+Trail`, `limit order book C++`, `ITCH parser nasdaq`, `VPIN order flow
+toxicity`, `wash trading detection`, `spoofing detection order book`,
+`market abuse surveillance`, `trade surveillance`, `FIX protocol python`,
+`exchange matching engine open source`.

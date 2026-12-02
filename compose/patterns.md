@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Composition Patterns — Financial Services
@@ -3004,3 +3004,203 @@ EUR-Lex before a milestone is contracted.
 **Stop line.** The pack produces and evidences data. It does not certify a
 platform, and it does not assert that an authority will accept a dataset —
 only that the dataset conforms to the specification the client was given.
+
+## Pattern 48 — The CAT dual-regime reconciliation harness, built for a transition that has not happened yet
+
+**Region: North America.** Numbered from the real maximum (Pattern 47); this
+file contains duplicate IDs at 12, 13, 14, 15 and 24 and was **not**
+renumbered, because cross-references resolve to the earlier occupants.
+
+**The situation.** Secondary reporting says the SEC proposed on **20 Nov 2026**
+(Federal Register **24 Nov 2026**) to rescind Rule 613 and the CAT NMS Plan and
+adopt **Rule 17a-26**, moving CAT reporting from an SRO-run plan to a direct
+Commission obligation on broker-dealers, with substantially the same data.
+Two differences matter operationally: clock-synchronisation log retention
+drops **5 years → 3 years**, and the **5% maximum error rate** in the CAT NMS
+Plan has **no counterpart** in the proposed rule. FINRA's 6800 series would be
+rescinded later.
+
+**The trap this avoids.** A firm that re-platforms CAT reporting now against
+the proposal will have built for a rule that is **not final**. A firm that
+ignores it will re-do the work. Both are avoidable, because the data is the
+same under either regime.
+
+### Wiring
+
+1. **Regime as configuration, not code.** One rule-set file per regime
+   (`rule-613.yaml`, `rule-17a-26.yaml`) carrying retention windows, error
+   thresholds and the obligation holder. The harness asserts against whichever
+   is loaded, and can assert against both in one run. *This is pass 15's
+   "court-policy as configuration" rule — and legal pass 21's P71 — applied to
+   a rule change rather than a jurisdiction.*
+2. **Reconstruct the firm's own book** from its order lifecycle using
+   `Crypto-toolbox/HFT-Orderbook` (MIT, 1,072 B `1d9b1b228924`) or
+   `Kautenja/limit-order-book` (MIT, 1,073 B `f9d7389616b3`), and decode wire
+   traffic with `da4089/simplefix` (MIT, 1,036 B `508a77d2e7b5`).
+3. **Reconcile both directions** — the submitted report against the firm's own
+   books, and acknowledgements/rejections back against the trade store. This is
+   pass 6's standing conclusion for NA capital markets: the opportunity is
+   **beside the submission, not inside it.**
+4. **Clock-sync evidence as a first-class artefact.** Retention is the one
+   requirement that *changes* under the proposal, so keep synchronisation logs
+   in their own store with their own retention policy, settable to 3 or 5
+   years without touching anything else.
+5. **`markuskimius/catviewer` (GPL-2.0, 17,984 B `edaef632cbb6`) as an
+   out-of-process oracle only** — run it as a separate binary for differential
+   testing of CAT file parsing; never link it into the deliverable.
+   `jcape/cat-refdata` has **no licence file** and must not be used at all.
+
+### Written refusals
+
+- The deliverable **does not submit to CAT** and is not a reporting agent.
+- It does not assert that a submission will be accepted — only that it
+  reconciles to the firm's books under a named regime.
+- No error-rate target is promised under Rule 17a-26, because the proposed
+  rule sets none; the harness **measures** the rate and the firm sets its own.
+- Nothing in the harness relies on the proposal becoming final.
+
+**Stop line.** Rule 613 and FINRA's 6800 series are in force today. The harness
+reports accuracy; a human signs the regulatory submission.
+
+## Pattern 49 — The STOR pre-filing dossier, where the duty is suspicion and the subject is a person
+
+**Region: EMEA.** MAR **Article 16** requires market operators, venue-operating
+investment firms and any person professionally arranging or executing
+transactions to notify the competent authority **without delay** on *reasonable
+suspicion* — a lower bar than proof — and the duty covers **orders that were
+never executed**. Secondary reporting puts the template at **six sections**
+under Delegated Regulation (EU) **2016/957**, and ESMA's fourth annual report
+(**14 Oct 2026**) at **7,179** STORs and related notifications for 2025 against
+**6,763** for 2024, mostly from investment firms, concerning shares then
+derivatives, with suspected insider dealing a slight majority.
+
+**What the deliverable is.** A dossier builder: given an alert, it assembles
+the six-section 2016/957 template, attaches the reconstructed order and trade
+evidence, and writes a **legible rationale** a compliance officer can adopt,
+amend or reject. It does not decide and it does not file.
+
+### Wiring
+
+1. **Unexecuted orders are in scope**, so the evidence store must retain the
+   full order lifecycle — placements, amendments and cancellations — not just
+   fills. Most trade stores do not. Fix this first; it is the commonest reason
+   a STOR dossier cannot be built at all.
+2. Reconstruct order-book state at the material timestamps with the MIT LOB
+   libraries above; decode FIX with `simplefix` or `truefix-labs/truefix`
+   (**take the MIT leg**, 1,069 B `16131726f7fd` — the API advertises only
+   Apache-2.0).
+3. **Thresholds are client-owned configuration with a written rationale.** The
+   regulator will ask the firm to justify its calibration; an answer of "the
+   library's default" is not one. No threshold in this pattern comes from an
+   open-source detector.
+4. **Measure order-flow toxicity out of process** if VPIN is wanted — see
+   Pattern 51 for the licence partition.
+5. Emit a **decision record**: who reviewed, what they saw, what they decided,
+   and when — including decisions *not* to file, which are the ones a
+   supervisor later questions.
+
+### Written refusals
+
+- The agent **never files a STOR.** Filing is a regulated act naming a person.
+- The agent does not conclude that abuse occurred; it reports that a pattern
+  matched a configured threshold.
+- No "auto-dismiss" path. A suppressed alert is a decision and needs an owner.
+- Insider-dealing dossiers touch employment and criminal exposure for a named
+  individual; access is restricted and the dossier is not a general analytics
+  artefact.
+
+**Stop line.** *Reasonable suspicion* is a human judgement that the regulation
+assigns to a person. The agent assembles the file; the compliance officer
+suspects, and signs.
+
+## Pattern 50 — The supervisor-facing member feed: conformance where the authority owns the detection
+
+**Region: APAC and LATAM.** The one pattern in this KB where the counterparty
+is a regulator running its own AI.
+
+**Why it exists.** BSM (Brazil) runs **MC²D** continuous monitoring on
+standardised participant submissions, with 41 alert/ranking processes, 60
+algorithms and 11 ML/AI processes; SEBI (India) runs AI-assisted surveillance
+and, per its 2026 master circular, requires **quarterly surveillance reporting
+by members** alongside algo identifiers and order-spoofing measures. In both
+markets the detection capability sits at the centre.
+
+**The scope error this prevents.** Selling "a surveillance platform" into
+Brazil or India competes with the supervisor's own stack and loses. The member
+firm's actual obligations are a **feed** and a **response**.
+
+### Wiring
+
+1. **Submission conformance gate** — field-level validation, completeness and
+   timeliness against the supervisor's published layout, with a dated
+   acceptance pack per submission. Same shape as pass 15's eFTI pack and pass
+   9's supervisory-reporting work.
+2. **Reproducibility of any submitted figure.** The binding requirement is
+   that the firm can regenerate, months later, any number it sent. Version the
+   inputs, not just the outputs.
+3. **Alert-response workbench.** When BSM or SEBI asks about a specific order,
+   reconstruct the book at that timestamp from the firm's own data (MIT LOB
+   libraries) and produce a dated, reproducible narrative.
+4. **Per-market, not per-region.** The submission layout, calendar and
+   credentialing differ by market. Scope **N markets × N layouts**, exactly as
+   legal pass 21's P74 scoped the Brazilian MNI per tribunal.
+
+### Written refusals
+
+- No claim to detect market abuse better than the supervisor.
+- No single "LATAM" or "APAC" integration; each market is its own deliverable.
+- No automated reply to a supervisory enquiry: a human answers the regulator.
+
+**Stop line.** The firm answers for its own data. The deliverable makes the
+answer fast, complete and reproducible — it does not become the answer.
+
+## Pattern 51 — The permission-partitioned toxicity service: AGPL science behind a process boundary
+
+**Region: Global.** This **generalises Pattern 42** off the catastrophe plane.
+Pattern 42 partitioned BSD pipes from copyleft science; the same partition is
+now required on microstructure, and here it is harder, because of *how*
+surveillance is delivered.
+
+**The licence fact.** The best-adopted VPIN implementation,
+`yt-feng/VPIN`, is **AGPL-3.0** (32,341 B `2fe22e66f66e`, 105★, 43 forks). The
+permissive alternative at comparable adoption, `hanxixuana/flowrisk` (**MIT**,
+1,067 B `3d3a3d1350d3`, 100★), was last pushed **2021-01-01** — about five
+years stale.
+
+**Why AGPL bites here specifically.** Surveillance is delivered as a **hosted
+service** to a compliance desk. AGPL-3.0's network clause is written for
+exactly that deployment, so the usual escape — "we never distribute a binary"
+— does not apply. This is the first plane in this KB where the network clause
+is the operative risk rather than a footnote.
+
+### The partition
+
+1. **In process (permissive):** order-book reconstruction and wire decoding —
+   `HFT-Orderbook` / `Kautenja/limit-order-book` / `simplefix` /
+   `itchcpp`, all MIT, all read by bytes.
+2. **Out of process (AGPL), or not at all:** the toxicity estimator. Three
+   lawful options, in order of preference:
+   - **Reimplement VPIN from the published method.** It is academic work
+     (volume bucketing + bulk volume classification); the *paper* is not
+     AGPL, only this implementation is. Cleanest, and cheap.
+   - **Fork `flowrisk` (MIT) and maintain it.** Permissive, but inherits five
+     years of rot — budget the maintenance explicitly.
+   - **Run `yt-feng/VPIN` as a separate service** and accept that the AGPL
+     obligation attaches to that service. Viable only if the client will offer
+     its source; in a proprietary hosted deliverable, usually not.
+3. **Never** link AGPL toxicity code into the deliverable's own process.
+   `Lunyn-HFT/lunary` (AGPL-3.0, 34,523 B `8486a10c4393`) is excluded for the
+   same reason, and `bbalouki/itchcpp` (MIT) does the same ITCH job.
+
+### Written refusals
+
+- No AGPL or GPL code inside the deliverable's process boundary.
+- `nautechsystems/nautilus_trader` (LGPL-3.0, 7,651 B `ee907919ec88`) is a
+  **dependency, not a codebase**: link and configure, do not patch internals.
+- The licence choice is recorded in writing at the point it is made, including
+  for `truefix`'s MIT-or-Apache election.
+
+**Stop line and sequencing.** Decide the toxicity option in **week one**,
+before any detector work: it determines the deployment model, and discovering
+the network clause after the service is built is a re-architecture, not a
+licence note. Reimplementation is the default recommendation.

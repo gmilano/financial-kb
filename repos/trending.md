@@ -1,13 +1,120 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-02 (pass 16)
+
+### 🔴 The headline: the only well-starred VPIN is AGPL-3.0, and surveillance ships as a hosted service
+
+Order-flow toxicity is the one piece of *published* surveillance science —
+VPIN (Volume-Synchronised Probability of Informed Trading), which regulators
+studied after the 2010 flash crash. Its licence distribution is the problem:
+
+| Repo | Licence (bytes, sha256-12) | ★ | Forks | Pushed |
+|---|---|---|---|---|
+| https://github.com/yt-feng/VPIN | **AGPL-3.0** (32,341 `2fe22e66f66e`) | 105 | 43 | 2026-04-30 |
+| https://github.com/hanxixuana/flowrisk | MIT (1,067 `3d3a3d1350d3`) | 100 | 36 | **2021-01-01** |
+| https://github.com/tfrmma/geiger-rs | MIT (1,064 `68111a0c9923`) | 3 | 0 | 2026-09-20 |
+| https://github.com/FaiyazEnayet/toxicflow | MIT (1,070 `6bbaeab09cd7`) | 3 | 0 | 2026-11-29 |
+
+**Why this is worse than the usual copyleft note.** Trade surveillance is
+delivered as a **hosted service** to the compliance desk. That is precisely
+the deployment AGPL-3.0's network clause reaches, so the copyleft is not
+avoided by "we never distribute a binary" — the usual escape on other planes.
+The permissive alternative at comparable adoption (`flowrisk`, MIT, 100★) was
+last pushed **2021-01-01**, roughly five years stale. So the choice is
+AGPL-with-teeth, or a dormant MIT library, or reimplement from the paper.
+
+This **generalises the KB's existing Pattern 42** (the permission-partitioned
+catastrophe pipeline) off the nat-peril plane and onto microstructure — see
+new Pattern 51.
+
+### Correction to pass 6, and the rule that produced it
+
+Pass 6 recorded, in `intel/market.md` under North America: *"CAT reporting
+returns **zero** open-source results."* Searching the **format name**
+(`Consolidated Audit Trail`) rather than the system phrase (`CAT reporting`)
+surfaces three real repositories:
+
+| Repo | Licence (bytes, sha256-12) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| https://github.com/markuskimius/catviewer | **GPL-2.0** (17,984 `edaef632cbb6`) | 0 | 2026-10-14 | Consolidated Audit Trail **file viewer** |
+| https://github.com/jcape/cat-refdata | **no licence file** (10 names × 2 branches) | 0 | 2026-08-14 | Unofficial CAT reference data |
+| https://github.com/gmvq/CAT | MIT (1,061 `bb941763792c`) | 0 | 2024-08-18 | Plots CAT equities error/comparison stats |
+
+**Pass 6's substance stands and its literal claim does not.** There is no CAT
+ecosystem — three repositories at zero stars is not an ecosystem — but "zero
+results" was wrong, and the reason it was wrong is the instrument rule legal
+pass 21 derived independently: **search the format, not the system.** Recorded
+as a correction rather than quietly overwritten.
+
+### Search traps specific to this industry — one of them is a verb
+
+1. **`FIX` collides with the English verb "fix".** Querying `FIX drop copy`
+   sorted by stars returns an FTC robotics SDK (327★) and a docs mirror
+   (284★). "Fixed"/"fix" is among the most common words in commit and issue
+   text, so the financial messaging standard is unfindable by its own name.
+   **Defence: query `FIX protocol`, `quickfix`, `simplefix` — never `FIX`.**
+   This is legal pass 21's `e-codex`→`codex` namespace collision in a harder
+   form: there the collision was with a product, here with a verb.
+2. **`trade surveillance` sorted by stars is dominated by unrelated repos** —
+   an ML classification tutorial (305★) and a Polymarket whale watcher (219★).
+   Both words are generic.
+3. **`CAT` is ambiguous *inside this KB itself*:** Consolidated Audit Trail
+   versus **cat**astrophe modelling (pass 14; Pattern 42 is literally a "cat
+   pipeline" about nat-peril). `grep -i cat` over this KB is useless. Anchor on
+   `Consolidated Audit Trail` or `catastrophe` spelled out.
+
+### Byte-level controls, and one of them crosses three industries
+
+- **GPL-3.0, 35,149 B, sha `3972dc9744f6` — now six repos across three
+  industries and five countries.** This pass adds
+  `mbattyani/sub-25-ns-nasdaq-itch-fpga-parser` (97★) and
+  `ManishMD01/N473N_Distributed_Trade_Surveillance_Market_Abuse_Detector`,
+  joining `digidigital/openXJV` (DE) and `openjustice-in/ecourts` (IN) from
+  legal, and `mbolaric/esm-parser` (IT) and `lfeabreu/cronotacografoAPI` (BR)
+  from automotive.
+- **AGPL-3.0 at 34,523 B with a *different* hash.** `Lunyn-HFT/lunary` is
+  34,523 B `8486a10c4393`. Legal pass 21 recorded 34,523 B as `0d96a4ff68ad`
+  (`open-legal-products/mike`, byte-identical to automotive's `OCA/fleet`).
+  **Same size, different bytes** — the strongest instance yet of the fleet rule
+  that *neither the label nor the size identifies a grant.* A third AGPL form
+  appears at 32,341 B (`yt-feng/VPIN`).
+- **Apache-2.0 reaches a sixth byte-form:** 11,342 B `633629358516`
+  (`truefix-labs/truefix`), joining 11,358 `cfc7749b96f6`, 11,357
+  `c71d239df917`, 11,381 `7377ca5a1bd8`, 11,314 `a0a36f656691` and 10,293
+  `cb3734cc8c17`.
+- **Three distinct MIT files at exactly 1,069 B, three different hashes:**
+  `16131726f7fd` (truefix), `364cf5657ea5` (tejaspandya9598),
+  `ad891367d5ad` (anandQuant). Legal pass 21 recorded four at exactly 1,071 B.
+  Across this pass MIT spans **1,036–1,096 bytes over 15 files**.
+- **LGPL-3.0, 7,651 B `ee907919ec88`** — `nautechsystems/nautilus_trader`,
+  first LGPL byte-form in this KB.
+
+### Method and honesty for this pass
+
+**27 repository URLs, 27 resolved** with `git ls-remote` (zero dead). **22 of
+the 27 grants read by bytes** with size + sha256 — 23 licence *files*, since
+`truefix` carries two. **5 repositories have no licence file** at 10 names ×
+2 branches: `mkipnis/DistributedATS`, `Sankartk/market-microstructure`,
+`jcape/cat-refdata`, `Amir-Aref/market-abuse-surveillance`,
+`adhirajpuri25/trade-surveillance`.
+
+**Network defect, eighth consecutive pass: zero primary regulatory texts
+readable.** HTTP 000 on all eight attempted — the ESMA STOR report PDF,
+federalregister.gov, govinfo.gov, sec.gov, catnmsplan.com,
+bsmsupervisao.com.br, eur-lex.europa.eu and sebi.gov.in. Every regulatory
+date and figure in this pass is therefore **secondary** (search summaries of
+law-firm and regulator-adjacent reporting); everything about licences, stars,
+forks and push dates is **primary** (byte reads and the GitHub search API).
+The two grades are kept separate in `intel/market.md` and must not be merged.
 
 ## 2026-12-01 (pass 15)
 

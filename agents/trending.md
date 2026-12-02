@@ -1,13 +1,131 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-02 (pass 16)
+
+### New this week — the accusation layer is empty and the plumbing layer is abundant, inside one obligation
+
+Plane this pass: **market-abuse surveillance and the market-microstructure
+data plane** — spoofing, layering, wash trading, quote stuffing and the
+order-book reconstruction underneath them. Not transaction reporting
+(MiFIR/EMIR, held by pass 6), not AML (held by pass 2), not payments.
+
+Virgin by anchor census **before** searching, over 16,513 lines of this KB,
+with word boundaries: `market abuse` 0, `spoofing` 0, `wash trading` 0,
+`quote stuffing` 0, `momentum ignition` 0, `best execution` 0, `front-running`
+0, `order book` 0, `limit order book` 0, `ITCH` 0, `OUCH` 0, `VPIN` 0,
+`order flow` 0, `toxicity` 0, `market microstructure` 0, `STOR` 0, `SEBI` 0,
+`BSM` 0, `MC²D` 0, `PFUTP` 0, `NBBO` 0, `Reg NMS` 0, `SMARTS` 0, `Actimize` 0,
+`Eventus` 0, `Steeleye` 0. Declared **not** virgin instead of resold:
+`QuickFIX` 27 (already tabled, and its licence already correctly read as the
+2,096-byte QuickFIX Software License 1.0 — this pass does not re-table it),
+`OpenBB` 28, `EMIR` 18, `CVM` 14, `FINRA` 3, `CAT reporting` 1.
+
+**The finding: the layer split is total, and it sits inside one duty.** The
+same surveillance obligation needs two layers. One is abundant and permissive;
+the other does not exist.
+
+The **plumbing** layer — order-book reconstruction and market-data parsing —
+is permissive, maintained and well adopted:
+
+| Repo | Licence (bytes, sha256-12) | ★ | Forks | Pushed |
+|---|---|---|---|---|
+| https://github.com/Crypto-toolbox/HFT-Orderbook | MIT (1,072 `1d9b1b228924`) | 1,392 | 310 | 2026-11-26 |
+| https://github.com/Kautenja/limit-order-book | MIT (1,073 `f9d7389616b3`) | 315 | 72 | 2026-10-19 |
+| https://github.com/brprojects/Limit-Order-Book | MIT (1,074 `095576619fc7`) | 224 | 58 | 2024-06-12 |
+| https://github.com/adwhit/itchy-rust | MIT (1,055 `a27a0edc59e3`) | 50 | 15 | 2025-01-07 |
+| https://github.com/bbalouki/itchcpp | MIT (1,096 `d08e5db6abff`) | 17 | 5 | 2026-11-08 |
+
+The **accusation** layer — the detectors that name a manipulation — tops out at
+**eight stars**, across ten distinct query formulations:
+
+| Repo | Licence (bytes, sha256-12) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/RaySatish/Market-Surveillance-System | MIT (1,074 `809aee97d3f4`) | 8 | 2026-08-02 | Spark pipeline, wash trading + pump-and-dump |
+| https://github.com/nitishabharathi/Washtrade-Detection | MIT (1,073 `9843e7ba6d58`) | 7 | 2020-05-18 | Dynamic programming; **unmaintained ~5.5 yrs** |
+| https://github.com/tejaspandya9598/lob-market-manipulation-detection | MIT (1,069 `364cf5657ea5`) | 0 | 2026-10-02 | Isolation-Forest on L2 |
+| https://github.com/anandQuant/L3-Order-Flow-Visualizer-Spoofing-Detection-Engine | MIT (1,069 `ad891367d5ad`) | 0 | 2026-11-01 | L3 visualiser |
+| https://github.com/Rohan5commit/trade-surveillance-ai | MIT (1,062 `047b1a7727f7`) | 1 | 2026-02-25 | Has a "demo mode" |
+
+Five real rows, five real licences, all read by bytes. **They are
+portfolio projects, not substrate.** Their own descriptions say so — "demo",
+"case study", "prototype", "synthetic order-book". Several siblings carry no
+licence file at all (`Amir-Aref/market-abuse-surveillance`,
+`adhirajpuri25/trade-surveillance`: 10 names × 2 branches, all 404).
+
+**Why the asymmetry is structural, not a curation gap.** A surveillance
+detector's output is an **accusation about a named person** that becomes
+evidence. The calibrated thresholds *are* the product, so the vendors
+(Nasdaq SMARTS, NICE Actimize, Eventus, Steeleye) do not publish them; and no
+bank can defend to a regulator a threshold it inherited from a zero-star
+repository. This refines the KB's own rule from pass 15 and from legal pass 21:
+publishing the *format* is necessary but not sufficient — here not even the
+format is the binding constraint. **What is unpublishable is the judgement.**
+
+### The inversion: on this plane the supervisors are the ones building the AI
+
+New, and it holds across two regions:
+
+- **India (SEBI).** Secondary reporting describes SEBI using AI across
+  surveillance and investigation, acting against a JPMorgan unit **six days**
+  after its systems flagged activity in a newly launched closing-auction
+  mechanism. In the Jane Street matter it applied the **existing PFUTP**
+  framework rather than creating a separate algorithmic-manipulation offence.
+  A SEBI executive director said in September 2026 that AI should *assist*
+  regulators rather than lead supervision.
+- **Brazil (BSM, B3's market supervisor).** A BSM study reports **41 alert and
+  ranking processes, 60 algorithms and 63 standardised queries, of which 11 use
+  machine learning and AI**; one ML model **cut false positives by 50%**, and
+  one AI tool cut an investor-behaviour analysis **from four hours to one**.
+  BSM operates **MC²D**, continuous monitoring fed by standardised submissions
+  from participating institutions.
+
+**The engagement consequence is the opposite of the usual one.** Where the
+supervisor owns the detection capability, the member firm's work is on the
+*feed and the response* — submitting conformant data to MC²D, and answering a
+BSM or SEBI alert with reconstructed order-book evidence. Selling detection
+into those markets is selling against the regulator's own stack.
+
+### Licence forensics — the twelfth form, and it defeats both naive greps at once
+
+**The untitled MIT.** `adwhit/itchy-rust` carries a 1,055-byte LICENSE
+(`a27a0edc59e3`) that the GitHub API labels `MIT`. The file **never contains
+the word MIT**: `grep -oE '\bMIT\b'` returns **0**. A loose `grep -ci mit`
+returns 2, and both hits are `LIMITED` and `limitation`/`permit`. So the loose
+test gives a **false positive** (right answer, wrong reason) and the
+word-boundary test gives a **false negative** — *both naive tests fail on the
+same file, in opposite directions*, exactly the shape of legal pass 21's
+zero-byte LICENSE. **Rule: identify a grant by the body of its permission
+text, never by the presence of its name.** Twelve forms now: absence,
+abbreviation, metadata-only, outside-root, three-in-one, damaged body,
+template-without-holder, delegation-to-a-404, seven-in-one-of-155-KB,
+grant-in-the-README, zero-byte file, and **untitled**.
+
+**Rust dual-licensing masks the better option — second fleet confirmation.**
+`truefix-labs/truefix` carries **both** `LICENSE-MIT` (1,069 B
+`16131726f7fd`) and `LICENSE-APACHE` (11,342 B `633629358516`). The API
+reports **only `Apache-2.0`**, hiding the MIT option, which is the better one
+for a deliverable. Legal pass 21 found this identical pattern in
+`legalize-kr/legalize-pipeline`; it is now confirmed in a second industry, and
+the `LICENSE-*` name rule earns its place.
+
+**`NOASSERTION` meaning "no terms at all" — second confirmation, now at 120★.**
+`mkipnis/DistributedATS` (120★, 28 forks, a FIX-based multi-matching-engine
+CLOB) returns `{"key":"other","spdx_id":"NOASSERTION","url":null}`. No licence
+file at 10 names × 2 branches, nor at 5 further paths; its README is 10,903
+bytes and contains **no** occurrence of `licens`, `copyright`, `apache`, `gpl`
+or `mit`. Default copyright therefore applies: **all rights reserved, not
+usable.** Stated with the limit legal pass 21 demanded: the repository
+contents API is **not readable from this session**, so this is *no terms
+located*, not *proven absent*.
 
 ## 2026-12-01 (pass 15)
 

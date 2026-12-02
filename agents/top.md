@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -1729,3 +1729,69 @@ agent drafts, extracts and flags discrepancies, and an experienced documentary
 examiner issues the decision. **The agent checks; the examiner refuses.**
 A discrepancy notice is a legal act with a deadline attached, and nothing on
 this plane changes who may send one.
+
+## Pass 16 (2026-12-02) — market-abuse surveillance: the thinnest agent tier this KB has tabled, and the reason is structural
+
+**Plane:** spoofing, layering, wash trading and quote stuffing — plus the
+order-book reconstruction underneath. Virgin by census before searching
+(`market abuse` 0, `spoofing` 0, `wash trading` 0, `quote stuffing` 0,
+`order book` 0, `ITCH` 0, `VPIN` 0, `STOR` 0 over 16,513 lines).
+
+### The agent tier, stated honestly
+
+**Of the 27 repositories verified this pass, exactly one presents itself as an
+agent**, and it ships with a demo mode. This is the thinnest agent tier in
+this KB — thinner than pass 14's catastrophe tier, which was recorded as a
+measured empty tier. Five real detector rows exist, so five are given; they
+are **libraries and portfolio projects, not agents, and are labelled as such.**
+
+| Project | Repo | Licence (bytes, sha256-12) | ★ | Pushed | Kind |
+|---|---|---|---|---|---|
+| trade-surveillance-ai | https://github.com/Rohan5commit/trade-surveillance-ai | MIT (1,062 `047b1a7727f7`) | 1 | 2026-02-25 | **Agent-shaped**; "demo mode" in its own description |
+| Market-Surveillance-System | https://github.com/RaySatish/Market-Surveillance-System | MIT (1,074 `809aee97d3f4`) | 8 | 2026-08-02 | Spark batch pipeline |
+| lob-market-manipulation-detection | https://github.com/tejaspandya9598/lob-market-manipulation-detection | MIT (1,069 `364cf5657ea5`) | 0 | 2026-10-02 | Isolation-Forest on L2 data |
+| L3-Order-Flow-Visualizer | https://github.com/anandQuant/L3-Order-Flow-Visualizer-Spoofing-Detection-Engine | MIT (1,069 `ad891367d5ad`) | 0 | 2026-11-01 | L3 visualiser |
+| Washtrade-Detection | https://github.com/nitishabharathi/Washtrade-Detection | MIT (1,073 `9843e7ba6d58`) | 7 | 2020-05-18 | Dynamic programming; **stale ~5.5 yrs** |
+
+Permissive throughout, which is the one good thing about them. **Nothing here
+is a starting point for a client deliverable**; they are useful only as
+worked examples of a detector's shape.
+
+### Where the composable substrate actually is
+
+The agent in a surveillance engagement should be built on the **plumbing**
+tier, which is permissive, adopted and maintained:
+
+| Project | Repo | Licence (bytes, sha256-12) | ★ | Forks | Pushed |
+|---|---|---|---|---|---|
+| HFT-Orderbook | https://github.com/Crypto-toolbox/HFT-Orderbook | MIT (1,072 `1d9b1b228924`) | 1,392 | 310 | 2026-11-26 |
+| limit-order-book | https://github.com/Kautenja/limit-order-book | MIT (1,073 `f9d7389616b3`) | 315 | 72 | 2026-10-19 |
+| simplefix | https://github.com/da4089/simplefix | MIT (1,036 `508a77d2e7b5`) | 255 | 66 | 2026-06-01 |
+| Limit-Order-Book | https://github.com/brprojects/Limit-Order-Book | MIT (1,074 `095576619fc7`) | 224 | 58 | 2024-06-12 |
+| itchy-rust | https://github.com/adwhit/itchy-rust | MIT (1,055 `a27a0edc59e3`) | 50 | 15 | 2025-01-07 |
+| itchcpp | https://github.com/bbalouki/itchcpp | MIT (1,096 `d08e5db6abff`) | 17 | 5 | 2026-11-08 |
+| truefix | https://github.com/truefix-labs/truefix | **MIT OR Apache-2.0** (MIT 1,069 `16131726f7fd`; Apache 11,342 `633629358516`) | 10 | 0 | 2026-08-13 |
+
+Seven rows, seven licences read by bytes. `truefix` is dual-licensed and the
+GitHub API shows only `Apache-2.0`: **take the MIT leg and record the choice
+in writing**, as legal pass 21 required for `akteneinsicht-api`.
+
+### The false-abundance warning for this plane
+
+This KB keeps a false-abundance table for planes whose vocabulary returns
+hundreds of irrelevant results. This plane contributes the worst case yet:
+**`FIX` is an English verb.** A query for `FIX drop copy` returns an FTC
+robotics SDK (327★). Anchor on `FIX protocol`, `quickfix` or `simplefix`.
+
+### Stop line — sharper on this plane than anywhere else in this KB
+
+A surveillance alert is **an accusation about a named person**. Escalating it
+to a STOR under MAR Article 16, or to a SAR, is a regulated act performed by a
+named, accountable human — and an insider-dealing allegation carries
+employment and criminal exposure for the individual it names.
+
+**The agent reconstructs, measures and ranks. The compliance officer accuses.**
+No pattern in this KB permits an agent to file a STOR, and none permits a
+detection threshold to arrive from an unlicensed or zero-star repository: a
+threshold is the part a regulator will ask the firm to justify, so it must be
+**client-owned configuration with a written rationale**, never inherited code.

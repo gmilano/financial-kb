@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Financial Services AI — Market Intelligence
@@ -47,6 +47,44 @@ updated: 2026-12-01
 > licence, star count, fork count, archived flag and push date in this pass is
 > **first-hand**. The split is: code facts are verified, legal facts are not.
 > Where sources disagree, the disagreement is printed rather than resolved.
+
+> ### ⚠️ Source grade for the pass-16 (market-abuse surveillance) material — eighth consecutive pass with no primary text
+>
+> **Every regulatory date, figure and attribution added by pass 16 is
+> secondary-grade.** Eight primary sources were attempted and **all eight
+> returned HTTP 000** from this environment: the ESMA STOR report PDF
+> (`esma.europa.eu`), `federalregister.gov`, `govinfo.gov`, `sec.gov`,
+> `catnmsplan.com`, `bsmsupervisao.com.br`, `eur-lex.europa.eu` and
+> `sebi.gov.in`.
+>
+> Consequences, stated so nobody re-derives them:
+> - The **SEC CAT restructuring** (proposed 20 Nov 2026; FR 24 Nov 2026;
+>   Rule 613 → Rule 17a-26; clock-sync retention 5 yr → 3 yr; no error-rate
+>   threshold in the proposed rule) is from law-firm summaries and Federal
+>   Register metadata. **The proposing release was not read**, and the proposal
+>   is **not final**.
+> - The **ESMA STOR figures** (7,179 for 2025 vs 6,763 for 2024; investment
+>   firms predominant; shares then derivatives; insider dealing a slight
+>   majority; six-section template under Delegated Regulation (EU) 2016/957)
+>   come from a compliance-press summary of the 14 Oct 2026 report. The PDF
+>   was **not read**.
+> - The **BSM figures** (41 alert/ranking processes, 60 algorithms, 63
+>   standardised queries, 11 using ML/AI, 50% false-positive reduction, 4 h → 1 h)
+>   are from Brazilian financial press reporting on a BSM study. The study was
+>   **not read**.
+> - The **SEBI items** (AI in surveillance; six-day action on a JPMorgan unit;
+>   PFUTP applied in the Jane Street matter; 2026 surveillance master circular;
+>   retail algo framework in force 1 Apr 2026) are from Indian trade press and
+>   law-firm blogs. The master circular was **not read**.
+> - **MAS, SFC and ASIC**: a market-research page asserting MAS/SFC
+>   anti-manipulation licensing duties cites no primary rule, so **nothing from
+>   it is recorded as fact**. No 2026 ASIC surveillance material was located.
+>
+> `github.com` and `raw.githubusercontent.com` **do** resolve, so pass 16's
+> code facts are **first-hand**: **27/27 repository URLs resolved** with
+> `git ls-remote`, and **22 of 27 licences read by bytes** with size and
+> sha256 (23 licence files — `truefix` carries two). The split is unchanged
+> from pass 15: **code facts verified, legal facts not.**
 
 ## The one number that matters
 
@@ -809,6 +847,49 @@ records were **not located**; the sources retrieved for this region are
 US-centric. Mexico appears in this KB's LATAM section on AI-fintech adoption
 but nothing was found on its trade-documents law. This is an informed gap, not
 coverage.
+
+#### Market-abuse surveillance — North America (2026-12-02, pass 16)
+
+**The dated item.** Secondary reporting: the SEC proposed on **20 Nov 2026**
+(Federal Register **24 Nov 2026**; release 2026-117) to **rescind Rule 613**
+and the CAT NMS Plan and adopt **Rule 17a-26**, moving Consolidated Audit
+Trail reporting from an SRO-run plan to a **direct Commission obligation** on
+broker-dealers, with substantially the same data. FINRA's Rule 6800 series
+would be rescinded later, once historical CAT cost collection completes.
+Two operational deltas: clock-synchronisation log retention **5 years → 3
+years**, and the CAT NMS Plan's **5% maximum error rate** has **no counterpart**
+in the proposed rule. **The proposal is not final** — Rule 613 and the 6800
+series govern today.
+
+**Correction to this KB, recorded rather than overwritten.** Pass 6 of this
+file stated that *"CAT reporting returns zero open-source results."* Searching
+the **format name** — `Consolidated Audit Trail` — rather than the system
+phrase surfaced three repositories: `markuskimius/catviewer` (GPL-2.0, 17,984 B
+`edaef632cbb6`), `jcape/cat-refdata` (**no licence file**) and `gmvq/CAT`
+(MIT, 1,061 B `bb941763792c`). All three are at **zero stars**. Pass 6's
+substance holds — three zero-star repos are not an ecosystem — but "zero
+results" was literally wrong, and the instrument rule that corrected it is
+legal pass 21's: **search the format, not the system.**
+
+**Market map.**
+
+| Layer | Who owns it | Open source |
+|---|---|---|
+| Detection + case management | Nasdaq SMARTS, NICE Actimize, Eventus, Steeleye | None found |
+| CAT submission | Incumbent reporting vendors | Three zero-star repos |
+| Order-book reconstruction | — | **Abundant, permissive** (MIT, 1,392★ / 315★ / 224★) |
+
+**The opportunity.** Pass 6's standing conclusion for NA capital markets is
+confirmed on this plane and now has a date attached: the work is **beside the
+submission, not inside it**. A dual-regime reconciliation harness
+(Pattern 48) is fundable precisely *because* the rule is moving — the firm must
+be able to assert accuracy under Rule 613 today and 17a-26 if adopted, and the
+data is the same under both. Clock-sync evidence is the one requirement whose
+retention actually changes, so it is the one to isolate first.
+
+**What not to sell.** Detection. The client has a vendor, the vendor's
+thresholds are the product, and no NA engagement should put a threshold from a
+zero-star repository in front of an examiner.
 
 ### EMEA
 
@@ -1647,6 +1728,47 @@ BNP Paribas and ING use Conpend.
    note the rulebook is purchased, not vendored (UCP 600 is ICC copyright,
    ISO 5909:2026 is CHF 204).
 
+#### Market-abuse surveillance — EMEA (2026-12-02, pass 16)
+
+**The duty, and why its shape drives the deliverable.** MAR **Article 16**
+binds market operators, venue-operating investment firms and any person
+professionally arranging or executing transactions to notify the competent
+authority **without delay** on **reasonable suspicion** — explicitly a lower
+bar than proof — and the duty **covers orders that were never executed**.
+Secondary reporting places the report on a **six-section** template under
+Delegated Regulation (EU) **2016/957**.
+
+**The volume trend, from ESMA's fourth annual STOR report (14 Oct 2026).**
+National competent authorities across the EEA received **7,179** STORs and
+related notifications in 2025, against **6,763** in 2024 — roughly **+6%**.
+Most came from **investment firms**; most concerned **shares**, then
+**derivatives**; **suspected insider dealing** was a slight majority.
+
+**Read the trend correctly.** +6% is mild. The pressure on an EMEA compliance
+desk is not report volume but **false positives** and the evidentiary work
+behind each dossier. That is the cost line an engagement can move, and it is
+why Brazil's measured 50% false-positive reduction (see LATAM) is the most
+useful number on this plane in any region.
+
+**Market map.** Vendor-dominated at the detection layer, as in NA. The
+distinguishing EMEA feature is the **evidentiary standard**: a STOR is a
+structured filing to a named authority on a statutory template, so the
+assembly of evidence is specifiable work with a published format.
+
+**The opportunity.** The **STOR pre-filing dossier builder** (Pattern 49).
+Two reasons it is the strongest regional fit in this pass:
+
+1. The template is published and stable, so the deliverable has a
+   specification rather than a vendor dependency.
+2. **Unexecuted orders are in scope**, and most trade stores retain only
+   fills. Order-lifecycle retention — placements, amendments, cancellations —
+   is a concrete, verifiable, week-one remediation that a firm cannot satisfy
+   its Article 16 duty without. This is the fundable finding for EMEA.
+
+**Written limit.** The agent assembles; the compliance officer suspects and
+files. *Reasonable suspicion* is a judgement the regulation assigns to a
+person, and the subject of a STOR is a named individual.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -2475,6 +2597,48 @@ East and Southeast Asia**.
    systems at key institutions. A trade-document agent at a Singapore bank
    inherits that duty, so the sellable artefact includes the adversarial test
    harness, not only the checker.
+
+#### Market-abuse surveillance — APAC (2026-12-02, pass 16)
+
+**The regional feature: the supervisor is the one running the AI.** Secondary
+reporting describes **SEBI** (India) using AI across surveillance and
+investigation, including action against a **JPMorgan** unit **six days** after
+its systems flagged activity in a newly launched closing-auction mechanism. In
+the **Jane Street** matter SEBI applied the **existing PFUTP** framework rather
+than creating a separate algorithmic-manipulation offence — a deliberate choice
+not to legislate a new category for algorithmic conduct. A SEBI executive
+director said in **September 2026** that AI should **assist** regulators rather
+than lead supervision.
+
+**Dated items.**
+
+| Item | Date | Substance |
+|---|---|---|
+| SEBI surveillance master circular (2026) | 2026 | Order spoofing measures, algo-trading identifiers with retail safeguards, **quarterly surveillance reporting by members** |
+| SEBI retail algo framework | fully in force **1 Apr 2026** | Retail algorithmic trading framework implementation |
+| MAS AI-assisted red teaming | from **1 Jul 2026** | Required of key financial institutions on critical, internet-facing systems |
+| Korea Basic Act on AI | **Jan 2026** | Region's first comprehensive binding AI statute |
+| APRA guidance | 2026 | Board and senior-management oversight of AI risk for banks, insurers, super trustees |
+
+**Declared gaps — searched and empty.** No 2026 **ASIC** market-surveillance
+material was located. Hong Kong **SFC** and **MAS** surveillance obligations
+appeared only via a low-quality market-research page that cites no primary
+rule, so **nothing from it is recorded here as fact**. No Japan-specific
+surveillance item was located. These are informed gaps, not coverage.
+
+**Open-source placement.** Two of the plane's detector repositories are
+India-authored (`tejaspandya9598/lob-market-manipulation-detection`,
+`anandQuant/L3-Order-Flow-Visualizer-Spoofing-Detection-Engine`, both MIT, both
+**0★**), consistent with the region's strong quant-education pipeline and with
+this plane's finding that the output is coursework rather than substrate.
+
+**The opportunity.** Pattern 50 — the **member-side feed and response**.
+SEBI's quarterly member surveillance reporting is a recurring, specified
+submission: conformance, completeness, timeliness and reproducibility. The
+scope is **per market**, never "APAC": India's layout is not Singapore's.
+
+**What not to sell.** Detection, into a market whose regulator acted in six
+days on its own systems.
 
 ### LATAM
 
@@ -3314,6 +3478,51 @@ transferable records was located. These are informed gaps: the searches ran
 (`MLETR Latin America Paraguay Belize Brazil Chile Peru electronic
 transferable records adoption 2026`, plus the mandated LATAM regional leg) and
 returned no regional legal instrument.
+
+#### Market-abuse surveillance — LATAM (2026-12-02, pass 16)
+
+**The strongest-quantified regional finding in this pass, and it is about the
+supervisor.** A study by **BSM**, B3's market supervisor, reports a
+surveillance estate of **41 alert and ranking processes, 60 algorithms and 63
+standardised queries, of which 11 use machine learning and AI**. Two measured
+results:
+
+- an ML model applied to transaction monitoring **cut false positives by 50%**;
+- an AI tool reduced analysis of certain investor-behaviour indicators **from
+  four hours to one**.
+
+BSM operates **MC²D**, a continuous-monitoring structure fed by **standardised
+submissions from participating institutions**. **CVM** has announced
+modernisation measures including AI in supervisory activities, emerging-risk
+monitoring and a **tokenisation working group**, and has met with **TCU** on
+capital-markets supervision and governance.
+
+**Why this matters beyond Brazil.** This KB has recorded LATAM leading on
+*rails* (Pix, pass 4/5) and lagging on *books*. This plane adds a third
+finding: **LATAM leads on supervisory AI, measured.** The 50% false-positive
+reduction is the most quotable figure on this plane in any region, because it
+is a **cost** result rather than a detection claim — and cost results fund
+engagements.
+
+**The inversion, stated as an engagement rule.** Where the supervisor owns the
+detection capability and the data to run it, the member firm's work is the
+**feed and the response**, not the detection. Proposing a surveillance
+platform to a B3 participant competes with BSM's own stack.
+
+**The opportunity.** Pattern 50, scoped to Brazil: MC²D submission
+conformance, and the ability to reconstruct the order book at any timestamp
+BSM asks about, from the firm's own data, reproducibly and months later.
+
+**Declared gap, and it is the honest one.** On this plane **LATAM is Brazil**.
+No open-source market-surveillance or order-book-reconstruction asset was
+located for **Argentina, Chile, Colombia, Mexico or Peru**, and no
+surveillance-specific regulatory item was located for those markets either —
+the searches returned general AI-in-fintech material (Mexico fintech AI
+adoption reported at **77%** in 2026, up from 60%; Colombia 66% in 2025) which
+belongs to other planes in this KB, not to this one. Mexico has **no dedicated
+AI-specific financial regulation**; authorities work through existing model
+governance, explainability and consumer-protection rules. Said plainly so the
+absence is not mistaken for coverage.
 
 ### Global / cross-region
 
