@@ -3204,3 +3204,237 @@ is the operative risk rather than a footnote.
 before any detector work: it determines the deployment model, and discovering
 the network clause after the service is built is a re-architecture, not a
 licence note. Reimplementation is the default recommendation.
+
+## Pattern 52 — The CARF/DAC8 filer, built on FATCA plumbing because CARF has none
+
+**Region: EMEA first (nearest deadline), then APAC.** The duty began
+**1 January 2026**; EU reports fall due **1 January–30 September 2027** and UK
+reports **31 May 2027**. Open-source CARF/DAC8 tooling located: **zero**. So
+the pattern is explicitly *build the new regime on the old regime's substrate*.
+
+### Wiring
+
+1. **Transport, signing and encryption — do not rewrite.** Take
+   `IRSgov/IDES-Data-Preparation-Java` or
+   `IRSgov/IDES-Data-Preparation-Dot-Net` (**CC0-1.0**, 6,555 B sha
+   `36ffd9dc085d`, byte-identical). CC0 is a worldwide, irrevocable dedication
+   with a licence fallback, so this vendors into a client deliverable in any
+   jurisdiction. It is FATCA/IDES-shaped, but packaging-signing-encrypting a
+   schema-valid return against a government gateway is the same problem.
+2. **Schema validation — two versions at once.** `rante-corporation/FatcaValidator`
+   (**MIT**, 1,074 B sha `1b42f4116dfd`) bundles **FATCA v2.0.1, CRS v2.0 and
+   CRS v3.0** and runs offline as a single native binary or a .NET library.
+   The v2.0→v3.0 migration overlaps CARF's first cycle, so a filer must hold
+   both: Cayman's DITC guidance alone has a **31 July 2026** v2.0 deadline and
+   a **30 June 2027** v3.0 deadline for the 2026 year.
+3. **Business rules — Schematron, client-owned.** `itplr-kosit/validator`
+   (**Apache-2.0**, 10,173 B sha `a6cba85bc92e`) is an XSD **+ Schematron**
+   engine that **ships no rules**. The CARF/DAC8 rule set goes here as client
+   configuration with a written rationale per rule. Python shops substitute
+   `sissaschool/xmlschema` (**MIT**, 1,131 B sha `de71695b2db6`) for XSD and
+   keep Schematron in kosit.
+4. **Return assembly from flat input — copy the shape, not the schemas.**
+   `backmarket-oss/dac7` (code **Apache-2.0**, `cli/LICENSE.md` 11,307 B sha
+   `13ab8e999fe9`) demonstrates the right architecture: flat JSON in →
+   validated, named, **GnuPG-encrypted** national XML out.
+5. **Conformance target — the authority's own code.** Test the registration and
+   submission contract against `hmrc/crs-fatca-registration`,
+   `-registration-frontend`, `-fi-management` and `-manual-submission` (all
+   **Apache-2.0**). This is the only plane in this KB where the supervisor's
+   side is published as running code.
+6. **Agent layer, narrow.** An MCP tool surface over steps 2–4 only: *validate
+   this file*, *explain this rejection*, *diff this return against the last
+   period*. Borrow the **mandatory verification gate** from
+   `Ryanczj0306/taxfill-mcp` (**MIT**, 1,296 B sha `c43a3ddd430f`) — no output
+   leaves the agent unvalidated.
+
+### Written refusals
+
+- **Do not vendor `backmarket-oss/dac7`'s `schemas/` or `examples/` without the
+  Etalab attribution.** They are **Etalab Open Licence 2.0** (6,706 B sha
+  `4eef97f9166b`, both directories byte-identical), not Apache-2.0, and Etalab
+  requires naming the Grantor **and the date of last update**. Record the
+  *Cahier des charges DPI-DAC7* version and retrieval date **at build time**;
+  reconstructing it later means re-deriving which revision shipped.
+- **Do not ship `zmokiem-ui/MDES-XML-Studio`.** No licence file exists anywhere
+  in its tree. Read it as a specification of the form; never link it.
+- **Do not adopt `jongho-han/fatca-crs`.** No licence file, self-described
+  prototype, default branch is an AI-session branch.
+- **Do not take a first-reporting-year date from a vendor blog.** Sources
+  conflict on whether 2026 is the first CRS v3.0 year; it is per-jurisdiction.
+
+**Stop line.** The agent assembles, validates and explains. A named,
+accountable human certifies the residence determination and submits. No step
+above permits an agent to file.
+
+## Pattern 53 — The licence-truth gate: a CI step that reads bytes, not badges
+
+**Region: Global.** This pattern exists because **this pass produced both
+failure directions on one plane**, and neither was visible to a badge reader.
+
+**The two failures, measured.**
+
+- **False positive.** `uchit/mcp-regulated-ai-compliance` presents an
+  "Apache 2.0" badge and a canonical first line. Its `LICENSE` is **12,227 B
+  sha `6828b74db122`** — 870 bytes larger than canonical — and after
+  `END OF TERMS AND CONDITIONS` it adds a **`DATASET LICENSE (separate from
+  code)`** section placing `src/data/**` under **CC BY 4.0 with attribution to
+  a named individual**. For an MCP knowledge server **the dataset is the
+  deliverable**, so the operative grant on the valuable half is not the one the
+  badge reports.
+- **Wrong-source failure.** A roundup called `Invaro/opentax-engine` AGPL-3.0.
+  The file reads **`Business Source License 1.1`** (6,151 B sha
+  `3d788bd570ab`) — *source-available, not open source*, with production use
+  barred until a per-version Change Date. "Copyleft, keep at arm's length" and
+  "not licensed for production at all" require different decisions, and only
+  one of those errors is safe.
+
+### The gate
+
+1. **Discover licence files without downloading blobs:**
+   `git clone --depth 1 --filter=blob:none --no-checkout` then
+   `git ls-tree -r HEAD --name-only | grep -iE 'licen[cs]e|copying|notice|unlicen|legal'`.
+   Cheap, and it is what found dac7's **four** licence paths and
+   MDES-XML-Studio's **zero**.
+2. **Resolve the default branch, never assume `main`:**
+   `git ls-remote --symref <url> HEAD`. Four repos this pass were `master` and
+   one was an AI-session branch; assuming `main` would have manufactured five
+   false "no licence" results.
+3. **Record `(size, sha256, first non-blank line)` on the file** — `wc -c` on
+   the file, never on `$(curl ...)`.
+4. **Fail the build on a sha change**, not on a name change. Then **read the
+   diff and decide whether it matters**: this pass found HMRC's four repos
+   split into two Apache variants whose entire difference is bracket style and
+   a missing trailing newline **inside the non-operative appendix** — a sha
+   change that means nothing. Hash to detect drift; read to decide.
+5. **Scan past `END OF TERMS AND CONDITIONS`.** A naive parser stops there.
+   Two grants in one file is now a recorded form.
+6. **Check the package manifest** before declaring a licence absent
+   (`Cargo.toml`, `pom.xml`, `package.json`, `pyproject.toml`) — carried
+   forward from legal passes 18 and 22.
+7. **Add `LICENCE` (British spelling) and the licence's own canonical document
+   name to the filename ladder** — `WithSecureLabs/chainsaw` and
+   `sleuthkit/autopsy` (`LICENSE-2.0.txt`) in legal pass 22.
+
+**Refusal.** No dependency enters a client deliverable on the strength of a
+GitHub badge, an SPDX field, or a third-party roundup. The bytes, or it does
+not ship.
+
+## Pattern 54 — The Brazilian dual-filer: two authorities, two clocks, one customer base
+
+**Region: LATAM.** The most concrete engagement on this plane in any region,
+because the obligation is live, domestic, explicit and completely unserved.
+
+**The duty.** **IN RFB nº 2.291/2025** (published **14 November 2025**,
+replacing **IN RFB 1.888/2019**) creates the **DeCripto** declaration, with the
+main monthly reporting duty from **1 July 2026** and filing due the **last
+business day of the following month**. It is built to feed the OECD **CARF** so
+Receita Federal can exchange automatically under its treaties. **Separately**,
+Banco Central's **C212** covers FX-linked crypto operations on its own cadence.
+Alongside **e-Financeira** for accounts, Brazil has the fullest domestic AEOI
+stack in the region.
+
+**The architecture this forces.** One customer base, **two authorities, two
+schedules, two formats** — and the failure mode is not a rejected file but an
+*inconsistency between two filings about the same transaction*. So the design
+point is a **single normalised transaction ledger** with two renderers, never
+two pipelines reading the same source twice.
+
+### Wiring
+
+1. **One canonical event store** for crypto and FX-linked operations, with the
+   period-close boundary explicit and immutable once filed.
+2. **Two renderers** over it: DeCripto (monthly, Receita) and C212 (Banco
+   Central cadence). Share the normalisation; share nothing else.
+3. **A reconciliation assertion** that is itself a deliverable: for any period,
+   every transaction appears in exactly the filings it belongs to, with a
+   reproducible figure. Pass 16's BSM finding and pass 9's supervisory-reporting
+   asset both landed on the same conclusion — *the firm's product is the
+   submission, and its value is reproducibility on demand.*
+4. **Identifier validation at the edge.** `OrtaMarco/mx-fiscal-mcp-server`
+   (**MIT**, 1,067 B sha `259063913eeb`) is Mexican — RFC, CURP, CLABE, NSS,
+   CFDI 4.0, SAT catalogues, read-only, no API keys — and it is the **only
+   LATAM national-identifier agent found in 17 passes**. It is not Brazilian,
+   so it is the **template**, not the component: identifier validation is the
+   primitive AEOI due diligence needs first, and this shows its shape.
+5. **Schematron rules** as in Pattern 52, step 3, with the Brazilian rule set
+   client-owned.
+
+### Written refusals
+
+- **Do not hardcode a DeCripto threshold.** Sources conflict (R$30,000/month
+  versus regardless-of-value) and all are secondary. Make it configuration,
+  and have the client's tax counsel set it against the text of IN RFB
+  2.291/2025.
+- **Do not let an agent sign or submit.** Legal pass 22's crossing applies
+  directly here: in Brazil, acts reserved to a qualified professional are
+  reserved, and a tax filing about a named person is a statement to the state.
+
+**Sequencing.** Build the ledger and the reconciliation assertion first, the
+renderers second. A client that can reproduce any filed figure on request has
+the asset; one with two pipelines and no reconciliation has two liabilities.
+
+## Pattern 55 — The Hong Kong offset filer: one firm, two standards, a year apart
+
+**Region: APAC.** Recorded because it is the cleanest instance on this plane of
+a *single* obliged entity facing two migrations at once.
+
+**The facts.** Hong Kong's CARF amendments passed in **November 2026** (sources
+give 1 or 4 November; unresolved). Reporting providers **collect from 2027**;
+the IRD **exchanges from 2028**. Separately, the **amended CRS takes effect in
+2028, with exchanges from 2029**. Singapore is adjacent but not aligned:
+regulations enacted **11 August 2026**, exchanges from **September 2028**.
+
+**Why this is a pattern and not a note.** The naive response is two projects.
+That is wrong for the same reason Pattern 54's two pipelines are wrong: the two
+standards describe **overlapping populations with different field sets and
+different clocks**, so the duplication lands in due diligence — the part that
+involves customers and cannot be run twice without contradicting itself.
+
+### Wiring
+
+1. **One due-diligence and self-certification record per customer**, versioned,
+   with the *regime applicability* as derived data rather than a stored flag —
+   because applicability changes when a commitment date moves, and on this
+   plane dates move (Mexico has shifted across three OECD list editions).
+2. **Regime-versioned renderers**: CARF-2027 and amended-CRS-2028 as two
+   outputs of one determination, with the schema version pinned per
+   jurisdiction per year.
+3. **Validation across both** with `rante-corporation/FatcaValidator` (MIT) for
+   CRS v2.0/v3.0 coverage, plus client-owned Schematron in
+   `itplr-kosit/validator` (Apache-2.0) for the rules the schemas cannot state.
+4. **No APAC-specific component exists to adopt.** `panchasarapavan/itr-mcp`
+   (**MIT**, 1,079 B sha `148d241598db`) is the only plane-relevant APAC repo
+   located and its reconciliation, tax and capital-gains engines are
+   **`not_implemented`** — it is a useful shape for an Indian tax MCP surface
+   and nothing more. This is a build on the Pattern 52 substrate.
+
+### The India corollary, stated because it inverts a prior finding
+
+India is listed by the OECD as **not committed** to CARF (alongside El
+Salvador, Georgia and Viet Nam), with no published implementation timeline,
+while remaining a full CRS and FATCA participant. Legal pass 22 found the
+opposite asymmetry — **India had a published form (BSA §63) where the US had
+only a practice**. Here India has the practice and no CARF form.
+
+**The rule this establishes: readiness is per-duty, never per-country.** An
+APAC engagement plan with one readiness level for "India" will be wrong in both
+directions at once. For India the correct product today is CRS/FATCA
+due-diligence quality, not a CARF filer — and the OECD commitments list is a
+**dated** artifact to re-read, not a fact to cache.
+
+---
+
+### Known defect in this file — recorded, deliberately not fixed in pass 17
+
+`grep -ohE '^## Pattern [0-9]+' compose/patterns.md | sort | uniq -cd` reports
+**duplicate pattern numbers that pre-date this pass** and are identical in
+`git show HEAD`: **Pattern 12, 13, 14 and 15 appear twice each, and Pattern 24
+appears four times.** Patterns 52–55 added in pass 17 are each unique.
+
+**Not repaired here, on purpose.** Other files in this KB — and patterns within
+this one — cite patterns *by number* ("generalises Pattern 42", "see Pattern
+51"). Renumbering would silently redirect those citations to different content,
+which is a worse defect than the duplication. A fix must renumber **and** update
+every inbound reference in the same change, and should be its own pass with the
+reference graph verified before and after.

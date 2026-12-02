@@ -1795,3 +1795,145 @@ No pattern in this KB permits an agent to file a STOR, and none permits a
 detection threshold to arrive from an unlicensed or zero-star repository: a
 threshold is the part a regulator will ask the firm to justify, so it must be
 **client-owned configuration with a written rationale**, never inherited code.
+
+## Pass 17 (2026-12-02) — the AEOI plane: agents that fill a cross-border tax form
+
+The plane for this pass is **automatic exchange of information (AEOI)** — the
+duty on a financial institution to identify an account holder's *foreign* tax
+residence and report it to its own authority, which then exchanges it abroad.
+Four regimes meet here: **US FATCA**, the OECD **CRS**, the EU's **DAC**
+series, and the OECD **CARF** for crypto-assets. 2026 is the pivot year: CARF
+collection and DAC8 both started **1 January 2026**.
+
+Census before opening the plane (case-insensitive, over the eight `.md` files):
+`carf` 0, `aeoi` 0, `automatic exchange` 0, `common reporting` 0, `dac2` 0,
+`crypto-asset reporting` 0, `tax residence` 0, `8966` 0, `form 1042` 0,
+`qi agreement` 0, `e-financeira` 0, `receita federal` 0, `mcaa` 0. Virgin.
+
+### Reconfirmation declared as reconfirmation, not as a finding
+
+The mandated generic queries (`top open source AI agents financial 2026 github
+MIT`, `github trending financial AI 2026`) returned **FinRobot, FinGPT, OpenBB,
+virattt/ai-financial-agent, virattt/dexter, shiyu-coder/Kronos, LangAlpha,
+FinceptTerminal, HKUDS Vibe-Trading, anthropics/financial-services, FinRL and
+awesome-finance-agents** — and a census shows **all twelve are already in this
+KB**, in 2–6 files each. Sixteen passes of trading/research-agent roundups have
+converged: the generic finance-agent surface is saturated for this KB, and the
+marginal value of the generic query is now **zero**. The new rows below were
+found by naming the *duty*, not the industry.
+
+### The agent layer for this plane
+
+| Agent | Repo | Licence (read by bytes) | What it actually does | Adoptable? |
+|---|---|---|---|---|
+| AgentTax MCP | https://github.com/AgentTax/agenttax-mcp | MIT — 1,082 B sha `6ea3db2db30e` | Exposes tax liability + compliance status as MCP tools, logging each call to an account | Code yes; **the answers come from the hosted `agenttax.io` API** — the repo is a client, not an engine |
+| GoodVat MCP | https://github.com/goodvat/mcp-server-goodvat | MIT — 1,064 B sha `5a1881426976` | VAT/GST knowledge + **live EU VAT number lookup via VIES** | Yes, and VIES is the one genuinely authoritative call in the set |
+| taxfill-mcp | https://github.com/Ryanczj0306/taxfill-mcp | MIT — 1,296 B sha `c43a3ddd430f` | Guided intake, deterministic PDF form fill, **mandatory verification gate** before output | Yes — the verification gate is the reusable idea, not the forms |
+| MX Fiscal MCP | https://github.com/OrtaMarco/mx-fiscal-mcp-server | MIT — 1,067 B sha `259063913eeb` | Validates **RFC, CURP, CLABE, NSS**, reads CFDI 4.0, queries SAT catalogues; read-only, no API key | Yes — the only LATAM-national-identifier agent found in 17 passes |
+| ITR MCP | https://github.com/panchasarapavan/itr-mcp | MIT — 1,079 B sha `148d241598db` | Indian income-tax return assembly | **Partly** — reconciliation, tax/capital-gains engines and ITR JSON are `not_implemented` |
+| Regulated-AI compliance MCP | https://github.com/uchit/mcp-regulated-ai-compliance | **Two grants in one file** — 12,227 B sha `6828b74db122` | EU AI Act / APRA / NIST AI RMF / ISO 42001 knowledge as 6 tools, 53 resources, 5 prompts | Yes **but see the licence finding below — the dataset is not Apache-2.0** |
+
+Six rows, six licence files read byte-by-byte. All six MCP servers, which is
+itself the measurement: **the AEOI agent layer that exists is MCP-shaped**, a
+tool surface over a deterministic calculation, not an autonomous agent.
+
+### T91 — the dangerous false *positive*: a licence that calls itself Apache-2.0 and is not only that
+
+`uchit/mcp-regulated-ai-compliance` presents a badge and a description reading
+**"Apache 2.0"**, and its `LICENSE` opens with the canonical two lines
+(`Apache License` / `Version 2.0, January 2004`). Measured against the
+byte-canonical Apache-2.0 from `hmrc/crs-fatca-registration` (11,357 B sha
+`c71d239df917`), the file is **12,227 B — 870 bytes larger** — and `diff`
+returns 66 lines. What the extra bytes are, read in order after
+`END OF TERMS AND CONDITIONS`:
+
+1. A **filled-in** notice (`Copyright 2026 Uchit Vyas (https://hellouchit.com)`)
+   in place of the blank appendix template.
+2. A section headed **`DATASET LICENSE (separate from code)`** placing
+   `src/data/dataset.json`, `src/data/crosswalks.json`,
+   `src/data/anti-patterns.md` and `src/data/playbooks/` under
+   **Creative Commons Attribution 4.0 (CC BY 4.0)**, "with attribution required
+   to: Uchit Vyas — hellouchit.com".
+3. A **NOT LEGAL ADVICE** disclaimer.
+
+**For an MCP knowledge server the dataset *is* the deliverable.** The six tools
+are a thin shell; the 53 resources are the product. So the operative grant on
+the thing a client would actually ship is **CC BY 4.0 with named-individual
+attribution**, while every scanner that matches on the filename, the title line
+or the repo badge records `Apache-2.0` and no attribution duty at all.
+
+This is the **mirror image** of the central legal-KB pass-22 finding. There,
+`sleuthkit/sleuthkit` had *ten* grants and a root scan reported **unlicensed** —
+a false negative that invites "no restrictions". Here a single file reports
+**one permissive grant** and hides a **second, attribution-bearing** grant over
+the valuable half — a false *positive*. Both failures come from the same cause:
+*the scanner read a name, not the bytes.* Recorded as a distinct hazard class
+because the remedy differs: a false negative makes you look harder, a false
+positive makes you stop looking.
+
+Measured limit, stated as a limit: the file's **body text also deviates** from
+canonical Apache-2.0 — clause 6 (trademarks) is reworded, and clause 9 is
+retitled **"Accepting Warranty or Support"** where the canonical text reads
+"Accepting Warranty or Additional Liability". The file nonetheless points to
+`http://www.apache.org/licenses/LICENSE-2.0` as the License. **Treat the text
+at that URL as governing and do not rely on the local wording**; the actionable
+finding is the CC BY 4.0 dataset leg, which no canonical reading removes.
+
+### T92 — the roundup said AGPL; the bytes said BUSL. Not open source at all.
+
+A secondary roundup described **`Invaro/opentax-engine`** ("the deterministic
+tax engine for AI agents", claiming the highest recorded TaxCalcBench score at
+96% exact returns) as **AGPL-3.0, with commercial licences available**. The
+file says otherwise: 6,151 B sha `3d788bd570ab`, first non-blank line
+**`Business Source License 1.1`**.
+
+BUSL-1.1 is **source-available, not open source**: it forbids production use
+outside a stated Additional Use Grant until a per-version Change Date, after
+which the version converts to a stated change licence. An engineer who read the
+roundup would have concluded "copyleft, so keep it at arm's length"; the truth
+is "**not licensed for production use at all**, so arm's length does not help."
+The two errors point opposite ways, and only one of them is safe.
+
+The companion repo `christianbowie/openaccountants` (1,000+ CPA-reviewed tax
+guides across 190+ jurisdictions, MCP server included) **is** genuinely
+AGPL-3.0 — 34,523 B sha `0d96a4ff68ad`. So the roundup conflated two projects
+that sit on opposite sides of the open-source line. **Read the file in the repo
+you are about to adopt, not the one next to it in the list.**
+
+### ★ Cross-KB calibration — fourth and fifth of the series, and the first size collision
+
+Legal pass 22 established that a prior measurement in a *different* industry
+KB is a calibration pattern. Two matched **byte-identically** this pass:
+
+- **11,325 B sha `cb5e8e7e5f4a`** — recorded in legal pass 22; measured here on
+  `amouat/xsd-validator`.
+- **11,357 B sha `c71d239df917`** — recorded in legal pass 22 on
+  `calebevans/mulder` and `omerbenamram/evtx`; measured here on **three HMRC
+  repositories**.
+
+Different industries, independent measurement, identical bytes. And the first
+**collision**, which is the more instructive half: `openaccountants` here is
+AGPL-3.0 at **34,523 B sha `0d96a4ff68ad`**, while **34,523 B sha
+`8486a10c4393`** is already recorded *inside this KB* — pass 16 measured it on
+`Lunyn-HFT/lunary` (`compose/patterns.md`, Pattern 51), and legal pass 22
+independently recorded the same bytes on gaming's `LibreTranslate`.
+
+*Same licence name, same byte count, different file* — and this time the
+collision is verifiable by `grep` within this repository rather than by
+cross-KB reference. Three KBs have now confirmed the rule: **the pair (label,
+size) does not identify a licence file. Only the sha does — and the sha
+identifies the file, not the grant.**
+
+### Stop line for this plane
+
+An AEOI report is a **statement to a tax authority about a named person's
+foreign tax residence**, and in most of these regimes a wrong or missing one
+carries penalties on the institution and, under India's and the UK's regimes,
+on named officers. Determining tax residence is a **due-diligence judgment on
+self-certification evidence**, not a lookup.
+
+**The agent assembles, validates and explains the file. A named, accountable
+human certifies the residence determination and submits.** No pattern in this
+KB permits an agent to submit an AEOI return, and none permits a residence
+determination to be inferred from an address field alone — that is precisely
+the inference the self-certification form exists to displace.

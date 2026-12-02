@@ -891,6 +891,48 @@ retention actually changes, so it is the one to isolate first.
 thresholds are the product, and no NA engagement should put a threshold from a
 zero-star repository in front of an examiner.
 
+
+#### Cross-border tax information reporting (AEOI) — North America (2026-12-02, pass 17)
+
+**Two countries, and the United States is the one jurisdiction on this plane
+that stands outside the multilateral standard.**
+
+**United States — the unilateral regime, plus a brand-new domestic return.**
+FATCA (IRC ch. 4) is a US statute enforced by **30% withholding** and operated
+through bilateral IGAs and the **IDES** gateway. The US is **not a CRS
+participant**; its CARF commitment is for first exchanges **by 2029**, the
+latest of the committed groups, and reporting on it is a **political
+commitment rather than enacted law**. The live domestic instrument is
+**Form 1099-DA** under **IRC §6045** as amended by the Infrastructure
+Investment and Jobs Act: required for digital-asset transactions on or after
+**1 January 2025**, with **cost-basis** reporting for assets acquired and held
+at the same broker from **1 January 2026**. The IRS has published penalty
+relief for good-faith 2025 filers, and **Notice 2026-20** extends temporary
+relief on the adequate-identification rules through **31 December 2026**.
+
+**The licensing finding that places the opportunity.** The IRS publishes its
+*own* FATCA preparation tool — `IRSgov/IDES-Data-Preparation-Java` and
+`-Dot-Net` — under an explicit **CC0 1.0 Universal** dedication (6,555 B sha
+`36ffd9dc085d`, byte-identical across the two). Legal pass 22 recorded the US
+EPA's chain-of-custody tool as live with **no licence file at all**, insisting
+that 17 U.S.C. §105 is not a grant. **Same government, opposite practice.** The
+IRS tool is a worldwide-safe starting point; the EPA's is not. Do not
+generalise from "US federal".
+
+**Opportunity, North America.** (1) A **1099-DA basis-tracking and
+reconciliation** service for brokers: the 1 January 2026 basis rule is the
+operationally hard part, it is **not retroactive** (only assets acquired and
+held at that broker count), and the relief notices expire. (2) A **FATCA
+pipeline modernisation** around the CC0 IRS tool, which is adoptable without
+reciprocity — the strongest permissive foundation found on this plane in any
+region. (3) **Canada** has committed to first CARF exchanges in the **2027**
+group, so Canadian CASPs face the near deadline while their US counterparts do
+not until 2029 — a **cross-border asymmetry inside one market**, and the most
+concrete NA engagement shape here: a group operating in both countries needs
+two different filings on the same customer base.
+
+**Declared gap for this region.** No open-source tooling for **1099-DA** was
+located, and none for CARF. Searched; empty.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -1769,6 +1811,58 @@ Two reasons it is the strongest regional fit in this pass:
 files. *Reasonable suspicion* is a judgement the regulation assigns to a
 person, and the subject of a STOR is a named individual.
 
+
+#### Cross-border tax information reporting (AEOI) — EMEA (2026-12-02, pass 17)
+
+**The region with both the nearest deadline and, uniquely on this plane, the
+authority's own code in the open.**
+
+**EU — DAC8 is live now.** Council Directive **(EU) 2023/2226 (DAC8)** applies
+from **1 January 2026** per the European Commission's own DAC8 page. It covers
+**MiCA-authorised** crypto-asset service providers *and* non-MiCA
+"crypto-asset operators", who must register in a single member state where they
+operate. The first reporting period is **calendar 2026** — nothing before it is
+in scope — with reports due to national authorities within **9 months** of the
+first fiscal year (**1 January–30 September 2027**) and inter-authority exchange
+by **30 September 2027**. DAC8 sits atop DAC2 (accounts) and DAC7 (platforms).
+
+**United Kingdom — a statutory instrument, in force, with a dated first
+report.** The **Reporting Cryptoasset Service Providers (Due Diligence and
+Reporting Requirements) Regulations 2025 (SI 2025/744)**, made **24 June 2025**
+and in force **1 January 2026**, implement CARF in UK law. RCASPs report
+annually on a calendar-year basis, **first report due 31 May 2027** for 2026.
+HMRC published CARF guidance in its International Exchange of Information
+Manual at **IEIM800001** (November 2025). HMRC's own impact note estimates
+roughly **50 RCASPs** bearing about **£800,000/year** in additional costs, with
+CARF expected to raise **£315m** over the four years to 2029/30 — *fewer than
+60 obliged entities in the whole UK market*, which is a precise and unusually
+small addressable set. **Marked as unconfirmed:** the registration deadline is
+reported as **31 January 2027** by one adviser and as "the later of 31 May 2027
+or a January date" by another; and an announced amendment extending reporting to
+**UK-resident** users was not verified as made. Confirm against SI 2025/744 and
+the IEIM before citing either in a deliverable.
+
+**★ The regional asset: HMRC runs its AEOI service in public.** Four
+repositories — `hmrc/crs-fatca-registration`, `-registration-frontend`,
+`-manual-submission` and `-fi-management` — are the **live code of a G7 tax
+authority's CRS/FATCA onboarding journey**, all **Apache-2.0**, read by bytes
+(11,357 / 11,356 / 11,357 / 11,357 B). No other region on this plane exposes the
+authority side at all. For an EMEA engagement this is the difference between
+guessing at the filer/authority contract and reading it.
+
+**France — the only national DAC7 filer tool located.** `backmarket-oss/dac7`
+builds, validates and **GnuPG-encrypts** the DGFiP return, with code under
+Apache-2.0 and the **DGFiP schemas under the French government's Etalab Open
+Licence 2.0** — which obliges an attribution naming the Grantor **and the date
+of last update** of the *Cahier des charges DPI-DAC7* it was built from.
+
+**Opportunity, EMEA.** (1) A **DAC8 CASP filer** — the region's nearest
+unserved deadline, zero open supply, obliged entities already identifiable
+through MiCA authorisation registers. (2) A **DAC7 multi-member-state
+generalisation** of the Back Market tool, which is France-only by construction;
+the per-state divergence *is* the billable work. (3) **Conformance testing
+against HMRC's published service** — a filer-side product whose correctness can
+be demonstrated against the authority's actual code rather than asserted.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -2640,6 +2734,59 @@ scope is **per market**, never "APAC": India's layout is not Singapore's.
 **What not to sell.** Detection, into a market whose regulator acted in six
 days on its own systems.
 
+
+#### Cross-border tax information reporting (AEOI) — APAC (2026-12-02, pass 17)
+
+**The region where the most populous market has, measurably, not signed up —
+and that absence is the finding.**
+
+**India — listed by the OECD as *not committed* to CARF.** The OECD Global
+Forum's commitments list names **El Salvador, Georgia, India and Viet Nam**
+among relevant jurisdictions that have not made the political commitment,
+noting they are "in the process" and expect to do so later. No Indian
+implementation timeline has been published. India remains a **CRS and FATCA**
+participant, so the gap is specific to crypto-assets.
+
+This is the sharpest instance on this plane of a pattern legal pass 22 recorded
+from the other direction. There, **India had a published form** (BSA §63) where
+the **US had only a practice**. Here it inverts: **India has the practice and
+no CARF form.** The lesson generalises — *a jurisdiction's maturity is per-duty,
+never per-country,* and a regional engagement plan that treats "India" as one
+readiness level will be wrong in both directions.
+
+**Singapore — committed, enacted, and on the later cycle.** IRAS states CARF
+exchanges commence with partner jurisdictions from **September 2028**, with
+regulations enacted **11 August 2026**; one source puts collection start at
+**1 January 2027**. Reporting CASPs must identify users and report transactions.
+
+**Hong Kong — passed, with the two standards on different clocks.** The
+Legislative Council passed CARF amendments in **November 2026** (sources give
+1 or 4 November; **not resolved here**). Providers collect from **2027** and the
+Inland Revenue Department exchanges from **2028**. Separately, the **amended CRS
+takes effect 2028 with exchanges from 2029** — so a Hong Kong institution faces
+**two standards with a one-year offset**, the clearest case on this plane of a
+single obliged entity running two migration projects at once.
+
+**Japan and South Korea** are in the **2027** first-exchange group. South Korea
+also introduced the region's first comprehensive, legally binding **AI statute**
+in January 2026, and Japan has submitted a bill amending its **Payment Services
+Act** and **Financial Instruments and Exchange Act** — AI-governance and
+crypto-regime changes landing in the same window as the reporting duty.
+
+**Supply, measured.** One plane-relevant APAC repo was located:
+`panchasarapavan/itr-mcp` (MIT, 1,079 B sha `148d241598db`), an Indian
+income-tax MCP server — and its reconciliation, tax and capital-gains engines
+are **`not_implemented`**. Nothing was located for Singapore, Hong Kong, Japan
+or Korea AEOI filing. **An informed gap: APAC on this plane is India, Singapore
+and Hong Kong by regulation, and essentially nothing by open-source supply.**
+
+**Opportunity, APAC.** (1) **Hong Kong's offset** — a single filer that handles
+CARF-from-2027 and amended-CRS-from-2028 without two codebases. (2) **Singapore
+readiness ahead of the 2027 collection start**, where the regulation is already
+enacted and the tooling is not. (3) In **India**, the correct product is *not* a
+CARF filer: it is CRS/FATCA due-diligence quality and 1099-DA-equivalent
+exchange reporting for Indian platforms with foreign users — build for the duty
+that exists, and watch the commitments list for the one that does not yet.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -3524,6 +3671,71 @@ AI-specific financial regulation**; authorities work through existing model
 governance, explainability and consumer-protection rules. Said plainly so the
 absence is not mistaken for coverage.
 
+
+#### Cross-border tax information reporting (AEOI) — LATAM (2026-12-02, pass 17)
+
+**The region with the most explicit domestic crypto-reporting instrument on
+this plane, and the least settled commitment dates.**
+
+**Brazil — the named instrument, and it is already biting.**
+**Instrução Normativa RFB nº 2.291/2025**, published **14 November 2025**,
+creates the **DeCripto** declaration and **replaces IN RFB 1.888/2019**. Most
+sources place the main monthly reporting duty in effect from **1 July 2026**,
+with reporting due by the **last business day of the following month**; one
+adviser states domestic exchanges have reported under the CARF-aligned standard
+since **1 January 2026**, with individual self-reporting from July. The regime
+is explicitly designed to feed the **OECD CARF**, letting Receita Federal
+exchange automatically under its treaties. A **separate** Banco Central
+reporting path (**C212**) covers FX-linked crypto operations on its own cadence
+— so a Brazilian CASP reports **to two authorities on different clocks**. This
+sits alongside Brazil's long-standing **e-Financeira** (the SPED-family account
+reporting obligation), giving Brazil the fullest domestic AEOI stack in LATAM.
+
+**Marked as disputed, not resolved:** the DeCripto thresholds. One guide says
+exchanges report **regardless of value**; others cite **R$30,000/month** for
+off-exchange or FX-linked operations. The sources conflict and all are
+secondary. **Confirm against the text of IN RFB 2.291/2025 and the Receita
+DeCripto service page before using any threshold in a deliverable.**
+
+**Chile and Colombia — committed to first CARF exchanges in 2027**, the early
+group, per the OECD commitments list (edition dated **14 September 2026**: 46
+jurisdictions in 2027, 27 in 2028, 4 in 2029). **This is the first pass in
+which Chile has a nameable instrument in this KB on any plane** — legal pass 22
+recorded Chile as an explicit, searched-and-empty gap. Worth stating plainly:
+Chile's appearance here is *a commitment date on an OECD list*, not domestic
+implementing legislation, which was **not located**.
+
+**Mexico and Argentina — the dates genuinely conflict across list editions, and
+this is recorded as disputed rather than resolved.** An older OECD list placed
+**Mexico** in the **2027** group; a later edition placed it in **2028**; two
+September 2026 summaries place it among the four committed to **2029**.
+**Argentina** was listed as *not yet committed* in a December 2025
+OECD-derived report and as committed to **2029** by a later source. Because the
+OECD reissues this list and jurisdictions move between groups, **the edition
+date is part of the fact**. Any client-facing date must be taken from the
+current Global Forum commitments page on the day it is quoted.
+
+**Supply, measured — and LATAM is not empty here.**
+`OrtaMarco/mx-fiscal-mcp-server` (MIT, 1,067 B sha `259063913eeb`) validates
+**RFC, CURP, CLABE and NSS**, reads **CFDI 4.0** invoices and queries the
+**SAT** status service and catalogues, read-only and without API keys. It is the
+**only LATAM national-identifier agent found in seventeen passes** of this KB,
+and identifier validation is exactly the primitive AEOI due diligence needs
+first. No open-source **DeCripto**, **e-Financeira** or Chilean/Colombian CARF
+tooling was located — searched, and empty.
+
+**Opportunity, LATAM.** (1) A **DeCripto + C212 dual-filer** for Brazilian
+CASPs: two authorities, two cadences, one customer base, a live deadline and
+zero open supply — the most concrete engagement on this plane in any region.
+(2) **Chile/Colombia 2027 readiness**, where the commitment is dated and
+domestic implementation is not yet visible, so the early work is gap analysis
+rather than filing. (3) Extend the **Mexican identifier agent** into an AEOI
+due-diligence component — it already does the hard, local, unglamorous part.
+
+**The stop line, as elsewhere on this plane.** A residence determination is a
+due-diligence judgment on self-certification evidence and a tax filing is a
+statement to the state about a named person. The agent assembles and validates;
+a named, accountable human certifies and submits.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -4617,3 +4829,55 @@ Plane: trade finance digitisation and electronic transferable records.
   ICC Digital Standards Initiative reportedly run one as a web resource.
 - **Primary sources**: unread for the sixth consecutive pass. See the sourcing
   warning at the top of this file.
+
+### Gap register — pass 17 additions (2026-12-02)
+
+Searched and empty, on the cross-border tax information reporting (AEOI) plane:
+
+- **No open-source CARF or DAC8 return builder, in any region.** The duty began
+  **1 January 2026**; first reports fall due **Jan–30 Sep 2027** (EU) and
+  **31 May 2027** (UK). Zero open supply eleven months in, against four
+  projects plus an official government tool for FATCA, a 2014 regime.
+- **No open-source Form 1099-DA tooling** (US), despite the basis-reporting
+  rule biting from 1 January 2026.
+- **No open-source DeCripto or e-Financeira tooling** (Brazil), nor Chilean or
+  Colombian CARF tooling.
+- **No open-source AEOI self-certification / due-diligence platform.** The sole
+  artifact is `berkehanbudak1-byte/fatca-crs-kontrol`, a single HTML file whose
+  own README calls it a pre-check and not legal advice (first commits November
+  2026), with rules it says need expert verification.
+- **No standalone CbCR XML generator.** The only OECD CbC XML v2.0 generator
+  located sits inside `ConductionNL/shillinq`, which is **EUPL-1.2** —
+  copyleft, and Apache/MIT are not outbound-compatible with it.
+- **No AEOI tooling located for Singapore, Hong Kong, Japan or Korea**, each of
+  which has a dated obligation. APAC's only plane-relevant repo,
+  `panchasarapavan/itr-mcp`, has `not_implemented` engines.
+- **Two repos on the plane carry no licence file**, usable only as a
+  specification of the form, never adoptable: `zmokiem-ui/MDES-XML-Studio`
+  (licence-shaped file absent from the entire tree) and `jongho-han/fatca-crs`
+  (prototype; default branch is an AI-session branch).
+
+Disputed and **explicitly not resolved** this pass:
+
+- **Mexico's and Argentina's CARF commitment years** move between editions of
+  the OECD list (Mexico 2027 → 2028 → 2029 across editions; Argentina "not yet
+  committed" → 2029). **The edition date is part of the fact.**
+- **Whether 2026 is the first CRS XML v3.0 reporting year** — vendor sources
+  state the UK/Luxembourg/Ireland confirmed 2026, and others state exchanges
+  begin 1 January 2027. Per-jurisdiction; unreconciled.
+- **DeCripto thresholds** (R$30,000/month versus regardless-of-value).
+- **UK RCASP registration deadline** (31 January 2027 versus a later-of
+  formulation), and whether the announced extension to UK-resident users was
+  made.
+- **Hong Kong's CARF bill passage date** (1 versus 4 November 2026).
+
+Stated limits, not findings:
+
+- **Primary sources unread for the seventh consecutive pass.** DAC8 came from
+  the European Commission's own page and 1099-DA from IRS pages — the two
+  strongest sources on this plane — but **SI 2025/744, IN RFB 2.291/2025 and
+  the current OECD Global Forum commitments page were not read directly.**
+  Confirm any date before it enters a client deliverable.
+- **No star or fork counts are claimed** for the 25 repositories measured this
+  pass. `gh api` is denied for repositories outside this session, so
+  popularity was recorded as unavailable rather than estimated.

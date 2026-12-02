@@ -1847,3 +1847,261 @@ Trail`, `limit order book C++`, `ITCH parser nasdaq`, `VPIN order flow
 toxicity`, `wash trading detection`, `spoofing detection order book`,
 `market abuse surveillance`, `trade surveillance`, `FIX protocol python`,
 `exchange matching engine open source`.
+
+## Pass 17 (2026-12-02) — the AEOI foundations, and the first plane where *both* sides of the pipe are open source
+
+AEOI has two sides: the **filer** (a financial institution building an XML
+return) and the **authority** (a tax administration registering filers and
+receiving files). In sixteen prior passes this KB has usually found one side
+open and the other closed. Here **both** are open — and, measured, the two
+governments chose *opposite* licensing instruments.
+
+### The authority side — HMRC publishes its production CRS/FATCA service
+
+| Repo | Role in the service | Licence | Bytes / sha256-12 |
+|---|---|---|---|
+| https://github.com/hmrc/crs-fatca-registration | Registration backend for the CRS/FATCA service | Apache-2.0 | 11,357 / `c71d239df917` |
+| https://github.com/hmrc/crs-fatca-registration-frontend | Registration UI | Apache-2.0 | 11,356 / `c5accbbd8546` |
+| https://github.com/hmrc/crs-fatca-manual-submission | Manual file submission path | Apache-2.0 | 11,357 / `c71d239df917` |
+| https://github.com/hmrc/crs-fatca-fi-management | Financial-institution record management | Apache-2.0 | 11,357 / `c71d239df917` |
+
+Four repositories, one service, four licence files read by bytes. This is the
+**actual running code of a G7 tax authority's AEOI onboarding journey**, under
+a licence Globant can build on without reciprocity.
+
+### T93 — four repos in one government org, one declared licence, and one of them differs
+
+The four sizes above are **11,357 / 11,356 / 11,357 / 11,357**. Three share sha
+`c71d239df917`; `crs-fatca-registration-frontend` is sha `c5accbbd8546`, one
+byte smaller. `cmp -l` and `diff` locate the whole divergence:
+
+1. The appendix boilerplate brackets are **`{}`** where the other three use
+   **`[]`** — four bytes changed, **size-neutral**.
+2. The file **has no trailing newline**: the siblings end `License.\n`, the
+   frontend ends `License.` — `diff` prints `\ No newline at end of file`, and
+   `od -c` confirms the missing `\n`. **That one byte is the entire size
+   difference.**
+
+Both divergences sit **inside the non-operative appendix** ("How to apply the
+Apache License to your work"), so the grant is identical and nothing here is a
+legal problem. That is exactly why it is worth recording: it is a **clean
+control** for the measurement method. Legal pass 22 found MISP and TheHive at
+*identical* byte counts with different shas (a moved newline inside the AGPL
+appendix). Here, inside **one organisation's own four-service deployment**, the
+same text drifts again. A licence-identity check built on `(name, size)` sees
+three files where there are two variants; a check built on sha sees two
+variants and then has to read them to learn the difference is cosmetic.
+**Hash to detect drift, read to decide whether it matters.** Both steps.
+
+### The filer side — the IRS ships its own FATCA preparation tool, and dedicates it
+
+| Repo | Role | Licence | Bytes / sha256-12 |
+|---|---|---|---|
+| https://github.com/IRSgov/IDES-Data-Preparation-Java | Official IRS tool: packages, signs and encrypts FATCA XML for the IDES gateway | **CC0-1.0** | 6,555 / `36ffd9dc085d` |
+| https://github.com/IRSgov/IDES-Data-Preparation-Dot-Net | The same tool for .NET | **CC0-1.0** | 6,555 / `36ffd9dc085d` |
+| https://github.com/rante-corporation/FatcaValidator | Offline validation of FATCA v2.0.1 and OECD CRS v2.0 **and v3.0** against bundled official schemas; CLI binary + .NET library | MIT | 1,074 / `1b42f4116dfd` |
+| https://github.com/Tathevik/fatca | PHP: converts bank client data to an IDES-submittable FATCA file | **CC0-1.0** | 6,854 / `fe68f0a01935` |
+| https://github.com/berkehanbudak1-byte/fatca-crs-kontrol | Single-HTML offline FATCA/CRS customer **pre-check**: sorts self-certification answers into reasonable / manual-review / not-reasonable and lists documents to request | MIT | 1,076 / `e98ec243971a` |
+| https://github.com/backmarket-oss/dac7 | Builds, validates and **GnuPG-encrypts** the French DGFiP DAC7 platform-operator XML from flat JSON | **Apache-2.0 + Etalab-2.0, split by directory** | see T95 |
+| https://github.com/ConductionNL/shillinq | Contains the only OECD **CbC XML v2.0** country-by-country report generator located | **EUPL-1.2** | 13,716 / `d84525829e2a` |
+
+The two IRS repositories carry **byte-identical** licence files (6,555 B sha
+`36ffd9dc085d`).
+
+### T94 — the US federal grant question, answered the opposite way from the legal KB
+
+Legal pass 22 recorded `USEPA/COC` — the US EPA's own chain-of-custody tool —
+as **live with no licence file under 8 names × 3 branches**, and insisted that
+17 U.S.C. §105 (US Government works are not subject to domestic copyright) is
+**not a grant**, because it says nothing about the work outside the United
+States and nothing about contributors.
+
+The IRS answered the same question the other way. `IDES-Data-Preparation-Java`
+and `-Dot-Net` each carry an explicit **CC0 1.0 Universal** dedication — 6,555
+bytes of operative text whose first line is `CC0 1.0 Universal` and whose third
+is `Statement of Purpose`. CC0 does what §105 cannot: it is an **affirmative,
+worldwide, irrevocable** waiver with a **fallback licence** if a waiver is
+ineffective in some jurisdiction.
+
+So, measured and placed: **two agencies of one government, two opposite
+practices.** The EPA relies on statute and silence; the IRS publishes a grant.
+The engineering consequence is blunt — *the IRS tool is safe to vendor into a
+client deliverable anywhere in the world, and the EPA tool is not.* **Do not
+generalise from "US federal" to "public domain": check the repository.**
+
+Second, smaller finding in the same family: `Tathevik/fatca` is **also CC0**,
+at **6,854 B sha `fe68f0a01935`** — 299 bytes larger than the IRS file and a
+different sha. `diff` returns 146 lines. Both are CC0 1.0; the IRS file opens
+`CC0 1.0 Universal` / `Statement of Purpose`, the other opens `CC0-1.0` /
+the Creative Commons "NOT A LAW FIRM" preamble. **Two CC0 1.0 files, 146 lines
+of difference, same grant.** The lesson holds for the permissive end of the
+spectrum, not just for Apache and AGPL.
+
+### T95 — the grant partitioned by directory, reproduced in a second industry, with a government open-data licence inside
+
+`backmarket-oss/dac7` carries **four** licence files:
+
+| Published path | Licence | Bytes / sha256-12 |
+|---|---|---|
+| `LICENSE.md` (root) | **Not a grant — a Markdown map** (`# Licenses`) | 922 / `c5f027b74bf6` |
+| `cli/LICENSE.md` | Apache-2.0 | 11,307 / `13ab8e999fe9` |
+| `schemas/LICENSE.md` | **Etalab Open Licence 2.0** | 6,706 / `4eef97f9166b` |
+| `examples/LICENSE.md` | **Etalab Open Licence 2.0** | 6,706 / `4eef97f9166b` |
+
+The root file is 922 bytes of prose that *assigns licences by directory*: the
+Python code under `cli/` is Apache-2.0, while the schemas and examples are
+"taken or adapted from documents issued by Direction Générale des Finances
+Publiques, in its *Cahier des charges DPI-DAC7, Revenus 2025, v1.6*" and are
+released under **Etalab-2.0**. The two Etalab files are byte-identical.
+
+This is **legal pass 22's Form 7 — "the grant is not in a file, it is in a
+map"** — independently reproduced in a second industry, and in a far more
+benign form: 4 paths and 3 regimes rather than sleuthkit's ~22 globs across 10.
+But the *actionable* part is new and is the reason it matters here:
+
+**The unfree-ish layer is the layer you are obliged to ship.** You cannot
+validate a DAC7 return without the DGFiP schemas, and those schemas are not
+Apache-2.0. Etalab Open Licence 2.0 is permissive and explicitly declared
+compatible with CC-BY, ODC-BY and the UK OGL — but it carries an **attribution
+duty with a time dimension**: an acknowledgement of authorship naming the
+Grantor **and the date of the last update** of the Information. So a client
+deliverable embedding these schemas must carry a DGFiP attribution that states
+*which version and date* of the *Cahier des charges* it was built from.
+
+Pass 15 of this KB found a plane where **the specification was the unfree
+layer**. This is the inverse and the better case: the specification *is* free,
+but under a **national government open-data licence that no SPDX-only pipeline
+models**, and with an obligation that is a *provenance statement* rather than a
+copyleft trigger. Record the version and date at build time — retrofitting it
+later means re-deriving which schema revision you shipped.
+
+### T96 — the appendix-stripped Apache, and the appendix filled in with someone else's name
+
+Two more Apache-2.0 variants, both structurally new to this KB's inventory:
+
+- **`itplr-kosit/validator` — 10,173 B sha `a6cba85bc92e`, 176 lines.** Against
+  the 11,325 B canonical it is **1,152 bytes and 26 lines shorter**, and `diff`
+  shows exactly why: the entire **`APPENDIX: How to apply the Apache License to
+  your work`** block is **absent**, plus a title-indentation difference. Every
+  previously recorded Apache variant differed by whitespace; this one is missing
+  a whole block. It is still Apache-2.0 — the appendix is non-operative — so
+  this is the case where **size-based detection fails safely**.
+- **`backmarket-oss/dac7` `cli/LICENSE.md` — 11,307 B sha `13ab8e999fe9`.**
+  `diff` against canonical shows the appendix is **present and filled in**:
+  `Copyright 2025 Jung SAS` where the template reads
+  `Copyright {yyyy} {name of copyright owner}`. The variant was created by
+  *completing* the template, not by reformatting it.
+
+The second one carries a practical warning that the first does not. The named
+entity is **Jung SAS** — *not* Back Market, whose org publishes the repository.
+The appendix copyright line is the one place in a copied Apache `LICENSE` where
+a **wrong legal entity can be asserted silently**, because it is the one line
+nobody reads and every tool ignores. When Globant forks an Apache-2.0 project,
+that line is either corrected or deleted. Nothing in between.
+
+**Apache-2.0 variant inventory after this pass — 10 distinct files.** Legal
+pass 22 recorded six (11,325 / 11,341 / 11,343 / 11,357 / 11,358 / 11,365).
+This pass adds four: **10,173** (appendix absent), **11,307** (appendix filled,
+`Jung SAS`), **11,356** (no trailing newline, `{}`), **12,227** (composite, with
+a second CC BY 4.0 grant — see `agents/top.md` T91).
+
+### T97 — the only CbCR generator found is EUPL-1.2, and that is a compose hazard
+
+Country-by-country reporting is the one AEOI-adjacent regime for which **no
+standalone open-source XML generator was located**. The closest is inside
+`ConductionNL/shillinq`, which renders the OECD **CbC XML v2.0** layout through
+a `CbcXmlDocument` class — and the containing application is **EUPL-1.2**
+(13,716 B sha `d84525829e2a`).
+
+EUPL-1.2 is **copyleft**, with a compatibility list permitting relicensing to
+named licences (GPL, AGPL, MPL, EPL and others) — Apache-2.0 and MIT are **not**
+on it in the outbound direction. So the one available CbCR generator cannot be
+lifted into a permissively-licensed client deliverable. The route, if a client
+needs CbCR, is the one legal pass 22 used for the IPL/CPL core of sleuthkit:
+**do not vendor it — run it as a separate process and talk schema across the
+boundary.**
+
+Incidental observation, recorded because it is a licence-detection trap in its
+own right: shillinq's **default branch is not `main`** and the repository also
+vendors an Anthropic skill directory containing its own `LICENSE.txt` and
+`NOTICE` under `.claude/skills/`. A recursive licence scan of this repo returns
+files that describe a **vendored tool**, not the project.
+
+### Generic XML validation substrate — adoptable, and not FATCA-specific
+
+| Repo | Licence | Bytes / sha256-12 | Note |
+|---|---|---|---|
+| https://github.com/sissaschool/xmlschema | MIT | 1,131 / `de71695b2db6` | Python XSD validation + data conversion; the practical substrate for a Python AEOI builder |
+| https://github.com/itplr-kosit/validator | Apache-2.0 (appendix absent) | 10,173 / `a6cba85bc92e` | XML Schema **+ Schematron** engine, ships **no rules** — you supply the AEOI business rules |
+| https://github.com/amouat/xsd-validator | Apache-2.0 | 11,325 / `cb5e8e7e5f4a` | Thin Java XSD wrapper |
+| https://github.com/NCAR/crux | **BSD-3-Clause titled "CRUX License"** | 2,902 / `486a3e3b33fb` | Java CLI XML Schema + Schematron validator |
+
+Schematron matters on this plane: AEOI failures are mostly **business-rule**
+failures (a TIN absent where the schema permits absence but the regime does
+not), which XSD cannot express and Schematron can.
+
+### T98 — "CRUX License" is BSD-3-Clause, and its licence file points outward for further terms
+
+`NCAR/crux` returns `CRUX License` as its first line — no SPDX identifier, no
+recognisable licence name. Read in full, the three numbered conditions and the
+all-caps disclaimer are **BSD-3-Clause verbatim**, with the UCAR copyright
+substituted and the title replaced. So the grant is BSD-3-Clause and a scanner
+keying on the title line records an unknown bespoke licence. **This is legal
+pass 22's "Form 6 — the canonical name of the document, not of the file",
+rotated: here the *file* name is conventional and the *document title* is not.**
+
+The more consequential half is the last third of the file, which is **not part
+of the BSD text at all**: a table headed "The CRUX source code contains the
+following contributions as unmodified dependencies", listing **Saxon HE**
+(Saxonica), JUnit, Apache Commons Lang, Xerces, XML Resolver, Apache Ant and
+**ISO Schematron XSLT** (Rick Jelliffe / Academia Sinica) — each with a "Source
+Link for Additional Terms".
+
+A new form, and it is the friendly one: **the licence file discloses that the
+distributed artifact carries other parties' terms, and sends you elsewhere to
+read them.** It does not grant those terms and does not claim to. Saxon HE in
+particular is Saxonica's own release and not BSD. So `crux` is safe to *use*
+and requires a dependency-terms review before it is *redistributed* —
+and, usefully, its own licence file is what tells you so. Contrast legal pass
+22's Volatility License, where the licence file reached *outward* to capture
+your orchestrator; this one reaches outward to **warn** you.
+
+### Measured absences — searched and empty
+
+- **No open-source CARF or DAC8 return builder was located.** Every CARF/DAC8
+  hit was a commercial compliance vendor or an explainer. The regime whose
+  obligations began **1 January 2026** has, eleven months in, **no open filer
+  tooling** — while FATCA, a 2014 regime, has four projects and an official
+  government tool. Supply lags the duty by roughly a decade.
+- **No open-source AEOI self-certification / due-diligence platform.** The only
+  artifact in that space is `fatca-crs-kontrol`, a single HTML file whose own
+  README calls it a pre-check and not legal advice, first committed November
+  2026. Its rules are a *summary* that the repo itself says needs expert
+  verification.
+- **Two repos in this plane carry no licence file at all**, and neither is
+  adoptable — usable only as a specification of the form:
+  `zmokiem-ui/MDES-XML-Studio` (CRS/FATCA/CbCR test-XML generator with official
+  XSDs bundled, licence-shaped file absent from the entire tree) and
+  `jongho-han/fatca-crs` (self-described prototype; **its default branch is an
+  AI-session branch**, `claude/laughing-bardeen-2fpbhh` — a provenance signal
+  worth noting before anyone treats it as a maintained project).
+- **No standalone CbCR generator** — see T97.
+
+### Method
+
+**25 GitHub URLs re-resolved with `git ls-remote` at publication time: 25 live,
+0 dead**, with four negative controls confirmed dead (`hmrc/crs-fatca-reporting`,
+`IRSgov/IDES-Data-Preparation`, `backmarket-oss/dac8`, `NCAR/crux-validator`)
+and one renamed-sibling catch (`IRSgov/IDES-Data-Preparation-Net` dead while
+`IRSgov/IDES-Data-Preparation-Dot-Net` lives). **22 licence files read by bytes**
+on file — size, `sha256`-12 and first non-blank line — never over a pipe.
+
+Licence discovery used legal pass 22's cheap instrument,
+`git clone --depth 1 --filter=blob:none --no-checkout` followed by
+`git ls-tree -r HEAD --name-only | grep -iE 'licen[cs]e|copying|notice'`, which
+lists licence files **without downloading blobs**. It is what found dac7's four
+paths and MDES-XML-Studio's zero. Default branches were resolved with
+`git ls-remote --symref` rather than assumed — `master` for four of these repos
+and an AI-session branch for one, so an assumption of `main` would have
+produced four spurious "no licence" results. `curl -sI` against github.com
+remains useless (it returns the proxy's CONNECT 200).

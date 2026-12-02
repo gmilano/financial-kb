@@ -1283,3 +1283,79 @@ located either: `case management` returns nothing on this plane. Firms use the
 vendor's case module or a generic ticketing system. If a client needs an
 auditable case trail, it is a build on a generic workflow engine, not a
 customisation of a surveillance platform — because none exists to customise.
+
+## Pass 17 (2026-12-02) — the AEOI plane: the customisable surface is a *government service*
+
+This KB's standing question for a vertical plane is: what real, customisable
+platform exists that AI can sit on top of — an Odoo, an OpenMRS, a Moodle?
+
+On the AEOI plane the answer is unusual and better than the question assumes.
+There is **no open-source AEOI platform** a firm can deploy. What exists
+instead is **a tax authority's own production service, published under
+Apache-2.0** — which is not a platform to customise, but something arguably
+more valuable: *the other end of the wire, readable.*
+
+### The platform that exists: HMRC's CRS/FATCA service
+
+| Component | Repo | Licence |
+|---|---|---|
+| Registration backend | https://github.com/hmrc/crs-fatca-registration | Apache-2.0 (11,357 B sha `c71d239df917`) |
+| Registration frontend | https://github.com/hmrc/crs-fatca-registration-frontend | Apache-2.0 (11,356 B sha `c5accbbd8546`) |
+| Manual submission | https://github.com/hmrc/crs-fatca-manual-submission | Apache-2.0 (11,357 B sha `c71d239df917`) |
+| FI record management | https://github.com/hmrc/crs-fatca-fi-management | Apache-2.0 (11,357 B sha `c71d239df917`) |
+
+Four components, four licence files read by bytes. HMRC publishes the whole
+MDTP-style service: a Scala/Play backend-plus-frontend pair, an FI management
+service and a manual submission path.
+
+**What a member firm can actually do with it.** Not fork it — a UK firm has no
+use for running HMRC's registration journey. The value is **conformance**:
+these repositories define, in executable form, what the authority accepts —
+field validity, the registration state machine, the manual-submission
+envelope. A filer-side product can therefore be **tested against the
+authority's real contract** instead of against an adviser's summary of it.
+
+This is the same shape pass 9 found in supervisory reporting and pass 16 found
+in B3/BSM's MC²D: **the firm's customisable surface is the submission, not the
+supervision.** Three independent planes, one conclusion. The difference here is
+that for the first time the supervisor's side is not merely *specified* but
+**published as running code under a permissive licence.**
+
+### The filer-side substrate that can be customised
+
+| Platform / tool | Repo | Licence | Customisation surface |
+|---|---|---|---|
+| IRS IDES data preparation (Java and .NET) | https://github.com/IRSgov/IDES-Data-Preparation-Java · https://github.com/IRSgov/IDES-Data-Preparation-Dot-Net | **CC0-1.0** (6,555 B sha `36ffd9dc085d`, identical) | Packaging, signing and encryption for the FATCA gateway — the plumbing nobody should rewrite |
+| Offline FATCA/CRS validator | https://github.com/rante-corporation/FatcaValidator | MIT (1,074 B sha `1b42f4116dfd`) | Bundles **FATCA v2.0.1 + CRS v2.0 + CRS v3.0**; the version-straddling validator the 2026/27 migration needs |
+| French DAC7 builder | https://github.com/backmarket-oss/dac7 | Apache-2.0 code + **Etalab-2.0** schemas | Generalising one member state's return to many — the per-state divergence *is* the work |
+| Schema + Schematron engine | https://github.com/itplr-kosit/validator | Apache-2.0 (10,173 B sha `a6cba85bc92e`) | **Ships no rules.** You supply the AEOI business rules — which is exactly the customisable asset |
+| Python XSD substrate | https://github.com/sissaschool/xmlschema | MIT (1,131 B sha `de71695b2db6`) | Validation + XML↔Python conversion under a Python AEOI builder |
+
+### Why Schematron, not XSD, is the asset on this plane
+
+AEOI rejections are mostly **business-rule** failures, not schema failures: a
+TIN omitted where the schema permits omission but the regime does not; a
+residence country inconsistent with a self-certification; a mandatory
+`DocRefId` reused across periods. XSD cannot express these; **Schematron can.**
+
+`itplr-kosit/validator` ships an engine with **no rules at all**, which makes it
+the ideal base: the rule set becomes **client-owned configuration with a
+written rationale** — the same conclusion pass 16 reached about surveillance
+thresholds, for the same reason. A regulator will ask the firm to justify the
+rule, so the firm must own it, not inherit it from a repository.
+
+### Honest gaps on this plane
+
+- **No deployable open-source AEOI platform.** There is no Odoo of AEOI. The
+  category is served by commercial vendors, and that is a market fact, not an
+  absence of demand.
+- **No CARF or DAC8 platform of any kind in the open**, for a duty live since
+  **1 January 2026**.
+- **No open self-certification / due-diligence workflow.** The only artifact is
+  a single HTML pre-check file that disclaims itself.
+- **`zmokiem-ui/MDES-XML-Studio`** bundles official CRS/FATCA/CbCR XSDs and
+  mirrors MDES validation rules, which makes it a genuinely useful **reading**
+  of the form — but it carries **no licence file anywhere in its tree**, so it
+  is a specification to study and **never** a component to ship.
+- **`ConductionNL/shillinq`** holds the only CbCR generator located and is
+  **EUPL-1.2**: run it across a process boundary, do not vendor it.

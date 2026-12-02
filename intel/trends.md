@@ -1855,3 +1855,132 @@ somebody else's property.
 > govinfo.gov, sec.gov, catnmsplan.com, bsmsupervisao.com.br,
 > eur-lex.europa.eu, sebi.gov.in). Verify against the primary text before any
 > figure here reaches client material.
+
+## Pass 17 (2026-12-02) — the AEOI trend line, and the first plane where the *reporting duty itself* is the new product
+
+Sixteen passes of this KB have tracked AI arriving at a financial function.
+This plane is different: **the function is new.** CARF data collection and DAC8
+both began **1 January 2026**, so the duty is eleven months old, and the
+tooling gap is therefore measurable rather than inferred.
+
+### T87 — the industry-wide trend line, from the mandated generic searches
+
+The 2026 generic picture, with the most rigorous source separated from the
+vendor forecasting:
+
+- **Cambridge CCAF's *2026 Global AI in Financial Services Report*** (April
+  2026; **628 institutions, AI vendors and regulators across 151
+  jurisdictions**) is the survey of record: **81%** of financial-services firms
+  adopting AI at some level, **40%** of industry respondents at advanced
+  adoption versus roughly **half that among regulators**, and fintechs ahead of
+  incumbents **47% to 30%** on advanced adoption (**57% to 45%** on agentic).
+- **Deployment is internal.** Four of the top five financial-services AI use
+  cases are **back-office** functions, and the report states AI remains
+  concentrated in internal operations rather than business-model change. This is
+  the fourth consecutive pass in which this KB's own supply measurements agree
+  with that: the open tooling clusters on **filing, validating and
+  reconciling**, not on advising.
+- **Value measurement is the stated blocker**, not capability: **55%** of
+  industry and **63%** of regulator respondents find AI value hard to measure.
+- **Assurance lags adoption.** Only **54%** of APAC firms report a fully
+  established AI assurance programme, and **48% of 130 surveyed regulators**
+  were still exploring AI or not engaged at all.
+- **Data privacy is the top perceived risk** (73%).
+
+**The trend that matters for this KB:** the constraint has moved from "can a
+model do this" to "**can the firm evidence that it did**". Every artifact this
+pass favours — a verification gate, a Schematron rule set, a provenance
+statement — is an evidencing artifact. That is where fundable work is.
+
+### T88 — four legal objects on one fact, and the fact is *foreign tax residence*
+
+This is the plane's structural finding: **four regimes govern the same datum**
+— where an account holder is resident for tax — and they are **not four
+drafts of one rule**. Measured differences that change the product:
+
+| Regime | What it is | Direction | Reciprocity |
+|---|---|---|---|
+| **US FATCA** (IRC ch. 4, 2010) | Unilateral US statute, enforced by **30% withholding**, operated through bilateral IGAs and the **IDES** gateway | Inbound to the US | **Asymmetric** — the US receives far more than it sends |
+| **OECD CRS** | Multilateral standard under a competent-authority agreement (**MCAA**) | Multi-directional | **Reciprocal by design** |
+| **EU DAC** (DAC2 accounts, DAC7 platforms, **DAC8** crypto) | A **directive** — binds member states to legislate, not institutions directly | Intra-EU + inbound | Reciprocal, mediated by national law |
+| **OECD CARF** | Crypto-asset-specific standard; collection from **1 Jan 2026**, first exchanges **2027** | Multi-directional | Reciprocal |
+
+**The US is not in CRS.** It runs FATCA instead, and its CARF commitment is for
+first exchanges **by 2029** — the latest group — and is **a political
+commitment, not legislation**. Its domestic instrument is **Form 1099-DA**
+under IRC §6045 as amended by the Infrastructure Investment and Jobs Act:
+required for transactions on or after **1 January 2025**, with **basis**
+reporting for assets acquired and held at that broker from **1 January 2026**.
+
+So a product serving a US broker and a product serving an EU CASP are **not the
+same product with a locale switch**: one files a *domestic information return*
+to the IRS, the other files a *reportable-user XML* for onward exchange. This
+reproduces, in a fourth plane, the pattern this KB keeps finding — *neighbouring
+jurisdictions regulate different objects, not the same object differently.*
+
+### T89 — the supply/duty lag, measured
+
+| Regime | In force since | Open filer tooling located |
+|---|---|---|
+| FATCA | 2014 reporting | **4 projects + an official IRS tool in two languages** |
+| CRS | 2017 reporting | Covered by `FatcaValidator` (v2.0 **and v3.0** schemas) |
+| DAC7 | 2023 reporting | **1** (`backmarket-oss/dac7`, France-specific) |
+| CbCR | 2016 | **0 standalone** (one generator inside an EUPL-1.2 app) |
+| **CARF / DAC8** | **1 January 2026** | **0** |
+
+**Open-source supply on this plane trails the obligation by roughly a decade.**
+FATCA is twelve years old and has a government-published tool; CARF is eleven
+months old and has nothing. Both searched directly and repeatedly.
+
+The read for AI Studios: **the gap is at its widest exactly where the duty is
+newest and the deadline is nearest.** CARF/DAC8 first reports fall due between
+**January and 30 September 2027** in the EU and by **31 May 2027** in the UK.
+There is no open starting point, the commercial vendors have one, and clients
+are buying in the next two quarters.
+
+### T90 — a schema migration is landing on top of the new regime, in the same window
+
+**CRS XML Schema v3.0** (with User Guide v4.0, released by the OECD in **October
+2024**) replaces v2.0, and it lands in the *same* window as CARF's first cycle.
+Cayman's DITC guidance shows the overlap concretely: a **31 July 2026** deadline
+still on **v2.0**, and a **30 June 2027** deadline on **v3.0** for the 2026 year.
+
+**A filer must therefore run two schema versions concurrently and know which
+jurisdiction expects which.** That is a *versioned-validation* problem, and it
+is the single most reusable thing on this plane: `rante-corporation/FatcaValidator`
+is notable precisely because it bundles **FATCA v2.0.1, CRS v2.0 and CRS v3.0**
+together and runs offline.
+
+**Marked as disputed, because the sources disagree and the difference is
+operational:** whether 2026 is the *first* v3.0 reporting year. One vendor
+source states the UK, Luxembourg and Ireland have confirmed 2026 as the first
+v3.0 year; another states most jurisdictions adopt the new format for exchanges
+**beginning 1 January 2027**. These are **not reconcilable**, both are
+compliance-vendor publications, and the answer is per-jurisdiction. **Confirm
+against the national tax authority before citing a first-year date in any
+deliverable.** Likewise the EU DAC8 first-filing deadline: the European
+Commission's own page says within **9 months** of the first fiscal year (so
+1 January–30 September 2027), while a commercial guide says **31 January 2027**
+— the Commission is the authoritative source and the earlier date is likely a
+national rule, not the directive.
+
+### T91–T98
+
+Recorded in `agents/top.md` (T91 the Apache-labelled file with a second CC BY
+4.0 grant; T92 the roundup that said AGPL where the bytes said BUSL-1.1) and
+`repos/foundations.md` (T93 four government repos, one declared licence, one
+divergent byte; T94 the IRS's CC0 against the EPA's silence; T95 the grant
+partitioned by directory with a national open-data licence inside; T96 the
+appendix-stripped and appendix-filled Apache variants; T97 the EUPL-1.2 CbCR
+generator; T98 "CRUX License" as retitled BSD-3-Clause whose own file points
+outward for dependency terms).
+
+### What this plane is *not* evidence for
+
+It is **not** evidence that AEOI is an unserved market. It is evidence that it
+is unserved **by open source**. Commercial AEOI reporting is a mature vendor
+category, and at least one UK vendor's material surfaced in the same searches.
+The opportunity is therefore **integration and assurance around a bought
+engine, or a client-owned build on validated substrate** — not "there is no
+competition here". Stated explicitly because an empty GitHub result on a
+regulated duty is the most over-read signal this KB handles.

@@ -9,6 +9,72 @@ updated: 2026-12-02
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-02 (pass 17)
+
+### New this week — the generic finance-agent surface is saturated; the new agents were found by naming the *duty*
+
+The mandated roundup queries returned **FinRobot, FinGPT, OpenBB,
+virattt/ai-financial-agent, virattt/dexter, shiyu-coder/Kronos, LangAlpha,
+FinceptTerminal, HKUDS Vibe-Trading, anthropics/financial-services, FinRL and
+awesome-finance-agents** — and a case-insensitive census shows **all twelve are
+already in this KB**, in 2–6 files each. Recorded as a **reconfirmation, not a
+finding**: after seventeen passes the generic finance-agent query has marginal
+value **zero** for this KB. Every new row below came from searching the
+**obligation** (AEOI: FATCA / CRS / DAC8 / CARF), not the industry.
+
+**Plane this week: cross-border automatic exchange of tax information.** Virgin
+by census before opening (`carf` 0, `aeoi` 0, `automatic exchange` 0,
+`common reporting` 0, `dac2` 0, `tax residence` 0, `8966` 0, `form 1042` 0,
+`e-financeira` 0, `mcaa` 0). **CARF collection and DAC8 both began 1 January
+2026**, so the duty is eleven months old.
+
+| Agent | Repo | Licence (bytes / sha256-12) | Note |
+|---|---|---|---|
+| AgentTax MCP | https://github.com/AgentTax/agenttax-mcp | MIT 1,082 / `6ea3db2db30e` | Tax liability + compliance status as MCP tools; **answers come from the hosted agenttax.io API** — a client, not an engine |
+| GoodVat MCP | https://github.com/goodvat/mcp-server-goodvat | MIT 1,064 / `5a1881426976` | UK/EU VAT, US sales tax, India GST knowledge + **live VIES VAT-number lookup** |
+| taxfill-mcp | https://github.com/Ryanczj0306/taxfill-mcp | MIT 1,296 / `c43a3ddd430f` | Guided intake + deterministic form fill + **mandatory verification gate**; the gate is the reusable idea |
+| MX Fiscal MCP | https://github.com/OrtaMarco/mx-fiscal-mcp-server | MIT 1,067 / `259063913eeb` | RFC/CURP/CLABE/NSS validation, CFDI 4.0, SAT catalogues — **the only LATAM national-identifier agent in 17 passes** |
+| ITR MCP | https://github.com/panchasarapavan/itr-mcp | MIT 1,079 / `148d241598db` | Indian ITR assembly; reconciliation, tax and capital-gains engines are **`not_implemented`** |
+| Regulated-AI compliance MCP | https://github.com/uchit/mcp-regulated-ai-compliance | **Two grants in one file** 12,227 / `6828b74db122` | EU AI Act/APRA/NIST/ISO 42001 as 6 tools + 53 resources — **dataset is CC BY 4.0, not Apache-2.0** |
+
+Six rows, six licence files read by bytes. **All six are MCP servers** — the
+AEOI agent layer that exists is a tool surface over a deterministic
+calculation, not an autonomous agent.
+
+### 🔴 The week's licence headline: both failure directions, on one plane
+
+- **False positive.** `uchit/mcp-regulated-ai-compliance` shows an "Apache 2.0"
+  badge and a canonical opening line. The file is **870 bytes larger** than
+  canonical and, after `END OF TERMS AND CONDITIONS`, adds a **`DATASET LICENSE
+  (separate from code)`** section putting `src/data/**` under **CC BY 4.0 with
+  attribution to a named individual**. For an MCP knowledge server **the
+  dataset is the product.** This is the mirror of legal pass 22's sleuthkit
+  false negative (ten grants reported as "unlicensed"): same cause — *the
+  scanner read a name, not the bytes* — opposite direction, different remedy.
+- **Wrong source.** A roundup called `Invaro/opentax-engine` AGPL-3.0. The file
+  reads **`Business Source License 1.1`** (6,151 / `3d788bd570ab`) —
+  source-available, **production use barred** until a per-version Change Date.
+  Its sibling `christianbowie/openaccountants` genuinely *is* AGPL-3.0
+  (34,523 / `0d96a4ff68ad`). The roundup conflated two projects on opposite
+  sides of the open-source line.
+
+### ★ Cross-KB calibration — and the first *size collision*
+
+**11,325 B `cb5e8e7e5f4a`** and **11,357 B `c71d239df917`**, both recorded in
+legal pass 22, were re-measured byte-identically here (`amouat/xsd-validator`
+and three HMRC repos). And the collision: `openaccountants` is **34,523 B
+`0d96a4ff68ad`** while **34,523 B `8486a10c4393`** is already in this KB from
+pass 16 (`Lunyn-HFT/lunary`). Same licence name, same size, different file.
+
+### Stop line for this plane
+
+An AEOI report is a statement to a tax authority about a named person's foreign
+tax residence, and residence is a **due-diligence judgment on self-certification
+evidence**, not a lookup. **The agent assembles, validates and explains; a
+named, accountable human certifies and submits.** No pattern in this KB lets an
+agent file, and none lets residence be inferred from an address field — that is
+exactly the inference the self-certification form exists to displace.
+
 ## 2026-12-02 (pass 16)
 
 ### New this week — the accusation layer is empty and the plumbing layer is abundant, inside one obligation
