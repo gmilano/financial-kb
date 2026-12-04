@@ -2344,3 +2344,128 @@ correctly dead: `gmilano/this-repo-does-not-exist-control`,
 **`tazama-lf/Tazama`** — a plausible capitalisation under an owner whose other
 repos are live. Pass 19's rule reproduces: **resolving the owner is not
 resolving the address.**
+
+## Pass 21 (2026-12-04) — the Sharia-compliance foundations: one permissive API platform with nobody on it, and two small repos that are genuinely good
+
+Twelve real rows across three tiers. The tiering matters more than the count,
+because the three tiers have three different failure modes.
+
+### Tier 1 — the only permissive platform attempt: Islamic Open Finance™
+
+Eight repos in the `Islamic-Open-Finance` org, five Apache-2.0. This is the
+most substantial permissive asset on the plane and **it has zero stars on every
+single repo and has not been touched since May 2026.**
+
+| Repo | Licence | Stars | Last push | Contents |
+| --- | --- | --- | --- | --- |
+| [Islamic-Open-Finance/iof-openapi](https://github.com/Islamic-Open-Finance/iof-openapi) | Apache-2.0 (**reflowed**, 9671 B / 69 lines) | 0★ | 2026-05-09 | `spec/openapi.yaml`, **71353 B, OpenAPI 3.1.0**. Measured: **43 paths, 59 operations**. Ships `examples/murabaha-contract.json` |
+| [Islamic-Open-Finance/iof-sdk-python](https://github.com/Islamic-Open-Finance/iof-sdk-python) | Apache-2.0 | 0★ | 2026-05-09 | Typed Python SDK against that spec |
+| [Islamic-Open-Finance/iof-sdk-typescript](https://github.com/Islamic-Open-Finance/iof-sdk-typescript) | Apache-2.0 | 0★ | 2026-05-09 | Typed TypeScript SDK |
+| [Islamic-Open-Finance/iof-helm-charts](https://github.com/Islamic-Open-Finance/iof-helm-charts) | Apache-2.0 | 0★ | 2026-04-19 | Helm charts for self-hosting (BYOC) |
+| [Islamic-Open-Finance/iof-devtools](https://github.com/Islamic-Open-Finance/iof-devtools) | Apache-2.0 | 0★ | 2026-04-19 | Developer CLI: login, run API requests, generate SDK code |
+| [Islamic-Open-Finance/iof-mock](https://github.com/Islamic-Open-Finance/iof-mock) | Apache-2.0 | 0★ | 2026-04-19 | **ARCHIVED by its own README** — superseded by a demo server in the main app repo |
+
+**★ The claim does not survive measurement, and this is the tier-1 finding.**
+The org advertises **"109 Shariah-native rails, 142+ routes"** and describes the
+SDKs as *"AAOIFI + IFSB compliant"*. The published spec contains **43 paths and
+59 operations**, not 142 routes. Its Shariah vocabulary, counted across all
+71353 B: `murabaha` **5**, `zakat` **3**, and **zero** occurrences of `ijarah`,
+`musharakah`, `mudarabah`, `sukuk`, `takaful`, `tawarruq`, `salam`, `istisna`,
+`qard` and `wakala`. **Two of eleven contract types are named at all.** So what
+exists is a competent generic open-banking surface with murabaha attached, not
+a Shariah-native standard — and the words "AAOIFI + IFSB compliant" are the
+project's own, with no FAS or IFSB reference anywhere in the artefact. Usable
+as a starting skeleton; **not citable to a client as an AAOIFI-conformant API**.
+
+### Tier 2 — two small permissive repos that are better than their star count
+
+| Repo | Licence | Stars | Last push | Why it earns a row |
+| --- | --- | --- | --- | --- |
+| [FaiyazEnayet/sukuklab](https://github.com/FaiyazEnayet/sukuklab) | MIT (1070 B) | 2★ | **2026-12-03** | **The best permissive technical asset on this plane.** Julia. `src/` holds `curve.jl`, `curve_risk.jl`, `quote_risk.jl`, `marketdata.jl`, `numerics.jl`, `reports.jl`. Verified functions include `_bullet_price`, `_cashflow_dprice_dyield`, `_curve_price_at`, `_bisect_zero`, `_check_bump_shock` — real fixed-income analytics: pricing, yield derivatives, curve risk, bump shocks. Pushed the day before this pass |
+| [sayyadirfanali/murabaha](https://github.com/sayyadirfanali/murabaha) | MIT (1073 B) | 0★ | 2026-11-16 | **Lean 4 formalisation of a Murabaha contract.** `Murabaha/Model.lean` + `Murabaha/Theorems.lean`, verified in the tree: `def WellFormed`, `def PriceInvariant`, and theorems `run_preserves`, `scheduledTotal_le_price`, `priceInvariant_init`, `penaltyInvariant_init`, `late_iff_behind`. `scheduledTotal_le_price` is a **machine-checked proof that the payment schedule can never exceed the agreed sale price** — i.e. no riba creep, proved rather than asserted. Nothing else in this KB, on any plane, does this |
+
+### Tier 3 — permissive but adjacent, or permissive but thin
+
+| Repo | Licence | Stars | Last push | Honest classification |
+| --- | --- | --- | --- | --- |
+| [abdessamadbettal/Falah](https://github.com/abdessamadbettal/Falah) | MIT | **168★** | 2026-11-19 | The most-starred MIT repo in the whole space — and it is a **consumer devotional app** (Quran, Hadith, prayer times, Qibla, Tafseer) that happens to include a Zakat tool. Not institutional finance. Listed so nobody mistakes its star count for plane traction |
+| [mrabdussalam/zakat-calculator](https://github.com/mrabdussalam/zakat-calculator) | MIT | 30★ | 2026-02-25 | Zakat calculator. Real, permissive, maintained-ish; a personal-wealth tool, not a bank system |
+| [syakirinpahimi/tawarruq-system](https://github.com/syakirinpahimi/tawarruq-system) | MIT (1071 B) | 0★ | 2026-08-09 | Tawarruq transaction system with an explicit **four-step commodity workflow** — the bank buys a commodity, then sells it on. Encodes the actual contract mechanics. APAC-authored |
+| [wahidyankf/open-sharia-enterprise](https://github.com/wahidyankf/open-sharia-enterprise) | MIT (1072 B, read from bytes) | — | live | Self-described **Phase 0, pre-alpha, "no timelines"**. Carries an MIT LICENSE. Included because it is the only declared attempt at an open Sharia *enterprise* platform; carries no capability today |
+| [omeraslanw/Fuzzy-Logic-Application-About-Bank-Customer-Relation-in-Participation-Banking](https://github.com/omeraslanw/Fuzzy-Logic-Application-About-Bank-Customer-Relation-in-Participation-Banking) | MIT | 3★ | 2026-01-30 | Fuzzy inference system for risk in participation banking (the Turkish term for Islamic banking) |
+
+### ★ Instrument finding: `search/repositories` is not a liveness test, and it gave 2 false deads out of 3
+
+This pass tried to verify eight slugs through the search API and then
+independently through `git ls-remote`. The two disagreed:
+
+| Slug | `search/repositories` | `git ls-remote` | Truth |
+| --- | --- | --- | --- |
+| `anaytullahbhabha-lgtmw/awesome-islamic-finance` | empty result | **LIVE** | live, but unindexed |
+| `wahidyankf/open-sharia-enterprise` | **HTTP 422** "do not exist or you do not have permission" | **LIVE** | live, but unindexed |
+| `wkigenyi/fineract` | empty result | **LIVE** | live — a **fork**, and search excludes forks by default |
+| `AhmedTElKodsh/Mushir-Sharia-Bot` | HTTP 422 | DEAD | genuinely 404 |
+
+**Three of four slugs that the search API declared missing or unsearchable are
+alive.** The 422 message conflates "does not exist" with "is not indexed", and
+forks are silently absent. A pass that treated search as liveness would have
+dropped two real repos and kept believing one dead one was merely unindexed.
+**`git ls-remote` is the only liveness authority; the search API is a metadata
+source only.** This corrects the method inherited from enterprise 36, which had
+only established that per-repo `GET /repos/{owner}/{repo}` is 403-blocked in
+this session — the recovery path it recommended (search) turns out to lie in the
+other direction. Combined rule: **metadata from search, liveness from
+`ls-remote`, licence bytes from `git clone --depth 1`.**
+
+### Licence-metadata defect #14 for this KB: the REFLOWED CANONICAL (a false negative)
+
+`Islamic-Open-Finance/iof-openapi` carries a LICENSE of **9671 B in 69 lines**.
+The canonical Apache-2.0 is **11358 B in 201 lines**. Read in full, the text is
+genuine Apache-2.0 — same preamble, same nine sections, same appendix — with
+every paragraph unwrapped into one long line. **The licence is fine; the bytes
+are wrong.** Every byte-, size- or hash-keyed licence matcher — including this
+fleet's own — reports it as modified or unknown and escalates it to a human.
+
+This inverts defects #1–#13. All thirteen earlier defects were labels claiming
+**more** permission than the text granted (the NOTICE that added a telemetry
+obligation in retail, the NOTICE that subtracted scope in enterprise 36). **#14
+is the first where the bytes are suspicious and the licence is clean** — a false
+negative, not a false positive. Operationally: reflowing is not modification,
+so treat it as Apache-2.0, **but normalise whitespace before hashing** or this
+class of repo will keep costing legal review it does not need.
+
+Calibration anchored, so the fleet stops re-deriving it:
+**Apache-2.0 canonical = 11358 B, md5 `3b83ef96387f`** (confirmed against
+`goww7/halalterminal-claude-skills`); **AGPL-3.0 canonical = 34523 B, md5
+`eb1e647870ad`** (confirmed against `mahmut808/aaoifi-shariah-compliance-engine`).
+Both are the widely published values. Enterprise 36 recorded Apache-2.0 as
+11357 B and an AGPL hash of `0d96a4ff68ad`; the sizes differ by one byte and the
+hash convention was not recorded with it, so **those two figures should not be
+used for comparison across passes** — the values above are stated with their
+hash function named so they can be.
+
+**And MIT is explained, with five independent data points in one pass.**
+Observed MIT sizes: 1070 B (`sukuklab`), 1071 B (`tawarruq-system`), 1072 B
+(`open-sharia-enterprise`), 1073 B (`murabaha`), 1110 B
+(`arbitrum-shariah-settlement-engine`). Five repos, five sizes, strictly
+ordered by the length of the copyright line. This independently confirms
+enterprise 36's explanation: **the only variable in MIT is the copyright
+holder, so size is a function of the holder's name length. Size discriminates
+nothing in MIT — hash or nothing.**
+
+**★ Empirical proof of why the hash, not the size — and it comes from this KB's
+own history.** A sweep of the existing files at QA time found **three different
+byte counts all described as canonical Apache-2.0**: `OpenGamma/Strata` recorded
+at "201 lines, 11,357 B — canonical with appendix" (`verticals/solutions.md`),
+`Meaningful-Data/xbridge` at "200 lines, 11,356 B", and this pass's measurement
+of `goww7/halalterminal-claude-skills` at **11358 B**. All three are unmodified
+Apache-2.0; they differ only in trailing newline and final-line handling.
+Enterprise 36's "11.357 B" is a fourth point in the same cluster.
+
+So **Apache-2.0 size varies by ±2 B across copies nobody has touched**, which
+means a size-keyed matcher cannot even separate pristine copies from each other,
+let alone pristine from modified. Together with defect #14 (the reflowed
+9671 B copy that is also unmodified in substance), the conclusion is firm:
+**for Apache-2.0, size is noise. Use md5 `3b83ef96387f` on whitespace-normalised
+content, or read the file.** This is not a correction of the earlier rows — they
+measured honestly — it is the explanation of why their numbers disagree.

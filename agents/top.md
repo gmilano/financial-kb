@@ -2210,3 +2210,60 @@ public repos even when the API refuses them. `git ls-remote` resolves and
 Four repos were cloned and measured this way. Where a row above says
 "label only", the repo was not cloned and the licence is **unverified by bytes**
 — it is marked so deliberately rather than presented as measured.
+
+## Pass 21 (2026-12-04) — the Sharia-compliance plane: ten real agents, and every one of them screens instead of reports
+
+**Frontier of this pass, declared before searching.** This plane is the
+**Sharia-compliance contract and accounting layer**: the AAOIFI standards
+(Shari'ah Standards "SS" and Financial Accounting Standards "FAS"), the named
+contract structures (murabaha, ijarah, musharakah, mudarabah, tawarruq, salam,
+istisna, sukuk) and Sharia governance. It is **not** takaful (pass measured it
+empty — 355 results, best 4★ — and declared an APAC gap) and **not** Islamic
+deposit insurance (the IADI/IFSB Core Principles anchor is already held).
+Control census run on all eight files **before** any web search:
+`murabaha` 0, `ijara` 0, `musharaka` 0, `mudaraba` 0, `zakat` 0, `halal` 0,
+`waqf` 0, `qard` 0, `salam` 0, `istisna` 0, `shariah` 0.
+`sharia` 4, `AAOIFI` 3, `sukuk` 3 — and **all ten of those hits are the KB's own
+"Virgin. Candidate plane" declaration**, not content. Zero vocabulary overlap
+with the two adjacent slices, verified term by term.
+
+### Agents and agentic tooling — 10 real rows, and 10 is the true count
+
+Ten rows because ten exist. Not padded to a round number, not trimmed. Stars,
+licence and push date re-resolved at publication time.
+
+| Agent / repo | Licence | Stars | Last push | What it actually does |
+| --- | --- | --- | --- | --- |
+| [Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation](https://github.com/Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation) | Apache-2.0 | 1★ | 2026-10-11 | Python. Router + LLM extraction + **Z3 formal consistency check** + Elasticsearch evidence retrieval, with human review in the loop. The only agent here that pairs an LLM with a solver |
+| [goww7/halalterminal-claude-skills](https://github.com/goww7/halalterminal-claude-skills) | Apache-2.0 (canonical, 11358 B, md5 `3b83ef96387f`) **+ NOTICE** | 5★ | 2026-10-20 | Claude Code plugin: Shariah stock screening and halal portfolio builder. **Its 208 B NOTICE adds "Powered by Halal Terminal" attribution, which Apache §4(d) carries into derivatives** |
+| [mahmut808/aaoifi-shariah-compliance-engine](https://github.com/mahmut808/aaoifi-shariah-compliance-engine) | **AGPL-3.0** (canonical, 34523 B, md5 `eb1e647870ad`) | 2★ | 2026-10-05 | Trilingual (Arabic/Turkish/English) compliance verification engine. `compliance_engine.py` is 58350 B with `evaluate_composite_shariah_gates`, `clean_arabic`, `clean_turkish_english`, `analyze_chronology`. **AGPL ⇒ not embeddable in a proprietary deliverable** |
+| [adelaparras/arbitrum-shariah-settlement-engine](https://github.com/adelaparras/arbitrum-shariah-settlement-engine) | MIT (1110 B) | 2★ | 2026-11-06 | EVM settlement engine on Arbitrum covering Murabaha, Musharakah and Takaful. The only agent-adjacent repo naming three contract types at once |
+| [Abdelhai1/Shariah-Compliance-Advisor](https://github.com/Abdelhai1/Shariah-Compliance-Advisor) | **NONE** | 10★ | 2025-05-10 | AI analysis of financial contract clauses against AAOIFI. **The most-starred agent on this plane is unlicensed and 19 months stale** — reference only, no redistribution |
+| [canggihpw/sharia-skills](https://github.com/canggihpw/sharia-skills) | **NONE** | 0★ | 2026-10-20 | Shell. Markdown agent skills for Islamic finance, aimed at AI coding assistants. APAC-authored |
+| [alanyoungcy/shariahcompliance](https://github.com/alanyoungcy/shariahcompliance) | **NONE** | 0★ | 2026-10-11 | Python. Rule-based + LLM flagging of riba and gharar in contracts; self-described proof of concept |
+| [msa1979msa/Ameen-AI](https://github.com/msa1979msa/Ameen-AI) | NOASSERTION | 1★ | 2026-07-06 | Recommends Shariah-compliant products from a stated financial need. Names murabaha, ijarah and musharakah |
+| [MohammedChakerBaaziz/AAOIFI-Standard-Extractor-Agents](https://github.com/MohammedChakerBaaziz/AAOIFI-Standard-Extractor-Agents) | **NONE** | 1★ | 2025-11-04 | Agent set for extracting structure from AAOIFI standard documents — the closest thing on this plane to tooling for the *reporting* layer, and it is unlicensed and 13 months stale |
+| [goww7/halal-discord-bot](https://github.com/goww7/halal-discord-bot) | MIT | 0★ | 2026-07-31 | Discord bot for Shariah stock screening, on the Halal Terminal backend |
+
+**The licence arithmetic that decides the sale: of ten agents, four are
+unlicensed, one is NOASSERTION, one is AGPL-3.0. Four are usable in a
+proprietary deliverable** — two Apache-2.0 (one of which drags a vendor
+attribution line into your product) and two MIT.
+
+### The shape of the ten, and it is the finding
+
+**Nine of the ten screen. None of the ten reports.** Every agent on this plane
+answers *"is this instrument permissible?"* — a question with no filing, no
+deadline and no counterparty. Not one produces an AAOIFI **FAS** disclosure, a
+Sharia Supervisory Board audit artefact, or anything a regulator receives. The
+single repo pointed at the reporting layer
+(`AAOIFI-Standard-Extractor-Agents`) extracts *from* the standards rather than
+reporting *under* them, and it is unlicensed and stale. See T127–T128 in
+`intel/trends.md` for why this distribution is exactly what the fleet's own
+mechanism predicts.
+
+### Dead slug, published as inline code only
+
+`AhmedTElKodsh/Mushir-Sharia-Bot` was returned by web search with a plausible
+description and is **404 on `git ls-remote`**. It is named here as text and
+deliberately carries no `github.com/` link.

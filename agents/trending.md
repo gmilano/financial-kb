@@ -9,6 +9,44 @@ updated: 2026-12-04
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-04 (pass 21)
+
+**Plane: Sharia-compliance — the AAOIFI contract and accounting layer.** Virgin
+before this pass by a census run on all eight files *before* searching:
+`murabaha` 0, `ijara` 0, `musharaka` 0, `mudaraba` 0, `zakat` 0, `halal` 0,
+`waqf` 0, `qard` 0, `salam` 0, `istisna` 0, `shariah` 0. Frontier declared:
+**not** takaful (already measured empty) and **not** Islamic deposit insurance
+(IADI/IFSB anchor already held).
+
+**New this week — 10 real agents, and 10 is the honest count.** Four usable in a
+proprietary deliverable, and that is the number that matters:
+
+| Agent | Licence | Stars | Push |
+| --- | --- | --- | --- |
+| [Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation](https://github.com/Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation) | Apache-2.0 | 1★ | 2026-10-11 |
+| [goww7/halalterminal-claude-skills](https://github.com/goww7/halalterminal-claude-skills) | Apache-2.0 + NOTICE | 5★ | 2026-10-20 |
+| [adelaparras/arbitrum-shariah-settlement-engine](https://github.com/adelaparras/arbitrum-shariah-settlement-engine) | MIT | 2★ | 2026-11-06 |
+| [goww7/halal-discord-bot](https://github.com/goww7/halal-discord-bot) | MIT | 0★ | 2026-07-31 |
+| [mahmut808/aaoifi-shariah-compliance-engine](https://github.com/mahmut808/aaoifi-shariah-compliance-engine) | **AGPL-3.0** | 2★ | 2026-10-05 |
+| [Abdelhai1/Shariah-Compliance-Advisor](https://github.com/Abdelhai1/Shariah-Compliance-Advisor) | **none** | 10★ | 2025-05-10 |
+| [canggihpw/sharia-skills](https://github.com/canggihpw/sharia-skills) | **none** | 0★ | 2026-10-20 |
+| [alanyoungcy/shariahcompliance](https://github.com/alanyoungcy/shariahcompliance) | **none** | 0★ | 2026-10-11 |
+| [MohammedChakerBaaziz/AAOIFI-Standard-Extractor-Agents](https://github.com/MohammedChakerBaaziz/AAOIFI-Standard-Extractor-Agents) | **none** | 1★ | 2025-11-04 |
+| [msa1979msa/Ameen-AI](https://github.com/msa1979msa/Ameen-AI) | NOASSERTION | 1★ | 2026-07-06 |
+
+**The week's finding: nine of ten screen, none reports.** Every agent answers
+"is this permissible?" — the question with no deadline and no filing. None
+produces an AAOIFI **FAS** disclosure, and FAS 45/46/47 take effect for periods
+beginning on or after **1 January 2026**. See T127–T128.
+
+**Most-starred is a trap twice over.** The top agent by stars
+(`Shariah-Compliance-Advisor`, 10★) is **unlicensed and 19 months stale**. The
+top repo on the plane's flagship term `sukuk` (14★, MIT) is
+`code-423n4/2025-11-sukukfi` — a **Code4rena audit contest**, not a product.
+
+**Dead slug, deliberately unlinked.** `AhmedTElKodsh/Mushir-Sharia-Bot` was
+returned by web search with a full description and is 404 on `git ls-remote`.
+
 ## 2026-12-04 (pass 20)
 
 **Plane: post-hoc APP scam reimbursement — who bears the loss on a payment the

@@ -1115,6 +1115,56 @@ OSFI or FCAC scam-reimbursement instrument was located, and the question was
 asked. Recorded as a limit of this pass's sourcing, not as an absence of
 Canadian law. Nothing located for Mexico here either — Mexico is treated under
 LATAM below.
+#### Sharia-compliance plane (pass 21, 2026-12-04) — North America: no charter, no code, and the weakest evidence base of the four regions
+
+**Structure, and it is the whole story.** The United States has **no dedicated
+legal charter for Islamic banking.** Sharia-compliant products are delivered
+through conventional vehicles: FDIC-insured banks running dedicated Islamic
+programmes, finance companies, credit unions, and fintechs working with partner
+banks. Everything on this plane in NA is therefore a *product overlay on a
+conventional core*, which is precisely the engagement shape Globant is set up
+for — and also why no NA institution has needed an Islamic core banking system.
+
+**Market shape, single commercial source, treated as directional.** A commercial
+registry counts **49 providers offering 177 Sharia-compliant products across 11
+categories**, against a Muslim population of about **4.5 million** (Pew-cited).
+**Banking is the thinnest category of the eleven, at 4 providers.** One
+registry, no independent corroboration — use it to argue shape, never size.
+
+**Screening governance is institutional, not statutory.** The **Fiqh Council of
+North America** issues rulings on permissible investments, and the reported
+screen excludes companies whose interest-bearing debt exceeds **~30% of market
+capitalisation**. That threshold is the actual integration point for any NA
+screening engagement: it is a computable rule attached to a named body, which
+is more than most of this plane offers.
+
+⚠️ **Explicitly unverified, and listed so it is not repeated as fact.** An
+opinion piece asserted that the Federal Reserve's **Regulation K** addresses the
+permissibility of certain Islamic-finance arrangements, that an **OCC**
+initiative references "Sharia-compliant commercial opportunities", and that
+**Maine** changed its law to let credit unions offer Sharia-compliant mortgages
+with similar provisions in several cities and counties. **None of these was
+confirmed against any regulator's own publication.** Do not cite them.
+
+**Canada: NOT PLACED.** The question was asked directly and returned nothing —
+no OSFI or FCAC instrument, no provincial framework, no market data. An
+informed gap, not an absence.
+
+**Supply side, and it is zero.** **No repository on this plane's verified
+shortlist has a North American author.** The permissive assets are EMEA
+(Turkish) and APAC (Malaysian, Indonesian, Indian) authored, with one Arbitrum
+settlement engine of unestablished origin. NA consumes this plane; it does not
+build it. Contrast enterprise 36, where NA was the jurisdiction that *exited*
+the regime — here NA simply never entered it.
+
+**Opportunity, stated at the altitude the evidence supports.** The defensible NA
+play is the **product-overlay build**: Pattern 70's Fineract module is the wrong
+shape for a US bank that already has a core, so the fit is Pattern 67 (the FAS
+disclosure pack, if the institution reports under AAOIFI at all — most US
+programmes will not) and the screening layer of Pattern 70 wired to the Fiqh
+Council threshold. **The honest read: NA is the region where this plane's
+regulatory driver is weakest and its software gap is therefore least urgent.**
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2259,6 +2309,73 @@ Ireland or the Nordics specifically; no bloc-level instrument exists yet beyond
 PSD3/PSR in progress. **No scam regulator in EMEA publishes code or a schema** —
 the contrast with HMRC's ten Apache-2.0 Pillar Two repos (enterprise 36) is
 sharp and deliberate to note.
+#### Sharia-compliance plane (pass 21, 2026-12-04) — EMEA: the standards live here, the AI rules arrived first, and one new national law
+
+**EMEA is where the plane's authorities sit.** **AAOIFI is in Bahrain** and
+issues both the Shari'ah Standards (SS) and the Financial Accounting Standards
+(FAS) that define this plane. The 2026 FAS calendar in T129 is an EMEA output,
+and **FAS 45/46/47 bite for periods beginning on or after 1 January 2026** —
+four weeks after this pass.
+
+**UAE — the AI rule landed before the Islamic-finance rule.** The Central Bank's
+**AI guidance note is in force with a transition period running through
+September 2026**, its **maximum penalty has risen to AED 1 billion**, and it
+reaches **insurers as well as banks** via a central API hub with a trust
+framework and a liability model. Commentary characterises the posture as:
+institutions should not deploy AI they cannot control, with defined roles,
+meaningful human oversight of automated decisions, and **traceable, auditable
+documentation**. ⚠️ Trade-press sourced with inconsistent metadata dates —
+**verify against CBUAE's own publication before quoting the penalty or the
+transition date.**
+
+That sequencing is the regional finding: **in the UAE, an Islamic finance
+engagement inherits a binding AI-governance obligation that has no AAOIFI
+equivalent.** The auditable-documentation requirement is the hook for Pattern 69
+— a stated invariant with a mechanical proof behind it is exactly the artefact
+this guidance asks for.
+
+**Saudi Arabia.** SAMA has moved **open banking out of the sandbox and is
+licensing fintechs** to offer it. One analysis frames this as infrastructure
+that *could later* support autonomous agents — **it is not an agentic AI
+rulebook, and presenting it as one would be wrong.**
+
+**The GCC gap, stated as measured.** **No GCC regulator is yet writing rules
+specifically for autonomous financial agents**, and **no unified MENA banking AI
+standard exists.** Returns are still modest: BCG puts agentic AI at **17% of
+GCC organisations' AI-driven value** today.
+
+**Uzbekistan — the one unambiguous new instrument of the pass.** The country's
+**first Islamic finance law took effect on 29 June 2026**, opening the door to
+fully Islamic banks and Islamic banking windows. A greenfield jurisdiction with
+a dated statute and no incumbent core-banking estate is the best fit in EMEA for
+Pattern 70, and the only place on this plane where "no legacy system" is true.
+
+**Live deployments, named as vendor/trade-press claims.** **Emirates Islamic**
+runs *EI SmartFinance* with instant approvals for Sharia-compliant personal
+finance under automated checks. **Blade Labs** is building *Ask Ali*, an AI
+assistant for Islamic finance. **QNB**'s strategy executive frames the
+constraint as data control — knowing customer data is protected before it
+reaches AI tools.
+
+**The approval-gate structure, which is EMEA-reported and plane-wide.** Islamic
+product approval involves **more stakeholders than the conventional
+equivalent**: legal, compliance, audit **and Shariah scholars**. This is a
+design constraint, not a delay to engineer around.
+
+**Supply side — EMEA wrote the only substantial engine.**
+`mahmut808/aaoifi-shariah-compliance-engine` is Turkish-authored, trilingual
+(Arabic/Turkish/English), 58 KB of core logic — and **AGPL-3.0**, so it cannot
+be embedded in a proprietary deliverable. `batuhanbayatli/tekafulclear-pro`
+(Turkish) implements purification against a specific **AAOIFI SS No. 26**.
+**Turkey, not the Gulf, is the EMEA authoring centre** on this plane, which is
+not where a reader would expect to look.
+
+**Declared gap.** `eur-lex.europa.eu` still does not resolve from this network —
+**thirteenth consecutive fleet pass without primary EU regulatory text.** On
+this plane the cost is low, because the EU is not a driver of Islamic finance
+standards; recorded for continuity, not as a material loss here. **Not placed:**
+UK Islamic finance specifics, Switzerland, Ireland and the Nordics.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -3402,6 +3519,72 @@ planes. Three independent planes, the same five absences: this is now a
 confirmed **limit of English-language search**, not an absence of law, and it
 needs Korean, Chinese, Japanese and Bahasa sources to close. Saying so is
 information; silence would look like coverage.
+#### Sharia-compliance plane (pass 21, 2026-12-04) — APAC: the region that writes the code and declines to write the rule
+
+**APAC is the authoring centre of this plane.** The Malaysian, Indonesian and
+Indian repos are where the permissive contract mechanics actually live:
+`syakirinpahimi/tawarruq-system` (MIT, the four-step commodity workflow),
+`canggihpw/sharia-skills` (Indonesian), `FaiyazEnayet/sukuklab` (MIT, the best
+technical asset on the plane). **The IFSB is headquartered in Kuala Lumpur**,
+making APAC the home of the governance half of the standards while AAOIFI's
+accounting half sits in Bahrain.
+
+**IFSB activity, dated.** The IFSB opened consultation on **exposure draft
+ED-33 (July 2026)**, revising the governance principles for **Islamic
+collective investment schemes** (updating IFSB-6), with **comments due
+4 September 2026**. The revision broadens scope to **risk management, liquidity
+management, valuation, outsourcing, Islamic windows and technology
+governance**, and tightens Sharia governance expectations. Separately, the
+**IFSB and AAOIFI jointly issued an exposure draft of a Revised Shariah
+Governance Framework (RSGF)** for institutions offering Islamic financial
+services, applicable across **Islamic banking (including Islamic windows),
+Takaful and Islamic capital markets**, which on finalisation would **replace,
+fully or partly, certain earlier standards from both bodies**.
+⚠️ **Its issue date and current status were not established, and the one IFSB
+document describing it as "at the final stage" is from 2023 and therefore
+stale. Do not state the RSGF as finalised.**
+
+**Malaysia — the deliberate non-rule.** Bloomberg's APAC Regulatory Outlook
+2026 reports Malaysia (with Australia and New Zealand) **opting for a sectoral
+approach: "mandatory guardrails" embedded in existing law rather than a
+standalone AI act.** Data sovereignty is a core element of national digital
+policy alongside the National Cloud Computing Policy (both launched late 2025),
+framing a "secure and sovereign" cloud as foundational to AI adoption. On
+Shariah specifically: Malaysia has **relatively developed Shariah governance
+policy plus emerging national AI ethics guidance, but no binding AI-specific
+Shariah standards.**
+
+**Indonesia.** The national AI regulation was being finalised after an **August
+2025 consultation**, expected as a **Presidential Regulation in H1 2026**.
+⚠️ **Its final status as of this pass was not confirmed and must be checked.**
+Today the **ITE law** and **Bank Indonesia's payment-system risk-management
+regulation** provide basic data-security and operational-resilience safeguards
+but **lack enforceable AI-specific provisions**. Comprehensive AI-specific
+Shariah governance standards are described as still emerging.
+
+**The consequence both countries share, and it is a sellable point.** Academic
+work links this regulatory ambiguity to **slower AI adoption and reduced
+consumer confidence** in both markets. Meanwhile Malaysia's **digital Islamic
+banks** are reported to pair real-time analytics with **built-in Shariah
+compliance monitoring rather than compliance as an afterthought** — which is
+the architecture Pattern 70 describes, already in production, in the region
+with the least binding AI rulebook.
+
+**The asymmetry worth naming to a client:** APAC has the most open-source
+capability, the standards body for governance, and production deployments —
+and the **least** binding AI-specific obligation. EMEA has the binding AI rule
+(UAE) and the accounting standards, and **one AGPL engine**. The code and the
+rule are in different regions.
+
+**Declared gaps.** **Not placed: Hong Kong, Japan, South Korea, China, Brunei
+and Pakistan** on this plane. Pakistan and Brunei are material omissions —
+both are significant Islamic finance jurisdictions and neither was located.
+Hong Kong, Japan, South Korea, China and Indonesia-beyond-the-above now mark
+the **fourth consecutive plane** with the same cluster of absences (passes 18,
+19, 20, 21), which this KB has already classified as a **confirmed limit of
+English-language search** requiring Chinese, Japanese, Korean, Urdu and Bahasa
+sources rather than more English queries.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -4560,6 +4743,77 @@ located for Mexico, Colombia, Chile, Peru or Argentina.** On this plane LATAM is
 found on this plane (contrast enterprise 36, where `amarallr/oecd_p2` was the
 single LATAM-origin asset), and **no Latin American regulator publishes code or
 a schema for scam reimbursement.**
+#### Sharia-compliance plane (pass 21, 2026-12-04) — LATAM: the one region with no instrument, no code and no institution, and the reason is not capacity
+
+**State it without softening: on this plane LATAM has nothing, and this pass
+found no author, no instrument and no institution.** That is a stronger
+negative than any previous financial pass has had to report, and it is reported
+rather than padded.
+
+**No ecosystem.** An industry guide states the region **lacks a full-fledged
+Islamic banking ecosystem**. No LATAM jurisdiction was located with an Islamic
+banking law, an Islamic window framework, or an AAOIFI adoption decision. This
+is the inverse of enterprise 36, where Brazil had a **statute in force**
+(Lei 15.079/2024) and was the regional exception; here Brazil has interest and
+no instrument.
+
+**Brazil — demand-side interest, supply-side silence.** Brazil has
+**consolidated its position as a halal export powerhouse**, and market analysis
+describes it as exploring Islamic finance **mainly to attract Gulf investment**,
+examining **sukuk issuance to fund sustainable projects**. A **2022 UAE–Brazil
+bilateral agreement** covers the potential issuance of **sovereign sukuk for
+renewable energy projects**. Analysts point to the halal/agribusiness and
+infrastructure synergy as the natural bridge.
+
+⚠️ **No 2026 Brazilian sukuk issuance and no Brazilian regulatory announcement
+was located.** The 2022 agreement is four years old and no execution was found.
+**Do not present Brazil as having an Islamic finance framework.**
+
+**Market activity is inbound, and it is a sales call, not a market.** **Bank ABC
+(Bahrain) hosted a workshop for LATAM issuers on sukuk opportunities, market
+growth and investor diversification** as a sponsor of GB&M Latin America 2026.
+This is a **promotional post from the bank**, and it is evidence of Gulf
+institutions marketing *into* LATAM — the demand vector points inward, from
+EMEA capital seeking LATAM issuers, not from LATAM institutions building Islamic
+capability.
+
+**Sizing, single commercial source, directional only.** One market-research firm
+puts LATAM at **~4.1% share** of the Islamic financing market with growth
+concentrated in **Brazil, Colombia and Argentina**. One source, a proprietary
+definition, no corroboration. It establishes that the share is small; it
+establishes nothing else.
+
+**Supply side: zero LATAM-authored repositories on this plane.** Checked
+explicitly, because enterprise 36 found exactly one LATAM-origin repo
+(`amarallr/oecd_p2`) and made a point of it. **Here there are none.** Every
+permissive asset is EMEA- or APAC-authored.
+
+**The cause, and it is the honest analytical point.** This is **not** a capacity
+gap and **not** a LATAM-lags-again story. Islamic finance demand tracks the
+institutional presence of Islamic financial institutions and a retail base
+seeking Sharia-compliant products. LATAM has a large **halal export** industry
+serving Muslim-majority *import* markets, which creates **trade** linkage, not
+**banking** linkage. The region's engagement with this plane is therefore
+structurally **as an issuer of instruments to Gulf investors**, which is a
+capital-markets activity, not a core-banking one.
+
+**What that means for engagement shape, stated concretely.** The LATAM fit on
+this plane is **Pattern 68 (sukuk analytics), not Pattern 70 (the Fineract
+Islamic module)** — a Brazilian issuer needs sukuk structuring, pricing and
+investor-facing disclosure for a Gulf buyer base; it does not need an Islamic
+core banking system, because it is not going to run Islamic deposit products.
+`sukuklab` (MIT) is the relevant asset. The honest qualifier: this depends on a
+sovereign or corporate sukuk actually being issued, and **none has been
+located.**
+
+**Declared gaps, by name.** **Not placed: Mexico, Chile, Peru, Uruguay,
+Paraguay, Argentina specifics and Central America.** Colombia and Argentina
+appear only inside the single 4.1%-share source and were not independently
+corroborated. **Not read:** the text of the 2022 UAE–Brazil agreement, and any
+Brazilian regulatory material on sukuk. **No Latin American regulator or
+standard-setter publishes code or schema on this plane** — the same finding
+enterprise 36 recorded, reproduced here.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -6029,3 +6283,71 @@ one.** Fifth confirmation in the fleet of the rule from retail 8/10/23: give a
 range with the scope named, and where there is no figure, **say there is no
 figure**. If a client wants this plane sized, measure *their* universe:
 in-scope claim volume × average claim value × the regime's split coefficient.
+
+### Gap register — pass 21 additions (2026-12-04)
+
+The Sharia-compliance plane: the AAOIFI contract and accounting layer. What this
+pass closed, and what it could not.
+
+| Item | Status after this pass |
+| --- | --- |
+| Sharia / AAOIFI / sukuk | **Closed as a plane.** Listed as "Virgin. Candidate plane" in the pass 19 register and again in `intel/trends.md`; now covered across four regions |
+| AAOIFI FAS reporting implementations | **CONFIRMED EMPTY, and it is the plane's clean gap.** Zero permissive implementations. The one repo near the layer is unlicensed and 13 months stale |
+| AAOIFI XBRL taxonomy / machine-readable filing | **DOES NOT EXIST, searched for directly.** AAOIFI's 2026 output is PDF prose plus an *illustrative* interim-statement release. This is the precondition whose absence T128 explains |
+| First-time-adoption standard number | **UNRESOLVED.** Appeared as **FAS 37** in a result title and **FAS 36** in its body. Check AAOIFI's standards page before citing either |
+| FAS 54 and revised FAS 1 effective dates | **OPEN.** AAOIFI said FAS 54 is expected to be issued within the year after due process; search metadata dates were internally inconsistent. Verify with AAOIFI |
+| IFSB–AAOIFI Revised Shariah Governance Framework (RSGF) | **STATUS NOT ESTABLISHED.** Exposure draft confirmed issued; finalisation unconfirmed, and the IFSB document calling it "final stage" is from 2023. **Do not state as finalised** |
+| Apache Fineract Islamic module | **CONFIRMED ABSENT UPSTREAM** (0 on all five probes) while three integrator pages claim the capability in production. Only artefact is one PR on a personal fork. **The sharpest reusable-asset opportunity in this KB's platform tier** |
+| Islamic-Open-Finance "109 rails / AAOIFI + IFSB compliant" | **CLAIM REFUTED BY MEASUREMENT.** Spec holds 43 paths / 59 operations; names murabaha (5) and zakat (3) and **zero** of the other nine contract types; no FAS or IFSB reference in the artefact |
+| US federal instruments (Fed Regulation K, OCC, Maine credit unions) | **UNVERIFIED — opinion-piece sourced only.** No primary regulator document located. Do not cite |
+| Canada | **NOT PLACED.** No OSFI or FCAC instrument located; the question was asked |
+| Pakistan, Brunei | **NOT PLACED, and both are material** — significant Islamic finance jurisdictions, neither located |
+| Hong Kong, Japan, South Korea, China, Indonesia-beyond-the-AI-rule | **NOT PLACED — fourth consecutive plane.** Same cluster as passes 18, 19 and 20. Confirmed limit of English-language search |
+| Mexico, Chile, Peru, Uruguay, Paraguay, Central America | **NOT PLACED.** On this plane LATAM is Brazil-as-prospect, and not even Brazil-as-issuer |
+| UAE CBUAE AI guidance (AED 1bn penalty, Sept 2026 transition) | **TRADE-PRESS SOURCED.** Verify against CBUAE's own publication before quoting |
+| Indonesia Presidential Regulation on AI | **STATUS UNCONFIRMED** as of this pass |
+| 2022 UAE–Brazil sukuk agreement | **NOT READ.** No 2026 Brazilian issuance or regulatory announcement located |
+| Switzerland, Ireland, Nordics, UK Islamic finance specifics | **NOT PLACED** on this plane |
+| Apache OFBiz, Dolibarr | **NOT SEARCHED — third consecutive pass.** Now a standing fleet coverage limit, not a single pass's oversight |
+| `eur-lex.europa.eu` | **STILL UNREACHABLE** from this network — 13th consecutive fleet pass without primary EU regulatory text. Low cost on this plane |
+| Per-repo GitHub API (`GET /repos/{owner}/{repo}`) | **403-BLOCKED**, as enterprise 36 found. Recovered via `search/repositories` for metadata and `git clone --depth 1` for licence bytes |
+| `search/repositories` as a liveness test | **REFUTED THIS PASS — 2 false deads of 3.** Use `git ls-remote` for liveness; search excludes forks and unindexed repos |
+| Plane-specific market size | **DOES NOT EXIST.** See below |
+
+**Market sizing, stated as a range with each scope named, and as an absence
+where it is one.**
+
+**No source reached isolates spend on Islamic-finance software, AAOIFI
+compliance tooling or Sharia-compliance systems.** Sixth confirmation in the
+fleet of the rule from retail 8/10/23 and enterprise 36: give a range with the
+scope named, and **where there is no figure, say there is no figure.**
+
+What does exist is the size of the *industry*, not its software, and the spread
+is wide enough that the scope must travel with the number:
+
+| Figure | 2026 value | Source and scope |
+| --- | --- | --- |
+| Islamic finance assets | **~$6tn** by end-2026, after ~14.9% growth in 2025 to ~$5.2tn | Khaleej Times, citing international standard-setting and industry monitoring institutions — the **broadest** definition |
+| Islamic finance market | **$5.10tn**, 10.70% CAGR to $8.46tn by 2031 | Mordor Intelligence |
+| Islamic finance market | **$4.03tn**, 9.15% CAGR to $8.12tn by 2034 | Straits Research — narrower definition |
+| Islamic finance market | **$3.88tn**, to ~$11.9tn by 2035 | Global Growth Insights — narrower definition |
+| Sukuk **issuance** (annual flow) | **~$280bn** FY2026, roughly flat on 2025; corporate issuance +~15% in H1 2026 | Moody's, via trade press |
+| Sukuk **market value** (outstanding stock) | **$1.53tn**, to $3tn by 2030 | Research and Markets |
+
+**Spread on the headline figure: $3.88tn to $6tn, a ~1.55x differential driven
+by definition, not by disagreement about the world.** And the two sukuk rows
+measure **different things** — an annual flow and an outstanding stock. **Never
+place $280bn next to $1.53tn as though they were rival estimates.** A further
+claim that outstanding sukuk passed $1tn at end-2025 (attributed to Fitch) was
+**single-sourced and not corroborated**; do not cite it.
+
+**Several of the market-research pages reached were low quality or internally
+inconsistent** — one gave conflicting green-sukuk figures within a single
+article, and others presented unsourced statistics as fact. Check Moody's,
+Fitch and the IFSB's own reports before relying on any single number.
+
+**If a client wants this plane sized, measure their universe, not the
+industry's:** in-scope entities × jurisdictions whose regulator has adopted
+AAOIFI FAS × contract types in the product book × reporting periods open after
+1 January 2026. That is a computable number. $6tn is not a software market and
+must never be presented as one.

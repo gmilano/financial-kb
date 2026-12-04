@@ -9,6 +9,49 @@ updated: 2026-12-04
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-04 (pass 21)
+
+**Plane: Sharia-compliance — the AAOIFI contract and accounting layer.**
+
+**Trending this week, and the freshest two are the best two:**
+
+| Repo | Licence | Stars | Push | Note |
+| --- | --- | --- | --- | --- |
+| [FaiyazEnayet/sukuklab](https://github.com/FaiyazEnayet/sukuklab) | MIT | 2★ | **2026-12-03** | Julia sukuk + fixed-income analytics. Real pricing/curve/risk code: `_bullet_price`, `_cashflow_dprice_dyield`, `_curve_price_at`, `_check_bump_shock`. **Best permissive technical asset on the plane** |
+| [sayyadirfanali/murabaha](https://github.com/sayyadirfanali/murabaha) | MIT | 0★ | 2026-11-16 | **Lean 4 formalisation of a Murabaha contract.** `scheduledTotal_le_price` is a machine-checked proof the schedule cannot exceed the agreed price — no riba creep, proved not asserted |
+| [Sreenivas-Sadhu-Prabhakara/isb-commodity-murabaha-tawarruq](https://github.com/Sreenivas-Sadhu-Prabhakara/isb-commodity-murabaha-tawarruq) | none | 0★ | **2026-12-04** | Pushed the day of this pass. The plane is active; it just is not accumulating |
+| [adelaparras/arbitrum-shariah-settlement-engine](https://github.com/adelaparras/arbitrum-shariah-settlement-engine) | MIT | 2★ | 2026-11-06 | Murabaha + Musharakah + Takaful settlement on Arbitrum |
+| [syed-ghufran-hassan/weidai-sharia-finance](https://github.com/syed-ghufran-hassan/weidai-sharia-finance) | MIT | 0★ | 2026-11-27 | Solidity Murabaha + Mudarabah pools. **Its own maintainers state it is not independently audited or certified Sharia-compliant** |
+| [syakirinpahimi/tawarruq-system](https://github.com/syakirinpahimi/tawarruq-system) | MIT | 0★ | 2026-08-09 | Explicit four-step commodity workflow — the actual contract mechanics |
+| [ElNeMeR70/quant-islamic-rs-musharakah-diminishing-equity](https://github.com/ElNeMeR70/quant-islamic-rs-musharakah-diminishing-equity) | none | 0★ | 2026-11-14 | One of **three** — also `-php-` and `-dart-`, same project, same author, three runtimes, no licence on any |
+
+**Volume vs accumulation, measured:** `takaful` 362 repos, `sukuk` 266,
+`AAOIFI` 98, `murabaha` 89, `ijarah` 37, `musharakah` 22, `tawarruq` 10, and
+`zakat calculator` **1180**. Across the top results of all of them, almost
+everything is 0–2★ and unlicensed. **A busy plane with an empty commons.**
+
+**★ Instrument correction for the fleet — `search/repositories` is not a
+liveness test, and it gave 2 false deads out of 3 this pass.** Three slugs it
+reported as empty or HTTP 422 ("do not exist or you do not have permission")
+are **alive** on `git ls-remote`: `anaytullahbhabha-lgtmw/awesome-islamic-finance`,
+`wahidyankf/open-sharia-enterprise` and `wkigenyi/fineract` (a **fork** —
+search excludes forks by default). Only `AhmedTElKodsh/Mushir-Sharia-Bot` is
+genuinely dead. Standing rule now: **metadata from search, liveness from
+`ls-remote`, licence bytes from `git clone --depth 1`.**
+
+**Licence-metadata defect #14 — the reflowed canonical, the first false
+negative in the series.** `Islamic-Open-Finance/iof-openapi` has a 9671 B /
+69-line LICENSE against canonical Apache-2.0's 11358 B / 201 lines. Read in
+full it is genuine Apache-2.0, merely unwrapped. Defects #1–#13 were labels
+claiming *more* permission than the text gave; **#14 is bytes that look wrong
+over a licence that is clean.** Normalise whitespace before hashing.
+
+**Canonical values anchored with the hash named, so they can be compared across
+passes:** Apache-2.0 = **11358 B, md5 `3b83ef96387f`**; AGPL-3.0 = **34523 B,
+md5 `eb1e647870ad`**. MIT observed at 1070/1071/1072/1073/1110 B across five
+repos — five holders, five sizes, ordered by name length. **Size discriminates
+nothing in MIT: hash or nothing.**
+
 ## 2026-12-04 (pass 20)
 
 **Plane: post-hoc APP scam reimbursement.** The repo tier on this plane has a

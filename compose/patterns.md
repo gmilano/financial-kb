@@ -3904,3 +3904,164 @@ loses claims it would otherwise have won.
 right, and if both bank and telco met their duties under the SRF, no payout is
 required and the victim bears the loss. The pack buys defensibility, not a
 result.
+
+## Pattern 67 — The AAOIFI FAS 45/46/47 disclosure pack, built because nothing exists to buy
+
+**The gap this fills.** FAS 45 (quasi-equity including investment accounts),
+FAS 46 (off-balance-sheet assets under management) and FAS 47 (transfers between
+investment pools) are effective for periods beginning **on or after 1 January
+2026**. T127 establishes that permissive implementations number **zero**. This
+is the cleanest build-not-buy case on the plane.
+
+**Why it is tractable despite the emptiness.** The three standards share one
+underlying problem: **investment-account money is not the institution's own
+money, and the disclosure has to prove where it sat and where it moved.** That
+is a ledger-partition-and-transfer problem, which is a solved shape.
+
+**Wiring, concretely.**
+
+1. **Substrate:** [apache/fineract](https://github.com/apache/fineract)
+   (Apache-2.0). Model unrestricted and restricted investment accounts as
+   distinct product types with their own GL partitions. Fineract's accounting
+   layer already separates portfolios; what it has never carried is the
+   *quasi-equity* classification FAS 45 requires — verified zero (`AAOIFI` 0,
+   `shariah` 0).
+2. **Transfer register (FAS 47):** every movement between investment pools as an
+   append-only event with pool-in, pool-out, basis of allocation and the
+   approving authority. FAS 47 exists because these transfers are the classic
+   site of cross-subsidy between investors; the artefact a reviewer wants is the
+   **sequence**, not the closing balance.
+3. **Off-balance-sheet register (FAS 46):** AUM managed but not owned, keyed to
+   the mandate that authorises it. This is the one of the three that most
+   resembles conventional custody reporting, so look there for prior art rather
+   than at Islamic-specific repos, which have none.
+4. **Presentation:** render against AAOIFI's **Accounting Technical Release of
+   illustrative condensed interim financial statements** (issued to support
+   FAS 41). It is prose and illustrative, not a schema — so it is a target to
+   match by eye, and the matching is the deliverable's acceptance criterion.
+5. **Do not** reach for `mahmut808/aaoifi-shariah-compliance-engine` here. It is
+   AGPL-3.0 and, per T130, an **SS** engine — wrong licence and wrong half of
+   AAOIFI.
+
+**State plainly to the client what this is not.** There is no filing portal, no
+XBRL taxonomy and no central ingestor (T128). The deliverable's consumer is the
+institution's own auditor and Shariah Supervisory Board, which means the
+acceptance test is **a human reading a statement**, and the pack must be built
+to be read, not to validate.
+
+## Pattern 68 — Sukuk analytics on a genuinely permissive base
+
+**Start from [FaiyazEnayet/sukuklab](https://github.com/FaiyazEnayet/sukuklab)**
+(MIT, 1070 B licence, pushed 2026-12-03). Verified in the tree: `curve.jl`,
+`curve_risk.jl`, `quote_risk.jl`, `marketdata.jl`, `numerics.jl`, `reports.jl`,
+with `_bullet_price`, `_cashflow_dprice_dyield`, `_curve_price_at`,
+`_bisect_zero` and `_check_bump_shock`. Pricing, yield derivatives, curve risk
+and bump shocks are already there.
+
+**Wiring.**
+
+1. **Pricing and risk:** `sukuklab` as the engine. It is Julia — a staffing
+   constraint to name up front, not a technical defect. Wrap it behind a thin
+   service boundary so the language choice stays an implementation detail.
+2. **What you must add, because no permissive repo supplies it:** the
+   **structure layer**. A sukuk's cash flows derive from an underlying asset and
+   contract (ijarah, murabaha, musharakah, wakala), and the profit rate is not
+   interest. `sukuklab` prices cash flows; it does not derive them from the
+   contract. **That derivation is the proprietary value and it is unbuilt
+   everywhere** — `ijarah` returns 37 repos total, `musharakah` 22, and the top
+   results are 0–3★.
+3. **Contract invariants:** use Pattern 69 as the acceptance oracle.
+4. **Market context for sizing a mandate, not for a market slide:** Moody's
+   forecasts roughly **$280bn** of global sukuk issuance for full-year 2026,
+   about flat on 2025, with corporate issuance up ~15% in H1 2026. Do **not**
+   mix that with the **$1.53tn** "sukuk market value" figure from Research and
+   Markets — one is annual issuance, the other is an outstanding-stock measure.
+   See `intel/market.md` for the full spread and its scopes.
+
+## Pattern 69 — Use the Lean 4 Murabaha proofs as an acceptance oracle over a custom core-banking module
+
+**This is the pattern that only exists because of one 0★ repo, and it is the
+most defensible artefact on the plane.**
+
+[sayyadirfanali/murabaha](https://github.com/sayyadirfanali/murabaha) (MIT,
+1073 B) is a **Lean 4 formalisation of a Murabaha contract**. Verified in
+`Murabaha/Model.lean` and `Murabaha/Theorems.lean`: `def WellFormed`,
+`def PriceInvariant`, and the theorems `run_preserves`,
+`scheduledTotal_le_price`, `priceInvariant_init`, `penaltyInvariant_init`,
+`late_iff_behind`.
+
+**`scheduledTotal_le_price` is a machine-checked proof that the payment schedule
+can never exceed the agreed sale price.** In Murabaha that is not a nicety: a
+schedule that can grow past the agreed price is riba, and the whole contract
+fails its Shariah basis. The proof turns "we assert no riba creep" into "we
+proved no riba creep".
+
+**Wiring.**
+
+1. **Extract the invariants, not the code.** Read the Lean model and lift its
+   invariants into an executable property-test suite over whatever module you
+   actually ship — the Fineract custom product of Pattern 70, or a service.
+   `scheduledTotal_le_price`, `priceInvariant_init` and `penaltyInvariant_init`
+   become properties; `late_iff_behind` becomes the definition of delinquency,
+   which is usually where implementations quietly disagree with the contract.
+2. **Why bother:** approval on this plane runs through **legal, compliance,
+   audit *and* Shariah scholars** (EMEA reporting, `verticals/solutions.md`).
+   A scholar cannot read your Java. A stated invariant with a mechanical proof
+   behind it, and a test suite demonstrating the implementation satisfies it, is
+   the one artefact that addresses that gate on its own terms.
+3. **Honest limits.** It is one contract type (murabaha), one author, 0★, and
+   the Lean proofs constrain the *model*, not your implementation — the test
+   suite is what connects them, and writing it is the actual work. Do not sell
+   the proof as covering shipped code.
+
+## Pattern 70 — The Islamic product module for Fineract, and the licence routing that decides its shape
+
+**The opportunity, measured.** Apache Fineract scores **zero** on `murabaha`,
+`sukuk`, `AAOIFI`, `ijarah` and `shariah`. Integrators (Intelligrow, Fiter,
+CoorB) advertise Murabaha and Tawarruq on Fineract/Mifos X. The only public
+artefact is [one PR on a personal
+fork](https://github.com/wkigenyi/fineract/pull/1). **The capability has been
+built privately several times and exists in the commons zero times.**
+
+**Wiring.**
+
+1. **Contract mechanics, taken from working code rather than from a standard
+   PDF:** [syakirinpahimi/tawarruq-system](https://github.com/syakirinpahimi/tawarruq-system)
+   (MIT) encodes an explicit **four-step commodity workflow** — the bank buys
+   the commodity, then sells it on. The `wkigenyi` PR contributes the guard that
+   matters most in practice: **block disbursal until the purchase is recorded.**
+   That single ordering rule is what separates a Murabaha from a loan, and it is
+   an ordering constraint, which is cheap to enforce and easy to prove.
+2. **Product definition in Fineract:** a custom product type per contract
+   (murabaha, ijarah, tawarruq) with the purchase-before-disbursal guard as a
+   hard precondition, following the fork's approach of adding under a custom path
+   rather than patching upstream — it keeps you upgradeable.
+3. **Correctness gate:** Pattern 69.
+4. **Screening, if the engagement needs it — route by licence, and the routing
+   is the point:**
+   - **Proprietary deliverable →**
+     [goww7/halalterminal-claude-skills](https://github.com/goww7/halalterminal-claude-skills)
+     (Apache-2.0). **Read its 208 B NOTICE first:** it carries *"Powered by
+     Halal Terminal"*, and Apache §4(d) obliges you to reproduce it in
+     derivatives. A client who will not ship a third-party brand line must be
+     told before you adopt it, not after.
+   - **Internal or AGPL-tolerant →**
+     [mahmut808/aaoifi-shariah-compliance-engine](https://github.com/mahmut808/aaoifi-shariah-compliance-engine)
+     (AGPL-3.0), the most substantial engine available, trilingual AR/TR/EN.
+   - **Solver-backed reasoning →**
+     [Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation](https://github.com/Ashmaawyy/Sanad-Fintech-Sharia-Compliance-Automation)
+     (Apache-2.0), which pairs LLM extraction with a **Z3** consistency check and
+     keeps a human reviewer in the loop.
+5. **Integration surface:** the
+   [Islamic-Open-Finance](https://github.com/Islamic-Open-Finance/iof-openapi)
+   Apache-2.0 OpenAPI 3.1 spec (43 paths, 59 operations) and its typed
+   Python/TypeScript SDKs are a reasonable external contract to borrow. **Do not
+   repeat its "109 Shariah-native rails / AAOIFI + IFSB compliant" claim** — the
+   artefact names only murabaha and zakat, and no FAS or IFSB reference appears
+   anywhere in it.
+
+**Upstreaming is the strategic move, not a nicety.** Mifos contributed Mifos X
+to the ASF in 2015; there is no technical or licensing barrier to an Islamic
+product module upstream, only the absence of a funder. A studio that upstreams
+it stops re-selling the same private build to each client and starts owning the
+reference implementation every integrator then configures.

@@ -2446,3 +2446,181 @@ cases. It is evidence that the **allocation and duty-evidence layers** are
 unserved by open source, and that a mechanical regime will never produce them.
 Stated explicitly because an empty GitHub result on a regulated duty is the
 single most over-read signal this KB handles.
+
+## Pass 21 (2026-12-04) — the Sharia-compliance trend line, and the first plane where the fleet's own mechanism is confirmed by its absence
+
+### T127 — The open-source supply sits entirely on the layer with no deadline, and the layer with dated obligations has zero permissive implementations
+
+This plane splits cleanly in two, and open source is on one side of the split only.
+
+**The screening layer** asks *"is this instrument permissible?"* It has no
+filing, no deadline, no counterparty and no penalty. It is where **every single
+agent and almost every repo on this plane lives**: nine of ten agents,
+`zakat calculator` alone returning **1180 repositories**, a 168★ MIT consumer
+app, and a long tail of halal stock screeners.
+
+**The reporting layer** asks *"what must this institution disclose, under which
+standard, by when?"* It has hard dates. **AAOIFI FAS 45 (quasi-equity
+including investment accounts), FAS 46 (off-balance-sheet assets under
+management) and FAS 47 (transfers between investment pools) are effective for
+financial periods beginning on or after 1 January 2026** — four weeks from this
+pass. FAS 50 (Islamic investment institutions, superseding FAS 14) is issued.
+FAS 53 (Istisna-based development contracts) was approved at the Accounting
+Board's 45th meeting and, with FAS 52, replaces FAS 11. FAS 54 (direct costs)
+was approved at the 46th meeting. FAS 1 is being revised to align with IFRS 18.
+
+**Permissive implementations of that second layer: zero.** Not thin — zero.
+The one repo aimed anywhere near it,
+`MohammedChakerBaaziz/AAOIFI-Standard-Extractor-Agents`, extracts text *from*
+the standards, is unlicensed, and was last pushed 2025-11-04.
+
+### T128 — Why, and it confirms enterprise 36's mechanism by the absence of its precondition
+
+Enterprise 36 formulated: **the mandatory artefact recruits the party that must
+process it, not the party that must file it.** The mechanism was economic — the
+obligated party files once a year and can buy; the *receiving* party ingests for
+every obligated entity in its jurisdiction, under legal deadline and public
+accountability, so it builds, and if it codes in the open, it builds
+permissively. HMRC's ten Apache-2.0 Pillar Two repos were the evidence.
+
+**This plane has the deadline and the universal scope but neither precondition
+of that mechanism, and so nobody builds.** Tested directly this pass:
+
+- **No machine-readable artefact.** Searched for an AAOIFI XBRL taxonomy or any
+  machine-readable FAS filing format: **none located.** AAOIFI's 2026 output is
+  PDF prose standards plus an **Accounting Technical Release of "illustrative
+  condensed interim financial statements"** — a *human-readable illustration*,
+  which is the exact opposite of Norway's `testfile_gir_v1.xml` and its
+  `GLOBEXML_V1.0.xsd`.
+- **No central ingestor.** AAOIFI is a standard-setter in Bahrain, not a tax
+  authority. It receives nothing. Adoption is per-jurisdiction and discretionary,
+  and the resulting disclosures arrive inside ordinary financial statements filed
+  with national regulators in whatever format those regulators already use.
+
+**FORMULATION, stated as a two-sided law rather than a new rule:** a dated
+obligation produces permissive code **only when it also produces a
+machine-readable artefact and a counterparty obliged to ingest it.** Remove
+either precondition and the obligation produces no code at all — and the supply
+collapses onto whatever adjacent layer an individual can get personal value from
+in a weekend. That collapse is visible here as 1180 zakat calculators.
+
+This is the fleet's first **negative confirmation** of the mechanism, and
+negative confirmations are worth more than the positive ones because the
+positive case (HMRC) is also consistent with "rich regulator builds software".
+
+**FALSIFIER, registered and specific:** if AAOIFI, or any national regulator
+supervising Islamic banks, publishes an XBRL taxonomy or XML schema for FAS
+reporting **with a filing deadline and a portal**, this law predicts permissive
+implementations will appear on the **ingestor** side within roughly two
+cycles. If a dated machine-readable FAS filing regime appears and the commons
+stays empty, the law is wrong and enterprise 36's version should be preferred.
+
+### T129 — AAOIFI's 2026 calendar is real, dense and dated — and entirely prose
+
+Everything below is from AAOIFI's own announcements and is the material a client
+on this plane will actually be judged against. The density matters: **this is a
+standard-setter mid-revision across its whole catalogue.**
+
+| Item | Status as located |
+| --- | --- |
+| FAS 45 / 46 / 47 | Effective for financial periods beginning **on or after 1 Jan 2026** |
+| FAS 50 — Islamic investment institutions incl. investment funds | **Issued**, supersedes FAS 14 |
+| FAS 52 + FAS 53 — deferred delivery sales / Istisna-based development contracts | FAS 53 approved at the **45th** Accounting Board meeting; together they replace FAS 11 |
+| FAS 54 — direct costs: determination, attribution, reimbursement | Approved at the **46th** meeting; AAOIFI said it is expected to be issued within the year after due process |
+| FAS 1 — general presentation and disclosures | Under revision, **being aligned with IFRS 18**; exposure draft issued |
+| FAS 40 | Implementation relief granted to institutions in certain jurisdictions via **AAB Statement 1/2026** |
+| Revised conceptual framework | Issued, supersedes the existing framework |
+| First-time adoption standard | Issued for jurisdictions adopting or considering AAOIFI FASs, superseding the earlier guidance note |
+| Islamic financial services offered by **conventional** institutions (Islamic windows) | Exposure draft issued |
+| ATR — illustrative condensed interim financial statements | Issued, to support consistent application of FAS 41 |
+
+⚠️ **Two honest defects in this table.** First, the first-time-adoption standard
+appeared as **FAS 37** in one search result's title and **FAS 36** in its body;
+the number is not reconciled here and must be checked on AAOIFI's own standards
+page before citing. Second, **the search results carried inconsistent dates and
+metadata ages**, which is the sixth reproduction in this fleet of the
+`pushed_at`-vs-reality divergence rule, now observed in a standard-setter's
+announcement feed rather than in Git. **Verify effective dates directly with
+AAOIFI**, especially FAS 54 and the FAS 1 revision.
+
+### T130 — The AAOIFI split that no open-source project crosses: SS is not FAS
+
+AAOIFI publishes two distinct catalogues: **Shari'ah Standards (SS)** — is this
+contract permissible — and **Financial Accounting Standards (FAS)** — how is it
+measured and disclosed. They are different documents, different boards,
+different audiences.
+
+Measured inside the one substantial open engine,
+`mahmut808/aaoifi-shariah-compliance-engine`: `AAOIFI` **63**, `SS` **25**,
+`murabaha` **35**, `sukuk` **17**, `riba` **14**, **`FAS` 3**, **`IFSB` 0**.
+
+**It is an SS engine wearing an "AAOIFI" label.** And since the 2026 deadlines
+are all FAS, the only substantial open implementation on this plane is pointed
+at the half of AAOIFI with no deadline — and is AGPL-3.0, so it could not be
+embedded in a client deliverable even if it were pointed at the right half.
+
+Practical consequence, and it is the thing to say in a first client
+conversation: **"AAOIFI-compliant" is not a claim, it is a question — SS or
+FAS?** `Islamic-Open-Finance` advertises "AAOIFI + IFSB compliant" with zero FAS
+or IFSB references in its artefact (see `repos/foundations.md`). Treat the
+unqualified phrase as unevidenced wherever it appears.
+
+### T131 — The swarm of singletons, now with a language-multiplier variant
+
+Enterprise 36 named the shape: an obligation with no commons produces **a swarm
+of singletons** — many tiny, unlicensed, zero-star implementations in many
+languages rather than one shared library. This plane reproduces it and adds a
+variant.
+
+Measured totals: `murabaha` 89 repos, `sukuk` 266, `AAOIFI` 98, `takaful` 362,
+`ijarah` 37, `musharakah` 22, `tawarruq` 10. Across the top results of all of
+them, **almost everything is 0–2★ and unlicensed**, and the contract engines are
+in Solidity, Python, PHP, Dart, Rust, Julia, Lean and Shell.
+
+**The new variant: the same author publishing the same project once per
+language.** `ElNeMeR70` ships
+`quant-islamic-rs-musharakah-diminishing-equity` (Rust, 2026-11-14),
+`quant-islamic-php-musharakah-diminishing-equity` (PHP 8.3, 2026-11-16) and
+`quant-islamic-dart-musharakah-diminishing-equity` (Dart 3.x, 2026-11-16) —
+three repos, **0★ each, no licence on any of them**, describing themselves as
+"sovereign" implementations. This is not a swarm of different people solving the
+same problem; it is **one person fanning one solution across runtimes**, which
+produces the same commons outcome — nothing reusable — from a different cause.
+Worth distinguishing, because the remedy differs: a swarm of authors needs a
+schelling point, a swarm of runtimes needs nothing but a licence.
+
+Freshness note, in the plane's favour: `Sreenivas-Sadhu-Prabhakara/isb-commodity-murabaha-tawarruq`
+was pushed **2026-12-04, the day of this pass** (0★, no licence). The plane is
+active. It is simply not accumulating.
+
+### T132 — Three homonym traps in one plane, and the KB's own history held one of them
+
+The fleet's standing rule is to use the plane's unambiguous term as a control
+probe and to **sample hits rather than count them**. This plane produced three
+traps, the most of any single pass:
+
+1. **`riba` → "Pa·riba·s".** The KB's own pre-search census returned **12 hits
+   for `riba`**, the term for the prohibition of interest that is the single
+   most central concept in Islamic finance. **All 12 are BNP Paribas**, carried
+   in from earlier trade-finance and climate-risk passes. A naive census would
+   have read 12 hits as partial coverage of the plane's core concept, when
+   coverage was exactly zero.
+2. **`sukuk` → `sukukata`.** `rohaizanr/sukukata` (1★, MIT) is
+   *"Mencari sukukata di dalam perkataan Bahasa Melayu"* — a tool for finding
+   **syllables in Malay words**. `sukukata` is Malay for syllable.
+3. **`sukuk repo:odoo/odoo` → the Kenyan customs table.** The single hit is
+   `addons/l10n_ke/data/l10n_ke.item.code.csv`. Directly parallel to enterprise
+   36's `GloBE repo:odoo/odoo` returning 244 hits that were all the globe icon.
+
+Series across the fleet: retail 23 (`tenan` → multi-tenant), enterprise 35
+(`egress` → network egress), enterprise 36 (`GloBE` → the globe icon), financial
+21 (`riba` → Paribas, `sukuk` → Malay syllables, and Odoo again).
+**Five consecutive passes, and the trap has now fired on the KB's own stored
+census as well as on live search.** Added rule: **re-sample inherited census
+figures before trusting them**, because a number recorded by an earlier pass
+carries that pass's homonyms forward silently.
+
+A fourth, milder case worth recording: the **most-starred `sukuk` repository is
+`code-423n4/2025-11-sukukfi` (14★, MIT)** — a **Code4rena audit-contest repo**,
+i.e. a security review of someone else's protocol rather than a product. The
+top result by stars on the plane's flagship term is not an asset of the plane.

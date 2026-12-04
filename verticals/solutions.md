@@ -1522,3 +1522,94 @@ read the file.
   jurisdictions publishes code or a schema.** The asymmetry is worth naming: tax
   authorities publish reference implementations; scam regulators publish
   dashboards and determinations.
+
+## Pass 21 (2026-12-04) — the Sharia-compliance plane: no open platform produces an Islamic contract, and Fineract is the one that should
+
+The platform tier on this plane is **measured empty, not assumed empty.** Every
+figure below is a `search/code` count against the named repository, run this
+pass.
+
+### The measurement
+
+| Platform | Licence | `murabaha` | `sukuk` | `AAOIFI` | `ijarah` | `shariah` |
+| --- | --- | --- | --- | --- | --- | --- |
+| [apache/fineract](https://github.com/apache/fineract) | Apache-2.0 | **0** | **0** | **0** | **0** | **0** |
+| [odoo/odoo](https://github.com/odoo/odoo) | LGPL-3.0 | **0** | 1 — see below | — | — | — |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0 | **0** | — | **0** | — | — |
+
+Repository-level census: `odoo islamic finance` → **0 repos**,
+`erpnext islamic sharia` → **0 repos**, `islamic banking core banking system`
+→ **TOTAL = 1** (`Geesey054/islamic-mfi`, 0★, no licence, 2026-07-26).
+
+**The single Odoo `sukuk` hit is `addons/l10n_ke/data/l10n_ke.item.code.csv` —
+the Kenyan localisation item-code table.** It is a customs/item code list, not
+Islamic finance. Sampling that one hit instead of counting it is the only reason
+this pass did not report Odoo as partially covered. Third homonym trap of the
+plane; see T132.
+
+### ★ Fineract is the sharpest gap in this KB's platform tier
+
+Apache Fineract is the obvious substrate: Apache-2.0, a real core banking
+system, built for exactly the institution sizes that dominate Islamic
+microfinance. It scores **zero on all five probes.** Meanwhile:
+
+- Integrator marketing pages claim the capability already exists. **Intelligrow**
+  (Mifos/Fineract implementer, Dubai) says it configures the platform for
+  "Sharia-compliant products such as Murabaha, Ijarah". **Fiter** says Murabaha
+  lending is already running on Fineract at its clients, with no technical
+  detail. **CoorB** lists Apache Fineract / Mifos X among the systems its
+  Murabaha and Tawarruq modules connect to. All three are vendor pages —
+  **unverified, and flagged as such.**
+- The only artefact located is [a pull request on a personal
+  fork](https://github.com/wkigenyi/fineract/pull/1): a Salaam Murabaha
+  proof-of-concept adding a deal API for purchase, sale and rebate plus a guard
+  blocking disbursal before the purchase is recorded. It sits under a custom
+  path and modifies no upstream file. **It is one person's POC for one bank's
+  product, not an Apache-released feature.** Note that this fork is invisible to
+  `search/repositories` because search excludes forks.
+
+**So the capability exists in the field and nowhere in the commons.** Every
+Islamic Fineract deployment has apparently been re-implemented privately by its
+integrator. That is a reusable-asset opportunity with an unusually clear shape:
+the contract mechanics are published (AAOIFI SS), the substrate is Apache-2.0,
+and the work has demonstrably been done several times over behind NDAs. Mifos
+contributed Mifos X to the ASF in 2015; there is no technical barrier to an
+upstream Islamic product module, only the absence of anyone funding it.
+
+### What is actually available to customise, by tier
+
+| Tier | Option | Licence / status | Reality |
+| --- | --- | --- | --- |
+| Core banking substrate | [apache/fineract](https://github.com/apache/fineract) | Apache-2.0 | Zero Islamic support upstream. Customisable, and that is the entire proposition |
+| API / integration layer | [Islamic-Open-Finance](https://github.com/Islamic-Open-Finance/iof-openapi) spec + SDKs + Helm | Apache-2.0, 0★, stale since May 2026 | Real OpenAPI 3.1 spec (43 paths, 59 ops) and typed SDKs. Names only murabaha and zakat. Skeleton, not a standard |
+| Screening / fatwa layer | [mahmut808/aaoifi-shariah-compliance-engine](https://github.com/mahmut808/aaoifi-shariah-compliance-engine) | **AGPL-3.0** | The most substantial open AAOIFI engine (58 KB core, trilingual AR/TR/EN) — and AGPL blocks proprietary embedding |
+| Screening, permissive | [goww7/halalterminal-claude-skills](https://github.com/goww7/halalterminal-claude-skills) | Apache-2.0 + NOTICE | Usable, but its NOTICE carries "Powered by Halal Terminal" into your derivative |
+| Sukuk analytics | [FaiyazEnayet/sukuklab](https://github.com/FaiyazEnayet/sukuklab) | MIT | Genuine pricing/curve/risk library. Julia, which is a staffing constraint, not a technical one |
+| Accounting / FAS reporting | **nothing** | — | **No permissive implementation exists. The clean gap of the plane** |
+| Microfinance CBS | [Geesey054/islamic-mfi](https://github.com/Geesey054/islamic-mfi) | no licence, 0★ | The entire `islamic banking core banking system` result set, in one unlicensed repo |
+
+### The proprietary incumbents, named as what they are
+
+**Temenos T24** is the system the open alternatives position themselves
+against. **CoorB** sells Murabaha and Tawarruq modules as components.
+**Emirates Islamic** runs *EI SmartFinance*, offering instant approvals for
+Sharia-compliant personal finance with automated checks. **Blade Labs** is
+building *Ask Ali*, an AI assistant for Islamic finance. These are trade-press
+and vendor-page sourced and are listed as market context, **not as verified
+capability**.
+
+One structural note from the EMEA reporting that bears directly on
+customisation effort: Islamic product approval involves **more stakeholders than
+a conventional one** — legal, compliance, audit *and* Shariah scholars. Any
+agentic workflow on this plane inherits a human approval gate that does not
+exist in the conventional equivalent, and the gate is a scholar, not a
+reviewer. Design for it rather than around it.
+
+### Declared limits of this tier's coverage
+
+**Apache OFBiz and Dolibarr were not probed** — the same two platforms
+enterprise 36 and pass 20 also left unprobed. This is now the **third
+consecutive pass** leaving the same two gaps, which makes it a standing
+coverage limit of the fleet rather than an oversight of one pass. **Temenos,
+Oracle FLEXCUBE and Path Solutions iMAL were not assessed** for Islamic module
+depth; only Temenos is named above and only as a competitive reference point.
