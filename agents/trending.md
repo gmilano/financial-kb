@@ -1,13 +1,51 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-04 (pass 20)
+
+**Plane: post-hoc APP scam reimbursement — who bears the loss on a payment the
+victim authorised.** The census before opening it returned effectively zero:
+`authorised push payment` 0, `Pix MED` 0, `Confirmation of Payee` 0, `Zelle` 0,
+and the single `scam` hit was this KB's own gap register naming the plane as a
+candidate.
+
+**What is new this week in the agent tier:** five permissive agents exist, and
+the best-architected one ships **declared-fictional legal citations**.
+
+| Agent | Licence (bytes / sha) | ★ | What it does |
+| --- | --- | --- | --- |
+| `portable-genai/app-fraud-interdiction` | Apache-2.0 (11,344 B / `cc3aebda6996`) | 0 | Deterministic APP interdiction with citation per result and human routing. Markets keyed `{"SG","AU"}` — the two conduct-based regimes, not the UK |
+| `junekashif/Kreaton` | MIT (1,069 B / `5f87aea61aac`) | 0 | UPI/India APP and mule-chain corpus with adversarial evaluation; reimbursement modelled as a **coefficient**, not a rule |
+| `BernaBilmez/FraudShield` | MIT (1,069 B / `8ae8d95f4729`) | 0 | Four files; explainable APP-scam scoring |
+| `KaranSinghBisht/meigi` | MIT (label only) | 2 | Confirmation of Payee for stablecoins and agents (prevention, adjacent) |
+| `anandh8x/payeelock` | Apache-2.0 (label only) | 0 | Confirmation of Payee for signed Arc payment requests (prevention, adjacent) |
+
+**Six more resolve and carry no licence at all** — `five-business-days` (the
+only one aimed at the UK reimbursement duty itself), `Shil03/Scam-decision-app`,
+`0xdevabir/FraudLens`, `devika1402/authorised-push-payment`,
+`Rizwanul-Abidin-Asim/verifiedcall`, `zeedar1992/northbridge-app-scam-shield`.
+Reference only; not forkable into a client deliverable.
+
+**The week's trend, stated as a rule (T118):** the agent tier tracks the *form*
+of the allocation rule. Conduct-based regimes (SG, AU) produced a citation
+engine; the mechanical UK regime produced **zero** allocation code, because
+"divide by two, cap at £85,000" is arithmetic and the engineering value moves
+upstream to interdiction.
+
+**Trap of the week, and it is the most authoritative-looking repo on the plane:**
+`dwp/confirmation-of-payee` — UK government owner, British-spelled `LICENCE.txt`
+(1,105 B / `036ee2496d4e`), Crown copyright 2014 — is an **unmodified GOV.UK
+Prototype Kit instance** (`package.json` name `govuk-prototype-kit`) with zero
+Confirmation of Payee content. Licence-defect tier 14: the licence describes the
+scaffold, not the repo.
 
 ## 2026-12-02 (pass 19)
 

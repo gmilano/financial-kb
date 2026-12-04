@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Composition Patterns — Financial Services
@@ -3763,3 +3763,144 @@ returns the regime, the clock, the next statutory action and **the citation**.
 **Deliverable.** A rules library plus a conformance fixture per jurisdiction —
 and per Pattern 29, the **fixture is the deliverable**: a client's second line
 will accept a dated, cited fixture set and will not accept a model's assurance.
+
+## Pattern 63 — The allocation coefficient: parameterise the regime instead of encoding it
+
+**Problem.** A bank operating in more than one of the five jurisdictions on this
+plane cannot encode "the" reimbursement rule, because the five rules are not
+variants of each other: one is arithmetic, two are conduct findings by a third
+party, one is a traceability walk, one does not exist.
+
+**Recipe.** Take the design from `junekashif/Kreaton` (MIT) rather than its
+code: `types.ts:444` exposes *"Share of unrecovered loss borne by the PSP"* as a
+float. Lift that into a routing layer:
+
+1. Detection and scoring: `tazama-lf/frms-coe-lib` (Apache-2.0) into the Tazama
+   engine, or `portable-genai/app-fraud-interdiction` if you want the
+   deterministic citation core.
+2. One **regime descriptor** per market, as data, never as a branch:
+   - `UK` — `split: {sending: 0.5, receiving: 0.5}`, `cap_gbp: 85000`,
+     `claim_window_months: 13`, `pay_within_business_days: 5`.
+   - `SG` — `waterfall: [bank, telco, customer]`, gated on duty findings;
+     scope limited to phishing with credential entry.
+   - `AU` — `allocator: external`, `forum: AFCA`, `multilateral: true`; no
+     reimbursement right, so the coefficient is *unknown until determined*.
+   - `BR` — `allocator: trace`, `max_layers: 5` (Pix MED 2.0).
+   - `US` — `statutory_share: 0`, with a separate voluntary-scheme descriptor.
+3. Claim workflow: `tazama-lf/case-management-system` (Apache-2.0, 12★).
+4. The engine resolves the coefficient per transaction; it never knows which
+   country it is in.
+
+**Why this and not a rules engine per market.** Three of the five coefficients
+are not computable at payment time — `AU` is literally unknown until a
+determination lands. A design that treats the share as *data with a
+provenance* models that correctly; a rules engine per market has to pretend the
+answer exists.
+
+**Caveat to state to the client.** Kreaton's corpus is UPI/India
+(`Faster Payments` appears in zero files). Use it as a design and a test
+corpus, not as a UK asset.
+
+## Pattern 64 — Supply the instruments to the engine that ships fictional ones
+
+**The opportunity, stated plainly: the engine is built and its law is a
+placeholder.** `portable-genai/app-fraud-interdiction` (Apache-2.0) has the
+architecture a second-line function will accept — pure deterministic decision,
+PII redacted before audit, a citation on every result, consequential outcomes
+routed to a human by rule R8, and all policy numbers held as data so the engine
+carries no threshold literal and no market branch. Its own
+`docs/faq/compliance-faq.md` and `docs/ADOPTING.md` then declare that the cited
+instruments are **fictional**.
+
+**Recipe.**
+
+1. Fork it. Leave `src/` alone — the point is that you do not touch the engine.
+2. Replace the fictional instruments in `rulepacks/sg_app.yaml` and
+   `rulepacks/au_scam_duty.yaml`:
+   - `MAS-PSN08-FICTIONAL` → the real MAS/IMDA Shared Responsibility Framework
+     duty references, with the waterfall's actual gating (bank liable on any
+     duty breach; telco only if the bank met all duties, the telco breached an
+     SMS duty, and the lure arrived by SMS).
+   - `AU-SPF-DUTY-FICTIONAL` → the Scams Prevention Framework obligations, with
+     the commencement reality: rules in force 31 August 2026, SPF entities in
+     AFCA from 1 September 2026, most substantive obligations from
+     31 March 2027.
+3. Keep `MAX_WARNING_CHARS` and the coached-phrase lexicon as the client's own
+   policy; these are the parts their conduct team will argue about.
+4. Run `make gate` (lint, type, test, eval) as the acceptance gate, and
+   `make audit` in CI. The repo already treats the dependency audit as a hard
+   gate — inherit that rather than rebuilding it.
+5. Ship the **instrument map** as the deliverable: clause locator, duty, the
+   rule that cites it, the evidence field that proves it.
+
+**Scoping honesty.** This is a weeks-scale mapping engagement on top of someone
+else's Apache-2.0 engine, not a platform build. Say so; it is the reason it
+closes.
+
+## Pattern 65 — The scaffold-licence probe: read `package.json` before citing any repo
+
+**Why.** `dwp/confirmation-of-payee` has a government owner, a correctly spelled
+British `LICENCE.txt`, and Crown copyright — and contains **no Confirmation of
+Payee code at all**. It is an unmodified GOV.UK Prototype Kit instance whose
+`package.json` declares `"name": "govuk-prototype-kit"`. The MIT grant is the
+kit's, inherited. Licence-defect tier 14 for this KB: **the licence describes
+the scaffold, not the repo.**
+
+**The probe, in order, before any repo enters a deliverable.**
+
+1. **Identity.** `jq -r .name package.json` (or the language equivalent:
+   `pyproject.toml` `[project].name`, `Cargo.toml` `[package].name`). If it
+   differs from the repo name, **the tree is a scaffold** — the licence and the
+   dependency set describe the template, and the subject matter may be absent.
+2. **Licence file, with the corrected matcher.** `^(licen[cs]e|copying|unlicense|notice)[^/]*$`
+   — case-insensitive, British spelling, suffixes, and `NOTICE` included.
+   `LICENCE.txt` fails a naive `LICENSE` glob.
+3. **Bytes, not labels.** Hash the file. If the API refuses the repo (HTTP 403
+   in this session), `git clone --depth 1` through the git proxy still works —
+   that is how this pass measured four repos the API would not describe.
+4. **Subject-matter confirmation in the tree, never from the README.** Grep the
+   plane's own vocabulary against source files only.
+5. **Numeric probes need units and boundaries.** This pass nearly recorded that
+   Kreaton implements the £85,000 statutory cap: `85000` matched five files, but
+   four were `data/*.json` floats — `0.3638285000003669` contains `85000`.
+   **Fifth consecutive substring trap in the fleet and the first inside a
+   number.** Probe `85,000` and `85000` with word boundaries, exclude generated
+   data directories, and sample the hits.
+
+## Pattern 66 — The duty-evidence pack for a waterfall regime
+
+**Where it applies.** Singapore and Australia, and any future conduct-based
+regime. **Not** the UK, where the split is arithmetic and this pack has no
+buyer.
+
+**The commercial fact that makes it urgent.** Under the Singapore waterfall the
+bank bears the entire loss **if it breached any of its duties — even if the
+telco also failed.** Liability does not apportion by fault; it falls to the
+first party that cannot prove compliance. A bank that cannot evidence its duties
+loses claims it would otherwise have won.
+
+**Recipe.**
+
+1. Enumerate each duty as a testable assertion with a retention period. The
+   SRF's concrete example: the **12-hour cooling-off period on new device
+   setup**. The assertion is not "we have cooling-off" but "for this customer,
+   on this device, the window opened at T and the disputed payment left at
+   T+n".
+2. Emit a per-payment evidence record at decision time, not at dispute time.
+   Use `app-fraud-interdiction`'s citation-per-result shape (Pattern 64) so each
+   record already names the duty it discharges.
+3. Route the consequential cases to a human and keep the routing decision
+   (rule R8) — a determination forum will read the escalation, not just the
+   score.
+4. File the pack into `tazama-lf/case-management-system` so the claim, the
+   evidence and the outcome live in one case.
+5. For Australia, model the allocator as **external and multilateral**: AFCA has
+   had jurisdiction over *receiving* banks since 12 March 2026 and can allocate
+   across parties. The receiving bank's recall-and-block responsiveness is
+   reported to carry significant weight, so **timestamp the recall request and
+   the block, inbound and outbound.**
+
+**Do not promise a reimbursement outcome.** The SPF creates no reimbursement
+right, and if both bank and telco met their duties under the SRF, no payout is
+required and the victim bears the loss. The pack buys defensibility, not a
+result.

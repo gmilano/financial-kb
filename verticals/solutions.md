@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Vertical Platforms — Financial Services
@@ -1483,3 +1483,42 @@ The client keeps HRS Pro or Kelmar for submission. What they cannot buy is proof
 that the owner search and the statutory notice were done properly — and that is
 precisely the claim that survived dismissal in *Knellinger v. Young*
 (`intel/trends.md` T110). Sell the evidence trail, not the file.
+
+## Pass 20 (2026-12-04) — the APP-scam reimbursement plane: the customisable surface is an open detection platform, and the allocation layer is a spreadsheet nobody has replaced
+
+### The platform tier
+
+| Platform | Repo / home | Licence | Customisable surface for this plane |
+| --- | --- | --- | --- |
+| Tazama | https://github.com/tazama-lf | Apache-2.0 | **The one real open platform here.** 4.0 (July 2026) added case management, rule authoring, data onboarding and analytics to the real-time monitoring engine. Linux Foundation Charities, Gates Foundation support, registered Digital Public Good, no licence cost. Joined the Global Anti-Scam Alliance 30 July 2026 |
+| Apache Fineract | https://github.com/apache/fineract | Apache-2.0 | Core banking ledger. Already carried in this KB; relevant here only as the account substrate a claim posts against |
+| Mojaloop | https://github.com/mojaloop | Apache-2.0 | Interoperable switch. Relevant where the scam crosses PSPs on a switch you operate |
+
+**Tazama is the Odoo-shaped asset on this plane**: a complete, permissive,
+customisable system that an AI layer sits on top of. The build is
+**rules and typologies in Rule Studio plus the claim workflow in case
+management**, not a new platform.
+
+### What is proprietary, and what that means for the allocation layer
+
+No open platform computes a reimbursement allocation. Commercially, scam and
+APP fraud is a crowded category — fraud detection is the single most-cited AI
+use case in the APAC adoption surveys — but the specific act of **deciding and
+splitting the loss** sits inside bank-internal process and vendor case tools.
+
+Honest reading for an engagement: the client almost certainly already buys
+detection. **The gap is between detection and payment**: the decision record
+that says why this claim was reimbursed, under which limb, with which evidence,
+inside the regime's clock. In the UK that clock is five business days; in
+Singapore and Australia there is no clock but there is a third party who will
+read the file.
+
+### Declared gaps in this tier
+
+- **Apache OFBiz and Dolibarr were not searched** on this plane. Recorded as a
+  limit of coverage, not as an absence.
+- **No open-source AFCA or MAS/IMDA submission tooling located.** Unlike HMRC on
+  the Pillar Two plane (enterprise 36), **no scam regulator in any of the five
+  jurisdictions publishes code or a schema.** The asymmetry is worth naming: tax
+  authorities publish reference implementations; scam regulators publish
+  dashboards and determinations.

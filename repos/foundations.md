@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Foundational Repositories — Financial Services
@@ -2296,3 +2296,51 @@ above was re-resolved with `git ls-remote` at the time of writing.
 - **No NCOA / change-of-address layer.** USPS NCOALink is licensed through
   certified vendors. An open address *parser* exists (above); an open address
   *forwarding* dataset does not.
+
+## Pass 20 (2026-12-04) — the APP-scam reimbursement foundations: the substrate is a detection platform, because the allocation layer does not exist
+
+On this plane there is no foundational repo for the duty itself. What exists is
+a detection-and-case substrate you build the duty on top of. That is a finding,
+not a shortfall of searching — see T118 in `intel/trends.md` for why a
+mechanical allocation rule never produces an allocation library.
+
+### The foundations, verified 2026-12-04
+
+| Repo | Licence | ★ | Pushed | Why it is foundational for this plane |
+| --- | --- | --- | --- | --- |
+| https://github.com/tazama-lf/frms-coe-lib | Apache-2.0 | 5 | 2026-12-02 | Shared library of the Tazama platform: typed message contracts, database and NATS plumbing. Mandatory if you build *into* Tazama, uninteresting otherwise. Pushed two days before this pass |
+| https://github.com/tazama-lf/case-management-system | Apache-2.0 | 12 | 2026-11-20 | **The tier the plane needs and no plane-specific repo supplies.** A reimbursement claim is a case: queue, workflow, evidence, outcome. Part of the Tazama 4.0 line |
+| https://github.com/portable-genai/app-fraud-interdiction | Apache-2.0 (11,344 B / `cc3aebda6996`) | 0 | 2026-11-30 | The only permissive duty-evidence engine located. Hexagonal, deterministic core, citation per result, policy numbers in `rulepacks/*.yaml`. Ships **declared-fictional** instruments |
+| https://github.com/junekashif/Kreaton | MIT (1,069 B / `5f87aea61aac`) | 0 | 2026-09-12 | 147 files. A labelled APP/mule corpus generator with adversarial evaluation and release gates — the **test substrate** this plane otherwise lacks, since no bank will hand over real scam data |
+| https://github.com/BernaBilmez/FraudShield | MIT (1,069 B / `8ae8d95f4729`) | 0 | 2026-08-02 | Four files. Useful as a reference for explainable scoring, not as a base |
+
+**Five repos. Two carry real traction (5★ and 12★) and both are Tazama; the
+other three are zero-star individual work.** That distribution is the plane.
+
+### The supply clause, tested again and holding with the retail refinement
+
+This KB's clause — *open source follows the file more than one party must
+read* — needs retail 19's added condition: **only where no free incumbent-blessed
+tool occupies the entry tier, and where the channel is open.** On this plane:
+
+- **UK:** the "file" is a reimbursement decision that only the two PSPs and the
+  regulator see. There is no multi-party artefact at all, and the regulator
+  publishes aggregate dashboards rather than a format. **No artefact, no
+  supply** — consistent.
+- **Singapore / Australia:** the artefact is a duty-compliance case put to a
+  third party (MAS/IMDA allocation, AFCA determination). Multi-party, written,
+  contested — **and this is the only leg with a permissive engine.** Consistent.
+- **Brazil:** MED 2.0 is an inter-PSP message flow inside the Pix rails. The
+  rails are closed to anyone who is not a participant, so the channel fails the
+  retail test. **Format partly public, channel unreachable, supply nil.**
+  Fourth plane in the fleet where the channel, not the format, is the binding
+  constraint.
+
+### Negative controls, and a dead address under a live owner
+
+Three deliberate controls were resolved at publish time and all three are
+correctly dead: `gmilano/this-repo-does-not-exist-control`,
+`dwp/app-scam-reimbursement-control` (real owner, invented repo) and
+**`tazama-lf/Tazama`** — a plausible capitalisation under an owner whose other
+repos are live. Pass 19's rule reproduces: **resolving the owner is not
+resolving the address.**

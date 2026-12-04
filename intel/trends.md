@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Financial Services AI — Current Trends
@@ -2311,3 +2311,138 @@ constitutional challenge in T110 exists at all.
   read as a limit of English-language search rather than as an absence of law.
 - **LATAM is Brazil, Mexico and Colombia.** Nothing located for Chile, Peru or
   Argentina.
+
+## Pass 20 (2026-12-04) — the APP-scam reimbursement trend line, and the first plane where the *form* of the rule, not its existence, decides whether code gets written
+
+The plane: **post-hoc APP scam reimbursement** — who bears the loss on a payment
+the victim authorised. Census before opening it: `authorised push payment` 0,
+`Pix MED` 0, `Confirmation of Payee` 0, `Zelle` 0, `scam` 1 (and that one hit
+was this KB's own gap register naming the plane as a candidate), `redress` 1
+(same row). The KB had already marked it **"Virgin. Candidate plane."**
+
+### T118 — Open-source supply tracks the FORM of the allocation rule, not its existence
+
+This is the central finding of the pass and it **refines** the fleet's standing
+hypothesis rather than confirming it. Five jurisdictions impose a duty about the
+same fact. The duty exists in all five. The code appears in only one shape of
+duty.
+
+| Regime | Form of the allocation rule | What open source actually produced |
+| --- | --- | --- |
+| UK (mandatory reimbursement, 7 Oct 2024) | **Mechanical.** 50:50 between sending and receiving PSP, £85,000 cap, 13-month window | **Zero** repos implement the allocation. One unlicensed concept case study aims at the duty |
+| Singapore (SRF, 16 Dec 2024) | **Conduct-based.** Waterfall: bank, then telco, then customer, each by duty breach | A citation/evidence engine — and the only permissive one on the plane is keyed to `SG` |
+| Australia (SPF Act 2025, AFCA) | **Conduct-based.** No reimbursement right; AFCA allocates liability, now multilaterally | Same engine, keyed to `AU` |
+| Brazil (Pix MED 2.0, Res. BCB 493/2025) | **Traceability-based.** Follow the money across up to five account layers | Nothing located. One unlicensed toy |
+| US (no statutory duty) | **None** for authorised payments; Reg E covers unauthorised only | Nothing on the plane; the voluntary network policy is not code |
+
+**The mechanism, and it is economic, not legal.** A mechanical rule generates no
+allocation software *because there is nothing left to compute* — "divide the
+loss by two, cap at £85,000" is arithmetic, not a product. So the whole
+engineering surface migrates **upstream to interdiction**: stop the payment,
+because once it leaves you already know what it costs you. That is exactly where
+the UK-facing repos sit, and not one of them computes a split.
+
+A conduct-based rule generates **evidence** software, because the answer is not
+a function of the transaction at all — it is a function of whether each party
+discharged its duties, assessed after the fact, by a third party. That artefact
+has to be produced, cited and defended. Hence a citation engine, and hence the
+fact that the one well-architected permissive build on this plane ships
+rulepacks for **Singapore and Australia and not for the United Kingdom**.
+
+**Formulation for the fleet: a mandated allocation produces software only where
+the allocation is a function of CONDUCT. Where it is a function of the
+TRANSACTION, the mandate produces interdiction software and no allocation
+software at all.**
+
+**Registered falsifier:** a permissive, maintained implementation of the UK
+50:50 split carrying the £85,000 cap and the 13-month window. If it appears,
+the clause above falls and the plain form of enterprise 36 returns.
+
+### T122 — This also corrects retail 23, in the half that was predictive
+
+Retail pass 23 predicted: *a duty in the buyer puts the code in the claimant,
+because the claimant can recover a computable sum.* On this plane the claimant
+**can** recover a computable sum — the UK sum is the most computable in the
+whole fleet — and **no claimant-side code appeared.**
+
+The missing condition is **who performs the computation**. The UK regime makes
+the PSP pay automatically within five business days; the victim computes
+nothing, proves nothing and files nothing beyond a report. So:
+
+**Claimant-side code appears only where the claimant must COMPUTE or PROVE the
+claim. Where the regulator makes payment automatic, the claimant writes
+nothing — and the better the consumer protection, the thinner the claimant-side
+open-source supply.** That is a counter-intuitive result worth saying out loud:
+on this plane, the absence of victim-facing tooling in the UK is **evidence the
+regime works**, not evidence of an unserved market.
+
+### T123 — The only region with a mechanical rule is dismantling the body that imposed it
+
+The UK regime is the fleet's cleanest example of a computable duty, and it is
+mid-transition. HM Treasury confirmed the **abolition of the Payment Systems
+Regulator on 21 April 2026**; the Financial Services and Markets Bill 2026-27
+was introduced on **19 May 2026** and, as of 26 October 2026, had passed the
+Lords and awaited its Commons second reading.
+
+⚠️ **DISPUTED AND MATERIAL, DO NOT QUOTE EITHER SIDE AS SETTLED.** Simmons &
+Simmons reads the statutory duty on the PSR to impose the APP reimbursement
+requirement as **repealed and not re-imposed on or transferred to the FCA**.
+Other commentaries say Treasury has indicated transitional provisions will carry
+the mandatory requirements across. These cannot both be right, and **no source
+reached states who publishes the reimbursement data after the transfer.** This
+is the single most important thing to verify against the Bill text before any
+UK deliverable quotes the regime as durable.
+
+### T124 — The engine exists, the law in it is fictional, and it says so
+
+`portable-genai/app-fraud-interdiction` (Apache-2.0) is the best-engineered
+artefact on the plane: deterministic core, PII redaction before audit, a
+citation on every result, human routing for consequential outcomes, and policy
+numbers held as data in `rulepacks/*.yaml` so the engine carries no threshold
+literal and no market branch. Its own docs then declare that the cited
+instruments — `MAS-PSN08-FICTIONAL`, `AU-SPF-DUTY-FICTIONAL` — are **fictional,
+with invented clause locators**.
+
+This is a shape this KB has not recorded before. The usual finding is *no engine
+exists*. Here the engine is close to production-grade and **the regulatory
+content is a declared placeholder**. The deliverable is therefore the
+**instrument mapping**, not the build — which is a far smaller, far more
+sellable engagement than "write us a scam platform". Pattern 64.
+
+### T125 — Parameterise the regime; do not encode it
+
+`junekashif/Kreaton` never implements any jurisdiction's rule. `types.ts:444`
+declares *"Share of unrecovered loss borne by the PSP. 1.0 means full
+reimbursement"* and `cost.ts` notes the value is whatever the regulator's APP
+regime applies. A float.
+
+With five incompatible regimes on one plane, **a coefficient is the only design
+that survives all five**, and a repo with zero stars arrived at it. Pattern 63
+generalises it into a routing layer. Note the honest limit: Kreaton's corpus is
+**UPI/India** — `UPI` in 33 files, `VPA` 35, `paise` 72, `INR` 41, against
+`Faster Payments` **0**. It is not a UK asset; it is a design.
+
+### T126 — Tazama 4.0 moved the open platform into the part of the plane that was missing
+
+Tazama (Linux Foundation Charities, Gates Foundation support, registered Digital
+Public Good) shipped **4.0 in July 2026** — the product page says released
+23 July 2026, the press release is datelined 27 July 2026, and the dates are not
+reconciled. 4.0 adds **case management, rule authoring, data onboarding and
+analytics** on top of the real-time engine. Tazama also joined the Global
+Anti-Scam Alliance as an Associate on 30 July 2026.
+
+Case management is precisely the tier a reimbursement claim needs and the tier
+no plane-specific repo supplies. This KB already carries
+`tazama-lf/case-management-system` (Apache-2.0, 12★) and the Rule Studio repos;
+what is new is the **4.0 version line, its dates, and the GASA affiliation**,
+neither of which the KB held before this pass.
+
+### What this plane is *not* evidence for
+
+It is **not** evidence that scam reimbursement is an unserved market. Fraud
+prevention is one of the most crowded commercial categories in financial
+services, and the APAC adoption surveys put fraud detection first among AI use
+cases. It is evidence that the **allocation and duty-evidence layers** are
+unserved by open source, and that a mechanical regime will never produce them.
+Stated explicitly because an empty GitHub result on a regulated duty is the
+single most over-read signal this KB handles.

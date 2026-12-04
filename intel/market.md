@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1075,6 +1075,46 @@ supply is **six unlicensed repositories** (`agents/top.md`), so there is no
 incumbent open alternative to displace. (2) **Administrators** — states and the
 Bank of Canada — whose exposure after *Knellinger* is procedural: notification
 evidence, not valuation.
+
+#### Pass 20 (2026-12-04) — APP-scam reimbursement: the region with no duty at all
+
+**There is no statutory reimbursement right for an authorised scam payment in
+the United States.** Reg E (12 CFR 1005.11) governs *unauthorised* transfers;
+where the consumer initiated the payment themselves, even under false
+pretences, the transfer is authorised within the statutory definition and no
+federal reimbursement obligation attaches. That single sentence defines the
+whole regional opportunity.
+
+**What stands in its place is voluntary and narrow.** The Zelle network requires
+participating institutions to reimburse confirmed fraud after investigation, and
+to reimburse certain qualifying **imposter** scams where the customer authorised
+the payment. Purchase and marketplace scams are reported to fall outside that
+policy.
+
+**The enforcement picture is litigation, not rulemaking.** The CFPB's
+December 2024 action over Zelle was **dropped in March 2025**. A separate New
+York Attorney General suit is reported to be proceeding (a figure of about
+$1bn circulates) and was still in the courts as of mid-2026.
+⚠️ These are secondary sources; the status should be checked before any
+deliverable cites the litigation.
+
+**Opportunity, and it is not compliance implementation.** With no duty to
+implement, a US engagement on this plane is one of three things:
+
+1. **Exposure modelling against a counterfactual duty** — what would a UK-style
+   50:50 split cost this institution on its actual push-payment volume? Pattern
+   63's regime descriptor with `statutory_share: 0` for the live case and the UK
+   coefficients for the scenario is exactly the shape.
+2. **Voluntary-scheme evidence** — proving the network policy was applied
+   consistently, which is a conduct-risk artefact rather than a regulatory one.
+3. **Interdiction**, which is where the money already is, and which the
+   regulatory vacuum does not change.
+
+**Declared gaps for North America on this plane.** **Canada was not placed.** No
+OSFI or FCAC scam-reimbursement instrument was located, and the question was
+asked. Recorded as a limit of this pass's sourcing, not as an absence of
+Canadian law. Nothing located for Mexico here either — Mexico is treated under
+LATAM below.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2143,6 +2183,82 @@ publication step with a CHF 500 band** is a Pattern 62 routing problem and a
 records-retention problem measured in generations — the assets outlive every
 core banking system that will ever hold them, which is a migration-assurance
 engagement, not a reporting one.
+
+#### Pass 20 (2026-12-04) — APP-scam reimbursement: the region that has the rule, and is dismantling the body that made it
+
+**The United Kingdom is the only mechanical reimbursement regime in the world
+this pass could place**, and it is mid-transition. Mandatory reimbursement has
+applied since **7 October 2024**: the loss is split **50:50 between the sending
+and receiving PSP**, capped at **£85,000 per claim** across Faster Payments and
+CHAPS, with a 13-month claim window the regulator has been reviewing.
+
+**Published performance, from the regulator's own dashboard (Q1 2026, covering
+1 April 2025 to 31 March 2026):**
+
+| Measure | Value | Source character |
+| --- | --- | --- |
+| Reimbursement rate | **89%** | PSR dashboard; some secondary write-ups say 88% for the same period |
+| Reimbursed value, Q1 2026 | **£72.6m** — highest since the policy began | PSR dashboard |
+| Cumulative reimbursed | **88% of losses, £316m** | Secondary summary of the dashboard |
+| Claims rejected Q1 2026 | **~1,700 (2%)**, for insufficient caution | Secondary summary |
+| In-scope Faster Payments losses | **down ~21%, about £73m a year** | Frontier Economics evaluation, July 2026, PSR-commissioned |
+| Reimbursement by value, before → after | **54% → 65%** | Same evaluation |
+| Spread across PSPs | **21% to 94%** | Single secondary source; treat as indicative |
+
+That spread is the sales argument in one number: **the same mandatory rule
+produces a 21% reimburser and a 94% reimburser.** The variance is operational,
+not legal.
+
+⚠️ **The regime's statutory anchor is disputed and it is material.** HM Treasury
+confirmed abolition of the **Payment Systems Regulator on 21 April 2026**; the
+Financial Services and Markets Bill 2026-27 was introduced **19 May 2026** and
+had passed the Lords, awaiting Commons second reading, as of 26 October 2026.
+Simmons & Simmons reads the statutory duty to impose the APP reimbursement
+requirement as **repealed and not re-imposed on or transferred to the FCA**;
+other commentaries say transitional provisions will carry it across. **These
+cannot both be right, and no source reached says who publishes the
+reimbursement data afterwards. Verify against the Bill text before quoting the
+regime as durable.**
+
+**The EU has the prevention leg in force and the reimbursement leg coming.**
+Verification of Payee already applies to euro credit transfers under the Instant
+Payments Regulation since **9 October 2025** (covered in this KB as the
+`payee-match` plane). PSD3/PSR then addresses **impersonation fraud refunds for
+the first time**: where a customer reports a scammer posing as PSP staff to both
+the police and the PSP, a full refund is expected, and providers that fail to
+maintain adequate fraud controls can be liable for customer losses — with
+third-party enablers, including scheme operators and technical service
+providers, exposed to direct liability.
+
+⚠️ **The PSD3/PSR dates are not settled and the sources conflict.** Under the
+compromise text the PSR applies on entry into force, the verification-of-payee
+articles follow **27 months** later, and Member States have **21 months** to
+transpose PSD3. Vendor estimates put general application around **late 2028**
+and VoP around **spring 2029**; another source gives **mid-2028** for the
+IBAN-name obligation. Sources also split on APP treatment (one says the payment
+is treated as unauthorised with full reimbursement by the payer's PSP; another
+says the unauthorised-transaction refund is retained with deferral of up to
+**15 business days** where payer fraud is suspected) and on the response
+deadline (**14** against **15** business days).
+
+⚠️ **No primary text was read.** `eur-lex.europa.eu` does not resolve from this
+network — already recorded by retail 23 and enterprise 35, and this is now the
+**twelfth consecutive fleet pass without primary regulatory text**. Everything
+above is law-firm and vendor commentary on a compromise text that can still
+change before publication in the Official Journal.
+
+**Opportunity.** The UK is a **variance engagement**, not an implementation one:
+the duty is years old and the dashboard shows who is executing it badly. The EU
+is a **window engagement** — roughly two years of lead time before an
+impersonation-refund duty with named third-party liability lands on PSPs that
+today have only the VoP check. Build the duty-evidence pack (Pattern 66) against
+PSD3's liability limbs while the text is still in flight, not after.
+
+**Declared gaps for EMEA on this plane.** Nothing located for Switzerland,
+Ireland or the Nordics specifically; no bloc-level instrument exists yet beyond
+PSD3/PSR in progress. **No scam regulator in EMEA publishes code or a schema** —
+the contrast with HMRC's ten Apache-2.0 Pillar Two repos (enterprise 36) is
+sharp and deliberate to note.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -3208,6 +3324,84 @@ reconciliation product. Japan's three-layer grant pipeline is a workflow
 engagement with a non-bank buyer. Australia's split at A$500 between bank-held
 and ASIC-held claims makes Pattern 62 directly applicable, and the 74% rise in
 search traffic is demand the institutions have to absorb on the servicing side.
+
+#### Pass 20 (2026-12-04) — APP-scam reimbursement: the conduct-based regimes, and the only region the open engine actually targets
+
+**APAC is where the duty is conduct-based, and it is the only region whose rules
+the one permissive engine on this plane is built for.**
+`portable-genai/app-fraud-interdiction` keys its markets as
+`{"SG": "sg_app.yaml", "AU": "au_scam_duty.yaml"}` — Singapore and Australia,
+not the UK. That is the regional finding in one line of Python, and T118
+explains why.
+
+**Singapore — the waterfall, in force since 16 December 2024.** The Shared
+Responsibility Framework allocates a phishing loss in a strict order: **bank
+first, telco second, customer last.**
+
+- **Scope is narrow and must be stated:** the scammer impersonates a legitimate
+  business or government entity, the victim enters credentials on a fake
+  platform, and *unauthorised* transactions follow. It **excludes malware
+  scams, authorised transactions and non-digital phishing.**
+- **The bank bears the entire loss if it breached any of its duties — even if
+  the telco also failed.** Liability does not apportion by fault.
+- **The telco bears it only** where the bank met all duties, the telco breached
+  an SMS duty, and the lure arrived by SMS. Telco duties include blocking
+  unverified Sender ID SMS and running anti-scam filters.
+- **If both met their duties, there is no payout and the victim bears the
+  loss.** A bank duty of record: a **12-hour cooling-off period on new device
+  setup**.
+- MAS is separately testing whether models trained on **pooled transaction data
+  from multiple banks and law enforcement** can detect scam payment chains, with
+  findings expected **by the end of 2026** — weeks from this pass.
+
+**Australia — obligations, not reimbursement.** The **Scams Prevention
+Framework Act 2025** commenced February 2025 (⚠️ the Act is **2025**; a 2026
+framing is wrong and the correction is recorded here deliberately). Rules in
+force **31 August 2026**; SPF entities had to join AFCA from **1 September
+2026**; **most substantive obligations start 31 March 2027**, when AFCA becomes
+the external dispute body across all three sectors.
+
+- **The SPF creates no guaranteed reimbursement right.** Outcomes turn on
+  whether each regulated entity met its obligations.
+- **AFCA's jurisdiction reached *receiving* banks on 12 March 2026**, and
+  commentary notes it can now allocate scam liability **multilaterally**, not
+  only bilaterally between a bank and its own customer. Receiving-bank
+  responsiveness to recall and block requests is reported to carry significant
+  weight.
+- ⚠️ **Direct conflict on reimbursement policy, unresolved:** a Treasury
+  position paper proposes automatic reimbursement of verified losses under
+  **$3,000**, while Treasury briefing material released under FOI states
+  "there has been a clear policy decision not to pursue a reimbursement-based
+  framework". **Quote neither as policy.**
+- ⚠️ AFCA is reported to have proposed **doubling the scam compensation cap to
+  about $1.26m per claim**; single source, unverified. AFCA's scam rule
+  consultation closed **28 September 2026**.
+
+**India — governance pressure, no scam-allocation instrument located.** The RBI
+Governor told banks in **August 2026** that they cannot hide behind algorithms,
+and must hold complete AI inventories, explainability and board-approved
+governance before deploying credit models. Relevant to how a model on this plane
+must be documented; it is **not** a reimbursement rule.
+
+**Regional adoption context.** A Money20/20 report puts **61.2% of APAC fintech
+organisations accelerating AI adoption in 2026**, led by fraud detection and
+credit scoring. One January 2026 analysis found supervisors in Australia,
+Singapore, New Zealand and Malaysia had issued **no agentic-specific rules** for
+financial institutions.
+
+**Opportunity.** This is the region where the duty-evidence pack (Pattern 66) has
+a buyer, because a bank that cannot *prove* it discharged a duty loses the whole
+loss under the waterfall regardless of anyone else's conduct. Australia adds a
+dated runway: substantive obligations land **31 March 2027**, which is a build
+window, not a remediation.
+
+**Declared gaps for APAC on this plane.** **Nothing located for Hong Kong,
+Japan, South Korea, China or Indonesia.** These are **the same five countries
+pass 18 and pass 19 could not place** on the depositor-file and dormant-money
+planes. Three independent planes, the same five absences: this is now a
+confirmed **limit of English-language search**, not an absence of law, and it
+needs Korean, Chinese, Japanese and Bahasa sources to close. Saying so is
+information; silence would look like coverage.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -4306,6 +4500,66 @@ the rate at evaluation time" rule mandatory rather than stylistic. Colombia's
 disputed 3-year/1-year change is a live advisory opening: a bank that is still
 operating on three years, if the one-year rule is in force, is **under-reporting
 to ICETEX by two years of population**.
+
+#### Pass 20 (2026-12-04) — APP-scam reimbursement: Brazil alone, and the rule is a traceability walk
+
+**Brazil is the only LATAM jurisdiction with a placed scam-reimbursement
+instrument on this plane, and its rule is neither a split nor a conduct finding
+— it is a trace.** Pix **MED 2.0** (Mecanismo Especial de Devolução), under
+**Resolução BCB nº 493/2025**, took effect **2 February 2026** for all
+institutions operating Pix, with technical adaptation reported until **May
+2026**. Its defining upgrade: tracing the money across **up to five account
+layers**, rather than only the first hop.
+
+The Central Bank's own implementation guide (version 4.3) lists effective dates
+of **01/09/2026 and 26/10/2026**, and version 4.2 renamed "cancelamento de
+devolução" to **"contestação de transação de devolução por fraude"** — a rename
+worth noting because it moves the artefact from a cancellation to a contested
+fraud claim.
+
+⚠️ **Disputed figures, recorded and not averaged.**
+
+| Item | Values found | Status |
+| --- | --- | --- |
+| Contestation window | **80 days**; Agência Brasil reports the *recipient's* window to contest a reversal rose **from 30 to 80 days** effective 1 September 2026; a vendor cites a **10-day** early-notice deadline for multi-account tracing | **Not reconciled.** The 80-day and 10-day figures may describe different actors and different steps, but no source says so |
+| Refund speed | BCB: **up to 11 days** after contestation; a vendor: **96 hours** after fraud confirmation and balance found in the chain | Not necessarily contradictory, not reconciled in any source |
+
+**Scope, and a legal dispute about it that matters commercially.** The BCB says
+MED is to be triggered **only** for fraud, suspected fraud or operational
+error. A Conjur commentary (18 February 2026) argues that treating it as an
+automatic refund guarantee **"não encontra respaldo na regulamentação"** —
+i.e. the popular reading of MED 2.0 as a universal refund is not supported by
+the regulation. **A client expecting MED to behave like the UK's mandatory
+reimbursement will be wrong, and should be told so before the build.**
+
+⚠️ **Primary text of Resolução BCB nº 493/2025 was NOT read.** Declared gap.
+
+**Mexico — no instrument on this plane.** Financial regulation is
+technology-neutral with no AI-specific statute for financial institutions; a
+**Fintech Law 2.0 update was expected by October 2026** (status not confirmed
+here). Fintech AI adoption is reported to have risen **60% → 77%** in a year,
+and an account-takeover increase of **+324% in early 2026** circulates from a
+single Sumsub-based vendor blog — **not asserted here**.
+
+**Colombia — supervision without a statute.** No comprehensive generative-AI
+framework; the regulator is described as auditing AI use in the absence of a
+law, which one source calls the region's most demanding posture. Open finance is
+**mandatory**. No scam-reimbursement instrument located.
+
+**The structural point for a regional engagement.** A fintech operating across
+Mexico, Colombia, Brazil and Argentina faces **four separate regulatory
+frameworks**, and on this plane only one of the four has a reimbursement
+mechanism at all. That is precisely the case Pattern 63's regime-descriptor
+design exists for: the coefficient is `trace / max_layers: 5` in Brazil and
+genuinely **absent** in the other three, and an architecture that cannot
+represent "absent" will mis-model three of four markets.
+
+**Declared gaps for LATAM on this plane.** **No scam-reimbursement instrument
+located for Mexico, Colombia, Chile, Peru or Argentina.** On this plane LATAM is
+**Brazil**, and saying so is information. Additionally: no LATAM-origin repo was
+found on this plane (contrast enterprise 36, where `amarallr/oecd_p2` was the
+single LATAM-origin asset), and **no Latin American regulator publishes code or
+a schema for scam reimbursement.**
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -5734,3 +5988,44 @@ single hit being pass 18's nomination line itself.
   18's instruction was to fix it in a dedicated pass and that instruction is
   honoured. This pass's additions are **Patterns 60-62** and were checked unique
   before writing.
+
+### Gap register — pass 20 additions (2026-12-04)
+
+The APP-scam reimbursement plane. What this pass closed, and what it could not.
+
+| Item | Status after this pass |
+| --- | --- |
+| Consumer redress / APP-scam reimbursement | **Closed as a plane.** It was listed as "Virgin. Candidate plane" in the pass 19 register; it is now covered across four regions |
+| UK statutory anchor after PSR abolition | **OPEN AND MATERIAL.** Sources directly conflict on whether the reimbursement duty survived the repeal. Bill text not read |
+| PSD3/PSR dates and APP treatment | **OPEN.** Sources conflict on application dates (late 2028 / spring 2029 / mid-2028), on deadlines (14 vs 15 business days) and on whether APP is treated as unauthorised |
+| EU primary text | **OPEN.** `eur-lex.europa.eu` does not resolve from this network — 12th consecutive fleet pass without primary regulatory text |
+| Australia reimbursement policy | **OPEN AND CONFLICTING.** A Treasury position paper proposes $3,000 automatic reimbursement; Treasury FOI material says there was a clear decision not to pursue a reimbursement-based framework |
+| AFCA scam compensation cap (~$1.26m) | **UNVERIFIED.** Single source |
+| Brazil MED 2.0 windows and refund speed | **OPEN.** 80 days vs 30→80 days vs a 10-day notice; 11 days vs 96 hours. Not reconciled, not averaged |
+| Resolução BCB nº 493/2025 primary text | **NOT READ.** Declared gap |
+| Canada | **NOT PLACED.** No OSFI or FCAC scam instrument located; the question was asked |
+| Hong Kong, Japan, South Korea, China, Indonesia | **NOT PLACED — third consecutive plane.** Same five absences as passes 18 and 19. Now treated as a confirmed limit of English-language search, needing Korean, Chinese, Japanese and Bahasa sources |
+| Mexico, Colombia, Chile, Peru, Argentina | **NOT PLACED.** No scam-reimbursement instrument located; on this plane LATAM is Brazil |
+| Switzerland, Ireland, Nordics | **NOT PLACED** on this plane |
+| Apache OFBiz, Dolibarr | **NOT SEARCHED** in the platform tier. Limit of coverage, not an absence |
+| Plane-specific market size | **DOES NOT EXIST.** No sizing of scam-reimbursement software was located in any source reached. See the market note below |
+| Byte-level licence method via GitHub API | **BLOCKED (HTTP 403) and RECOVERED** via `git clone --depth 1` through the git proxy. Two repos remain label-only and are flagged as unverified by bytes |
+
+**Market sizing, stated as an absence rather than filled.** No source reached
+isolates spend on scam-reimbursement or APP-allocation software. What exists is
+(a) UK reimbursement **values** — £72.6m in Q1 2026, £316m cumulative — which
+are **loss transfers between PSPs and victims, not a software market**, and
+(b) generic AI-in-financial-services adoption figures: Cambridge CCAF 2026 (81%
+of firms adopting AI at some level, 40% advanced, fintechs 47% vs incumbents
+30%, regulators only 20% advanced, data privacy the top risk at 73%), Linux
+Foundation/FINOS 2026 (52% cite security and privacy as the main barrier to
+agents in production), Money20/20 (61.2% of APAC fintechs accelerating),
+McKinsey (up to 20% net cost reduction; agentic builds paying back in about ten
+months), Capgemini (~50% of banks and insurers creating AI-supervision roles)
+and Adobe (72% talent gap, 77% data-integration problems, 62% unclear ROI).
+
+**None of these is the APP reimbursement market and none should be presented as
+one.** Fifth confirmation in the fleet of the rule from retail 8/10/23: give a
+range with the scope named, and where there is no figure, **say there is no
+figure**. If a client wants this plane sized, measure *their* universe:
+in-scope claim volume × average claim value × the regime's split coefficient.

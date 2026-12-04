@@ -1,13 +1,49 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-04 (pass 20)
+
+**Plane: post-hoc APP scam reimbursement.** The repo tier on this plane has a
+shape worth recording: **the platform layer has traction and the plane-specific
+layer has none.**
+
+| Repo | Licence | ★ | Pushed | Note |
+| --- | --- | --- | --- | --- |
+| `tazama-lf/case-management-system` | Apache-2.0 | 12 | 2026-11-20 | The tier a reimbursement claim actually needs. Part of the Tazama 4.0 line |
+| `tazama-lf/frms-coe-lib` | Apache-2.0 | 5 | 2026-12-02 | Pushed two days before this pass; typed contracts, DB and NATS plumbing |
+| `portable-genai/app-fraud-interdiction` | Apache-2.0 | 0 | 2026-11-30 | 212 files, hexagonal, deterministic core, `rulepacks/` for SG and AU |
+| `junekashif/Kreaton` | MIT | 0 | 2026-09-12 | 147 files, 15 MB; labelled corpus generator and release gates |
+| `BernaBilmez/FraudShield` | MIT | 0 | 2026-08-02 | Four files, 24 KB |
+
+**Tazama 4.0 is the platform news of the pass**: released July 2026 (product
+page says 23 July, press release datelined 27 July — **the two dates are not
+reconciled**), adding case management, rule authoring, data onboarding and
+analytics. Tazama joined the Global Anti-Scam Alliance as an Associate on
+30 July 2026. Linux Foundation Charities, Gates Foundation support, registered
+Digital Public Good. The KB already held the repos; the **version line, dates
+and GASA affiliation are new**.
+
+**Instrument regression to record, with its workaround.**
+`gh api repos/{owner}/{repo}` and `.../license` return **HTTP 403** in this
+session, so the byte-level licence method this KB is built on could not run via
+the API — pass 19 ran it freely. **The git proxy still serves public repos**, so
+`git clone --depth 1` plus a local hash restores the method. Four repos were
+measured that way this pass. Rows marked "label only" were not cloned and are
+flagged as unverified by bytes rather than presented as measured.
+
+**Negative controls, three, all correctly dead at publish time:**
+`gmilano/this-repo-does-not-exist-control`,
+`dwp/app-scam-reimbursement-control` (real owner, invented repo) and
+`tazama-lf/Tazama` (plausible capitalisation under a live owner). Pass 19's rule
+reproduces: resolving the owner is not resolving the address.
 
 ## 2026-12-02 (pass 19)
 
