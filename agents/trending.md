@@ -9,6 +9,77 @@ updated: 2026-12-05
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-05 (pass 23)
+
+**Plane: retail investment product disclosure — the PRIIPs KID, the European
+PRIIPs Template (EPT/EMT), the UK's CCI product summary, the US N-1A risk/return
+summary and Brazil's lâmina.** Virgin before this pass by a 15-term census over
+23,744 lines (`PRIIPs` 0, `KID` 0, `EPT` 0, `EMT` 0, `prospectus` 0,
+`cost disclosure` 0, …). `HMDA` 14 and `FCRA` 5 were attributed first and both
+adjacent planes excluded as occupied.
+
+**The headline, and it is a measurement rather than a view: the UK abolished the
+prescribed format and the open-source supply for the replacement regime is
+exactly zero.** FCA PS25/20 (2025-12-08) replaced the PRIIPs KID and UCITS KIID
+with a "product summary", effective 2026-04-06 and mandatory 2027-06-08,
+**removing the prescribed templates, page limits and formatting**.
+`consumer composite investments` → **0 repos in all of GitHub**, `UCITS KIID` →
+**0**, while `PRIIPs` — which still has a prescribed format — returns **20**.
+A disclosure *duty* recruits no code; a disclosure *format* does. See T137.
+
+**And a prediction of this KB's own that failed, which is the more useful half.**
+North America has the strongest artefact on the plane (Form N-1A Items 2–4
+tagged in Inline XBRL since release 33-10514, plus the SEC's public Risk/Return
+Summary Data Sets). Predicted: richest supply. **Measured: `risk return summary
+XBRL` 0, `N-1A XBRL` 0, `open-end fund taxonomy XBRL` 0.** The cause is
+`dgunning/edgartools` (MIT, **2,911★**, pushed 2026-12-03) and `Arelle/Arelle`
+(pushed **2026-12-05**) — the generic toolchain absorbed it. ⇒ **Supply follows
+the format's *bespokeness*, not its machine-readability.** T138 amends T19.
+
+### New this week — permissive, bytes verified
+
+- **`org-regit-io/regit-covariance`** — **Apache-2.0** (11,357 B /
+  `c71d239df917`, byte-identical to canonical), Rust, **5★**, pushed 2026-10-02.
+  The most-starred repo on the plane, and **it exists to contradict the
+  prescribed methodology**: Marchenko–Pastur + Ledoit–Wolf producing an
+  "independent second opinion against the prescribed PRIIPs methodology". A repo
+  shape this KB had not recorded — not a wrapper around a register (T23), but an
+  **adversarial second opinion against a prescribed formula**.
+- **`CaptorAB/findatex-schemas`** — **MIT**, 1,082 B / `ce4ae09ece0e` →
+  normalised **1,028 B**, and the **+8 B is exactly four curly quotes**
+  (2× U+201C, 2× U+201D, zero ASCII `"`). Word-for-word canonical MIT. Pushed
+  2026-11-12. **Default branch is `master`.** Schemas for the FinDatEx templates.
+- **`karlkauc/fund-data-converter`** — **MIT** (1,066 B / `adb74fbd1628` →
+  constant), pushed 2026-11-11. Conversion between FinDatEx template formats.
+- **`monoid-gmbh/kid-annexes`** (4★) and **`monoid-gmbh/kid`** (3★) — **MIT**,
+  byte-identical licences (1,068 B / `5b7926bb37a8`), pushed 2026-06-07. Haskell
+  + Futhark implementation of the RTS (EU) 2017/653 annex methodology.
+  **The author's README declares it work in progress with "gaps and probably
+  errors"** — quote that before proposing it.
+
+### Not recommended, recorded to save the next pass the search
+
+- 🔴 **`karlkauc/findatex-validator`** — functionally the best thing on the plane
+  (a FinDatEx validator, 199 refs, pushed 2026-11-30) and **licence-blocked**.
+  README claims Apache-2.0 in **three** places; `LICENSE` is **11,268 B /
+  `5fcf4ec6c692`, −89 B, with altered operative text in §4 and §9** — §9's
+  express right to *charge a fee for* support is deleted. Not Apache-2.0. The
+  API's `NOASSERTION` is correct. Worth one upstream issue.
+- **No licence file, each proved with 12 filename variants on the correct default
+  branch:** `toseg1/priips-kid` (the only KID-PDF *extraction* tool found),
+  `icarusmagnus/dic-parser` (pushed 2026-12-04),
+  `Vixtoe/priips-kid-data-quality` (pushed 2026-12-03), `malteheissel/PRIIPs`.
+- **`yasmine1235-git/compliance-open-source`** — AGPL-3.0, excluded by licence
+  rule. **`QuantLandi/healthcare-phoenix-case`** — `NOASSERTION` and a homonym.
+
+### Instrument correction from my own run, declared
+
+I first recorded "no licence file, 12 variants" for `CaptorAB/findatex-schemas`
+by probing **`main`**. Its default branch is **`master`** and the file is there;
+the API's MIT claim was right and my absence was wrong. **Read `default_branch`
+from the search payload before any licence probe.** A 12-variant sweep on the
+wrong branch yields a confident false negative.
+
 ## 2026-12-05 (pass 22)
 
 **Plane: operational resilience & ICT third-party risk — the DORA Register of

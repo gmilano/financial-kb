@@ -1203,6 +1203,45 @@ way to misread this region.
 operational-resilience circular was located**; CNBV requirements remain
 unmeasured here. Mexico's broader AI-in-finance position is in the LATAM
 section.
+
+#### Pass 23 (2026-12-05) — retail disclosure: the strongest artefact in the world, and zero plane-specific supply
+
+**The instrument.** Form N-1A Items 2, 3 and 4 — the risk/return summary — have
+been filed as tagged interactive data since the SEC's **2009** rule and in
+**Inline XBRL since release 33-10514 (2018-06-28)**, under **Rule 405 of
+Regulation S-T**. The **2023 Investment Company Names rule (33-11238)** extended
+tagging to the Item 4 summary-prospectus disclosures; **Item 9(b) is not tagged**
+and is reported on **N-PORT in XML** instead. The SEC publishes the **Mutual Fund
+Prospectus Risk/Return Summary Data Sets** built from those exhibits, with a
+taxonomy migration already behind it (Risk/Return Summary → Open-End Fund).
+
+Mandatory, machine-readable, validated on submission, and republished as open
+data. **On T133's criteria this is the most publicly failable artefact on the
+plane.**
+
+**Measured supply, first-hand `gh api search/repositories`, 2026-12-05:**
+`risk return summary XBRL` **0** · `N-1A XBRL` **0** ·
+`open-end fund taxonomy XBRL` **0**.
+
+⇒ 🔴 **The prediction this pass made from the KB's own T19 — that North America
+would hold the richest supply — failed outright.** The cause is measurable: the
+generic toolchain already covers it. `dgunning/edgartools` (MIT, **2,911★**,
+pushed 2026-12-03) and `Arelle/Arelle` (265★, pushed **2026-12-05**, Apache-2.0
+by incorporation by reference) read Inline XBRL without knowing what a mutual
+fund is. See **T138**.
+
+**The opportunity, therefore, is analytical and not constructional.**
+
+- **Do not build a tagging or filing product.** It would re-implement a
+  2,911-star MIT library.
+- **Do build on the tagged population:** fee and risk-disclosure outlier
+  detection, peer comparison, year-on-year drift across the whole set of
+  open-end funds. The data is public and already structured — the scarce thing is
+  interpretation, and that is where an agent layer earns its place
+  (**Pattern 80**).
+- **Canada: not measured on this plane.** No CSA equivalent of the tagged
+  risk/return summary was searched for or located. Recorded as an informed gap,
+  not as an absence.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2476,6 +2515,79 @@ published answer, and the register already holds the fields to compute it.
 `eur-lex.europa.eu` and the EBA/ESA primary PDFs are outside this session's
 permitted domains (see the gap register). Every figure above is a search result
 with a named source, not a primary read.
+
+#### Pass 23 (2026-12-05) — retail disclosure: the EU keeps the format and the UK deleted it, and the supply split accordingly
+
+**Two regimes diverging on the same artefact, in the same region, right now.**
+
+**The EU arm — format retained and being modernised.** The KID is defined by
+**Regulation (EU) No 1286/2014**, with its form and the SRI/scenario methodology
+in the annexes of the **RTS (EU) 2017/653**. The **Retail Investment Strategy**
+reached a **provisional trilogue agreement on 2025-12-18**: an omnibus directive
+amending **UCITS, Solvency II, AIFMD, MiFID II and IDD**, plus a **PRIIPs
+amending regulation that modernises the KID**. Per the Council's phased timeline,
+**PRIIPs changes apply 18 months after publication and general application at 30
+months**.
+
+⚠️ **Adoption status is disputed across sources and is NOT asserted here.** One
+source reports a Council vote on 5 June with formal adoption expected by
+November 2026; another states that as of July 2026 adoption and OJ publication
+had not occurred and the Parliament plenary vote was indicatively November 2026;
+a third reports a delay after **five Member States including Germany**
+intervened against implementing the political compromise. A fourth gives
+applicability as **July 2029, self-described as unconfirmed**. **Confirm against
+EUR-Lex or the Parliament's legislative observatory before any client
+deliverable.**
+
+**The UK arm — format abolished.** FCA **PS25/20** (published **2025-12-08**)
+replaces both the PRIIPs KID and the UCITS KIID with a **"product summary"**.
+In force **2026-04-06**; mandatory **2027-06-08** (one source says 2027-06-07 —
+recorded as a conflict, not resolved). UCITS funds move KIID → product summary
+and never adopt a KID. The decisive change: **the prescribed templates, page
+limits and rigid formatting requirements have been removed.** The summary must
+be reviewed at least **every 12 months**.
+
+**The supply, measured the same day:**
+
+| Query | `total_count` |
+|---|---|
+| `PRIIPs` (format retained) | **20** |
+| `PRIIPs KID` | 8 |
+| `FinDatEx` | 3 |
+| `consumer composite investments` (format abolished) | **0** |
+| `UCITS KIID` (artefact being retired) | **0** |
+
+⇒ ★★★ **A natural experiment with the cleanest possible result: the duty got
+*stronger* in the UK and the supply went to zero, because the format went away.
+See T137.**
+
+**Where the code actually is, and it is not where the law is (T139).** The
+artefact that recruits code is the **European PRIIPs Template (EPT)** and its
+MiFID sibling (**EMT**) — maintained by **FinDatEx**, an *industry consortium*,
+and **distributed as Excel files** (EPT v2.1 dated 2022-09-23, which added UK
+PRIIPs content; v2.0 of February 2022). Workflow: **manufacturer produces EPT →
+distributor or KID service consumes it and renders the PDF.** Every repo on this
+plane pushed in the last month sits on the EPT side. **The KID has a consumer as
+its second reader, and a consumer cannot run a validator.**
+
+**EMEA opportunities, ranked.**
+
+1. **Independent SRI validation** on `org-regit-io/regit-covariance`
+   (Apache-2.0, canonical bytes, 5★) — the plane's most-starred repo exists to
+   challenge the prescribed methodology (**Pattern 77**).
+2. **An EPT/EMT exchange gateway** on `CaptorAB/findatex-schemas` (MIT, branch
+   `master`) + `karlkauc/fund-data-converter` (MIT) — **and write the validator
+   yourself**, because `karlkauc/findatex-validator` ships a **modified
+   Apache-2.0** (T141a). **Pattern 78.**
+3. **The UK CCI engagement scoped as content governance, not as a generator** —
+   a recurring 12-month review obligation, Consumer Duty evidence, and a
+   transition register with a hard end date. **Pattern 81.**
+
+⚠️ **Not measured in EMEA on this plane:** Switzerland (FINMA), the Gulf, South
+Africa, and any Member State's national gold-plating of the KID. **Query
+languages run:** English only, plus a Portuguese and a Spanish query aimed at
+LATAM. **German, French, Italian, Dutch and Nordic queries were not run**, and
+given this plane's EU centre of gravity that is the likeliest gap.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -3749,6 +3861,68 @@ if CRS 230.0 arrives without published validation rules, T133 predicts the
 commons stays empty and the pattern should not be built. **HKMA and MAS, by
 contrast, are prose regimes — sell evidence and mapping there, not filing
 tooling.**
+
+#### Pass 23 (2026-12-05) — retail disclosure: Australia measured, Japan and Singapore are informed gaps, and the inherited APRA prediction is discharged
+
+**Australia — the instrument, and no machine-readable counterpart.** ASIC issued
+an updated **Regulatory Guide RG 168** (*Product Disclosure Statements:
+Disclosure and other obligations*) on **2025-12-03**, consolidating multiple
+instruments into updated frameworks for drafting PDSs and delivering them
+electronically. The revision requires **liquidity disclosures to appear inside
+the PDS itself and not be incorporated by reference**. Separately, **ASIC
+Corporations (Disclosure in Dollars) Instrument 2026/719** replaced the 2016
+dollar-disclosure instrument as it expired on **2026-10-01**.
+
+**No machine-readable PDS requirement was located.** Searched and not found —
+this is a measured absence for the content of the search, not a confirmed
+absence in Australian law. `product disclosure statement ASIC` as a repository
+query returns **0**.
+
+⇒ **Consequence for this plane: APAC looks like the UK, not like the EU.** A
+prescribed *document* with prescribed *content* but no prescribed *machine
+format* ⇒ by T138 the predicted supply is near zero, and the measurement agrees.
+
+**Inherited falsifiable prediction from pass 22 — DISCHARGED (T143).** Pass 22's
+gap register named this "the single most important thing for the next pass on
+this plane to resolve": whether APRA Connect already collects the CPS 230
+material-service-provider register as structured data against a published
+taxonomy, which would have weakened T133's reading of Australia.
+
+**Result: premature, not false.** Draft reporting standard **CRS 230.0** *would*
+collect the MSP return via **APRA Connect as five linked tables** (reduced from
+six), keyed on identifiers the entity itself creates, with a provider table
+carrying identifier, legal name, **ABN and LEI** (blank where the provider has
+none). **Consultation submissions are due 2027-02-26.** The draft text names no
+portal, referring to an electronic method APRA notifies.
+
+⇒ **The current regime is still the XLSX template. T133 stands, and now carries
+a dated expiry: it falsifies itself when CRS 230.0 is finalised. Re-measure
+after 2027-02-26.** The vendor pages that describe "structured data submission
+through APRA Connect" are describing a **draft as though it were in force** —
+precisely the dating error T17 predicts.
+⚠️ **Not primary-read:** APRA's letter to industry, the CRS 230.0 consultation
+paper and the APRA Connect return instructions. Pass 22 gap item 4 is
+**narrowed, not closed.**
+
+**Informed gaps, stated explicitly rather than left silent.**
+
+- **Japan** — no disclosure instrument located on this plane. The targeted query
+  returned nothing usable, and **no Japanese-language query was run**. Given
+  gaming 37's precedent (and the legal KB's insolvency plane, where the central
+  asset surfaced *only* in Japanese), this is the highest-value APAC gap.
+- **Singapore** — **MAS's Product Highlights Sheet was not located** by the
+  query run. It is known to exist; it was **not measured**, and nothing about it
+  is asserted here.
+- **Hong Kong, India (SEBI), China, South Korea** — not searched on this plane.
+- **Regional AI context (not plane-specific, from named sources):** South Korea's
+  **AI Basic Act took effect January 2026**, the region's first broad binding AI
+  statute; Singapore leads with MAS FEAT and its AI Risk Management Toolkit; one
+  analysis reports **no agentic-specific rules** for financial institutions
+  across Australia, Singapore, New Zealand and Malaysia.
+
+⇒ **APAC on this plane is Australia, and that is a one-country region until
+somebody runs the Japanese and Korean queries.** Written down so it is an
+informed gap and not mistaken for coverage.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -5027,6 +5201,65 @@ is exactly the position the EU occupied before 2024/2956.
 list**, so the demand for a *filing validator* is not established here. The
 fundable artefacts are the inventory and the evidence pack — not a validator,
 and not a port of Pattern 71.
+
+#### Pass 23 (2026-12-05) — retail disclosure: Brazil publishes the entire population as open data, and nobody else on Earth does
+
+**The finding, and it is the strongest LATAM datum this KB has recorded on any
+plane.** CVM's own open-data portal, `dados.cvm.gov.br/dataset/fi-doc-lamina`,
+publishes **monthly ZIP archives of the lâmina de informações essenciais for all
+investment funds** — January through July 2026 listed, resource last updated
+**2026-10-26**. The sheet is governed by **CVM Resolução 175**, runs roughly four
+pages with a fixed structure, and at **item 6** the manager rates the portfolio's
+risk on a **1-to-5 scale**. Open-class retail funds must prepare it and keep it
+current; the investor's adhesion term requires confirming access to it.
+
+**Compare, across the four regions measured this pass:**
+
+| Region | Artefact | Is the population published? |
+|---|---|---|
+| EMEA (EU) | PRIIPs KID + EPT/EMT | **No** — no central repository of KIDs |
+| EMEA (UK) | CCI product summary | **No artefact at all** after PS25/20 |
+| North America | N-1A risk/return summary (Inline XBRL) | **Derived data sets only** |
+| **LATAM (Brazil)** | lâmina de informações essenciais | **Yes — the whole corpus, monthly** |
+
+⇒ ★★★ **Third consecutive fleet pass to find this inversion, and the sharpest
+version of it. The sales line "LATAM is cheaper" is wrong. "LATAM is the only
+region where the corpus exists" is right, and it is checkable in one download.**
+
+**The concrete specification gap worth owning.** **Brazil's risk scale is 1–5;
+the PRIIPs SRI is 1–7. There is no published mapping between them.** Any manager
+distributing in both markets needs one, and whoever writes it with their work
+shown owns the reference.
+
+**The supply, and it is a licence problem rather than a capability problem.**
+`lamina CVM fundos` → **2** repos in all of GitHub;
+`CVM fundos lamina informacoes essenciais` → **0**. Both of the two are
+**without a licence file**:
+
+| Repo | ★ | Licence | Pushed | What it is |
+|---|---|---|---|---|
+| https://github.com/VitorMRCNeves/FundosRAG-CVM | 0 | **none** | 2026-04-07 | A multimodal RAG over **all** CVM regulations, lâminas and prospectos from the open-data portal, with automated quality evaluation. **The right design on the right corpus** |
+| https://github.com/royopa/morph-cvm-laminas-fundos | 1 | **none** | 2022-12-09 | Lâmina harvesting. Stale four years |
+
+⇒ **The cheapest high-value action available anywhere in this pass: open a
+relicensing conversation with the author of `FundosRAG-CVM`.** It is one
+unlicensed file away from being the LATAM anchor asset for this plane
+(**Pattern 79**).
+
+**Regional context from named sources (not plane-specific).** LATAM has **no
+region-wide AI statute** for financial services; governance runs through national
+supervisors, central banks and data-protection authorities. Finnovista's Fintech
+Radar 2026 reports **77% of Mexican fintechs already use AI**. Named players with
+production AI at scale: **Nubank, Mercado Pago, Bancolombia, Itaú**. A single
+vendor source reports Peru's **Supreme Decree 115-2025-PCM** classifying banking
+and credit scoring as high risk with a **2026-09-10** sectoral deadline — **not
+confirmed against an official source and not asserted**.
+
+⚠️ **Not measured on this plane, and named so the gap is informed:**
+**Mexico** (the targeted query on `prospecto` / fund disclosure returned nothing
+usable — CNBV's retail fund disclosure instrument is **unmeasured**),
+**Chile, Colombia, Argentina, Peru**. **Brazil is this plane's LATAM**, and that
+is a measurement, not an inference from regional commentary.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -5928,6 +6161,68 @@ the top-cited AI risk at 73%**. Deloitte's March 2026 survey adds that **84%**
 of financial-services firms have not redesigned jobs or work around AI
 capabilities. Four of the top five AI use cases in the sector are back-office
 functions — which is where this entire plane lives.
+
+#### Pass 23 (2026-12-05) — retail disclosure: the cross-region picture, and the law this plane corrected
+
+**The plane in one table, all counts first-hand `gh api search/repositories` on
+2026-12-05.**
+
+| Region | Artefact | Format class | Plane-specific repos | Permissive |
+|---|---|---|---|---|
+| EMEA (EU) | EPT / EMT (FinDatEx) | **bespoke Excel template** | **6** | 5 |
+| EMEA (UK) | CCI product summary | **no format at all** | **0** | — |
+| North America | N-1A risk/return summary | **generic standard** (Inline XBRL) | **0** | — (generic stack is MIT/Apache) |
+| APAC (Australia) | PDS under RG 168 | prescribed document, no machine format | **0** | — |
+| LATAM (Brazil) | lâmina, published in bulk | PDF + bulk open data | **2** | **0 — both unlicensed** |
+
+**What this plane changed in the KB's own theory.**
+
+⇒ ★★★ **T138 amends T19.** T19 said open-source supply follows the *file format*.
+Measured across five regimes in one plane, the sharper law is that supply follows
+the format's **bespokeness**: a mandated format that instantiates a
+general-purpose standard recruits **no** domain-specific code, because the
+general toolchain already covers it. **The worst case for open-source supply is a
+format that is prescribed *and* generic** — mandatory, machine-readable, and
+nothing left to write. T19 as written scored North America highest; North America
+measured **zero**.
+
+⇒ **T139 refines T21.** T21 said open source follows the file that *more than one
+party* must read. This plane shows **both parties must be firms**. The KID has
+two readers — manufacturer and consumer — and recruits almost nothing. The EPT
+has a manufacturer and a distributor, both with systems and mutual liability, and
+recruits everything. **A consumer cannot run a validator.**
+
+⇒ **T137 is the natural experiment.** The UK *strengthened* the disclosure duty
+(outcomes-based, Consumer Duty-enforced) while *abolishing* the format, and the
+supply is **0**. The EU kept the format and has **20**. **A duty does not recruit
+code. A format does.**
+
+⇒ **T140 adds a repo shape.** The plane's most-starred repo
+(`org-regit-io/regit-covariance`, Apache-2.0, 5★) exists to **contradict** the
+prescribed methodology — an *adversarial second opinion against a prescribed
+formula*, which is not T23's "wrapper around a register".
+
+⇒ **T141 makes the `NOASSERTION` rule symmetric.** In one pass it covered a
+**modified-terms risk** (`karlkauc/findatex-validator`: −89 B, §4 and §9 altered,
+README claiming Apache-2.0 three times) **and** a careful, valid, permissive
+**incorporation by reference** (`Arelle/Arelle`, 3,990 B / `0ab43a73de0e`).
+⇒ **`NOASSERTION` predicts neither care nor risk. Only the bytes decide, and for
+a non-canonical count only the diff decides.** This explicitly qualifies
+legal 26's one-sided reading.
+
+**The cross-region product gap, stated as a gap and not as a plan.** No open
+tooling maps between the regions' risk scales — **PRIIPs SRI 1–7, Brazil 1–5, and
+the UK no scale at all**. A manager distributing across EU, UK and Brazil has
+three incomparable disclosures of the same product and no published
+reconciliation. **Brazil is the only region where the whole population is
+downloadable, so it is the only region where such a mapping can be *validated*
+rather than asserted.**
+
+**Globant positioning on this plane, in one line.** Sell **validation and
+analysis where the format is generic** (North America), **the firm-to-firm
+exchange gateway where the format is bespoke** (EU), **content governance where
+there is no format** (UK), and **the corpus-based comparability product where the
+population is public** (Brazil). **Do not sell a document generator anywhere.**
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -6655,3 +6950,120 @@ left out:**
    choice was deliberate rather than inherited; that any of the ~20 plane repos
    has production users (every one has 0–2 stars); and the "93.5% failure rate"
    framing, which is the inverse of 6.5% and is recorded as such.
+
+### Gap register — pass 23 additions (2026-12-05)
+
+Plane: **retail investment product disclosure — PRIIPs KID, EPT/EMT, UK CCI
+product summary, US N-1A risk/return summary, Brazil lâmina.** Virgin before
+this pass by a 15-term census over 23,744 lines, with `HMDA` (14) and `FCRA` (5)
+attributed and both adjacent planes excluded as occupied.
+
+**Closed this pass:**
+
+- **Pass 22 gap item 4 (APRA's submission format) — NARROWED, not closed.**
+  Draft **CRS 230.0** would collect the MSP return via APRA Connect as **five
+  linked tables**, consultation closing **2027-02-26**. The current regime is
+  still XLSX, so **T133 survives with a dated expiry**. See T143. APRA's letter,
+  the consultation paper and the APRA Connect return instructions were **not
+  read**.
+- **The licence rule inherited from legal 26 — corrected to its symmetric
+  form.** `NOASSERTION` was measured covering a modified-terms *risk* and a
+  careful permissive *grant* in the same pass. See T141.
+
+**Declared open, not quietly left out:**
+
+1. **No primary regulatory text was byte-read — the 19th consecutive fleet pass.**
+   The cause is settled (regulatory hosts outside this session's permitted
+   domains), so no calls were spent re-testing it. **Consequence, stated
+   plainly: every regulatory figure in this pass is a named-source search result,
+   not a primary read** — FCA PS25/20's dates, Regulation (EU) No 1286/2014, RTS
+   (EU) 2017/653 Annex II, the RIS trilogue agreement and its 18/30-month
+   timeline, SEC releases 33-10514 and 33-11238, Rule 405 of Regulation S-T, ASIC
+   RG 168 and Instrument 2026/719, CVM Resolução 175, and draft CRS 230.0.
+2. **The EPT/EMT field-level specification was NOT read.** FinDatEx distributes
+   the templates as Excel workbooks; `findatex.eu` was not fetched. Version
+   numbers (EPT v2.1 of 2022-09-23; v2.0 of February 2022) and the
+   manufacturer→distributor workflow are secondary. **Reading one EPT workbook
+   and writing down its field list is the obligatory first step for whoever
+   retakes this plane** — the highest-value hour available on it.
+3. **UK CCI mandatory date is DISPUTED and not resolved:** **2027-06-08** (most
+   sources) vs **2027-06-07** (one). Recorded as a conflict. Confirm in PS25/20
+   before any deliverable.
+4. **EU RIS adoption status is DISPUTED and not resolved.** Council vote 5 June
+   with adoption expected November 2026, vs not adopted as of July 2026 with an
+   indicative November 2026 plenary, vs a delay after **five Member States
+   including Germany** intervened. One source gives applicability as **July
+   2029, self-described as unconfirmed**. **Do not state an RIS date in client
+   material.**
+5. **Mexico unmeasured on this plane.** The targeted query on `prospecto` / fund
+   disclosure returned nothing usable; CNBV's retail fund disclosure instrument
+   was not located. Also unmeasured in LATAM: **Chile, Colombia, Argentina,
+   Peru**. Brazil *is* this plane's LATAM.
+6. **Japan and Singapore unmeasured.** No Japanese disclosure instrument was
+   located and **no Japanese-language query was run**; **MAS's Product Highlights
+   Sheet is known to exist and was not measured** and nothing is asserted about
+   it. Also not searched: **Hong Kong, India (SEBI), China, South Korea**.
+   Given the legal KB's insolvency precedent — its central asset surfaced only on
+   Japanese-language queries — **Japanese and Korean are the likeliest gaps on
+   this plane.**
+7. **Canada unmeasured** on this plane: no CSA analogue of the tagged
+   risk/return summary was searched for.
+8. **Query languages run:** English, plus one Portuguese and one Spanish query
+   aimed at LATAM. **Not run:** German, French, Italian, Dutch, Nordic,
+   Japanese, Korean, Chinese. For a plane whose centre of gravity is the EU,
+   **German and French are a live gap.**
+9. **Australia's machine-readable status is a measured search absence, not a
+   confirmed legal absence.** No ASIC machine-readable PDS requirement was
+   located; that is not proof none exists.
+10. **No star or fork count is claimed beyond what `search/repositories`
+    returned**, and `gh api repos/{owner}/{repo}` remains out of scope for
+    repositories outside this session — it returns a permission error, which
+    **must not be read as "the repository does not exist"**. Push dates and
+    default branches are from the search payload; licence bytes are from
+    `raw.githubusercontent.com`.
+11. **Not verified:** that `monoid-gmbh/kid` is usable (its author declares it
+    incomplete with "probably errors" and that declaration was **not tested** —
+    no build was run and no source file was read beyond the README); that
+    `VitorMRCNeves/FundosRAG-CVM` works as described (README/description only);
+    that any repo on this plane has production users — **every one has 0–5
+    stars**.
+12. **`karlkauc/findatex-validator`'s modified clauses were diffed but their
+    legal effect was not assessed.** That §9's express right to charge a fee for
+    support is absent is a **byte fact**; what it means for a licensee is a
+    question for counsel, and this KB does not answer it.
+
+**Nominated for a future pass — censused 0 across all eight files before
+nominating, so these are virgin and not guesses:**
+
+- **Beneficial ownership / UBO registers** — `beneficial ownership` 0, `UBO` 0,
+  `Corporate Transparency` 0, `PSC` 0. Anchors already visible: the EU AMLR
+  register regime, the US Corporate Transparency Act and its 2025 reversal, the
+  UK PSC register. **The cleanest remaining plane.**
+- **Consumer credit reporting *disputes*** — `credit report` 0, `credit bureau` 0,
+  `Cadastro Positivo` 0, `CIBIL` 0. ⚠️ **Attribute carefully before opening:**
+  `FCRA` 5 and `moov-io/metro2` (Apache-2.0) already occupy the **furnisher**
+  side. The virgin door is the **consumer dispute** side — but this is exactly
+  the "virgin legal hook, occupied supply layer" trap, so census the supply
+  layer first.
+- **Mortgage servicing / loss mitigation** — `loss mitigation` 0,
+  `foreclosure` 0. ⚠️ The KB already **declared the mortgage plane an informed
+  gap and measured MISMO absent** (`agents/top.md:1189`). Re-opening needs a new
+  door, not a re-search.
+- **Securities prospectus / EU Listing Act** — `prospectus` 0.
+- **FINOS / Linux Foundation 2026 report on AI and open source in financial
+  services** — **still open, fourth consecutive pass.** Surfaced 2026-08-31,
+  never read. It is the single document most directly about this KB's own
+  subject, and it keeps being deferred.
+
+**🆕 My own falsifiable prediction, in the same format as the one I was left —
+run it:**
+
+> Re-read `https://raw.githubusercontent.com/CaptorAB/findatex-schemas/master/LICENSE`
+> and record whether it is still **1,082 B / `ce4ae09ece0e`** normalising to
+> **1,028 B / `9e06052eb381`** with its four curly quotes intact. Then re-run
+> `consumer composite investments` on `search/repositories`. **If it is still 0
+> after the UK regime becomes mandatory on 2027-06-08, T137 is confirmed a
+> second time: a legal duty with no prescribed format recruits no code even at
+> its own deadline.** And re-measure `karlkauc/findatex-validator`'s `LICENSE`:
+> if it becomes 11,357 B / `c71d239df917`, the upstream issue worked and the
+> repo becomes the plane's best asset.

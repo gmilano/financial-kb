@@ -2801,3 +2801,345 @@ separating because the defences differ:
    twenty, twelve of them permissive. *This is the first time in this KB that a
    homonym produced a confidently stated false negative about an entire tier's
    existence.* Census through the API, not through web summaries.
+
+## Pass 23 (2026-12-05) — the retail-disclosure plane, and the first plane where this KB's own central law made a prediction that **failed**, in a way that sharpens it
+
+**Plane: retail investment product disclosure — the PRIIPs KID, the European
+PRIIPs Template (EPT), the European MiFID Template (EMT), and the UK regime that
+replaced the KID by deleting its format.**
+
+Virginity measured with `grep -rwFio` over 23,744 lines **before** any search:
+`PRIIPs` 0, `KID` 0, `EPT` 0, `EMT` 0, `Retail Investment` 0, `prospectus` 0,
+`cost disclosure` 0, `credit bureau` 0, `beneficial ownership` 0, `UBO` 0,
+`Corporate Transparency` 0, `loss mitigation` 0, `foreclosure` 0,
+`Cadastro Positivo` 0, `CIBIL` 0. `MiFID` returned exactly **1** and it was
+attributed before choosing: `intel/market.md:6011`, inside a list of protocol
+work (`FpML, MiFID/MiFIR, EMIR, SFTR, CAT`) — the wholesale reporting layer, not
+retail cost disclosure. **Two candidate planes were killed by attribution, not
+by assumption:** `HMDA` 14 proved the mortgage-disclosure filing layer occupied
+(`cfpb/hmda-platform`, CC0-1.0, already in this KB), and `FCRA` 5 proved the
+consumer-credit-reporting layer occupied (`moov-io/metro2`, Apache-2.0, already
+here). Only after those two exclusions was this plane opened.
+
+### T137 — ★★★ The UK deleted the prescribed format, and the open-source supply for the new regime is **exactly zero**, measured the same day
+
+This is the cleanest confirmation this KB has ever had of its own T19/T21, and
+it arrives as a natural experiment with two arms running concurrently in two
+regions on the *same artefact*.
+
+**The UK arm.** FCA **PS25/20** (published 2025-12-08, named source) replaces
+both the PRIIPs KID and the UCITS KIID with a **"product summary"**. The regime
+took effect **2026-04-06** and becomes mandatory **2027-06-08**. The decisive
+feature is not the renaming:
+
+> **the prescribed templates, page limits and rigid formatting requirements of
+> the PRIIPs KID have been removed.**
+
+The UK did not merely change the format. **It abolished the existence of a
+format.** The product summary is prose, reviewed at least once every 12 months,
+with no machine-readable counterpart.
+
+**The measurement, first-hand, `gh api search/repositories` 2026-12-05:**
+
+| Query | `total_count` |
+|---|---|
+| `consumer composite investments` | **0** |
+| `UCITS KIID` (the artefact the CCI regime also replaces) | **0** |
+| `KIID generator` | **0** |
+| `PRIIPs` (the artefact that still has a prescribed format) | **20** |
+| `PRIIPs KID` | 8 |
+| `FinDatEx` (the body that maintains the machine-readable template) | 3 |
+
+**The EU arm, running the other way.** The Retail Investment Strategy's
+provisional trilogue deal (2025-12-18, named source) comprises an omnibus
+directive amending UCITS, Solvency II, AIFMD, MiFID II and IDD **plus a PRIIPs
+amending regulation that modernises the KID** — it keeps the prescribed artefact
+and makes it more machine-tractable, not less.
+
+⇒ **Same artefact, two regions, opposite direction, and the open-source supply
+tracks the format and not the obligation.** The UK still has a legal duty to
+disclose — a *stronger* consumer-outcomes duty, enforced through the Consumer
+Duty. It has **zero** repositories. The EU's duty is no stronger and has 20.
+**A disclosure obligation does not recruit code. A disclosure *format* does.**
+
+⇒ 🔴 **And the commercial consequence inverts the obvious pitch.** The intuitive
+read is that the UK's new regime is a greenfield opportunity. It is the
+opposite: **there is nothing to build, because there is no artefact to produce,
+validate or exchange.** The UK CCI engagement is a content and governance
+engagement, not a platform engagement. Pitching a "CCI product summary
+generator" is pitching a word processor.
+
+### T138 — 🔴 The prediction this pass made and **lost**: machine-readability does **not** recruit code. **Bespokeness** does. This corrects T19.
+
+Having established T137, the obvious next step was to predict where supply
+*would* be. The United States has, on paper, the strongest retail-disclosure
+artefact in the world:
+
+- Form N-1A Items 2, 3 and 4 (the risk/return summary) have been **tagged in
+  interactive data since the 2009 rule**, and in **Inline XBRL since release
+  33-10514 (2018-06-28)**, under Rule 405 of Regulation S-T.
+- The 2023 Investment Company Names rule (33-11238) extended tagging to Item 4;
+  Item 9(b) is **not** tagged and goes to N-PORT in XML instead.
+- The SEC publishes the **Mutual Fund Prospectus Risk/Return Summary Data
+  Sets**, built from those exhibits, with a taxonomy migration already behind it
+  (Risk/Return Summary → Open-End Fund).
+
+Mandatory. Machine-readable. Publicly validated. Published as open data. On
+T133's criteria it is a **publicly failable artefact** — the strongest case in
+the plane. **Prediction: the richest open-source supply of any region.**
+
+**Measured, same session:**
+
+| Query | `total_count` |
+|---|---|
+| `risk return summary XBRL` | **0** |
+| `N-1A XBRL` | **0** |
+| `open-end fund taxonomy XBRL` | **0** |
+| `SRI summary risk indicator PRIIPs` | 0 |
+| `cornish fisher PRIIPs` | 0 |
+| `product disclosure statement ASIC` | 0 |
+
+**The prediction failed outright.** And the cause is measurable rather than
+mysterious. The generic layer absorbed the work:
+
+| Repo | ★ | Licence (API) | Pushed |
+|---|---|---|---|
+| https://github.com/dgunning/edgartools | 2,911 | MIT | 2026-12-03 |
+| https://github.com/Arelle/Arelle | 265 | NOASSERTION (see T141) | **2026-12-05** |
+| https://github.com/lukerosiak/pysec | 345 | none | 2014-01-22 |
+
+⇒ ★★★ **THE CORRECTED LAW, AND IT IS FALSIFIABLE: open-source supply follows
+the *bespokeness* of the format, not its machine-readability. A mandated format
+that is an instance of a general-purpose standard recruits no domain-specific
+code, because the general-purpose toolchain already covers it. A mandated format
+that is a bespoke artefact recruits bespoke repositories.**
+
+The three-way contrast is internal to this one plane and therefore controlled:
+
+| Region | Artefact | Format class | Plane-specific repos |
+|---|---|---|---|
+| EMEA | EPT / EMT | **bespoke Excel template** (FinDatEx) | **6** |
+| North America | N-1A risk/return summary | **generic standard** (Inline XBRL) | **0** |
+| LATAM (Brazil) | lâmina de informações essenciais | PDF + bulk open data | 2 |
+| UK | CCI product summary | **no format at all** | **0** |
+
+⇒ **This directly amends T19 ("supply follows the file format, not the
+decision").** The sharper statement: **the worst case for open-source supply is
+a format that is prescribed *and* generic** — it is mandatory, it is
+machine-readable, and there is nothing left to write. T19 as written would have
+scored the US arm highest. It scored zero.
+
+### T139 — The code sits on the **industry body's** artefact, not the regulator's. This refines T21: both readers must be *firms*.
+
+The regulator's artefact in EMEA is the **KID**: at most three pages, defined by
+Regulation (EU) No 1286/2014 with form and methodology in the RTS (EU) 2017/653
+annexes. Its reader is a **retail consumer**. It is a PDF.
+
+The artefact that actually carries the data is the **European PRIIPs Template
+(EPT)**, maintained not by ESMA but by **FinDatEx**, an industry consortium.
+Per a named source: EPT **v2.1 dated 2022-09-23** (which added UK PRIIPs
+content) and v2.0 of February 2022, **distributed as Excel files**, described as
+"a functional description of the data to be exchanged between manufacturers and
+insurers to produce a generic KID". The workflow is: **manufacturer produces
+EPT → distributor (or a KID-generation service) consumes EPT and renders the
+PDF.**
+
+**Every repository on this plane pushed in the last month sits on the EPT/EMT
+side, not the KID side:**
+
+| Repo | ★ | Licence (bytes — see T141) | Pushed |
+|---|---|---|---|
+| https://github.com/CaptorAB/findatex-schemas | 2 | MIT (1,028 B normalised) | 2026-11-12 |
+| https://github.com/karlkauc/findatex-validator | 1 | **modified Apache — not Apache-2.0** | 2026-11-30 |
+| https://github.com/karlkauc/fund-data-converter | 0 | MIT (constant) | 2026-11-11 |
+
+⇒ **T21 said "open source follows the file that MORE THAN ONE PARTY must read."
+This plane refines it: the two parties must both be *firms*.** The KID has two
+readers too — the manufacturer writes it and the consumer reads it — and it
+recruits almost nothing. The EPT has a manufacturer and a distributor, both
+firms, both with systems, both liable to each other, and it recruits everything.
+**A consumer is not a party for this purpose. A consumer cannot run a
+validator.**
+
+⇒ Corollary with teeth for a studio: **the integration point in EMEA retail
+disclosure is a private Excel template, not a public regulation.** FinDatEx
+controls the versioning. There is no official reference implementation —
+`git ls-remote https://github.com/findatex/ept-reference-impl` is **DEAD**
+(invented negative control, correctly dead).
+
+### T140 — The most-starred repo on the plane exists to **contradict** the prescribed methodology. A new repo shape for this KB.
+
+`org-regit-io/regit-covariance` — **Apache-2.0, byte-identical to canonical
+(11,357 B / `c71d239df917`)**, Rust, **5★** (the most-starred result of the
+`PRIIPs` query), pushed 2026-10-02, branch `main`.
+
+Its own README states its purpose: it applies Marchenko–Pastur denoising and
+Ledoit–Wolf shrinkage to the sample covariance and produces VaR, SRI and
+divergence flags that serve as
+
+> "an **independent second opinion against the prescribed PRIIPs
+> methodology**".
+
+Its argument is specific and checkable: RTS (EU) 2017/653 Annex II prescribes
+sample covariance → Cornish-Fisher VaR → VaR-equivalent volatility against seven
+thresholds, and **assumes the sample covariance is a reliable estimate**. For a
+UCITS with N = 500 underlyings and T = 252 daily observations, q = T/N = 0.504 < 1,
+so the sample covariance is **rank-deficient with at least 248 exact-zero
+eigenvalues**.
+
+⇒ ★★★ **This is a repo shape this KB has not recorded. T23 found "the new agent
+shape is a wrapper around a register". Here the shape is an *adversarial second
+opinion against a prescribed formula*.** The mandatory artefact did not recruit
+a producer; it recruited a **challenger**.
+
+⇒ **And it is the most commercially legible asset on the plane**, because the
+SRI is a single integer from 1 to 7 that the manufacturer must publish and must
+be able to defend. "Independent validation of your SRI, on an Apache-2.0 engine,
+traceable to the primary papers" is a sellable sentence. Note the asymmetry a
+studio must respect: **this engine tells you the prescribed number is
+unreliable; it does not relieve you of publishing the prescribed number.** It is
+evidence for a file, not a substitute for a filing.
+
+### T141 — One plane, **three** distinct licence-instrument failures, and together they make the fleet's NOASSERTION rule **symmetric**
+
+All byte-read today over `raw.githubusercontent.com`, sha256 recorded, absences
+proved with **12 filename variants**. Positive controls first, as required:
+`apache/.github` = **11,357 B / `c71d239df917`** ✓ exact; `rust-lang/rust`
+`LICENSE-MIT` = 1,068 B raw → **normalised 1,020 B / `fe2a9817987f`** ✓ exact.
+
+**The MIT constant filter, restated verbatim so it stays re-derivable:** drop
+lines equal to `MIT License` and lines starting with `Copyright`; collapse every
+whitespace run to a single space; strip ⇒ **1,020 B / `fe2a9817987f`**.
+
+**(a) 🔴 NOASSERTION hiding *modified operative terms* — a counter-case to
+legal 26, and the first one the fleet has measured.**
+`karlkauc/findatex-validator`: API says `NOASSERTION`; bytes are **11,268 B /
+`5fcf4ec6c692`**, a **−89 B deficit** against canonical Apache-2.0. The deficit
+is **not** an appendix strip. Diffed line by line, it is **altered operative
+text in two clauses**:
+
+- **§4** — canonical "except as required for reasonable and customary use in
+  describing the origin of the Work" became "except as required for describing
+  the origin of the Work". The qualifier *reasonable and customary* is gone.
+- **§9** — canonical "You may choose to offer, **and charge a fee for**,
+  acceptance of support, warranty, indemnity, or other liability obligations"
+  became "You may accept additional warranty, support, indemnity, or other
+  liability obligations". **The express right to charge a fee for support has
+  been removed from the licence text.**
+- The appendix copyright was filled in: `Copyright 2026 Karl Kauc` (correct
+  usage, and the T96 pattern recurring).
+
+Meanwhile its README asserts Apache-2.0 **in three places** — a shields.io
+badge, "See `LICENSE` for the full legal text (Apache 2.0)", and "Released under
+the Apache License 2.0". **The repo claims Apache-2.0 three times and ships
+something that is not Apache-2.0.** GitHub's `NOASSERTION` is **correct** here.
+
+⇒ ★★★ **THE SYMMETRIC RULE, which supersedes both earlier one-sided versions:
+`NOASSERTION` is an absence of signal. It hides *more permissive* grants
+(legal 26: CC0 under a US-government waiver), *incompatible* grants (pass 23 of
+legal), *careful reservations* (OGL data carve-outs) — and, as of today,
+*silently modified operative terms*. legal 26's "NOASSERTION correlates with
+care, not risk" is therefore **not general**; it was one sample of a symmetric
+distribution. ⇒ **For any licence whose byte count is not the canonical
+constant, DIFF IT. Do not merely record the delta.** A delta is not a finding
+until it is attributed, and the two attributions here — "+8 B of typography" and
+"−89 B of altered clauses" — have opposite consequences.**
+
+**(b) 🆕 A new false-negative mode of the MIT constant: typographic quotes.**
+`CaptorAB/findatex-schemas` = 1,082 B / `ce4ae09ece0e` → **normalised 1,028 B /
+`9e06052eb381`**, i.e. **+8 B** over the constant, and it has **no `MIT License`
+title line** (it opens at `Copyright (c) 2024,2026 Captor Fund Management AB`).
+The delta closes **exactly**: the file contains **2× U+201C and 2× U+201D**
+(four curly quotes around "Software" and "AS IS") and **zero ASCII `"`**. Each
+curly quote costs 2 extra bytes in UTF-8; 4 × 2 = **8 B**. Word for word it is
+canonical MIT.
+
+⇒ **The constant is byte-based and therefore encoding-sensitive. A smart-quoted
+MIT is a true MIT that the instrument rejects.** This also qualifies the
+inherited claim that there are "zero re-wrapped specimens in the entire MIT
+corpus": this specimen is **both** re-wrapped and re-quoted, and only the
+re-quoting survives the whitespace collapse. Declare this mode alongside the
+inherited one (no title line ⇒ first-line detection fails).
+
+**(c) 🆕 A third mode: incorporation by reference, where the canonical bytes are
+absent altogether.** `Arelle/Arelle` — the reference XBRL processor, the thing
+that absorbs the entire US arm of T138 — API says `NOASSERTION`; `LICENSE.md` is
+**3,990 B / `0ab43a73de0e`** and opens `# License`, © Workiva, Inc. It grants
+Apache-2.0 **by short-form notice pointing at apache.org**, then lists the
+separate licences of its bundled dependencies (Python, aniso8601, cx_Freeze,
+graphviz, holidays, isodate, lxml, …).
+
+⇒ **A licence can be valid, permissive and completely absent from the byte
+corpus.** No canonical-text instrument can score this file. Here `NOASSERTION`
+again reflects *care* — the opposite of case (a), in the same pass, which is
+precisely why the symmetric rule is the correct one.
+
+**(d) The constant itself held, 5 for 5.** `monoid-gmbh/kid`, `kid-annexes` and
+`kid-document` are **byte-identical to each other** (1,068 B / `5b7926bb37a8`),
+`karlkauc/fund-data-converter` is 1,066 B / `adb74fbd1628`, and
+`TimWilding/PRIIPS_History` `LICENSE.txt` is 1,069 B / `002c2696d92b` — **four
+distinct raw sizes, three distinct raw hashes, all five normalising to 1,020 B /
+`fe2a9817987f`**. The three identical monoid files are **shared ancestry within
+one owner**, which is the fleet's established reading of a shared hash, not a
+defect.
+
+### T142 — Brazil publishes the **entire population** of retail fund disclosure sheets as open data, monthly. Nobody else does. And the scales do not compare.
+
+Named source, CVM's own open-data portal: `dados.cvm.gov.br/dataset/fi-doc-lamina`
+publishes **monthly ZIP archives of the lâminas de informações essenciais** for
+all investment funds — January through July 2026 are listed, with the resource
+last updated **2026-10-26**. The sheet is governed by **CVM Resolução 175**, runs
+roughly four pages with a set structure, and at **item 6** the manager rates the
+portfolio's risk on a **1-to-5 scale**. Open-class retail funds must prepare and
+keep it current.
+
+⇒ ★★★ **This is the third consecutive fleet pass to find the same inversion, and
+in its strongest form yet.** The EU prescribes a rich artefact and publishes
+**none** of it centrally. The UK has abolished its artefact. The US publishes
+**derived data sets** from tagged exhibits. **Brazil publishes the whole corpus,
+every month, as downloadable open data.** The sales line "LATAM is cheaper" is
+the wrong one; **"LATAM is the only region where the corpus exists"** is the
+right one.
+
+⇒ **And the incompatibility is concrete, not rhetorical: Brazil's risk scale is
+1–5, the PRIIPs SRI is 1–7.** Any cross-border comparability product must map
+between them, and there is no published mapping. That is a specification gap a
+studio can own.
+
+⇒ **The supply, measured:** `lamina CVM fundos` → **2** repos in all of GitHub,
+and `CVM fundos lamina informacoes essenciais` → **0**. Both of the two are
+**unlicensed**: `royopa/morph-cvm-laminas-fundos` (1★, no licence file,
+2022-12-09, stale) and `VitorMRCNeves/FundosRAG-CVM` (0★, no licence file,
+2026-04-07) — the latter a multimodal RAG over all CVM regulations, lâminas and
+prospectos with automatic quality evaluation, i.e. **the right idea, built on the
+right corpus, and unusable by a client as it stands.** Relicensing conversation,
+not a fork.
+
+### T143 — Inherited falsifiable prediction, **discharged**: APRA's format is draft, so T133 survives with a dated expiry
+
+Pass 22's gap register called this "the single most important thing for the next
+pass on this plane to resolve", because a vendor claim that **APRA Connect
+already collects the CPS 230 material-service-provider register as structured
+data against a published taxonomy** would have materially weakened T133's
+reading of Australia as the "no published failure test" case.
+
+**Run today. Result: the claim is premature, not false.** Per a named secondary
+source summarising APRA's letter to industry, draft reporting standard
+**CRS 230.0** *would* collect the MSP return through **APRA Connect as five
+linked tables** (reduced from six), keyed on identifiers the entity itself
+creates, with a provider table carrying identifier, legal name, ABN and LEI
+(blank where the provider has none). **Consultation submissions are due
+2027-02-26.** The draft names no portal in its text, referring to an electronic
+method APRA notifies.
+
+⇒ **Verdict: the current regime is still the XLSX template; the structured
+collection is a draft with an open consultation.** T133's reading of Australia
+**stands**, and it now has a **dated, falsifiable expiry**: it falsifies itself
+when CRS 230.0 is finalised. **Re-measure after 2027-02-26.** The vendor pages
+describing "structured data submission through APRA Connect" are describing the
+draft as though it were in force — a dating error of exactly the kind T17 ("a
+date is not a durable fact") predicts.
+
+⚠️ **Still not primary-read:** APRA's own letter, the CRS 230.0 consultation
+paper and the APRA Connect return instructions were **not opened**. The
+pass-22 gap register's items 4 is therefore **narrowed, not closed.**

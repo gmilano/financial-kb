@@ -9,6 +9,67 @@ updated: 2026-12-05
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-05 (pass 23)
+
+**Plane: retail investment product disclosure.** The foundations under this plane
+are not a library — they are **an Excel template owned by a private consortium**.
+FinDatEx maintains the European PRIIPs Template (EPT) and the European MiFID
+Template (EMT) and distributes them as workbooks (named source: EPT v2.1 dated
+2022-09-23, adding UK PRIIPs content; v2.0 February 2022). The workflow is
+**manufacturer produces EPT → distributor or KID service renders the consumer
+PDF**. `European PRIIPs Template` as a repo query returns **0**, and invented
+controls `findatex/ept-reference-impl` and `esma/priips-kid-generator` are both
+**DEAD** on `git ls-remote`. **There is no reference implementation.**
+
+### The five permissive foundations, all byte-verified today
+
+| Repo | Licence (bytes) | ★ | Pushed | Role |
+|---|---|---|---|---|
+| https://github.com/CaptorAB/findatex-schemas | MIT, 1,082 B / `ce4ae09ece0e` → 1,028 B (+8 B = 4 curly quotes) | 2 | 2026-11-12 | Schema layer. Branch **`master`** |
+| https://github.com/org-regit-io/regit-covariance | Apache-2.0, 11,357 B / `c71d239df917` (canonical) | 5 | 2026-10-02 | Statistical challenge to the prescribed SRI |
+| https://github.com/monoid-gmbh/kid-annexes | MIT, 1,068 B / `5b7926bb37a8` → constant | 4 | 2026-06-07 | RTS (EU) 2017/653 annex methodology |
+| https://github.com/monoid-gmbh/kid | MIT → constant | 3 | 2026-06-07 | Cat 2/3 KID engine. Declared incomplete by its author |
+| https://github.com/karlkauc/fund-data-converter | MIT, 1,066 B / `adb74fbd1628` → constant | 0 | 2026-11-11 | Template format conversion |
+
+**Three of the five were pushed in the last four weeks.** This plane's open-source
+layer is **new**, not mature — and all five are EMEA.
+
+### The generic stack that makes North America's count zero
+
+`https://github.com/dgunning/edgartools` (MIT, **2,911★**, 2026-12-03) and
+`https://github.com/Arelle/Arelle` (265★, pushed **2026-12-05**) already read
+Inline XBRL, which is what the US artefact *is*. Hence `risk return summary
+XBRL` **0**, `N-1A XBRL` **0**, `open-end fund taxonomy XBRL` **0**. **A mandated
+generic format recruits no domain-specific foundation** (T138).
+
+### Brazil: the dataset is the foundation, and the code is unlicensed
+
+`dados.cvm.gov.br/dataset/fi-doc-lamina` publishes **monthly ZIPs of every
+fund's lâmina** (Jan–Jul 2026 listed, resource updated 2026-10-26) under CVM
+Resolução 175 — **the only region that publishes the whole population**.
+`lamina CVM fundos` → **2** repos, both **without a licence file**:
+`royopa/morph-cvm-laminas-fundos` (1★, 2022-12-09, stale) and
+`VitorMRCNeves/FundosRAG-CVM` (0★, 2026-04-07, a multimodal RAG over all CVM
+regulations, lâminas and prospectos with automated quality evaluation — the right
+design, unusable as licensed). **Relicensing request, not a fork.**
+
+### Licence-instrument notes for the next pass
+
+- **If the normalised count is not the constant, DIFF — do not just log the
+  delta.** Two deltas today, opposite verdicts: **+8 B of curly quotes** = true
+  canonical MIT (safe); **−89 B of altered §4/§9 text** = not Apache-2.0
+  (blocked), in a repo whose README claims Apache-2.0 three times.
+- **`Arelle/Arelle` grants Apache-2.0 by incorporation by reference**
+  (`LICENSE.md` 3,990 B / `0ab43a73de0e`, © Workiva, pointing at apache.org plus
+  a dependency attribution list). **A valid permissive licence can contain none
+  of the canonical bytes**, so no byte-count instrument can score it. Third
+  declared false-negative mode, after "no title line" and "curly quotes".
+- MIT constant held **5 for 5** — four distinct raw sizes, three distinct raw
+  hashes, all normalising to **1,020 B / `fe2a9817987f`**. Filter, verbatim:
+  drop `MIT License` lines and `Copyright` lines, collapse whitespace runs to a
+  single space, strip.
+- `git ls-remote` oracle: **11/11 live, 3/3 invented negative controls DEAD.**
+
 ## 2026-12-05 (pass 22)
 
 **Plane: operational resilience & ICT third-party risk.** The foundations under

@@ -4295,3 +4295,192 @@ institutions at B-10's expectations about providers operating during
 disruptions. That is a regulator-authored reason for an AI-using institution to
 re-map its dependencies — and it arrived four months before E-21's adherence
 date.
+
+## Pattern 77 — Independent SRI validation, on an Apache-2.0 engine, sold as evidence rather than as a number (EMEA)
+
+**Who buys it.** A UCITS or structured-product manufacturer that must publish a
+Summary Risk Indicator of 1–7 on every KID and must be able to defend it to a
+supervisor or a complaints body.
+
+**The wiring, concretely.**
+
+1. **`org-regit-io/regit-covariance`** (Apache-2.0, 11,357 B / `c71d239df917`,
+   Rust, `main`) as the computation core. It takes a returns matrix, applies
+   Marchenko–Pastur denoising and Ledoit–Wolf shrinkage, and emits VaR, SRI and
+   **divergence flags** against the prescribed recipe.
+2. **`monoid-gmbh/kid-annexes`** (MIT) as the *reference* implementation of the
+   RTS (EU) 2017/653 Annex II path — sample covariance → Cornish-Fisher VaR →
+   VaR-equivalent volatility against seven thresholds. Run both.
+3. **`CaptorAB/findatex-schemas`** (MIT, branch `master`) to parse the EPT inputs
+   so the engine is fed from the same file the distributor receives.
+4. A thin agent layer — and this is the *only* place an LLM belongs in this
+   pattern — that **writes the divergence memo**: which funds diverge, by how
+   many SRI buckets, and which statistical condition triggered it (q = T/N < 1,
+   rank deficiency, eigenvalue collapse).
+
+**The deliverable is not an SRI.** It is a dated, reproducible file showing that
+the published SRI was computed per the RTS **and** independently stress-tested,
+with the disagreements enumerated. That is second-line evidence.
+
+**The boundary a studio must state in writing.** The engine's own thesis is that
+the prescribed recipe is unreliable when q = T/N < 1 (N = 500, T = 252 ⇒ q = 0.504,
+≥ 248 exact-zero eigenvalues). **That does not relieve the manufacturer of
+publishing the prescribed number.** Sell validation, never substitution.
+
+**Why it closes.** The SRI is a single integer that is published, contestable,
+and attached to a named legal duty. The engine is Apache-2.0 with per-algorithm
+primary citations, so a regulator or auditor can trace every number.
+
+## Pattern 78 — The EPT/EMT exchange gateway, which is the real integration point in EMEA (EMEA)
+
+**The insight it monetises (T139).** The KID is a PDF for a consumer and it
+recruits almost no code. The **EPT** is a file two *firms* must exchange, and it
+recruits everything. Build on the file the firms exchange.
+
+**The wiring.**
+
+1. **`CaptorAB/findatex-schemas`** (MIT) — schema definitions for the FinDatEx
+   templates. The fork target.
+2. **`karlkauc/fund-data-converter`** (MIT, 1,066 B / `adb74fbd1628`) — format
+   conversion between template versions. This matters because FinDatEx versions
+   the templates and counterparties sit on different versions.
+3. A validation layer **you write**, because the one that exists
+   (`karlkauc/findatex-validator`) has a **modified-Apache licence defect**
+   (T141a) and must not enter a client stack until it is fixed.
+4. An agent that **reconciles manufacturer EPT against distributor
+   expectations** and files the exceptions — the same exception-only shape as
+   Pattern 13, which this KB has already validated.
+
+**Why not just buy it.** Commercial KID services exist and are proprietary. The
+reason to build is that the *gateway* is where a distributor's own product
+governance, Consumer Duty evidence and target-market data live, and that is not
+something a manufacturer's vendor will own for you.
+
+**Dated risk to price in.** The EU Retail Investment Strategy's PRIIPs amending
+regulation **modernises the KID**; per the Council's phased timeline PRIIPs
+changes apply **18 months after publication** and general application at **30
+months**. Formal adoption status is **disputed across sources** (see T137 and
+the gap register). **Scope the gateway so the template version is data, not
+code** — this is Pattern 125's "parameterise the regime; do not encode it",
+applied to a template rather than a rule.
+
+## Pattern 79 — Brazil: the only region where cross-fund comparability is buildable, because only Brazil publishes the corpus (LATAM)
+
+**The asset (T142).** `dados.cvm.gov.br/dataset/fi-doc-lamina` publishes
+**monthly ZIP archives of every investment fund's lâmina de informações
+essenciais** (Jan–Jul 2026 listed; resource updated 2026-10-26), under **CVM
+Resolução 175**. Four pages, fixed structure, and at **item 6** a manager-assigned
+risk rating on a **1-to-5 scale**.
+
+**The wiring.**
+
+1. Ingest the monthly ZIPs directly — no scraping, no licence question on the
+   data, no rate limit.
+2. **Do not fork `royopa/morph-cvm-laminas-fundos`** (1★, stale 2022-12-09, **no
+   licence file**) or **`VitorMRCNeves/FundosRAG-CVM`** (0★, 2026-04-07, **no
+   licence file**). The second is genuinely the right design — a multimodal RAG
+   over all CVM regulations, lâminas and prospectos with automated quality
+   evaluation. **Open a relicensing conversation with the author instead of
+   forking.** This is the cheapest high-value action in this whole pass.
+3. Extraction: the lâmina is a PDF with a *fixed* structure, so a deterministic
+   parser carries the load and the LLM handles only the free-text fields.
+4. The product: **a comparability index across the whole Brazilian retail fund
+   population**, which no other jurisdiction's data permits.
+
+**The specification gap that is worth owning.** **Brazil's risk scale is 1–5;
+the PRIIPs SRI is 1–7, and there is no published mapping between them.** Any
+manager distributing in both markets needs one. Write it, show your work, and it
+becomes a reference.
+
+## Pattern 80 — North America: do not build a disclosure tool; build on the generic stack and sell the analysis (North America)
+
+**The restraint this pattern encodes (T138).** The US has the strongest retail
+disclosure artefact in the plane — Form N-1A Items 2–4 tagged in **Inline XBRL**
+(Rule 405 Reg S-T; release 33-10514 of 2018-06-28), extended to Item 4 by the
+2023 Names rule (33-11238), with Item 9(b) going to **N-PORT in XML** instead —
+plus the SEC's own **Mutual Fund Prospectus Risk/Return Summary Data Sets**.
+
+**And the plane-specific open-source supply is zero:** `risk return summary
+XBRL` 0, `N-1A XBRL` 0, `open-end fund taxonomy XBRL` 0.
+
+**That is not an opportunity. It is a warning.** The work is already done by:
+
+| Component | Repo | Licence |
+|---|---|---|
+| XBRL processing | https://github.com/Arelle/Arelle | Apache-2.0 **by reference**, 3,990 B / `0ab43a73de0e` |
+| EDGAR access & parsing | https://github.com/dgunning/edgartools | MIT, 2,911★ |
+
+**The wiring.** `edgartools` to pull N-1A exhibits → `Arelle` to validate and
+extract the tagged facts → your own comparison and outlier layer → an agent that
+writes the narrative. **Nothing in this stack is plane-specific, and that is the
+point.**
+
+**What to sell.** Fee and risk-disclosure **analysis across the tagged
+population** — outliers, peer comparison, year-on-year drift. Not a filing tool.
+**A studio that proposes to build an N-1A tagging product in 2026 is proposing
+to rebuild a 2,911-star MIT library.**
+
+## Pattern 81 — The UK CCI engagement, scoped as content and governance because there is no artefact (EMEA)
+
+**The measurement that defines the scope (T137).** FCA **PS25/20** (2025-12-08)
+replaces the PRIIPs KID and UCITS KIID with a **product summary**, effective
+**2026-04-06**, mandatory **2027-06-08** (one source says 2027-06-07 — recorded as
+a conflict, confirm against PS25/20 before any deliverable). It **removed the
+prescribed templates, page limits and rigid formatting**. UCITS funds move
+KIID → product summary without ever adopting a KID.
+
+`consumer composite investments` returns **0 repositories in all of GitHub.**
+
+**So the pattern is a negative one, and naming it is the value.** Do not scope a
+generator. Scope:
+
+1. **A content-governance workflow** — the summary must be reviewed and updated
+   **at least every 12 months**, which is a recurring obligation with an owner,
+   a deadline and an audit trail. That is a workflow product.
+2. **Consumer Duty evidence linkage** — because the FCA's enforcement hook is
+   outcomes, not format, the defensible artefact is the *reasoning* behind the
+   summary, not the summary.
+3. **A transition register** — between 2026-04-06 and the mandatory date,
+   manufacturers may use either the old KID or the new summary. Which products
+   are on which basis, and when they switch, is a real tracking problem with a
+   hard end date.
+4. **An LLM drafting assistant with human sign-off** — appropriate here
+   precisely *because* the output is prose with no machine consumer.
+
+**Why this is the right call commercially.** Every competitor will pitch a
+"CCI document generator". The format was abolished; the generator is a word
+processor. **Pitching the governance of a recurring prose obligation is the
+engagement that actually exists.**
+
+## Pattern 82 — The licence gate, extended for the two failure modes this pass measured (Global / cross-region)
+
+This supersedes nothing; it **adds two checks** to the probe that Patterns 24,
+24-addendum, 24-addendum-2 and 24-addendum-3 already define. Both are cheap and
+both caught a real error today.
+
+**Check A — if the normalised byte count is not the canonical constant, DIFF it.
+Never merely record the delta.** This pass produced two non-canonical deltas
+with **opposite** consequences:
+
+| Specimen | Delta | Attribution | Verdict |
+|---|---|---|---|
+| `CaptorAB/findatex-schemas` | **+8 B** | **4 curly quotes** (2× U+201C, 2× U+201D), 0 ASCII `"`; 4 × 2 bytes = 8 B exactly | **True canonical MIT.** Safe |
+| `karlkauc/findatex-validator` | **−89 B** | **Altered operative text in §4 and §9**; §9's right to *charge a fee for* support deleted | **Not Apache-2.0.** Blocked |
+
+The MIT filter, restated so it stays re-derivable: drop lines equal to
+`MIT License` and lines starting with `Copyright`; collapse whitespace runs to a
+single space; strip ⇒ **1,020 B / `fe2a9817987f`**.
+
+**Check B — read `default_branch` from the search payload before probing for a
+licence file.** I recorded a false absence for `CaptorAB/findatex-schemas` by
+probing `main`; its default branch is **`master`** and the file is there. **A
+12-variant filename sweep on the wrong branch produces a confident, wrong "no
+licence".**
+
+**And the rule that now governs `NOASSERTION`, stated symmetrically (T141).**
+In this one pass `NOASSERTION` covered a **modified-terms risk**
+(`findatex-validator`) and a **careful, valid, permissive grant by incorporation
+by reference** (`Arelle/Arelle`, Apache-2.0 pointing at apache.org plus a
+dependency attribution list). ⇒ **`NOASSERTION` is an absence of signal and
+nothing more. It predicts neither care nor risk. Only the bytes decide — and for
+a non-canonical count, only the diff decides.**

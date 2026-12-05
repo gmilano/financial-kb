@@ -2319,3 +2319,82 @@ energy 31, gaming 37, legal 25, financial 22). Apache-2.0 replicated **3/3** at
 raw 11,357–11,358 B. **But see T136 before quoting a hash:** the byte count
 replicates, the published 12-hex hash did not reproduce under any of three
 recipe variants tried here.
+
+## Pass 23 (2026-12-05) — the retail-disclosure plane: seven permissive repos, and not one of them is an agent
+
+**Plane: PRIIPs KID / EPT / EMT / UK CCI product summary / US N-1A risk-return
+summary / Brazil lâmina.** Plane declared virgin by a 15-term census over 23,744
+lines before searching (`PRIIPs` 0, `KID` 0, `EPT` 0, `EMT` 0, `prospectus` 0,
+`cost disclosure` 0, …); `HMDA` 14 and `FCRA` 5 were attributed and both planes
+excluded as already occupied. Full reasoning in `intel/trends.md` T137–T143.
+
+**Stated plainly, because padding this table would be the wrong answer: this
+plane has no agents.** Not one repository found is an LLM agent, an agentic
+framework or an MCP server. What exists is **calculation engines, schema
+definitions, validators and converters**. Seven are permissive and are listed
+below as such. **The honest row count is 7, and the agent count is 0.** This KB
+has recorded the "swarm of singletons" shape before (T131); this plane is
+thinner still — a swarm of singletons with no agent layer at all.
+
+**Verification, first-hand, 2026-12-05:** every licence byte-read over
+`raw.githubusercontent.com` with sha256; every absence proved with **12
+filename variants**; resolution checked with `git ls-remote` (**11/11 live, and
+3 invented negative controls — `findatex/ept-reference-impl`,
+`esma/priips-kid-generator`, `captorab/findatex-schemas-nonexistent` — all
+correctly DEAD**). Positive controls: `apache/.github` = 11,357 B /
+`c71d239df917` ✓; `rust-lang/rust` `LICENSE-MIT` → normalised 1,020 B /
+`fe2a9817987f` ✓.
+
+### Permissive — the 7 real rows
+
+| Repo | Licence (BYTES, not API) | ★ | Pushed | Branch | Region | What it actually is |
+|---|---|---|---|---|---|---|
+| https://github.com/org-regit-io/regit-covariance | **Apache-2.0**, byte-identical to canonical (11,357 B / `c71d239df917`) | 5 | 2026-10-02 | `main` | EMEA | Rust. Marchenko–Pastur denoising + Ledoit–Wolf shrinkage producing VaR/SRI/divergence flags as an *independent second opinion against the prescribed PRIIPs methodology*. The most-starred repo on the plane, and it exists to contradict the RTS — see T140 |
+| https://github.com/monoid-gmbh/kid-annexes | **MIT** (1,068 B / `5b7926bb37a8` → 1,020 B constant) | 4 | 2026-06-07 | `master` | EMEA | Haskell. The RTS (EU) 2017/653 annex calculations themselves; GPU Monte-Carlo via Futhark |
+| https://github.com/monoid-gmbh/kid | **MIT** (1,068 B / `5b7926bb37a8` → constant) | 3 | 2026-06-07 | `master` | EMEA | Haskell. KID engine for Category 2 and 3 products: Cornish-Fisher expansion and Monte-Carlo simulation. **Author's own README states "WORK IN PROGRESS… gaps and probably errors"** — quote that to any client before it is proposed |
+| https://github.com/CaptorAB/findatex-schemas | **MIT** — 1,082 B / `ce4ae09ece0e` → 1,028 B, **+8 B of curly quotes, word-for-word canonical** (T141b) | 2 | 2026-11-12 | **`master`** | EMEA | FinDatEx template schemas (EPT/EMT family). The schema layer for the file that actually moves between firms |
+| https://github.com/karlkauc/fund-data-converter | **MIT** (1,066 B / `adb74fbd1628` → constant) | 0 | 2026-11-11 | `main` | EMEA | Fund data conversion between FinDatEx template formats |
+| https://github.com/TimWilding/PRIIPS_History | **MIT** (`LICENSE.txt`, 1,069 B / `002c2696d92b` → constant) | 2 | 2023-11-03 | `master` | EMEA | Python. Historical PRIIPs scenario work. **Stale three years — reference only** |
+| https://github.com/monoid-gmbh/kid-document | **MIT** (1,068 B / `5b7926bb37a8` → constant) | 1 | 2021-08-01 | `master` | EMEA | KID document rendering. **Stale five years**; listed because it completes the monoid trio, not because it should be used |
+
+⚠️ **The three `monoid-gmbh` licence files are byte-identical to one another.**
+Per the fleet's established reading, a shared hash inside one owner proves
+**shared ancestry, not fraud**.
+
+⚠️ **Region, stated honestly: six of seven are EMEA and the seventh is EMEA
+too.** There is **no** North American, APAC or LATAM permissive repo on this
+plane. That is a measurement, not an omission — see T138 for why North America
+has zero despite having the strongest artefact.
+
+### The generic layer that absorbed North America — permissive, and the reason the NA count is zero
+
+| Repo | Licence | ★ | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/dgunning/edgartools | MIT (API) | 2,911 | 2026-12-03 | The EDGAR/filing toolchain. Covers N-1A exhibits without knowing what a KID is |
+| https://github.com/Arelle/Arelle | **Apache-2.0 by incorporation by reference** — `LICENSE.md` 3,990 B / `0ab43a73de0e`, © Workiva Inc.; API says `NOASSERTION` (T141c) | 265 | **2026-12-05** | The reference XBRL processor. **A valid permissive licence containing none of the canonical bytes** |
+
+### Measured and excluded — written down so the next pass does not re-search
+
+- 🔴 **`karlkauc/findatex-validator` — DO NOT COMPOSE WITHOUT LEGAL REVIEW.** 1★,
+  pushed 2026-11-30, 199 refs, and functionally the most interesting thing on
+  the plane (a FinDatEx validator). **Its README claims Apache-2.0 in three
+  places and its `LICENSE` is not Apache-2.0:** 11,268 B / `5fcf4ec6c692`,
+  **−89 B**, with **altered operative text in §4 and §9** — §9's express right to
+  *charge a fee for* support has been removed. Full diff in T141a. The API's
+  `NOASSERTION` is correct. **Fixable by one upstream issue; until then it is a
+  licence defect, not a licence.**
+- **No licence file at all**, each proved with 12 filename variants on the
+  default branch: `toseg1/priips-kid` (regex KID-PDF parser, tested on
+  BlackRock/Amundi/LGIM documents — the only *extraction* tool found),
+  `icarusmagnus/dic-parser` (pushed **2026-12-04**),
+  `Vixtoe/priips-kid-data-quality` (pushed **2026-12-03**),
+  `malteheissel/PRIIPs`. All four are unusable by a client as they stand.
+- **`yasmine1235-git/compliance-open-source`** — **AGPL-3.0**. Excluded by this
+  KB's licence rule, recorded so it is not re-opened.
+- **`QuantLandi/healthcare-phoenix-case`** — `NOASSERTION`, and a Typst
+  healthcare case study that matched on vocabulary only. Homonym, not a finding.
+- **Instrument false negative I caught in my own run, declared per fleet rule:**
+  I first probed `CaptorAB/findatex-schemas` on `main` and recorded "no licence
+  file, 12 variants". **Its default branch is `master`.** The absence was my
+  instrument's, not the repo's, and the API's MIT claim was right. **Read
+  `default_branch` from the search payload before probing; never assume `main`.**

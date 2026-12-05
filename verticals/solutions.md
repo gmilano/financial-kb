@@ -1647,3 +1647,67 @@ SimpleRisk and MONARC all model risks, controls and assets; **not one of them
 emits an xBRL-CSV report package against the EBA DORA taxonomy.** The register
 tools in `repos/foundations.md` emit the package but have no asset model. The
 gap between them is a product, and it is Pattern 72.
+
+## Pass 23 (2026-12-05) — the retail-disclosure plane: there is no platform, and the "platform" is Excel
+
+This KB's purpose for `verticals/solutions.md` is to name **working systems a
+studio can fork and put an agentic layer on** — the Fineract-for-banking, Odoo-
+for-ERP role. On this plane, measured rather than assumed:
+
+**There is no open-source retail-disclosure platform in any region.** Not one.
+The queries, first-hand `gh api search/repositories`, 2026-12-05:
+`European PRIIPs Template` **0**, `EMT MiFID template` **0**,
+`consumer composite investments` **0**, `UCITS KIID` **0**, `KIID generator`
+**0**, `product disclosure statement ASIC` **0**, `risk return summary XBRL`
+**0**. `PRIIPs` returns 20 repositories of which **2** have 3 or more stars.
+
+**What occupies the platform slot is a private Excel template.** FinDatEx — a
+consortium, not a regulator — maintains the EPT and EMT and distributes them as
+workbooks. The commercial layer on top is proprietary (AlphaOmega and similar
+KID-production services). **The customisable surface a studio would normally
+fork does not exist; what exists is a file format somebody else versions.**
+
+### So what *can* be built on, honestly ranked
+
+1. **`CaptorAB/findatex-schemas` (MIT, bytes verified, branch `master`)** — the
+   only artefact on the plane that behaves like a foundation: machine-readable
+   schemas for the templates. **Fork target.** It is schemas, not a platform;
+   you are building the platform.
+2. **`monoid-gmbh/kid-annexes` + `kid` (MIT)** — the only open implementation of
+   the RTS annex methodology. Haskell and Futhark, which is a real staffing
+   constraint, and **the author declares it incomplete and possibly wrong**.
+   Treat as a *specification in executable form*, i.e. read it to build, do not
+   ship it.
+3. **`org-regit-io/regit-covariance` (Apache-2.0)** — ships as a Rust crate with
+   a clean dependency story and primary-source citations per algorithm. **The
+   most production-shaped code on the plane**, and it solves the *validation*
+   problem rather than the *production* problem.
+4. **The generic filing stack for North America** — `Arelle/Arelle` +
+   `dgunning/edgartools`. For the US arm this is not a compromise, it is the
+   right answer: the artefact is Inline XBRL and these read Inline XBRL.
+5. **Brazil only: the corpus itself.** `dados.cvm.gov.br/dataset/fi-doc-lamina`
+   publishes monthly ZIPs of every fund's lâmina (Jan–Jul 2026 listed, resource
+   updated 2026-10-26), under CVM Resolução 175. **No other region publishes the
+   population.** The two repos that touch it —
+   `royopa/morph-cvm-laminas-fundos` (1★, stale 2022) and
+   `VitorMRCNeves/FundosRAG-CVM` (0★, a multimodal RAG over all CVM
+   regulations, lâminas and prospectos) — are **both unlicensed**, so the asset
+   is the dataset, not the code.
+
+### 🔴 The one to keep away from the compose list
+
+**`karlkauc/findatex-validator`** is, functionally, the platform piece this
+plane is missing — a FinDatEx validator, 199 refs, pushed 2026-11-30. **Its
+licence is a modified Apache-2.0 (−89 B; §4 and §9 operative text altered; the
+right to charge a fee for support deleted) while its README asserts Apache-2.0
+three times.** See T141a for the diff. **Do not put it in a client stack.** One
+upstream issue could fix it, and that issue is worth opening.
+
+### What this means for a studio engagement, stated without hedging
+
+**On this plane you are not customising a platform; you are writing the platform
+nobody wrote.** That is a larger engagement and a better one, but it must be
+scoped as a build, not a configuration. **And do not scope it for the UK:** the
+FCA's CCI regime (PS25/20, effective 2026-04-06, mandatory 2027-06-08) **removed
+the prescribed templates, page limits and formatting entirely**, so there is no
+artefact to produce. See T137.

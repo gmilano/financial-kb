@@ -2520,3 +2520,54 @@ copyleft in the chain.
 client must supply them. That is almost certainly a redistribution decision, not
 an omission, and it means "runs locally and reproducibly" requires one manual
 provisioning step the README does not foreground.
+
+## Pass 23 (2026-12-05) — the retail-disclosure foundations: the substrate is a spreadsheet template owned by a private consortium
+
+The layer under this plane is not a library. It is **the European PRIIPs
+Template (EPT)** and its MiFID sibling (**EMT**), maintained by **FinDatEx** — an
+industry consortium, not a regulator — and **distributed as Excel files** (named
+source: EPT v2.1 dated 2022-09-23, which added UK PRIIPs content; v2.0 of
+February 2022). The documented workflow is **manufacturer produces EPT →
+distributor or KID-service consumes it and renders the consumer PDF**.
+
+**There is no official reference implementation.** `git ls-remote` on an invented
+`findatex/ept-reference-impl` and `esma/priips-kid-generator` both return
+**DEAD** (negative controls). `European PRIIPs Template` as a repository query
+returns **0**. The foundations are therefore third-party, recent, and tiny.
+
+### The real foundational repos — 5 permissive, all verified by bytes
+
+| Repo | Licence (bytes) | ★ | Language | Pushed | Why it is foundational |
+|---|---|---|---|---|---|
+| https://github.com/CaptorAB/findatex-schemas | **MIT** 1,082 B / `ce4ae09ece0e` → 1,028 B (+8 B curly quotes, canonical word-for-word) | 2 | — | 2026-11-12 | **The schema layer.** Machine-readable definitions of the FinDatEx templates — the thing the Excel files should have been. Default branch is **`master`** |
+| https://github.com/monoid-gmbh/kid-annexes | **MIT** 1,068 B / `5b7926bb37a8` → constant | 4 | Haskell / Futhark | 2026-06-07 | **The methodology layer.** Implements the RTS (EU) 2017/653 annex calculations; GPU Monte-Carlo in Futhark |
+| https://github.com/monoid-gmbh/kid | **MIT** → constant | 3 | Haskell | 2026-06-07 | Category 2 and 3 KID engine (Cornish-Fisher + Monte-Carlo), plus a certified payoff language from Annenkov & Elsman, PPDP'18. Author declares it incomplete |
+| https://github.com/org-regit-io/regit-covariance | **Apache-2.0**, 11,357 B / `c71d239df917` — byte-identical to canonical | 5 | Rust | 2026-10-02 | **The statistical-challenge layer.** Marchenko–Pastur + Ledoit–Wolf against the prescribed SRI recipe. Every algorithm traced to a citable paper |
+| https://github.com/karlkauc/fund-data-converter | **MIT** 1,066 B / `adb74fbd1628` → constant | 0 | — | 2026-11-11 | Conversion between FinDatEx template formats — the plumbing between manufacturer and distributor |
+
+### The generic substrate that makes the North American arm need nothing
+
+The United States mandates **Inline XBRL** tagging of Form N-1A Items 2–4 (Rule
+405 of Regulation S-T; Inline XBRL from release 33-10514, 2018-06-28), and the
+SEC publishes the **Mutual Fund Prospectus Risk/Return Summary Data Sets**. The
+foundations for that are **already general-purpose and already permissive**:
+
+| Repo | Licence | ★ | Pushed |
+|---|---|---|---|
+| https://github.com/dgunning/edgartools | MIT (API) | 2,911 | 2026-12-03 |
+| https://github.com/Arelle/Arelle | Apache-2.0 **by reference** (`LICENSE.md` 3,990 B / `0ab43a73de0e`, © Workiva) | 265 | **2026-12-05** |
+
+⇒ This is the whole mechanism of **T138**: `risk return summary XBRL` → **0**,
+`N-1A XBRL` → **0**, `open-end fund taxonomy XBRL` → **0**, because a 2,911-star
+MIT toolchain already reads the file. **A mandated generic format recruits no
+domain-specific foundation.**
+
+### Declared gap, in writing, so the next pass can nominate it
+
+**The EPT/EMT field-level specification was not read.** The field lists live in
+FinDatEx's Excel distributions; the figures above (version numbers, dates, the
+manufacturer→distributor workflow) are **named-source search results, not primary
+reads**. `findatex.eu` was not fetched. **Reading one EPT workbook and writing
+down its field list would be the single highest-value hour on this plane**, and
+it is the obligatory first step for whoever retakes it — exactly the role
+`site/js/engine/hasan.js` played for the legal KB's insolvency plane.
