@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1165,6 +1165,44 @@ programmes will not) and the screening layer of Pattern 70 wired to the Fiqh
 Council threshold. **The honest read: NA is the region where this plane's
 regulatory driver is weakest and its software gap is therefore least urgent.**
 
+
+#### Pass 22 (2026-12-05) — operational resilience & ICT third-party risk: the US has no register, and Canada's gap is now closed
+
+**The United States has no DORA equivalent on this plane** — no register of ICT
+contractual arrangements, no taxonomy, no filing deadline. Third-party risk is
+governed by interagency guidance rather than a submitted artefact. Per T133 this
+predicts, correctly, that **no US-origin open-source tooling exists for this
+plane**, and it means a US engagement cannot be sold a filing pipeline. What it
+can be sold is Pattern 73 (register-driven resilience testing), because the
+testing logic is valuable without a regulator collecting the output.
+
+**Canada, and this closes a gap this file has declared open more than once:**
+
+- **OSFI Guideline E-21, Operational Risk Management and Resilience** — final
+  text August 2024, with **full adherence expected by 1 September 2026**, i.e.
+  already in force at this pass. Identification, mapping and tolerance-setting
+  were expected to be complete before that date.
+- **OSFI Guideline B-10, Third-Party Risk Management** (September 2023) runs
+  alongside it, and expects **prompt notification** of material issues that
+  could impair delivery of critical operations through a third-party
+  arrangement.
+- **OSFI's April 2026 technology bulletin on frontier AI** ties its
+  recommendations directly to E-21 and B-10, warns that third-party providers
+  may struggle to maintain services under sustained operational stress, and
+  flags that dependence on common technology service providers heightens
+  third-party and supply-chain risk.
+
+**The opportunity, stated as restraint.** Canada has the obligation and the
+supervisory attention but **no filing artefact and no published validation
+rules**, so the fundable deliverable is dependency mapping, tolerance-setting
+and tested evidence — Pattern 76 — and explicitly *not* a port of the EU filing
+stack. Selling a validator for an artefact nobody collects is the most obvious
+way to misread this region.
+
+**Measured gap:** Mexico was searched on this plane and **no third-party or
+operational-resilience circular was located**; CNBV requirements remain
+unmeasured here. Mexico's broader AI-in-finance position is in the LATAM
+section.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2376,6 +2414,68 @@ this plane the cost is low, because the EU is not a driver of Islamic finance
 standards; recorded for continuity, not as a material loss here. **Not placed:**
 UK Islamic finance specifics, Switzerland, Ireland and the Nordics.
 
+
+#### Pass 22 (2026-12-05) — operational resilience: the region that wrote the artefact, and therefore owns the entire open-source supply
+
+**This is the strongest regional position on any plane this KB has mapped, and
+the reason is mechanical rather than cultural: the EU published a machine-readable
+artefact and a public failure test, so the commons built against it** (T133).
+
+**The obligation, dated.**
+
+- **DORA (Reg. (EU) 2022/2554)** applies from **17 January 2025**. Art. 28(3)
+  requires a register of information on all contractual arrangements for ICT
+  services at entity, sub-consolidated and consolidated level.
+- Templates set by **Commission Implementing Regulation (EU) 2024/2956**: **15
+  relationally-linked templates, B_01.01–B_99.01**.
+- Format: **xBRL-CSV report package against the EBA reporting framework 4.0 DORA
+  taxonomy**. **The ESAs do not accept Excel.** No taxonomy change was made for
+  the 2026 cycle. Some national authorities provide an on-ramp — **BaFin accepts
+  either a conforming xBRL package or its own Excel template** — which is a
+  national convenience, not an ESA format.
+- Cadence: annual, **submitted by 31 March**, contract data as at **31 December
+  of the prior year**. The 2026 cycle ran on a 31-Dec-2025 reference date
+  (BaFin window **9–30 March 2026**). **The next reference date is 31 December
+  2026 — four weeks from this pass.**
+- **19 critical ICT third-party providers (CTPPs) designated** under DORA as at
+  **18 November 2025**.
+
+**The number to quote in a pitch, and it is a supervisor's number.** The ESAs'
+2024 dry run: **947 registers** passed data integration and were screened
+against **116 published data-quality checks**; **6.5% passed every check**, and
+**86% of all data errors were missing mandatory information**. Half of those
+that failed, failed fewer than five checks. **Note for honesty in client
+material: the "93.5% failure rate" circulating in vendor blogs — including the
+README of the best open tool on the plane — is simply the inverse of 6.5%, not a
+separate finding.** And the ESAs themselves cautioned that the exercise was
+voluntary and that passing technical checks is not supervisory clearance.
+
+**The United Kingdom runs a different regime on the same plane, and it is now
+live.**
+
+- The **critical third parties (CTP) regime**: final rules introduced November
+  2024, in force **1 January 2025**, applying to a provider immediately on
+  designation.
+- **HM Treasury made the first designations on 10 July 2026, effective
+  13 July 2026: Amazon Web Services EMEA SARL, Google Cloud EMEA Limited,
+  Microsoft Ireland Operations Limited and Oracle Corporation UK Limited.**
+- HMT designates on the recommendation of the FCA, Bank of England and PRA; the
+  three authorities **jointly oversee** designated CTPs, and only in respect of
+  the systemic services they provide to firms. Designation **does not transfer
+  risk away from firms**, which remain responsible for their supplier risk. The
+  programme is rolling; more designations may follow.
+
+**Opportunity.** Two distinct sales: (1) the **31 March filing**, with Pattern
+71's fully permissive pipeline, where the differentiator is passing the 116
+checks before the portal does; (2) **concentration and substitutability
+analysis** now that both the EU (19 CTPPs) and the UK (4 CTPs) have *named* the
+providers — a client's exposure to a designated entity is a question with a
+published answer, and the register already holds the fields to compute it.
+
+**Measured gap:** the EU and UK primary texts were not byte-read this pass —
+`eur-lex.europa.eu` and the EBA/ESA primary PDFs are outside this session's
+permitted domains (see the gap register). Every figure above is a search result
+with a named source, not a primary read.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -3585,6 +3685,70 @@ the **fourth consecutive plane** with the same cluster of absences (passes 18,
 English-language search** requiring Chinese, Japanese, Korean, Urdu and Bahasa
 sources rather than more English queries.
 
+
+#### Pass 22 (2026-12-05) — operational resilience: three real regimes, hard deadlines, and a measured zero in the commons
+
+**APAC has the obligations and none of the code.** The repository census on this
+plane returned **zero** repositories for a Japanese-language query
+(`オペレーショナルレジリエンス`) and **zero** real repositories for
+Australia's standard: **`CPS 230` returns 127 repositories of which essentially
+all are university coursework** — *CpS 230 Computer Systems*, *CPSC 230
+Programming Principles*. The single genuine hit,
+`arturkats/au-compliance-checker` (applicability rules for CPS 230 and CPS 234),
+**has no licence file**.
+
+**Australia — APRA.**
+
+- **CPS 230 Operational Risk Management**: targeted amendments finalised
+  **30 April 2026**, effective **1 July 2026**, together with CPG 230 and an
+  updated **Material Service Provider (MSP) Register template** that now covers
+  arrangements with exempt service providers.
+- The register is an **annual** submission under **para 51**; the first was due
+  **1 October 2025**. The template is an **XLSX file (545.40 KB, dated
+  14 October 2024)**, collected through **APRA Connect**.
+- **Pending, and it is the dated opportunity:** APRA is consulting on **CRS
+  230.0**, which would formalise the register as a reporting standard —
+  commencing **31 October 2027**, first submission due **1 December 2027**,
+  consultation closing **26 February 2027**.
+- APRA has separately called on banks, insurers and superannuation trustees to
+  strengthen board and senior-management oversight of AI risk.
+
+**Hong Kong — HKMA.** The operational-resilience deadline has **passed**: on the
+HKMA's own survey, **all authorised institutions achieved operational resilience
+by end-May 2026** as planned. A 2026 good-practice letter asks AIs to address
+ICT risk, cyber-security risk, third-party dependency management and business
+continuity planning, and to fold operational resilience into the third-party
+risk management framework across governance, contracts and risk assessment.
+
+**Singapore — MAS.** Consultations issued **6 March 2026** on an updated
+**Operational Risk Management** guideline and a **new Third-Party Risk
+Management** guideline, both closing **20 April 2026**; the proposals cover the
+full life cycle of a third-party arrangement, keep accountability with the board
+and senior management, and contemplate a transition period for updating service
+agreements. **Final texts were not confirmed issued as at this pass.** The
+existing Technology Risk Management guidelines remain in force. Separately, MAS
+required key financial institutions to conduct **AI-assisted red teaming on
+critical internet-facing systems from 1 July 2026** — which is the closest thing
+in any region to a mandated adversarial test of an AI-dependent system.
+
+**Korea** introduced an **AI Basic Act in January 2026**, described as the
+region's first comprehensive binding AI statute.
+
+**Adoption context.** APAC is the most mature region for AI in wealth and asset
+management on an FNZ/ThoughtLab study of 500 investment firms (155 APAC): among
+APAC leaders, generative-AI adoption is expected to rise **43% → 75%** over
+three years and agentic adoption **11% → 22%**. Money20/20's APAC report puts
+**61.2%** of organisations as having already adopted AI or ML, with only 3.5%
+yet to begin. But only **54%** of APAC firms have a fully established AI
+assurance programme against 59% globally (ComplyAdvantage).
+
+**Opportunity.** Pattern 74 — pre-position for CRS 230.0 by reusing the
+Apache-2.0 EU engine and discarding the EU taxonomy, building the **validator
+first**. It is a dated bet with a stated mechanism and a stated kill condition:
+if CRS 230.0 arrives without published validation rules, T133 predicts the
+commons stays empty and the pattern should not be built. **HKMA and MAS, by
+contrast, are prose regimes — sell evidence and mapping there, not filing
+tooling.**
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -4814,6 +4978,55 @@ Brazilian regulatory material on sukuk. **No Latin American regulator or
 standard-setter publishes code or schema on this plane** — the same finding
 enterprise 36 recorded, reproduced here.
 
+
+#### Pass 22 (2026-12-05) — operational resilience: Brazil has deadlines and zero code, and the zero was measured in Portuguese
+
+**The measurement first, because it is the finding.** A Portuguese-language
+repository census on this plane (`resiliência operacional terceiros BCB`)
+returned **0 repositories**. A Spanish-language census
+(`resiliencia operacional riesgo proveedores`) returned **0**. This is not an
+absence of regulation.
+
+**Brazil — BCB, and the regime was tightened this year.**
+
+- **BCB Resolution 85/2021** sets the cybersecurity policy and cloud-contracting
+  requirements for payment institutions and securities/FX brokers; **CMN
+  Resolution 4.893** (effective 26 February 2021) applies on the banking side.
+- **Resolution BCB 538 of 18 December 2025** amended Resolution 85: minimum
+  controls, **annual penetration testing**, and **isolation of the Pix and STR
+  environments**. **Adaptation deadline: 1 March 2026.**
+- **Resolution BCB 552 of 3 March 2026** extended the regime to **virtual-asset
+  service providers**.
+- *Sources differ on the current consolidated text and it was not read
+  primarily — see the gap register.*
+
+**Mexico.** Searched on this plane; **no CNBV outsourcing or
+operational-resilience circular was located.** Recorded as an unmeasured gap
+rather than an absence. On adoption, Mexico's AI uptake in fintech rose from
+**60% (2025) to 77% (2026)** and Colombia reached **66% (2025)** on Finnovista's
+Fintech Radar as reported by Finnosummit — vendor-relayed figures that should be
+checked against the Finnovista original. A Chambers guide states Mexico has **no
+dedicated AI-specific financial regulation**, with authorities instead
+scrutinising model governance, explainability and bias mitigation under existing
+risk-management and consumer-protection standards.
+
+**Regional context.** Evident launched an AI maturity ranking of **20 major
+Latin American banks in July 2026**. The Cambridge CCAF 2026 report includes a
+section on AI for supervision in Latin America produced with the IDB. UBS names
+infrastructure gaps, implementation cost, talent retention and regulatory
+uncertainty as the region's adoption barriers.
+
+**Opportunity.** Pattern 75 — the Brazil evidence pack. The hook is the
+**annual penetration-test obligation**, because it recurs and produces evidence,
+plus **Pix/STR isolation**, which is a testable architectural assertion rather
+than a policy document. **Publish the provider-inventory schema in Portuguese
+and permissively:** there is no incumbent artefact to be compatible with, which
+is exactly the position the EU occupied before 2024/2956.
+
+**Honest limit, per T133:** BCB publishes **no taxonomy and no validation-check
+list**, so the demand for a *filing validator* is not established here. The
+fundable artefacts are the inventory and the evidence pack — not a validator,
+and not a port of Pattern 71.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -5674,6 +5887,47 @@ network tells holders is accepted, and the channel for several states is an
 **encrypted proprietary envelope**. A format being public is not sufficient: the
 *channel* has to be reachable too. That refinement should be carried to every
 future plane in this KB before an empty tier is called immature.
+
+#### Pass 22 (2026-12-05) — operational resilience: the cross-region picture, and why the supply sits in one region only
+
+**The asymmetry on this plane is the sharpest this file has recorded, and unlike
+legal's T127 it has a mechanical explanation rather than a cultural one.** The
+open-source supply is **EU-shaped** because the artefact is EU-specific: the
+code targets `xBRL-CSV + EBA taxonomy 4.0`, which exists in exactly one
+jurisdiction.
+
+Language census of the plane's repositories:
+
+| Language | Repos | Note |
+|---|---|---|
+| English | ~20 (12 permissive) | EU-targeted regardless of language |
+| German | 1 | `Jannes96/ICTSupplyChainMapper` — substantive, **unlicensed** |
+| French | 1 | `DORA-QA/dora-register-quality-analyst` — EUPL-1.2, 189 src files |
+| Spanish | **0** | Brazil/Mexico regimes exist (LATAM section) |
+| Portuguese | **0** | BCB 538 deadline was 1 March 2026 |
+| Japanese | **0** | HKMA, MAS, APRA regimes exist (APAC section) |
+
+**The cross-region rule a studio should carry out of this pass:** on a
+resilience engagement, **ask what the regulator collects before proposing what
+to build.** Where the answer is a published taxonomy with published validation
+rules (EU), sell the filing pipeline — Pattern 71. Where the answer is a
+spreadsheet or prose (Australia today, Hong Kong, Singapore, Brazil, Canada,
+and the US which collects nothing), sell mapping, tolerances and tested
+evidence — Patterns 73, 75 and 76 — and do **not** port the filing stack. The
+same client-facing capability has two completely different deliverables either
+side of that line, and T133 tells you which side you are on before you staff the
+work.
+
+**Global adoption baseline for this plane's pitches** (Cambridge CCAF 2026
+Global AI in Financial Services Report, 628 institutions, vendors and
+authorities across 151 jurisdictions): **81%** of firms adopting AI at some
+level; **40%** of industry respondents at advanced adoption against **20%** of
+regulators; fintechs ahead of incumbents (**47%** vs **30%**); **55%** of
+industry and **63%** of regulators find AI value hard to measure; **data privacy
+the top-cited AI risk at 73%**. Deloitte's March 2026 survey adds that **84%**
+of financial-services firms have not redesigned jobs or work around AI
+capabilities. Four of the top five AI use cases in the sector are back-office
+functions — which is where this entire plane lives.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -6351,3 +6605,53 @@ industry's:** in-scope entities × jurisdictions whose regulator has adopted
 AAOIFI FAS × contract types in the product book × reporting periods open after
 1 January 2026. That is a computable number. $6tn is not a software market and
 must never be presented as one.
+
+### Gap register — pass 22 additions (2026-12-05)
+
+Operational resilience & ICT third-party risk. **Declared open, not quietly
+left out:**
+
+1. **No primary regulatory text was byte-read, and the cause is settled, not
+   intermittent.** Legal's pass 25 established by DNS measurement that the
+   regulatory hosts are outside this session's permitted domains and that **no
+   retry will fix it**. This pass did not re-test them and did not spend calls
+   on it. Consequence, stated plainly: **every regulatory figure in the pass-22
+   regional sections — DORA Art. 28(3), ITS (EU) 2024/2956, the 15 templates,
+   the EBA taxonomy 4.0, the 116 checks and the 6.5% dry-run pass rate, the 19
+   CTPP designations, the four UK CTP designations of 13 July 2026, CPS 230
+   para 51 and CRS 230.0's dates, OSFI E-21's 1 September 2026 adherence date,
+   B-10, BCB 85/538/552 and CMN 4.893, HKMA's end-May 2026 completion, MAS's
+   6 March 2026 consultations — is a search result with a named source, not a
+   primary read.**
+2. **The ESAs' dry-run summary PDF was not opened.** The 6.5% pass rate, the 947
+   registers, the 116 checks and the 86%-missing-mandatory figure are consistent
+   across four independent secondary sources including two trade outlets, but
+   the EBA's own "Key findings from the 2024 ESAs Dry Run exercise" was not read.
+3. **MAS final texts unknown.** Both consultations closed 20 April 2026; whether
+   the Third-Party Risk Management guideline has been issued was not
+   established.
+4. **APRA's submission format is not fully pinned.** The MSP register template is
+   XLSX; one vendor source claims APRA Connect collects the register as
+   structured data against a published data taxonomy, which — if true — would
+   materially weaken T133's reading of Australia as the "no published failure
+   test" case. **This is the single most important thing for the next pass on
+   this plane to resolve**, because T133's falsifier depends on it. Neither the
+   APRA Connect return instructions nor the CRS 230.0 consultation paper was
+   read.
+5. **Mexico (CNBV) unmeasured** on this plane — no outsourcing or
+   operational-resilience circular located.
+6. **Not measured at all on this plane:** India (RBI outsourcing / IT governance
+   directions), China, Japan's FSA, Korea's FSC, Switzerland (FINMA), the Gulf
+   (SAMA, CBUAE — one unlicensed UAE templates repo was found and is CC BY, not
+   software), South Africa, and the rest of Africa.
+7. **Query languages run:** English, German, French, Spanish, Portuguese,
+   Japanese. **Not run:** Korean, Chinese, Italian, Dutch, Arabic. Given
+   gaming 37's precedent that non-English queries surface material, Chinese and
+   Korean are the likely gaps.
+8. **Eramba's licence status is reported-not-measured** — its own FAQ is said to
+   state that Community and Enterprise have accessible code but are not open
+   source; the repository was not examined.
+9. **Unverified claims deliberately not propagated:** that `roster`'s AGPL
+   choice was deliberate rather than inherited; that any of the ~20 plane repos
+   has production users (every one has 0–2 stars); and the "93.5% failure rate"
+   framing, which is the inverse of 6.5% and is recorded as such.

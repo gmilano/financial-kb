@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Vertical Platforms — Financial Services
@@ -1613,3 +1613,37 @@ consecutive pass** leaving the same two gaps, which makes it a standing
 coverage limit of the fleet rather than an oversight of one pass. **Temenos,
 Oracle FLEXCUBE and Path Solutions iMAL were not assessed** for Islamic module
 depth; only Temenos is named above and only as a competitive reference point.
+
+## Pass 22 (2026-12-05) — the operational-resilience plane: four "open source GRC platforms" and only one of them is open source
+
+This plane's customisable surface is the GRC platform — the thing a studio puts
+an agentic layer on, the Fineract of this plane. There are four obvious
+candidates. **Every licence below was fetched as bytes from the repository and
+read; the GitHub API was wrong about three of them.**
+
+| Platform | Repo | What the API says | What the file says | Buildable for a client? |
+|---|---|---|---|---|
+| CISO Assistant | https://github.com/intuitem/ciso-assistant-community | NOASSERTION | **Dual: AGPL-3.0 for the repo, intuitem Commercial Licence for everything under `enterprise/`** | Self-host yes; embedding in a proprietary deliverable **no** |
+| OpenGRC | https://github.com/LeeMangold/OpenGRC | NOASSERTION | **Elastic License 2.0** — may not be offered to third parties as a hosted or managed service | **No.** Source-available, not open source |
+| SimpleRisk | https://github.com/simplerisk/code | NONE | **No licence file at any of LICENSE, LICENSE.md, LICENSE.txt, COPYING, license.txt** on `master`. Only the satellite repos `simplerisk/docker` and `simplerisk/setup-scripts` carry MPL-2.0 | **Not as it stands** — the core has no grant |
+| MONARC | https://github.com/monarc-project/MonarcAppFO | AGPL-3.0 | AGPL-3.0 (131★, pushed 2026-12-04) | Self-host yes; service exposure triggers §13 |
+
+**So the honest answer for this plane is that there is no permissive GRC
+platform.** The closest thing to a safe base is not a GRC platform at all:
+`https://github.com/usnistgov/OSCAL` (981★, **US worldwide public domain**),
+which gives control catalogues and an assessment-results format with no licence
+obligations whatsoever, and `Arelle/Arelle` (Apache-2.0) for the filing side.
+A studio that needs a UI ships its own on top of those two rather than forking
+CISO Assistant and discovering the `enterprise/` directory later.
+
+**Eramba, named in every roundup, is excluded on its own evidence:** its current
+FAQ states the Community and Enterprise editions have accessible code but are
+**not** open source. This was not verified at the repository level this pass and
+is recorded as a reported-not-measured item.
+
+**What the platforms do not do, and it is the whole plane:** none of the four
+produces the artefact the regulator actually collects. CISO Assistant, OpenGRC,
+SimpleRisk and MONARC all model risks, controls and assets; **not one of them
+emits an xBRL-CSV report package against the EBA DORA taxonomy.** The register
+tools in `repos/foundations.md` emit the package but have no asset model. The
+gap between them is a product, and it is Pattern 72.

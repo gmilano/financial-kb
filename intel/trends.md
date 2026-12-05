@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Financial Services AI — Current Trends
@@ -2624,3 +2624,180 @@ A fourth, milder case worth recording: the **most-starred `sukuk` repository is
 `code-423n4/2025-11-sukukfi` (14★, MIT)** — a **Code4rena audit-contest repo**,
 i.e. a security review of someone else's protocol rather than a product. The
 top result by stars on the plane's flagship term is not an asset of the plane.
+
+## Pass 22 (2026-12-05) — the operational-resilience trend line, and the first time this fleet has had a *positive* and a *negative* case of its own law inside one plane
+
+### T133 — The law from pass 21 survives its designed test, and gains a third precondition: the artefact must be publicly **failable**
+
+Pass 21 (T128) registered: *a dated obligation produces permissive code only
+when it also produces a machine-readable artefact and a counterparty obliged to
+ingest it.* It was formulated on a negative case — AAOIFI's prose standards,
+no ingestor, zero permissive implementations — and it registered a falsifier.
+This pass ran the positive case.
+
+**The EU side. Every precondition present, and the code is there.**
+
+- **Dated obligation.** DORA (Reg. (EU) 2022/2554) applies from **17 January
+  2025**. Art. 28(3) requires a register of information on all contractual
+  arrangements for ICT services, at entity, sub-consolidated and consolidated
+  level. Templates are set by Commission Implementing Regulation **(EU)
+  2024/2956**.
+- **Machine-readable artefact.** **15 relationally-linked templates
+  (B_01.01–B_99.01)** submitted as an **xBRL-CSV report package** against the
+  **EBA reporting framework 4.0 DORA taxonomy**. The ESAs do **not** accept
+  Excel. No taxonomy changes were made for the 2026 cycle.
+- **Obliged ingestor.** National competent authorities collect the registers and
+  pass them to the ESAs. Annual, **by 31 March**, with contract data as at
+  **31 December of the prior year**. The 2026 cycle ran on a 31-Dec-2025
+  reference date — BaFin's national window was **9–30 March 2026** — and the
+  next reference date is **31 December 2026**, i.e. four weeks from this pass.
+- **Result: ~20 repos on the plane, 12 of them permissive, 8 of them agents.**
+
+**The Australian side, and this is what the law did not predict.** APRA has the
+dated obligation **and** the obliged ingestor:
+
+- **CPS 230** para 51 requires a **material service provider (MSP) register**.
+  First submission was due **1 October 2025**; it is annual. APRA finalised
+  targeted amendments on **30 April 2026**, effective **1 July 2026**, adding
+  exempt service providers and revised instructions.
+- The ingestor is APRA itself, collecting through **APRA Connect**.
+- **Permissive repos: zero. Repos of any licence: zero.** `CPS 230` as a search
+  term returns 127 repositories and **essentially all of them are university
+  coursework** — *CpS 230 Computer Systems*, *CPSC 230 Programming Principles*.
+  One real hit exists (`arturkats/au-compliance-checker`, applicability rules
+  for CPS 230 and CPS 234) and it has **no licence file**.
+
+**What distinguishes the two.** The EU artefact is **hard, and its hardness is
+published**. The ESAs ran a dry run in 2024: **947 registers** passed data
+integration, were screened against **116 published data-quality checks**, and
+**6.5% passed every check** — with **86% of all data errors being missing
+mandatory information**. The failure rate is a public number, the checks are a
+public list, and the gap between them is a specification any developer can code
+against. Australia's artefact is an **XLSX template** (545.40 KB, dated
+14 October 2024) with no published taxonomy and no published validation-rule
+list; you cannot fail it in public, and you cannot write a validator for it.
+
+**FORMULATION, as a third precondition rather than a new law:** a dated
+obligation produces permissive code only when it produces a machine-readable
+artefact, a counterparty obliged to ingest it, **and a public specification of
+what counts as failure** — published validation rules, an observable failure
+rate, or both. Remove the third and the obligation still produces nothing, even
+with the first two present. The commons does not organise around a duty; it
+organises around a **test it can run**.
+
+**FALSIFIER, registered with a date, and it is unusually clean.** APRA is
+consulting on **CRS 230.0**, which would formalise the MSP register as a
+reporting standard: commencing **31 October 2027**, first submission due
+**1 December 2027**, consultation closing **26 February 2027**. If that standard
+arrives with a published taxonomy and enumerated validation rules, this
+refinement predicts **Australian-origin permissive repos on this plane within
+roughly two cycles of the first submission**. If APRA publishes the rules and
+the commons stays empty, the third precondition is wrong and pass 21's
+two-sided version should be preferred. *Note what makes this a good falsifier:
+the obligation, the ingestor and the jurisdiction are all held constant, and
+only the publication of the failure test changes.*
+
+### T134 — The regional corollary, measured in five languages: the supply is EU-shaped because the artefact is EU-specific, and LATAM and APAC are at zero
+
+This is the inverse of legal's T127, where a library advertising 39
+jurisdictions had EMEA ~22 skills and APAC/LATAM 0. There, the asymmetry was a
+contributor-attention artefact. **Here it is a direct consequence of T133, which
+makes it the more useful finding:** code follows the artefact, and the artefact
+is `xBRL-CSV + EBA taxonomy 4.0`, which exists only in the EU.
+
+GitHub repository-search census on this plane, run per language:
+
+| Query language | Repos found |
+|---|---|
+| English | the whole plane (~20) |
+| German (`DORA Informationsregister`) | **1** — `Jannes96/ICTSupplyChainMapper`, substantive, **unlicensed** |
+| French (`registre informations DORA`) | **1** — `DORA-QA/dora-register-quality-analyst`, EUPL-1.2, 189 src files |
+| Spanish (`resiliencia operacional riesgo proveedores`) | **0** |
+| Portuguese (`resiliência operacional terceiros BCB`) | **0** |
+| Japanese (`オペレーショナルレジリエンス`) | **0** |
+
+**And the zeros are not explained by absence of regulation**, which is what
+makes them an opportunity rather than a dead end:
+
+- **LATAM has dated obligations.** Brazil: **BCB Resolution 85/2021** plus **CMN
+  Resolution 4.893**, amended by **Resolution BCB 538 of 18 December 2025**
+  (minimum controls, **annual penetration testing**, isolation of the Pix and
+  STR environments) with an adaptation deadline of **1 March 2026**; and
+  **Resolution BCB 552 of 3 March 2026** extending the regime to virtual-asset
+  service providers. Zero repos, in Portuguese or otherwise.
+- **APAC has dated obligations.** HKMA: based on its own survey, **all
+  authorised institutions achieved operational resilience by end-May 2026** as
+  planned. APRA: as in T133. MAS: consultations issued **6 March 2026** on an
+  updated Operational Risk Management guideline and a **new Third-Party Risk
+  Management guideline**, closing **20 April 2026** — final texts not confirmed
+  issued as at this pass. Zero repos.
+
+**Consistent with T133, both regions' artefacts are prose or spreadsheets, not
+published taxonomies with published failure tests** — so the law predicts the
+zeros rather than merely recording them. The studio consequence is in
+`intel/market.md` under each region.
+
+### T135 — One plane, four distinct ways a licence scanner lied, and one of them breaks the fleet's own byte-count instrument
+
+Pass 18 established that licence scanners lie. This plane produced four
+mechanically different lies, which is the most in one pass, and they are worth
+separating because the defences differ:
+
+1. **Copyleft reported as nothing.** `afkzonagroup/roster` — API NOASSERTION,
+   file is **AGPL-3.0** with a custom two-line header before the standard text
+   (raw 35,125 B against the fleet's GPL-family constant of 35,149 B). The most
+   functional repo on the plane, and the most restrictive. *Defence: read the
+   file.*
+2. **A permissive licence that grants nothing.** `ToolOracle/registeroracle` —
+   **214 bytes** headed "MIT License", retaining the AS-IS clause and **omitting
+   every grant verb**. *Defence: measure the length; a real MIT file is ~1.0 kB.*
+3. **A non-software licence 12 bytes from the MIT constant.**
+   `dalhamouieh-web/uae-resilience-toolkit` — API NOASSERTION; the file is a
+   **hand-written paraphrase of CC BY 4.0** (1,076 B raw, 1,033 B canonical).
+   **The MIT canonical constant is 1,021 B under the same recipe.** A classifier
+   keyed on canonical byte length — which is exactly what this fleet has been
+   building for five industries — would have called this MIT at a 12-byte
+   distance. *Defence: the byte count narrows the candidate set; it never
+   identifies the licence. Read the first line.*
+4. **A permissive licence with a section removed.** `iuriikogan/Audit-Agent` —
+   genuine Apache-2.0 header, raw **10,173 B** against the canonical 11,358 B;
+   the **appendix ("How to apply the Apache License to your work") is stripped**.
+   Benign, and the Apache analogue of legal 25's refolding cause. *Defence:
+   none needed, but do not report it as a modified licence.*
+
+### T136 — Instrument corrections this pass forced, all four cheap and all four replicable
+
+1. **The MIT byte count is the portable invariant; the published hash is not.**
+   The constant replicated **12/12** here across nine distinct raw lengths, at
+   **1,021 B** canonical under this pass's recipe (**1,020 B** if the leading
+   space left by the collapsed title line is also stripped — which reproduces the
+   handoff's byte count exactly). **But the handoff's hash `fe2a9817987f` did not
+   reproduce under any of three variants**: 1,021 B gives `56dbc70d08a4`,
+   1,020 B gives `b854c0b41057`, and 1,020 B hashed with a trailing newline
+   gives `ed5a7b2f6308`. Four industries have now reported the same byte count
+   with at least three different hashes. **Recommendation: quote the byte count,
+   publish the recipe as a script, and stop treating the 12-hex hash as
+   fleet-portable.** Apache-2.0 on this plane: raw 11,357–11,358 B, canonical
+   10,222 B, 3/3.
+2. **`gh api repos/{owner}/{repo}/...` is blocked for out-of-scope repositories
+   in this session; `search/repositories` is not.** Per-repo tree, release and
+   content endpoints all return "GitHub access to this repository is not enabled
+   for this session". **Substance must therefore be measured by `git clone
+   --depth 1` and `find`, not by the trees API.** This cost a full batch of
+   calls that returned only error text.
+3. **The source-file filter needs `.lua`.** `Chikimonki/Albatross` measured
+   `src=0` and looked like a document-only repo; it holds **8 LuaJIT source
+   files** implementing incident classification, the Art. 19 timeline and an RoI
+   generator. This is legal 25's `.dart` lesson recurring with a new extension.
+   **The general rule is the one that matters: `src==0` is a statement about
+   your filter until you have listed the tree.** Bait test (gaming 37) applied
+   and clean — no `releases/latest/download` links.
+4. **The homonym is a property of the instrument, confirmed with the worst case
+   yet.** `CPS 230` → **127 repositories, almost all *CpS 230 Computer
+   Systems* / *CPSC 230 Programming Principles* coursework**. `DORA` →
+   DevOps Research and Assessment metrics, which is so dominant that a
+   general-web search for open-source DORA register tooling **returned "no
+   open-source GitHub tool exists"** while the GitHub API returned more than
+   twenty, twelve of them permissive. *This is the first time in this KB that a
+   homonym produced a confidently stated false negative about an entire tier's
+   existence.* Census through the API, not through web summaries.

@@ -1,13 +1,65 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-05 (pass 22)
+
+**Plane: operational resilience & ICT third-party risk — the DORA Register of
+Information, APRA's MSP register and the critical-third-party regimes.** Virgin
+before this pass by a census run with `-w` over all eight files (22,774 lines)
+*before* searching: `register of information` 0, `CPS 230` 0, `critical third` 0,
+`business continuity` 0, `concentration risk` 0, `operational resilience` 2.
+`DORA` returned 30 raw hits and **every one of the 30 was read**: all are
+background selling-context inside other planes (Art. 9(10) folding AI risk into
+ICT risk, "drops straight into the DORA third-party register the client must
+produce anyway"). The KB had *named* the register as a by-product nine times and
+never once researched it.
+
+**This pass was chosen to run the test that pass 21 registered.** T127/T128
+formulated a two-sided law: *a dated obligation produces permissive code only
+when it also produces a machine-readable artefact and a counterparty obliged to
+ingest it.* The Sharia plane was the negative case (prose standards, no
+ingestor, zero permissive code). The DORA Register of Information is the
+positive case with every precondition present. **The law survives, and gains a
+third precondition — see T133.**
+
+**Agents found this pass — 8 permissive, every licence read as bytes, not
+trusted to the API:**
+
+| Agent | Repo | Licence | Measured | What it does | Region |
+|---|---|---|---|---|---|
+| Theodora | https://github.com/philippru/theodora | Apache-2.0 | 54 files, 35 src, 804 KB | RoI generate **and** validate in xBRL-CSV; `agent/` module does extract → reconcile → remediate; optional Arelle cross-check | EMEA |
+| EvidenceOS | https://github.com/veera-vsn/EvidenceOS | Apache-2.0 | 230 files, 73 src, 2.4 MB | RoI evidence & validation copilot | EMEA |
+| dora-compliance-mcp | https://github.com/CSOAI-ORG/dora-compliance-mcp | MIT | 60 files, 11 src, 696 KB | Exposes DORA (Reg. EU 2022/2554) tooling over MCP — ICT risk, incident, register | EMEA |
+| Albatross | https://github.com/Chikimonki/Albatross | MIT | 8 Lua files, 11 total, 60 KB | Incident classification (RTS 2024/1772), Art. 19 timeline 4h/72h/30d, RoI xBRL-CSV generator, vendor SBOM ingest | EMEA |
+| BCP / op-res agent | https://github.com/genkidesu7/agentic-star-financial-institution-operational-resilience-business-continuity-agent | MIT | 42 files, 34 src, 240 KB | Q&A agent over business-continuity-plan and operational-resilience methodology | Global |
+| dora-ict-register | https://github.com/jvch0512/dora-ict-register | MIT | 27 files, 3 src, 160 KB | Checks an RoI for missing exit plans and audit rights | EMEA |
+| second-line-financial-services | https://github.com/anotb/second-line-financial-services | MIT | 503 files, **435 .md**, 2 src | Claude plugin/skills library for second-line work: GRC, regulatory change, model risk. A **prose skills library, not a program** — table it as such | Global |
+| Audit-Agent | https://github.com/iuriikogan/Audit-Agent | Apache-2.0 (appendix stripped) | 2★ | Event-driven multi-agent compliance platform for CRA **and** DORA | EMEA |
+
+**Do not use, and the reason is the licence file, not the repo:**
+
+- `https://github.com/ToolOracle/registeroracle` — advertises 10 MCP tools for the
+  Art. 28 register. Its `LICENSE` is **214 bytes** that say "MIT License" and then
+  grant only *"permission ... to any person obtaining a copy of this software"*
+  followed by the AS-IS clause. **The enumerated grant verbs — use, copy, modify,
+  merge, publish, distribute, sublicense, sell — are absent.** It is not MIT. The
+  GitHub API calls it NOASSERTION, which is right for once.
+- `https://github.com/Jannes96/ICTSupplyChainMapper` — 73 files, 49 src, German,
+  genuinely substantive on ICT **subcontracting chains** (the hardest part of the
+  register). **No licence file at all.** Unusable, and the only German-language
+  repo on the plane.
+
+**Counted and placed:** of the ~20 repos on this plane, the language census is
+**English + German 1 + French 1, and Spanish 0 / Portuguese 0 / Japanese 0** —
+see T134.
 
 ## 2026-12-04 (pass 21)
 

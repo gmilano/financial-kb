@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Composition Patterns — Financial Services
@@ -4065,3 +4065,233 @@ to the ASF in 2015; there is no technical or licensing barrier to an Islamic
 product module upstream, only the absence of a funder. A studio that upstreams
 it stops re-selling the same private build to each client and starts owning the
 reference implementation every integrator then configures.
+
+## Pattern 71 — The fully permissive DORA Register of Information pipeline, with nothing copyleft in the chain
+
+**The opportunity, measured.** The ESAs' 2024 dry run screened **947 registers**
+against **116 data-quality checks**; **6.5% passed all of them**, and **86% of
+all errors were missing mandatory information**. The next reference date is
+**31 December 2026**, submission by **31 March 2027**. The most complete open
+implementation on the plane, `afkzonagroup/roster`, is **AGPL-3.0** — fine
+internally, fatal if the client's register becomes a hosted service. A
+completely permissive route exists and nobody has published it as a route.
+
+**Wiring.**
+
+1. **Generate and validate:**
+   [philippru/theodora](https://github.com/philippru/theodora) (Apache-2.0,
+   54 files / 35 src). It builds all 15 templates (B_01.01–B_99.01) and writes
+   the xBRL-CSV package. **Provision `spec/its/`, `spec/dpm/` and
+   `spec/validation/` first** — the clone ships them as empty `.gitkeep`
+   directories, because the EBA taxonomy is not redistributed. This is a real
+   setup step, not a README flourish.
+2. **Cross-check against the reference processor:**
+   [Arelle/Arelle](https://github.com/Arelle/Arelle) (Apache-2.0, 265★, **branch
+   `master`**) via Theodora's `--extra arelle`. Two independent validators
+   disagreeing is the cheapest possible bug detector on a 15-template relational
+   filing.
+3. **Preflight the 116 checks before you ever touch the portal:**
+   [plusultra-tools/dora-roi-validator](https://github.com/plusultra-tools/dora-roi-validator)
+   (MIT) runs them as a gate; add
+   [manea/doracheck](https://github.com/manea/doracheck) (MIT) for the
+   relational integrity across templates, which is where "missing mandatory
+   information" usually actually originates.
+4. **Fix the LEI column separately, because it fails on its own:**
+   [kakoullig-hue/dora-lei-check](https://github.com/kakoullig-hue/dora-lei-check)
+   (MIT) validates every LEI against GLEIF locally. ISO 17442 validity and
+   *GLEIF-registered* are different predicates; the register needs the second.
+5. **Package writer, if you need your own emitter rather than Theodora's:**
+   [anisgodev/xbrl-csv](https://github.com/anisgodev/xbrl-csv) (Apache-2.0),
+   a standalone Java library with no Spring dependency.
+6. **Agentic layer, optional:** Theodora's own `agent/` module already
+   implements extract → reconcile → remediate. Point it at the client's contract
+   repository rather than writing a new extraction agent.
+
+**Licence result: Apache-2.0 + MIT end to end.** The client owns the pipeline
+outright and can expose it as a service. **Do not substitute `roster` for
+Theodora to save time** — it is the better tool and the wrong licence, and the
+GitHub API reports it as NOASSERTION, so this is a trap a procurement scanner
+will not catch.
+
+## Pattern 72 — The product nobody has built: a GRC asset model that emits the regulator's artefact
+
+**The opportunity, measured.** Four open GRC platforms model risks, controls,
+assets and vendors — CISO Assistant (4,716★), OpenGRC (168★), SimpleRisk
+(107★), MONARC (131★). **Not one of them emits an xBRL-CSV report package
+against the EBA DORA taxonomy.** The register tools emit the package and have no
+asset model. Entities therefore maintain the register in a spreadsheet beside
+their GRC platform — which is precisely what `roster`'s README says it was
+written for, and precisely why 86% of dry-run errors were missing mandatory
+fields.
+
+**Wiring, and the licence routing decides the architecture.**
+
+1. **Do not fork CISO Assistant** unless the engagement tolerates AGPL. Its
+   repository is AGPL-3.0 **and everything under `enterprise/` is under the
+   intuitem Commercial Licence** — a dual-licence boundary inside one tree,
+   which the GitHub API reports as NOASSERTION. OpenGRC is **Elastic License
+   2.0** and may not be offered as a managed service at all.
+2. **Build the control/asset spine on
+   [usnistgov/OSCAL](https://github.com/usnistgov/OSCAL)** (981★, **US
+   worldwide public domain** — no obligations of any kind). Component
+   definitions and assessment results map cleanly onto DORA's
+   function→provider→contract chain.
+3. **Emit with Pattern 71's stack.** OSCAL component definitions → the 15
+   templates. The join key is the critical-or-important-function identifier,
+   which is the field clients most often cannot produce.
+4. **Where the client already runs CISO Assistant or MONARC**, integrate rather
+   than fork: read via their APIs, keep the emitter in your own
+   permissively-licensed service, and the copyleft boundary stays on their side
+   of the wire.
+
+**Strategic note.** This is the only gap on the plane that is a *product* rather
+than a script. Everything in Pattern 71 is a filing utility that a competitor
+can rebuild in a quarter; an asset model that emits the regulator's artefact is
+the thing the four incumbent platforms have each declined to build.
+
+## Pattern 73 — Register-driven resilience testing: wire the filing stack to the chaos stack, which nobody has done
+
+**The opportunity, measured.** DORA Arts. 24–27 require a digital
+operational-resilience testing programme and, for significant entities,
+threat-led penetration testing. Art. 28 requires a register naming every ICT
+provider supporting a critical or important function. The chaos-engineering
+commons is large, mature and uniformly Apache-2.0 —
+[chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (8,009★),
+[litmus](https://github.com/litmuschaos/litmus) (5,752★),
+[chaostoolkit](https://github.com/chaostoolkit/chaostoolkit) (2,036★).
+**No repo on this plane reads the register to decide what to break.** The two
+stacks have never been connected, and the register is already a machine-readable
+dependency map — which is what a chaos experiment plan needs as input.
+
+**Wiring.**
+
+1. **Parse the submitted register** with Pattern 71's validated package as the
+   source of truth, not a spreadsheet export.
+2. **Select targets:** every provider flagged as supporting a critical or
+   important function, ranked by the register's own substitutability and
+   concentration fields. Those fields exist precisely to express "this one is
+   hard to replace" and are currently written for a supervisor and read by
+   nobody.
+3. **Generate experiments:**
+   [chaostoolkit](https://github.com/chaostoolkit/chaostoolkit) experiment
+   definitions per dependency (Apache-2.0, orchestration-level, the right layer
+   for this); execute on Kubernetes workloads with
+   [chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) or
+   [litmus](https://github.com/litmuschaos/litmus).
+4. **Feed results back as evidence** into the Art. 24–27 testing programme, and
+   into the register's exit-plan fields —
+   [jvch0512/dora-ict-register](https://github.com/jvch0512/dora-ict-register)
+   (MIT) already finds *missing* exit plans; a chaos run produces evidence that
+   an exit plan was actually exercised.
+5. **Do not build on
+   [Netflix/chaosmonkey](https://github.com/Netflix/chaosmonkey)** despite its
+   17,297★ — last push **2025-01-06**. Cite it as provenance; build on the
+   maintained three.
+
+**Strategic note.** The register makes this cheap: the hard part of chaos
+engineering in a bank is agreeing what is critical, and a DORA filer has already
+had to write that down, get it signed off and submit it to a supervisor.
+
+## Pattern 74 — Pre-position for APRA CRS 230.0, and treat it as a dated bet rather than a guess
+
+**The opportunity, dated.** Australia today has a CPS 230 para 51 material
+service provider register, submitted annually through APRA Connect as an **XLSX
+template** (first submission 1 October 2025; amendments effective 1 July 2026).
+**The open-source commons for it is empty** — `CPS 230` returns 127 repositories
+of which essentially all are *CpS 230 Computer Systems* coursework, and the one
+real hit has no licence. APRA is consulting on **CRS 230.0**, which would make
+the register a formal reporting standard: commencing **31 October 2027**, first
+submission due **1 December 2027**, consultation closing **26 February 2027**.
+
+**Why this is a bet with a stated mechanism rather than a hunch.** T133 holds
+that permissive code appears when a dated obligation acquires a machine-readable
+artefact, an obliged ingestor **and a public failure test**. Australia already
+has the first two. CRS 230.0 is the event that could supply the third.
+
+**Wiring.**
+
+1. **Reuse the EU engine, discard the EU taxonomy.** Theodora's architecture —
+   domain templates, a validation engine, an emitter — is Apache-2.0 and
+   taxonomy-agnostic in shape. The EBA taxonomy is the EU-specific part.
+2. **Model the MSP register and the exempt-provider categories** from the
+   April 2026 template revision, which added exempt service providers and
+   revised instructions.
+3. **Build the validator first, not the UI.** The EU lesson is that the
+   validator is what the market pays for: 6.5% of filers passed on their first
+   public attempt.
+4. **Hold until the consultation closes (26 February 2027)** before committing
+   to a schema; APRA has said it will issue an updated APRA Connect return.
+
+**Honest risk, stated.** If CRS 230.0 lands as a formalised spreadsheet with no
+published validation-rule list, T133 predicts the commons stays empty — and this
+pattern should not be built, because the demand signal that makes it fundable
+will not exist. **This pattern is explicitly contingent on the falsifier
+registered in T133.**
+
+## Pattern 75 — The Brazil operational-resilience evidence pack, for a regime that has deadlines and zero code
+
+**The opportunity, measured.** Brazil has a real, dated, recently tightened
+regime and **zero repositories in any language**: a Portuguese-language census
+(`resiliência operacional terceiros BCB`) returned **0**. **BCB Resolution
+85/2021** with **CMN Resolution 4.893** governs cybersecurity policy and cloud
+contracting; **Resolution BCB 538 of 18 December 2025** amended it with minimum
+controls, **annual penetration testing** and **isolation of the Pix and STR
+environments**, adaptation deadline **1 March 2026**; **Resolution BCB 552 of
+3 March 2026** extended the regime to virtual-asset service providers.
+
+**Wiring.**
+
+1. **Contract and provider inventory:** reuse Pattern 72's OSCAL spine
+   (public domain) rather than a GRC fork — Brazilian institutions here are
+   frequently payment institutions and VASPs without an incumbent GRC platform.
+2. **The annual penetration-test obligation is the hook**, because it recurs and
+   it produces evidence. Drive it with Pattern 73's Apache-2.0 chaos stack for
+   the availability half, and keep the pentest evidence against the provider
+   inventory.
+3. **Pix/STR isolation is a testable architectural assertion**, not a policy
+   document: prove segmentation with injected faults and keep the run as
+   evidence.
+4. **Publish the inventory schema in Portuguese, permissively.** There is no
+   incumbent to displace and no artefact to be compatible with — which is
+   exactly the position the EU was in before 2024/2956.
+
+**Honest caveat.** Unlike the EU, **BCB publishes no taxonomy and no validation
+checks**, so per T133 the demand for a *validator* is not established. The
+fundable artefact here is the evidence pack and the inventory, not a filing
+validator.
+
+## Pattern 76 — Canada: OSFI E-21 and B-10 without a filing artefact, and the restraint that implies
+
+**The opportunity, dated.** OSFI's **E-21 Operational Risk Management and
+Resilience** guideline reached **full-adherence expectation on 1 September 2026**
+— i.e. already in force at this pass — and works alongside **B-10 Third-Party
+Risk Management** (September 2023), which requires prompt notification of
+material issues affecting critical operations delivered through third parties.
+OSFI's **April 2026 frontier-AI technology bulletin** explicitly ties its
+recommendations back to E-21 and B-10 and warns that third parties may struggle
+to maintain services under sustained operational stress. **This closes a
+regional gap this KB had declared open more than once: Canada now has a
+measured, dated position on this plane.**
+
+**Wiring, and what *not* to sell.**
+
+1. **There is no Canadian register filing and no taxonomy.** Do not port Pattern
+   71. Selling a filing validator into Canada is selling an artefact the
+   regulator does not collect.
+2. **Sell the mapping and the tolerances**, which is what E-21 actually
+   requires: critical operations identified, dependencies mapped, tolerances for
+   disruption set. OSCAL (public domain) for the model; Pattern 73's chaos stack
+   to demonstrate that a tolerance is real rather than asserted.
+3. **B-10 notification is an event pipeline, not a document.** Wire provider
+   incident detection to a notification path with timestamps you can defend
+   later.
+4. **Carry the EU evidence discipline, not the EU deliverable.** The transferable
+   asset from DORA engagements is the habit of treating resilience claims as
+   things that must pass a test.
+
+**Strategic note.** The frontier-AI bulletin is the opening: OSFI has put in
+writing that AI dependence raises third-party and supply-chain risk and pointed
+institutions at B-10's expectations about providers operating during
+disruptions. That is a regulator-authored reason for an AI-using institution to
+re-map its dependencies — and it arrived four months before E-21's adherence
+date.

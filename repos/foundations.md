@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Foundational Repositories — Financial Services
@@ -2469,3 +2469,54 @@ let alone pristine from modified. Together with defect #14 (the reflowed
 **for Apache-2.0, size is noise. Use md5 `3b83ef96387f` on whitespace-normalised
 content, or read the file.** This is not a correction of the earlier rows — they
 measured honestly — it is the explanation of why their numbers disagree.
+
+## Pass 22 (2026-12-05) — the operational-resilience foundations: two stacks that have never been wired to each other
+
+The layer under this plane is not one stack but two, and they were built by
+different worlds for different reasons. Full measurements in
+`repos/trending.md` for 2026-12-05.
+
+**Stack 1 — the filing stack.** Purpose-built for the DORA register, EU-shaped,
+small repos, young, mostly MIT/Apache.
+
+| Repo | Licence | Measured | Role |
+|---|---|---|---|
+| https://github.com/Arelle/Arelle | Apache-2.0 | 265★, branch **`master`** | Reference XBRL processor; the oracle the better RoI tools cross-check against |
+| https://github.com/anisgodev/xbrl-csv | Apache-2.0 | 25 files, 17 src | Java library to write/read/check xBRL-CSV report packages |
+| https://github.com/plusultra-tools/dora-roi-validator | MIT | 13 files, 8 src | Preflight running the 116 ESA checks |
+| https://github.com/manea/doracheck | MIT | 51 files, 16 src | 15-template relational auditor + ISO 17442 LEI |
+| https://github.com/kakoullig-hue/dora-lei-check | MIT | 21 files, 15 src | GLEIF LEI check, offline |
+| https://github.com/afkzonagroup/roster | **AGPL-3.0** | 139 files, 80 src | The most complete: CLI + library + web app + GitHub Action + Docker |
+| https://github.com/DORA-QA/dora-register-quality-analyst | **EUPL-1.2** | 332 files, 189 src | Register-quality analysis against EBA taxonomy 4.0 |
+| https://github.com/mjtpena/fabric-app-third-party-register | MIT | 234 files, 77 src | Critical-function→provider mapping on Microsoft Fabric |
+| https://github.com/albertoomarino/AI-Agent-TPRM | BSD-2-Clause | — | Vendor-reliability scoring from financial signals |
+
+**Stack 2 — the testing stack.** Built by cloud-native SRE culture, large,
+mature, Apache-2.0 throughout, and it knows nothing about finance.
+
+| Repo | Licence | Stars | Last push |
+|---|---|---|---|
+| https://github.com/Netflix/chaosmonkey | Apache-2.0 | 17,297★ | **2025-01-06 — frozen** |
+| https://github.com/chaos-mesh/chaos-mesh | Apache-2.0 | 8,009★ | 2026-12-04 |
+| https://github.com/litmuschaos/litmus | Apache-2.0 | 5,752★ | 2026-12-02 |
+| https://github.com/chaostoolkit/chaostoolkit | Apache-2.0 | 2,036★ | 2026-10-05 |
+| https://github.com/usnistgov/OSCAL | **US public domain** | 981★ | 2026-12-03 |
+
+**The licence routing a studio must get right here, because the best repo is the
+most restrictive one.** `afkzonagroup/roster` is the most functional
+implementation on the plane and it is **AGPL-3.0** — the GitHub API reported it
+as NOASSERTION, so a scanner-driven procurement check would have waved it
+through. Running it as an internal batch job is fine; exposing it as a service
+to a client's users triggers AGPL §13 network copyleft over the whole service.
+`DORA-QA/...` is EUPL-1.2, reciprocal but with an EU-law compatibility list.
+**The permissive route is Theodora (Apache-2.0) + `anisgodev/xbrl-csv`
+(Apache-2.0) + Arelle (Apache-2.0), and it is a complete route** — generate,
+write the package, validate against the reference processor, with nothing
+copyleft in the chain.
+
+**One caveat measured inside the clone, not read off the README:** Theodora's
+`spec/its/`, `spec/dpm/` and `spec/validation/` directories contain only
+`.gitkeep` files. **The EBA taxonomy and DPM artefacts are not bundled** — the
+client must supply them. That is almost certainly a redistribution decision, not
+an omission, and it means "runs locally and reproducibly" requires one manual
+provisioning step the README does not foreground.

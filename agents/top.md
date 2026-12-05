@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2267,3 +2267,55 @@ mechanism predicts.
 `AhmedTElKodsh/Mushir-Sharia-Bot` was returned by web search with a plausible
 description and is **404 on `git ls-remote`**. It is named here as text and
 deliberately carries no `github.com/` link.
+
+## Pass 22 (2026-12-05) — the operational-resilience plane: the first plane this KB has found where the permissive agent tier exists *because* the regulator published its validation rules
+
+Plane virginity was measured with `-w` over all eight files before searching:
+`register of information` 0, `CPS 230` 0, `critical third` 0,
+`business continuity` 0, `concentration risk` 0, `operational resilience` 2.
+`DORA` returned 30 hits, all 30 read, all 30 background context inside other
+planes. Full method and the full table are in `agents/trending.md` for
+2026-12-05; this section records only what a studio needs at the point of
+choosing an agent.
+
+**Eight permissive agents, every licence fetched as bytes and read:**
+
+| Agent | Repo | Licence | Size | Region |
+|---|---|---|---|---|
+| Theodora — RoI generate + validate, with an extract/reconcile/remediate agent module | https://github.com/philippru/theodora | Apache-2.0 | 54 files, 35 src | EMEA |
+| EvidenceOS — RoI evidence & validation copilot | https://github.com/veera-vsn/EvidenceOS | Apache-2.0 | 230 files, 73 src | EMEA |
+| dora-compliance-mcp — DORA tooling over MCP | https://github.com/CSOAI-ORG/dora-compliance-mcp | MIT | 60 files, 11 src | EMEA |
+| Albatross — incident classification + Art. 19 timeline + RoI generator + SBOM ingest | https://github.com/Chikimonki/Albatross | MIT | 8 Lua files | EMEA |
+| Business-continuity / operational-resilience Q&A agent | https://github.com/genkidesu7/agentic-star-financial-institution-operational-resilience-business-continuity-agent | MIT | 42 files, 34 src | Global |
+| dora-ict-register — finds missing exit plans and audit rights | https://github.com/jvch0512/dora-ict-register | MIT | 27 files, 3 src | EMEA |
+| second-line-financial-services — skills library (prose, **not a program**: 435 .md, 2 src) | https://github.com/anotb/second-line-financial-services | MIT | 503 files | Global |
+| Audit-Agent — multi-agent CRA + DORA platform | https://github.com/iuriikogan/Audit-Agent | Apache-2.0 | 2★ | EMEA |
+
+**Why this tier exists at all, which is the finding.** Pass 21 registered a law:
+a dated obligation produces permissive code only where it also produces a
+machine-readable artefact and a counterparty obliged to ingest it. This plane
+has all three — Art. 28(3) register, xBRL-CSV under the EBA taxonomy, collected
+by competent authorities and passed to the ESAs — and it has the agent tier to
+match. The Sharia reporting layer had the deadline and neither of the other two,
+and had zero. **But Australia has the deadline *and* the ingestor and also has
+zero**, which forces a third precondition into the law. See T133.
+
+**Two repos that look usable and are not:**
+
+- `https://github.com/ToolOracle/registeroracle` — a **214-byte** licence headed
+  "MIT License" that omits every grant verb (use, copy, modify, merge, publish,
+  distribute, sublicense, sell). Not MIT. **A third cause of a non-canonical MIT
+  file, after harvest (gaming 37) and refolding (legal 25): truncation** — and
+  unlike those two, this one changes the legal effect rather than the bytes.
+- `https://github.com/Jannes96/ICTSupplyChainMapper` — 49 source files on ICT
+  subcontracting chains, the hardest template in the register, **no licence file
+  at all.**
+
+**Licence-constant replication, for the fleet's instrument register.** The
+canonical-MIT constant replicated **12/12** on this plane across **nine distinct
+raw lengths** (1062, 1067, 1069, 1071, 1073, 1075, 1077, 1078, 1079, 1090,
+1177 B) collapsing to one canonical form. **Fifth industry** (automotive 24,
+energy 31, gaming 37, legal 25, financial 22). Apache-2.0 replicated **3/3** at
+raw 11,357–11,358 B. **But see T136 before quoting a hash:** the byte count
+replicates, the published 12-hex hash did not reproduce under any of three
+recipe variants tried here.

@@ -1,13 +1,52 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-05 (pass 22)
+
+**Plane: operational resilience & ICT third-party risk.** The foundations under
+this plane split into two unrelated stacks, and only one of them was built for
+finance.
+
+**Stack 1 — the filing stack (xBRL-CSV, built for DORA, EU-shaped):**
+
+| Repo | Licence | Measured | Note |
+|---|---|---|---|
+| https://github.com/Arelle/Arelle | Apache-2.0 | 265★, **branch `master`** | The reference XBRL processor. Theodora cross-checks against it. A probe pinned to `main` would have returned a false 404 |
+| https://github.com/anisgodev/xbrl-csv | Apache-2.0 | 25 files, 17 src | Standalone Java library (no Spring) to write, read and check xBRL-CSV report packages, DORA in particular |
+| https://github.com/plusultra-tools/dora-roi-validator | MIT | 13 files, 8 src | Runs the **116 ESA data-quality checks** as a preflight |
+| https://github.com/manea/doracheck | MIT | 51 files, 16 src, 2.6 MB | 15-template relational auditor + ISO 17442 LEI validation |
+| https://github.com/kakoullig-hue/dora-lei-check | MIT | 21 files, 15 src | Checks the register's LEIs against GLEIF before submission, locally |
+| https://github.com/afkzonagroup/roster | **AGPL-3.0** | 139 files, 80 src, 1.8 MB | The most complete thing on the plane — CLI, library, single-file web app, Python package, GitHub Action and Docker image. **API reported NOASSERTION; the file is AGPL-3.0.** See the routing note |
+| https://github.com/DORA-QA/dora-register-quality-analyst | **EUPL-1.2** | 332 files, 189 src, 10 MB | French-language local register-quality analysis against EBA taxonomy 4.0. Copyleft, reciprocal |
+| https://github.com/mjtpena/fabric-app-third-party-register | MIT | 234 files, 77 src, 68 MB | Maps critical functions to ICT providers on Microsoft Fabric |
+| https://github.com/shahidalparvezmalik/it-third-party-dependency-resilience | MIT | — | Deterministic synthetic-data PoC mapping critical services to providers |
+| https://github.com/albertoomarino/AI-Agent-TPRM | BSD-2-Clause | — | TPRM agent scoring ICT vendor reliability from financial signals |
+
+**Stack 2 — the testing stack (chaos engineering, not built for finance at all,
+and it is what DORA's resilience-testing articles actually need):**
+
+| Repo | Licence | Stars | Note |
+|---|---|---|---|
+| https://github.com/Netflix/chaosmonkey | Apache-2.0 | 17,297★ | The origin of the discipline. **Last push 2025-01-06 — effectively frozen**, cite it as provenance, do not build on it |
+| https://github.com/chaos-mesh/chaos-mesh | Apache-2.0 | 8,009★ | Kubernetes-native chaos platform, pushed 2026-12-04 |
+| https://github.com/litmuschaos/litmus | Apache-2.0 | 5,752★ | Cloud-native chaos engineering for SREs, pushed 2026-12-02 |
+| https://github.com/chaostoolkit/chaostoolkit | Apache-2.0 | 2,036★ | Orchestration-level chaos toolkit |
+| https://github.com/usnistgov/OSCAL | **US public domain** | 981★ | Control catalogues and assessment language. The most permissive thing in this whole file |
+
+**The observation that matters for a studio:** nobody has wired stack 2 to stack
+1. DORA Arts. 24–27 require a testing programme and threat-led penetration
+testing; Art. 28 requires the register. The register names the critical
+providers; the chaos stack can inject failures at exactly those dependencies —
+and no repo on this plane reads the register to drive a test. That is Pattern
+73.
 
 ## 2026-12-04 (pass 21)
 
