@@ -3463,3 +3463,382 @@ and legal 25–27): a legal duty with no published corpus recruits no code. And
 **the inherited-prediction discipline earned its keep**: leg 3 would otherwise
 have been quietly inherited as "pending upstream", when it is in fact a measured
 negative that keeps a repo off the recommended list.
+
+## Pass 25 (2026-12-06) — the crypto travel-rule trend line, and the first plane where the duty recruited good permissive code that still cannot be used alone
+
+**Plane: the crypto travel rule** — FATF Recommendation 16 as applied to virtual
+assets, the **IVMS 101** interVASP messaging standard, **Regulation (EU)
+2023/1113** (the Transfer of Funds Regulation), Part 7A of the UK MLRs, and the
+VASP-to-VASP messaging layer that carries originator and beneficiary data.
+
+Virginity measured with `grep -rwFio` over **26,397 lines in 8 files before any
+search**: `FATF` **0**, `VASP` **0**, `IVMS` **0**, `IVMS101` **0**, `TRISA`
+**0**, `OpenVASP` **0**, `travel rule` **0**, `Recommendation 16` **0**,
+`Transfer of Funds Regulation` **0**, `originator` **0**, `beneficiary` **0**,
+`sunrise issue` **0**, `unhosted wallet` **0**, `self-hosted wallet` **0**,
+`TFR` **0**. That a financial-services KB which has already done an AML-adjacent
+beneficial-ownership plane contains **zero occurrences of `FATF`** is itself the
+measurement that justified opening this plane.
+
+**The one non-zero anchor was attributed, not resold.** `crypto-asset` returned
+**4**: one is pass 17's own census line (`agents/top.md:1810`, listing
+`crypto-asset reporting` 0), two are **MiCA authorisation registers** inside the
+beneficial-ownership EMEA block (`intel/market.md:2186-2187`), and one is
+**OECD CARF** in the AEOI table (`intel/trends.md:1906`). `MiCA` returned **5**,
+of which two are that same register text and two are a **declared future hook**
+(`intel/market.md:7519-7520`, "MiCA stablecoin reserve attestation"). ⚠️ **The
+distinction that had to be made before opening: CARF is the *tax* reporting of
+crypto and was consumed by pass 17; the travel rule is the *AML* duty to attach
+originator and beneficiary identity to a transfer. Same asset class, different
+instrument, different artefact.** Two candidate planes were killed by
+attribution rather than assumption: **MLETR / eBL** (`MLETR` 49 — a whole pass
+already audited it) and **Verification of Payee** (`VoP` 17 — already measured
+and already named "the strongest EMEA opening" in `repos/foundations.md:241`).
+
+### T154 — ★★★ The central result: the duty *did* recruit code, the code is permissive and good, and **not one piece of it can be used alone** — because the unit of compliance is a counterparty, not a file
+
+This KB's central law, as it stood after pass 24, reads: **publication recruits
+code; a duty does not** (T144), repaired by T145 into "a corpus is not a tap".
+The travel rule is the sharpest available test, and it **passes the law and then
+exposes what the law does not yet say.**
+
+The duty is bilateral. IVMS 101 — the data model — **is published**, and on the
+law's prediction code should therefore exist. It does: **13 permissive
+repositories** on this plane, all byte-verified MIT this pass, the largest 51★,
+the most active pushed **six days ago**. The law is confirmed for a **fifth
+consecutive pass**.
+
+**But every single artefact is tethered, and the tether is not the licence.**
+Three structurally distinct tethers, each measured first-hand by reading the
+publisher's own README:
+
+| Repo | Licence (verified) | What is open | What gates it |
+|---|---|---|---|
+| `trisacrypto/envoy` | **MIT** 1,088 B | A complete, self-hostable TRISA node with a REST/JSON API over IVMS 101, speaking **both** TRISA and TRP | **Network membership.** Its README: to deploy "for travel rule compliance purposes, you'll need to start by requesting **mTLS certificates** to join the TRISA network" via the TRISA Directory. The code is yours; the *reachability* is granted |
+| `sumsub/gtr-gateway` | **MIT** 1,078 B | The perimeter service only — it authenticates to the Global Travel Rule network with the VASP's own credentials, encrypts PII with the VASP's own Ed25519 key, and calls from the VASP's own IPs | **The vendor keeps the logic, and says so.** Its README: "Sumsub keeps all Travel Rule business logic — building IVMS 101 payloads, matching, rules, statuses, the dashboard." Everything else "is a pass-through" |
+| `tvcuong1802/agentic-star-fatf-travel-rule-vasp-compliance-check-agent` | **MIT** | A Cat-2 agent that validates one transfer instruction against R.16 and **Japan's amended Payment Services Act**, field by field | **A proprietary runtime.** "This template does not run standalone." It requires SoftBank's **AGENTIC STAR** platform and raises `PlatformRequired` at start-up without it. There is "no fallback or degraded mode" |
+
+⇒ ***!!! **THE REFINEMENT, AND IT GENERALISES BEYOND CRYPTO: a duty whose
+discharge requires a COUNTERPARTY recruits code that is permissively licensed
+and still not independently usable. The licence governs the artefact; it does
+not govern the REACHABILITY of the second party, and on a bilateral duty the
+reachability is the product. T144 asked whether code gets written. This plane
+shows that the next question — whether written code can be USED — has a
+different answer and a different cause.** For every prior plane in this KB the
+compliance artefact was a FILE (a KID, a BODS record, a depositor file, an AEOI
+XML). Here it is a **MESSAGE**, and a message needs someone at the other end
+!!!***
+
+**And the standard-setter has declined to close it.** FATF's own framing names
+**four structural gaps** on this plane — the **sunrise issue**, **tool
+interoperability**, **supervisory capacity** and **unhosted wallets** — and
+**FATF's standards do not require interoperability between tools** (secondary
+channel, consistent across sources). Meanwhile **10+ competing travel-rule
+networks** exist and most do not talk to each other; consolidation is happening
+privately instead, by **bridge** (TRP and TRISA announced interoperability in
+November 2023) and by **acquisition** (VerifyVASP acquired Sygna, April 2026).
+**The gap is not an implementation lag. It is a design decision, taken by the
+body that wrote the duty.**
+
+### T155 — ★★★ The revised Recommendation 16 **does not apply to crypto**, and a pass that cited it would have published the wrong instrument
+
+FATF agreed the **revised R.16 on 12–13 June 2025**, with global implementation
+expected **by the end of 2030**, and ran a draft implementation-guidance
+consultation to **21 August 2026**. The trap: **FATF chose not to apply the
+revised R.16 directly to crypto.** Virtual-asset obligations remain anchored in
+the **Interpretative Note to Recommendation 15**, which dates to **June 2019**.
+
+⇒ **The live crypto instrument is seven years old, and the shiny one is for
+wires.** Anyone selling a "revised R.16 readiness" engagement to a VASP is
+selling against a rule that does not bind it. ***!!! **This is the same failure
+mode as `legal` 28's T154 (maintenance obligations sit outside Brussels II ter
+and run on Regulation 4/2009): THE MOST RECENTLY AMENDED INSTRUMENT IN A FAMILY
+IS NOT AUTOMATICALLY THE ONE THAT GOVERNS YOUR CASE. Second fleet occurrence,
+different industry, same shape — name the instrument that binds the specific
+obligation, not the one the press release is about** !!!***
+
+### T156 — ★★★ INSTRUMENT: this KB's `fe2a9817987f` is a **word-sequence** fingerprint, not a byte fingerprint — and three word-identical MIT grants measure **exactly 1,020 B with three different sha256**
+
+Since pass 24 this KB has printed licences as `norm 1,020 B / fe2a9817987f`.
+**That pairing conflates two independent measurements, and this pass separated
+them by reproducing the fingerprint from scratch.**
+
+Taking all **13** MIT bodies on this plane and normalising as *text from
+`^Permission` to end of file, blank lines dropped, trailing newline stripped*:
+
+| Normalised sha256 | Repos | Normalised length |
+|---|---|---|
+| `ee796286d939` | 8 (incl. `directory`, `ivms101`, `testnet`, `gtr-gateway`, both `TravelRule/*`) | **1,020 B** |
+| `f9bc2d13e4b5` | 2 (`trisa`, `envoy`) | **1,020 B** |
+| `2893d14ff7bd` | 1 (`epam/openvasp-java-client`) | **1,020 B** |
+| `f609c34d5674` | 2 (both `OpenVASP/*`) | 1,023 B |
+
+**Three distinct sha256 at the identical length of 1,020 B.** The mechanism,
+isolated with `cmp -l`: the differing bytes are **newline↔space swaps** (octal
+`12` ↔ `40`) and **nothing else** — 4 bytes for `trisa`/`envoy`, 12 for `epam`.
+The paragraphs are wrapped at different columns. A newline and a space are both
+one byte, **so re-wrapping a paragraph changes every sha while preserving the
+byte count exactly.**
+
+**Then the clincher.** Collapsing every whitespace run to a single space and
+trimming gives, for **all 13 of 13** files, one value: **`fe2a9817987f`** — the
+exact fingerprint this KB has been printing. ⇒ **`fe2a9817987f` is the hash of
+the canonical MIT WORD SEQUENCE. It was never a byte hash, and "1,020 B" is not
+a property of it** (three different texts share that length; the two
+word-identical `OpenVASP` files are 1,023 B).
+
+⇒ ***!!! **THE RULE, AND IT CORRECTS THE DIRECTION THE FLEET HAS BEEN TRAVELLING:
+for a licence, `sha256` OF THE RAW BYTES FINGERPRINTS THE FORMATTING, NOT THE
+GRANT. A sha mismatch is NOT evidence of a modified grant, and a sha match is
+not required to establish licence identity. THE ONLY SOUND TEST IS WORD-SEQUENCE
+EQUALITY after whitespace collapse.** `legal` 28's T148 found the same cause
+(a body "re-folded to ~78 columns") but at *different* lengths, 1,104 vs 1,105 B,
+which left length looking almost-diagnostic. **The crypto plane supplies the
+degenerate case that kills it outright: identical length, different sha,
+identical grant.** T151/T152 of this KB ("a byte difference in a copyleft licence
+is not evidence of a modified grant") are hereby **generalised from copyleft to
+all licences and given their mechanism** !!!*** **Result for this plane:
+13/13 grants are word-for-word canonical MIT. Zero modified grants.**
+
+🧪 **Pre-registered falsifier:** if a future pass finds two licence files with the
+same collapsed word sequence but a materially different legal effect — a grant
+modified by an *added clause outside* the `Permission…SOFTWARE.` span, which this
+normalisation discards — then word-sequence equality is necessary but not
+sufficient, and the span must be widened. **Record it if it happens.**
+
+### T157 — ★★ CC0-1.0 **expressly withholds patent and trademark rights**, so "more permissive than MIT" is false in exactly the dimension that costs money
+
+`tomalaerts-dev/pacs.crypto` (**7★**, pushed 2026-10-29, the plane's attempt at
+an **ISO 20022 `pacs`-shaped** message for crypto transfers) carries
+**CC0-1.0**, byte-read at **7,048 B / `a2010f343487`**, verified by content
+(`CC0 1.0 Universal`, 7 matches on `CC0|public domain`; `without restriction`
+**0**, so it correctly fails the MIT test).
+
+**Line 104 of that file reads: "No trademark or patent rights held by Affirmer
+are waived, abandoned, surrendered, licensed or otherwise affected by this
+document."** CC0 is a *copyright* dedication. It is maximally permissive on
+copying and **silent-to-negative on patents**, where **Apache-2.0 grants them
+expressly**.
+
+⇒ **On a payments-messaging plane this is a real routing decision, not pedantry:
+message formats and matching methods are exactly the subject matter that gets
+patented.** ***!!! **Third fleet instance of the same shape — `gaming` 40 found
+BSD-3-Clause-Clear "denying in writing the right that costs money", `legal` 28
+found the Crown MIT under a British spelling, and here CC0 looks freer than MIT
+while withholding more. THE PERMISSIVENESS ORDERING THAT STUDIOS CARRY IN THEIR
+HEADS (CC0 > MIT > Apache) IS WRONG ON PATENTS, WHERE IT IS EXACTLY REVERSED:
+Apache-2.0 > MIT (silent) > CC0 (expressly withheld)** !!!*** Route a
+patent-exposed layer to **Apache-2.0**, and treat CC0 as suitable for
+**schemas and documents**, which is what `pacs.crypto` actually is.
+
+### T158 — ★★ Licence hygiene stated for **whole organisations with no 100-cut**, for the first time in this fleet — and the **standards body is the worst of the four**
+
+Every prior fleet hygiene figure carried the caveat that `search/repositories`
+truncates `items` at 100, so the percentage described the *sample served*
+(`legal` 28's T151: four orgs, all cut). **On this plane all four owners are
+small enough that `total_count == items|length` exactly, so these are TRUE
+organisation percentages.**
+
+| Owner | Repos (`total_count` = `items`) | Licensed (non-null, non-`NOASSERTION`) | Most active | Top ★ |
+|---|---|---|---|---|
+| `trisacrypto` | **11 = 11** | **10/11 (91%)** | `envoy` 2026-11-30 | `trisa` 51★ |
+| `Global-Travel-Rule` | **7 = 7** | **7/7 (100%)** | `IVMS101-Protocols` 2026-11-12 | `pii-matching-tools` 3★ |
+| `TravelRule` | **4 = 4** | **4/4 (100%)** | `Screening-service` 2026-09-16 | all 0★ |
+| `OpenVASP` | **4 = 4** | **2/4 (50%)** | `ovips` 2024-01-15 | 5★ ×2 |
+
+⇒ **`OpenVASP` — the association that authored the specification and that, per a
+press release roughly two months before this pass, now owns and stewards the
+TRISA Envoy codebase — has the lowest licence hygiene of the four and the
+stalest repository: `openvasp-specification` was last pushed 2020-06-08, over
+six years ago, while the code it stewards (`envoy`) was pushed 2026-11-30.**
+**The specification is frozen and the implementation is alive.** That inverts
+the shape this KB recorded for BODS in pass 24 (standard outlived the register):
+here the **register/implementation has outlived the standard's upkeep**. It also
+refines `legal` 28's T151, which concluded that hygiene tracks "looking like a
+publisher that is accountable": **an accountable standards body is not
+automatically a tidy code publisher, because the two activities have different
+owners inside it.**
+
+### T159 — Farm detector **3/3 positive**, second fleet positive, and it is again a **sliced commercial catalogue** — this time measured with **no 100-cut at all**
+
+Run blind on `tvcuong1802` per the inherited method (**owner repo count +
+`created_at` clustering + `size` band, never ★ and never licence**):
+
+- repos: **88**, and `total_count` **88** `== items|length` **88** ⇒ **the full
+  universe is served; no truncation, so the count is exact** (this is what
+  `legal` 28's T155 demanded after pass 25 of that KB published a query count as
+  an owner count against a cut-off 176);
+- `created_at` clustering: **80 of 88 created on a single day** (2026-09-25),
+  plus 7 on 2026-09-21 and 1 on 2026-09-24 ⇒ **88/88 inside five days**;
+- `size` band: **109–432 KB, 88/88 under 1,200 KB**.
+
+**3/3.** And per T156 of `legal` 28, a 3/3 **obliges opening the rows**, where ★
+and licence — which the detector ignores on purpose — become the disambiguating
+evidence: **all MIT, all 0★**, and the README identifies the repo as
+**`FIN-C2-041`**, "Category: Cat 2", "Industry: FIN" — a numbered template from
+a vendor catalogue for SoftBank's AGENTIC STAR platform.
+
+⇒ **Not a reputation farm. A commercial catalogue published mechanically, one
+repo per catalogue entry.** Second fleet positive, second time the cause is a
+catalogue rather than a farm. ***!!! **The detector's two known causes now have
+two confirmed instances each in different industries, and the inherited rule
+holds unchanged: THE DETECTOR DETECTS MECHANICAL PUBLICATION, WHICH IS NOT AN
+ACCUSATION. Report it as mechanical publication; never as fraud** !!!*** The
+`legal` instance (`DerechoVirtual`, 176 repos) was a **catalogue of proprietary
+documents**; this one is a **catalogue of MIT-licensed agents that cannot run
+off-platform** — so the catalogue shape is independent of the licence, which is
+the point T154 makes above.
+
+### T160 — 🔴 The inherited FINOS item, **discharged**: the 64% figure is unverifiable in this session, the cause is named, and it is a **configuration item, not a research defect**
+
+Carried to `financial` across several fleet passes: *"the FINOS report
+(withdrawn, with figures, host not resolvable)"*, against
+`agents/trending.md:883`, which states **"FINOS/LF's 2026 survey reports 64% of
+respondents at organisations already running agentic AI in production."**
+
+Measured this pass, with **one** `WebFetch` per host rather than accumulated
+`curl` `000`s (the discipline T152 of this KB demanded):
+
+- `www.finos.org` ⇒ **`getaddrinfo ENOTFOUND`**, with the error stating
+  explicitly that the host is **outside the session's allowed network domains**;
+- `www.linuxfoundation.org` ⇒ **`getaddrinfo ENOTFOUND`**, identically.
+
+⇒ **T152 is confirmed a second time, in a second industry, against two
+different hosts.** Two hosts, one named cause, and **probing stopped there** —
+there is nothing to retry, and "primary source not read" means **"blocked by
+this session's network policy"**, not "unavailable to the world". A run under a
+different policy closes this with no further research.
+
+**On the 64% itself, the honest finding is a conflation risk, not a number.**
+There are **two distinct 2026 FINOS/LF publications**: the **2026 State of Open
+Source in Financial Services survey** (FINOS + LF Research with GitHub, Scott
+Logic and BrightQuery), whose fielding is dated **25 June 2026** and whose
+results were to be "unveiled first at OSFF New York"; and a **separate** report
+synthesising a **June 2026 London summit** of executives, regulators and
+security experts. **No accessible channel this pass carried a 64%
+production-adoption figure from either.** ⇒ **The figure is recorded as
+`[UNVERIFIED — host blocked by session policy; two candidate publications, 64%
+not located in either]`. It is NOT withdrawn-as-fact: I could not confirm
+withdrawal either.** The KB's own counter-measurement beside it (seven MIT
+repositories on open-finance rails, largest 336★) **was measured here and stands
+on its own**, which is why the paragraph it supports survives unharmed.
+
+### T161 — The four mandated regional searches returned **generic AI adoption for a third consecutive fleet pass**, and the recipe that rescues them is confirmed again
+
+`AI financial {region} 2026 adoption regulation players`, run once per region,
+returned the **same cross-regional survey set in all four**: CCAF/Cambridge
+April 2026 (**81%** adopting at some level, **40%** advanced industry vs **20%**
+regulators, fintechs **47%** vs incumbents **30%**, 628 institutions across 151
+jurisdictions, data privacy top risk at **73%**, value hard to measure for
+**55%** industry / **63%** regulators / **76%** of large FIs), Deloitte March
+2026 (**21%** at least moderate agentic adoption), AWS/Celent (**67%** of banks
+planning customer-facing genAI in 2026), and for LATAM the Finnovista/Finnosummit
+Mexico figure (**77%** in 2026, up from **60%** in 2025; Colombia **66%** in
+2025) plus the **Evident AI Index LATAM**, launched July 2026 over 20 banks.
+
+**None of it is this plane.** ⇒ **Third consecutive confirmation (legal 27,
+legal 28, financial 25): the regional pass is rescued by NAMING THE INSTRUMENT
+— R.15 INR, Regulation 2023/1113, Part 7A MLR, BCB Res. 519/520/521, FINTRAC's
+CAD 1,000, Korea's August 2026 amendment — not by naming the industry.** Those
+instrument-named searches produced every regional finding in `intel/market.md`
+this pass; the industry-named ones produced none. **Do not recycle these
+adoption percentages as new findings** — they are retained above only as the
+labelled control group they are.
+
+### T162 — 🥇 The plane's two anchor tokens are colonised by **two unrelated technical fields**, and one of them is a 1990s physics package
+
+Censusing GitHub by the plane's *popular* names returns almost nothing from the
+plane:
+
+| Query | `total_count` | What the top rows actually are |
+|---|---|---|
+| `travel rule mcp` | **27** | **Tourism.** Hotel-booking and trip-planner MCP servers (`Dida-Hotel-MCP-Global`, `adelaidasofia/travel-mcp`, `arrivia-mcp-travel-recommendations`). Zero on the AML rule |
+| `vasp mcp server` | **3** | **Computational chemistry.** `VASP` is the **Vienna Ab initio Simulation Package**, a DFT code: `dft-autopilot-mcp` ("Quantum ESPRESSO / VASP / Gaussian"), `NabKh/vasp-mcp` ("check VASP inputs before you submit"), `qvasp-skill` |
+| `trisa` | **570** | Mostly noise — `trisano` (public health), `TriSAT`, `TriSafe`, `trisa-cafe`, `TriSage`. The real estate is **11 repos under one owner** |
+| `ivms101` | **12** | **The plane.** Precise, tiny, and almost entirely real |
+
+⇒ **The acronym `VASP` — the single most important term in this regulation —
+was taken decades ago by a physics code, and `travel rule` reads as tourism to
+every general-purpose search channel.** ***!!! **Fifth homonym source this KB has
+catalogued, and the inherited inverse law is confirmed again: TERMINOLOGICAL
+PRECISION AND TOKEN VOLUME ARE INVERSELY RELATED. Census with the name of the
+INSTRUMENT (`IVMS101`, 12 hits, nearly all real), never with the name of the
+duty. And note the asymmetry with `legal` 28's T146: there the precise term
+returned 9 and the popular one 6,864 of the WRONG DOMAIN; here the popular term
+returns the wrong INDUSTRY ENTIRELY (tourism), which is harder to notice because
+the rows look plausible until you read them** !!!*** This is also why a web
+search for "open source travel rule" is near-useless and the API census was
+indispensable.
+
+### T163 — ★★★ The agent tier forms on the **unilateral** control and not on the **bilateral** one — T154 confirmed from the supply side
+
+The travel rule needs **two** controls: screen the parties (unilateral, against
+*published* lists) and transmit the data to the counterparty (bilateral, over a
+*network*). **The agent supply splits cleanly along that line.**
+
+**Travel-rule *messaging* agents found: exactly one**, and it is the
+platform-locked `agentic-star` template of T154. **Screening agents, by
+contrast, are plentiful, permissive and current** — `sanctions screening mcp`
+returns **79**, with `cyanheads/sanctions-screening-mcp-server` (**Apache-2.0**,
+4★, 2026-11-26, OFAC + EU + UK + UN consolidated lists) and
+`mambalabsdev/mcp-sanctions-list-screening` (**MIT**, pushed **2026-12-04**,
+two days before this pass) at the front.
+
+⇒ ***!!! **THE AGENT LAYER FORMS WHERE THE TASK IS UNILATERAL AND THE REFERENCE
+DATA IS PUBLISHED. It does not form where the task requires a reachable
+counterparty — not because the problem is harder to code, but because a
+developer can TEST a screening agent alone and CANNOT test a messaging agent
+alone.** The testability of the control, not its difficulty, predicts whether an
+agent gets written. This is the supply-side mechanism behind T154, and it is the
+most actionable sentence in this pass: **it tells a studio which half of a
+bilateral duty it can build speculatively and which half it must sell as an
+integration** !!!*** It also explains, retrospectively, why pass 24's seven
+agents all wrapped registers that **publish in bulk**: same cause, measured on a
+different plane.
+
+### T164 — ★★ INSTRUMENT: for Apache-2.0 the word-sequence test **must exclude the appendix placeholder**, because the appendix is *designed* to be edited
+
+`cyanheads/sanctions-screening-mcp-server` carries Apache-2.0 at **11,317 B /
+`7915fc5b0477`** — **40 bytes short** of the canonical **11,357 B /
+`c71d239df917`** that `Lazy-Jack-Ltd/OpenKYCAML` matches exactly. Byte-level
+`diff` isolates **three** differences and no others:
+
+1. the title line **de-indented** (`                                  Apache License` → `Apache License`), −34 B;
+2. **the appendix placeholder filled in as the licence instructs** — `Copyright [yyyy] [name of copyright owner]` → `Copyright 2026 Casey Hand @cyanheads`, −6 B;
+3. **no trailing newline**, −1 B.
+
+**The grant body is untouched; `APPENDIX` = 1 in both.** ⇒ **The deviation is
+evidence of *correct* use, not modification** — which is T152 of this KB
+("the boilerplate is designed to be edited") now demonstrated on **Apache**
+rather than copyleft, with the byte arithmetic closed.
+
+⚠️ **And the operational catch for T156's method:** my MIT normalisation spans
+`^Permission` → end of file, which **does not exist in Apache-2.0**. Applied to
+an Apache file it returns the **empty string**, whose sha256 begins
+**`e3b0c44298fc`** — exactly the sentinel the inherited instrument list says to
+check for. **It fired correctly here and told me the test did not apply.**
+⇒ **Two separate normalisations are required: `^Permission`→EOF for MIT, and
+whole-file-minus-the-appendix-placeholder for Apache.** A single whole-file
+collapse makes every correctly-used Apache file mismatch every other one
+(`0ffddef9e48f` vs `a0fe99c98bb9` here), which would misreport honest repos as
+deviant. **Never run the MIT recipe on an Apache file and read the mismatch as a
+finding — read it as the wrong test.**
+
+### T165 — The right way to COUNT licence opinions differs by owner, measured on three owners in one plane
+
+Applying `legal` 28's T155 rule (N repos sharing one licence `sha256` are **one**
+opinion) to the three multi-repo owners here gives two opposite answers:
+`Global-Travel-Rule` ships **one** file across **4** repos (**1,075 B /
+`827abb5711e4`** ×4) and `TravelRule` ships **one** across its **3** MIT repos
+(**1,067 B / `5fb3d1a28d74`** ×3), while `trisacrypto` has **five distinct
+files in five repos** (`4e20b717d4b0`, `1552af3fb786`, `564976e4a5b2`,
+`f0a5f99609f6`, `735a0310dd50`), differing by copyright year (2021 / 2024 /
+2026) and holder string (`TRISA` vs `trisacrypto`).
+
+⇒ **Both inherited rules are needed and they pull in opposite directions:
+GROUP BY `sha256` when you are counting how many licensing *decisions* exist,
+and PROBE EVERY REPO when you are establishing what a *given* repo grants.**
+`trisacrypto` is the counter-example that forbids sampling one repo per
+organisation; `Global-Travel-Rule` is the one that forbids reporting four
+clones as four decisions. **An auditor who does only one of the two will be
+wrong in one direction or the other on this plane.**

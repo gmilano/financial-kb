@@ -1754,3 +1754,65 @@ survives is the **CDD Rule** obligation on financial institutions to collect
 beneficial ownership at account opening — a *private* KYC workflow, not a
 register — and that is a different product with a different buyer. See T146 and
 Pattern 86.
+
+## Pass 25 (2026-12-06) — the crypto travel-rule plane: the platform exists, it is MIT, it is self-hostable, and joining it is somebody else's decision
+
+**This is the first plane in this KB where the permissive platform is not the
+problem.** Pass 23 found the "platform" was Excel; pass 24 found the running
+register had been switched off. Here there is a genuine, actively developed,
+**MIT-licensed, self-hostable platform** — and the obstacle is downstream of the
+software entirely.
+
+### The permissive platform tier — real, current, forkable
+
+| Platform | Repo / home | Licence (verified bytes) | Customisable surface for this plane |
+|---|---|---|---|
+| **TRISA Envoy** | https://github.com/trisacrypto/envoy | **MIT** 1,088 B / `1552af3fb786` → canonical | **The Fineract-equivalent of this plane.** A complete travel-rule node: self-hosted in the institution's own environment, **REST/JSON API over IVMS 101**, and it speaks **both TRISA and TRP**. Put an agent layer on the REST API and you have a travel-rule product. Pushed **2026-11-30**; stewarded by the OpenVASP Association since ~Oct 2026 |
+| **TRISA Global Directory** | https://github.com/trisacrypto/directory | **MIT** 1,086 B / `564976e4a5b2` → canonical | The registration, discovery and **mTLS certificate** service. Forkable for a **private consortium** — which is the single most important customisation on this plane, because a closed-group deployment (one bank, its subsidiaries, its named counterparties) sidesteps the global reachability problem entirely |
+| **OpenKYCAML** | https://github.com/Lazy-Jack-Ltd/OpenKYCAML | **Apache-2.0** 11,357 B / `c71d239df917`, byte-identical to canonical | Open-source KYC/AML platform that **advertises itself as an IVMS 101 superset supporting TRISA, TRP and OpenVASP**. If that claim holds it is the only single platform spanning both the screening and messaging controls. ⚠️ **Claim unverified functionally this pass — licence verified, capability not.** Needs a dedicated audit before any client commitment |
+| **Sumsub GTR gateway** | https://github.com/sumsub/gtr-gateway | **MIT** 1,078 B / `cf2a38bdce7b` → canonical | Not a platform but the **reference trust boundary**: it shows exactly which functions must execute inside the VASP perimeter (credential auth, Ed25519 PII encryption, egress IP) and which may leave. **Use it as the architecture diagram for any build**, whoever the vendor is |
+| **ComplyRail** | https://github.com/ComplyRail/complyrail-app | ⛔ **No grant** (`NOASSERTION`, byte-probed) | The only **on-chain** approach found: a Soroban contract holding a VASP registry and thresholds for **Stellar anchors**. Architecturally the most novel thing on the plane. **Unusable in client work without a licence** — worth one email to the author |
+
+### The proprietary tier, and why it matters more here than on other planes
+
+**On a bilateral duty the market structure *is* a technical constraint**, so the
+closed platforms cannot be dismissed as competitors — a client's counterparties
+are probably on them.
+
+- **10+ competing travel-rule networks exist and most do not interoperate**
+  (secondary channel, consistent across sources). **FATF does not require tool
+  interoperability** — one of the four structural gaps it names, alongside the
+  sunrise issue, supervisory capacity and unhosted wallets.
+- Named commercial networks and vendors encountered: **Notabene**,
+  **VerifyVASP**, **Sygna**, **Global Travel Rule (GTR)**, **21 Analytics**,
+  **CoolBitX**. Consolidation is under way **by acquisition** —
+  **VerifyVASP acquired Sygna in April 2026** — and **by bridge** — **TRP and
+  TRISA announced interoperability in November 2023**.
+- ⚠️ **The open platform's advantage is specifically that `envoy` speaks two
+  protocols.** In a market where the standard-setter declines to mandate
+  interoperability, **multi-protocol support is the feature**, and it is the one
+  the MIT option already has.
+
+### What a studio should actually sell here
+
+**Not "travel-rule compliance" — a client cannot buy that from a software
+vendor, because half of it is a counterparty's behaviour.** Three sellable
+shapes, in descending order of how well the open source supports them:
+
+1. **A private-consortium deployment** (fork `directory` + `envoy`): a defined
+   group of VASPs, intra-group transfers fully compliant, no global reachability
+   problem. **Fully supported by the permissive stack today.**
+2. **A perimeter/integration engagement**: keep the client's existing commercial
+   network membership, and build the internal plumbing — payload construction,
+   name matching, exception queues — against `envoy`'s API shape and
+   `gtr-gateway`'s trust boundary.
+3. **The exception desk**: the sunrise gap, unhosted wallets and
+   failed name-matches are **documented human decisions**, and that is where
+   `ahmeraza/fraud-ai-investigator`'s human-in-the-loop pattern and the
+   screening agents in `agents/top.md` compose. **This is the layer the open
+   source does NOT cover and the one every regime leaves to the firm.**
+
+⚠️ **Not measured this pass:** whether any of the named commercial networks
+publishes a conformance test suite a studio could build against, and whether
+`OpenKYCAML`'s multi-protocol claim is real. Both are cheap, both are declared
+open rather than guessed.

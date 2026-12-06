@@ -2634,3 +2634,82 @@ grant on those two is a cheap, high-value action** — pass 23 attempted exactly
 this upstream route on `findatex-validator` and, measured today, it did not
 land (T152 note). This one has a better prior, because the publisher is a
 transparency non-profit whose other 30 repositories carry licences.
+
+## Pass 25 (2026-12-06) — the crypto travel-rule foundations: a complete permissive stack exists, and the one thing it cannot give you is a counterparty
+
+**This plane has the best-stocked permissive foundation layer this KB has found
+since the quant stack.** Where pass 23 rested on a private consortium's Excel
+workbook and pass 24 split its licence by layer, the travel rule has a **full
+MIT protocol stack under one owner**: wire protocol, data model, node,
+directory and test harness. **Seventeen MIT bodies were byte-read this pass and
+all seventeen are word-for-word canonical MIT** (T156). There is no
+licence-routing dilemma here at all.
+
+**The constraint is architectural, not legal.** Every component below is yours
+to fork; **none of them makes you compliant**, because the duty is discharged
+only when a *second* VASP receives the data. The directory row is the real gate:
+it issues the **mTLS certificates** without which a node has nobody to talk to
+(T154).
+
+### Layer 1 — the TRISA stack (one owner, 11 repos, 10/11 licensed, no 100-cut)
+
+| Repo | Licence (bytes → word-sequence) | ★ | Layer | Pushed | Why it is foundational |
+|---|---|---|---|---|---|
+| https://github.com/trisacrypto/trisa | **MIT** 1,088 B / `4e20b717d4b0` → **`fe2a9817987f`** | 51 | **Protocol + reference impl** | 2026-01-05 | **The anchor of the plane.** The protocol-buffer definitions in `proto/` and the Go reference implementation in `pkg/`. **IVMS 101 has been integrated into this source tree since 2020-06-01.** Highest-starred repo on the plane by 3.4× |
+| https://github.com/trisacrypto/envoy | **MIT** 1,088 B / `1552af3fb786` → **`fe2a9817987f`** | 15 | **Node** | **2026-11-30** | **The deployable.** A self-hostable TRISA node exposing a **REST/JSON API over IVMS 101**, and — the detail that matters — it speaks **both TRISA and TRP**, so it is the one component that straddles the two main networks. Its README warns "development is happening rapidly". **Now owned and stewarded by the OpenVASP Association** (press release ~Oct 2026) |
+| https://github.com/trisacrypto/directory | **MIT** 1,086 B / `564976e4a5b2` → **`fe2a9817987f`** | 9 | **Directory / PKI** | 2026-09-23 | The **Global TRISA Directory Service**: VASP registration, discovery and **mTLS certificate issuance**. ⚠️ **This repo is the membership gate of T154 — open code that administers a closed network.** You can run it; you cannot self-grant reachability to other members |
+| https://github.com/trisacrypto/ivms101 | **MIT** 1,068 B / `f0a5f99609f6` → **`fe2a9817987f`** | 1 | **Data model** | **2026-12-02** | The IVMS 101 data model broken out as a **standalone 42 KB Go library** — the smallest, most reusable unit on the plane, and the cheapest way to add IVMS validation to an existing system. **Pushed four days before this pass**; its licence is the newest, `Copyright (c) 2026 trisacrypto` |
+| https://github.com/trisacrypto/testnet | **MIT** 1,086 B / `735a0310dd50` → **`fe2a9817987f`** | 4 | **Test harness** | 2026-01-05 | ★ **Quietly the most strategically important row in this table.** T163 shows agents form only where a developer can test alone; a testnet is the *only* way to exercise a bilateral duty without a real counterparty. **If a studio builds anything on this plane, this is the dependency that makes it buildable** |
+
+### Layer 2 — the competing networks and the alternative data-model stack
+
+| Repo | Licence (bytes) | ★ | Pushed | Why it is foundational |
+|---|---|---|---|---|
+| https://github.com/Global-Travel-Rule/IVMS101-Protocols | **MIT** 1,075 B / `827abb5711e4` → **`fe2a9817987f`** | 1 | 2026-11-12 | IVMS 101 protocol definitions for the **Global Travel Rule (GTR)** network — the second network's data layer, and the reason a node must be network-agnostic |
+| https://github.com/Global-Travel-Rule/pii-matching-tools | **MIT** 1,075 B / `827abb5711e4` → **`fe2a9817987f`** | 3 | 2026-10-21 | The **name/PII matching** layer — the hardest unsolved problem in travel-rule operations (two VASPs must agree that two spellings are one person). Highest-starred repo in its org |
+| https://github.com/Global-Travel-Rule/encryption-tools | **MIT** 1,075 B / `827abb5711e4` → **`fe2a9817987f`** | 0 | 2025-11-13 | Payload encryption helpers for GTR. Oldest repo in the org; included because PII-at-rest is a hard requirement of every regime in `intel/market.md` |
+| https://github.com/sumsub/gtr-gateway | **MIT** 1,078 B / `cf2a38bdce7b` → **`fe2a9817987f`** | 0 | 2026-10-09 | **A vendor's perimeter component, and an unusually honest one.** Handles only what cannot leave the VASP: GTR authentication with the VASP's own credentials, **Ed25519 PII encryption with the VASP's own key**, and egress from the VASP's own IPs. Its README states that Sumsub **retains** all payload-building, matching, rules and dashboard logic. **Excellent reference for the trust boundary; not a substitute for the engine** |
+| https://github.com/OpenVASP/openvasp-specification | **MIT** 1,064 B / `a285af682fab` → **`fe2a9817987f`** | 5 | **2020-06-08** | The original OpenVASP specification. ⚠️ **Last pushed over six years ago** while the code its association now stewards was pushed 2026-11-30 — **the spec is frozen and the implementation is alive** (T158). Read it for the model, not for currency |
+| https://github.com/epam/openvasp-java-client | **MIT** 1,064 B / `264ef008d1eb` → **`fe2a9817987f`** | 6 | 2023-06-14 | **The only JVM client on the plane**, from EPAM. Highest-starred OpenVASP implementation. Stale but permissive — the starting point for a Java-shop engagement, of which there are many in banking |
+| https://github.com/OpenVASP/openvasp-contracts | **MIT** 1,063 B / `7e73d11f5ba2` → **`fe2a9817987f`** | 5 | 2023-05-07 | On-chain contracts for the original OpenVASP discovery model. **Smallest MIT body measured this pass at 1,063 B** — and still word-identical canonical MIT, which is the whole point of T156 |
+| https://github.com/tomalaerts-dev/pacs.crypto | **CC0-1.0** 7,048 B / `a2010f343487` (`CC0 1.0 Universal`, `without restriction`=0) | 7 | 2026-10-29 | **The plane's attempt to put crypto transfers into an ISO 20022 `pacs`-shaped message** — i.e. to make a crypto transfer look like a payment to existing bank infrastructure. Conceptually the most interesting repo here. ⛔ **CC0 expressly withholds patent and trademark rights (line 104): treat as a SCHEMA/DOCUMENT, and do not assume it is "more permissive than MIT" — on patents it is less (T157)** |
+| https://github.com/TravelRule/Schema | **MIT** 1,067 B / `5fb3d1a28d74` → **`fe2a9817987f`** | 0 | 2026-09-15 | Message schema from a third, smaller network effort (`TravelRule`, 4 repos, **4/4 licensed**) |
+| https://github.com/TravelRule/Api | **MIT** 1,067 B / `5fb3d1a28d74` → **`fe2a9817987f`** | 0 | 2026-09-15 | Its API surface. ⚠️ **Licence file is byte-identical to the row above** (same 12-char sha) — the expected within-org case, and a useful positive control for the `sha`-identity test that `legal` 28's T149 posed |
+| https://github.com/TravelRule/Attestation-Registry | **Apache-2.0** 11,357 B / `c71d239df917` — **byte-identical to canonical**, `APPENDIX`=1 | 0 | 2026-09-16 | The only **Apache-2.0** component in that org, i.e. the only one carrying an express patent grant — and it is the *attestation registry*, which is the patent-exposed part. Someone chose deliberately |
+| https://github.com/CoKeeps/travel-rule-sdk | **MIT** 1,081 B / `6b17b6cc0ef0` → **`fe2a9817987f`** | 0 | **2026-11-30** | A client SDK, pushed the same day as `envoy`. 0★ and 1,007 KB; listed as evidence that the wave is current, **not** as a production dependency |
+
+**Seventeen foundational rows across two layers, every URL resolved with
+`git ls-remote` on the day of writing, every licence read as bytes and verified
+by content.** Floor for this file is five; this plane carries seventeen.
+
+### The licence-file clustering, and why the right aggregation differs by owner
+
+`legal` 28's T155 established that N repos sharing one licence `sha256` are **one
+opinion, not N**. Applying that here splits the three orgs apart:
+
+| Owner | Repos measured | Distinct licence `sha256` | Reading |
+|---|---|---|---|
+| `Global-Travel-Rule` | 4 (`IVMS101-Protocols`, `pii-matching-tools`, `encryption-tools`, `compliance-tools`) | **1** — all four **1,075 B / `827abb5711e4`** | **One file, cloned.** Four repos, one licensing decision |
+| `TravelRule` | 3 MIT (`Schema`, `Api`, `Screening-service`) | **1** — all three **1,067 B / `5fb3d1a28d74`** | **One file, cloned.** Its 4th repo, `Attestation-Registry`, is the deliberate Apache-2.0 exception |
+| `trisacrypto` | 5 (`trisa`, `envoy`, `directory`, `ivms101`, `testnet`) | **5** — `4e20b717d4b0`, `1552af3fb786`, `564976e4a5b2`, `f0a5f99609f6`, `735a0310dd50` | **Five distinct files**, differing by copyright year (2021/2024/2026) and holder string (`TRISA` vs `trisacrypto`) |
+
+⇒ **Two of the three owners cloned one file across everything; the third wrote a
+fresh one per repository.** ⚠️ **Consequence for the method: you cannot decide
+per-organisation how many licence files to read. `trisacrypto` proves per-repo
+variation is real, which is exactly why `legal` 28's T149 requires the probe list
+to be exhausted IN EVERY REPO** — and `Global-Travel-Rule` proves that doing so
+will often return the same bytes four times. **Group by `sha256` when counting
+opinions; probe per repo when establishing facts.**
+
+### Layer 3 — real repos with **no grant**, and one archived
+
+**Listed so no one re-discovers them as findings.** Each resolves; none is
+usable in client work without contacting the author.
+
+| Repo | API licence | ★ | Pushed | Status |
+|---|---|---|---|---|
+| https://github.com/codevasp-lab/IVMS101 | **NOASSERTION** | 2 | 2026-09-30 | "IVMS101 Guide for developers" — 3,834 KB of **documentation**, created 2024-02-14. The most-starred unlicensed artefact on the plane; a guide, not a library |
+| https://github.com/s-bhole/ivms101-java-validator | **NOASSERTION** | 1 | 2026-08-04 | A **4 KB** Java validator. Created and last pushed the same day. Interesting only because it is the one thing a JVM shop would want and it has no grant |
+| https://github.com/ComplyRail/complyrail-app | **NOASSERTION** | 0 | 2026-11-29 | **On-chain travel rule for Stellar anchors** — a Soroban contract with a VASP registry and thresholds. The only on-chain enforcement attempt found. No grant |
+| https://github.com/OpenVASP/ovips | **NOASSERTION** | 1 | 2024-01-15 | OpenVASP improvement proposals — **the association's own process repo, unlicensed**, which is half of why its hygiene is 2/4 (T158) |
+| https://github.com/notabene-id/openvasp-node-client | MIT | 1 | 2021-03-25 | **`archived: true`.** A commercial vendor's abandoned OpenVASP client. Recorded as the plane's one dead permissive artefact |

@@ -9,6 +9,54 @@ updated: 2026-12-06
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-06 (pass 25)
+
+**Plane: the crypto travel rule** — FATF Recommendation 16 for virtual assets,
+IVMS 101, Regulation (EU) 2023/1113, Part 7A of the UK MLRs. Virgin on a
+**15-term census over 26,397 lines** before any search (`FATF` 0, `VASP` 0,
+`IVMS` 0, `TRISA` 0, `travel rule` 0, `originator` 0, `beneficiary` 0, …).
+
+### The agent-tier finding: one agent on the plane, and it will not start without its vendor's platform
+
+**`tvcuong1802/agentic-star-fatf-travel-rule-vasp-compliance-check-agent`**
+(**MIT**, 1,068 B / `be1056662503` → canonical `fe2a9817987f`, 0★, 2026-09-25)
+is the **only** travel-rule agent found. It validates one transfer instruction
+against **R.16 and Japan's amended Payment Services Act**, field by field, and
+is admirably explicit about what it does *not* do (no sanctions screening, no
+risk scoring, no release decision).
+
+⛔ **And it does not run standalone.** It requires SoftBank's **AGENTIC STAR**
+platform and raises `PlatformRequired` at start-up, with "no fallback or
+degraded mode". **An MIT licence on code that cannot execute without a
+proprietary runtime.** Its owner published **80 of 88 repositories on a single
+day** — farm detector 3/3, and on opening the rows it is a **sliced commercial
+catalogue** (`FIN-C2-041`, "Cat 2"), not a reputation farm.
+
+### Where the agents actually are: one control to the left
+
+| Agent | Repo | Licence (verified) | ★ | Pushed | Control |
+|---|---|---|---|---|---|
+| Sanctions screening MCP | https://github.com/cyanheads/sanctions-screening-mcp-server | **Apache-2.0** 11,317 B / `7915fc5b0477` (`APPENDIX`=1; −40 B from canonical, benign — T164) | 4 | 2026-11-26 | Screening — OFAC + EU + UK + UN consolidated |
+| Sanctions list screening MCP | https://github.com/mambalabsdev/mcp-sanctions-list-screening | **MIT** 1,067 B / `ea71547badb9` → canonical | 0 | **2026-12-04** | Screening — OFAC, UN, EU |
+| Crypto compliance intelligence MCP | https://github.com/apifyforge/crypto-compliance-intelligence-mcp | **MIT** 1,067 B / `8e7d7c588c53` → canonical | 0 | 2026-03-21 | Screening + wallet/counterparty context |
+| Fraud investigator (LangGraph, HITL) | https://github.com/ahmeraza/fraud-ai-investigator | **MIT** 1,078 B / `360a264f546f` → canonical | 0 | 2026-05-24 | Exception handling — documented human decision |
+| OpenKYCAML platform | https://github.com/Lazy-Jack-Ltd/OpenKYCAML | **Apache-2.0** 11,357 B / `c71d239df917`, byte-identical to canonical | 1 | 2026-10-11 | Claims IVMS 101 superset over TRISA/TRP/OpenVASP — **claim unverified** |
+
+⇒ ★★★ **The mechanism (T163): the agent layer forms where the task is
+UNILATERAL and the reference data is PUBLISHED — because a developer can test a
+screening agent alone and cannot test a counterparty-messaging agent alone.**
+`sanctions screening mcp` returns **79** repositories; travel-rule messaging
+agents number **one**. **Testability, not difficulty, predicts whether an agent
+gets written.** For a studio this is the actionable split: **build the screening
+half speculatively, sell the messaging half as an integration.**
+
+### Two homonyms that make this plane nearly unsearchable
+
+`travel rule mcp` → **27 results, all tourism** (hotel booking, trip planners).
+`vasp mcp server` → the **Vienna Ab initio Simulation Package**, a DFT physics
+code. The precise term `ivms101` → **12 results, almost all real**. **Census
+with the instrument's name, never the duty's** (T162).
+
 ## 2026-12-06 (pass 24)
 
 **Plane: beneficial ownership / UBO registers** — the EU AMLR/AMLD6 central

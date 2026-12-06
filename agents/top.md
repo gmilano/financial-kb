@@ -2463,3 +2463,71 @@ in this table is a header, a placeholder or an example.
 | Repo | Licence | ★ | Verdict |
 |---|---|---|---|
 | https://github.com/cloudbadal007/ubo-detection-system | **NO LICENCE FILE** — 5 names tried on `master`, absence **proven** (`README.md` = 200 on the same branch) | 5 | Self-describes as "enterprise-grade Ultimate Beneficial Ownership detection with semantic contracts, graph reasoning, and agent memory" — exactly this plane's agentic ideal. **With no grant it is unusable for a client build.** Pushed 2026-02-14. The gap it describes is real and unfilled; see Pattern 83 |
+
+## Pass 25 (2026-12-06) — the crypto travel-rule plane: one travel-rule agent exists, it cannot run off its vendor's platform, and the real agent layer is one control to the left
+
+**Plane: the crypto travel rule** — FATF Recommendation 16 for virtual assets,
+the **IVMS 101** messaging standard, **Regulation (EU) 2023/1113**, and Part 7A
+of the UK MLRs. Confirmed virgin by a **15-term census over 26,397 lines before
+any search** (`FATF` **0**, `VASP` **0**, `IVMS` **0**, `IVMS101` **0**, `TRISA`
+**0**, `OpenVASP` **0**, `travel rule` **0**, `Recommendation 16` **0**,
+`Transfer of Funds Regulation` **0**, `originator` **0**, `beneficiary` **0**,
+`sunrise issue` **0**, `unhosted wallet` **0**, `self-hosted wallet` **0**,
+`TFR` **0**). The single non-zero anchor, `crypto-asset` **4**, was
+**attributed** to pass 17's AEOI/CARF census and pass 24's MiCA register text —
+**CARF is the tax reporting of crypto, this plane is the AML duty on a
+transfer**. Full reasoning in `intel/trends.md` **T154–T164**.
+
+### The finding that governs every row below
+
+**The travel-rule-specific agent tier is exactly one repository, and it is
+MIT-licensed code that refuses to start without a proprietary platform.** The
+agents that a studio can actually *use* on a travel-rule engagement sit on the
+**adjacent** control — sanctions screening — which is **unilateral** and reads
+**published** lists. **An agent gets written where a developer can test it
+alone** (T163). Nobody can test a counterparty-messaging agent alone, so almost
+nobody has written one.
+
+**So this table is deliberately split, and the `Scope` column is the point.**
+Four of the six rows are *not* travel-rule repos; they are the composable
+screening and investigation layer that Pattern 90–95 wire **around** a TRISA
+node. Listing them as "travel rule agents" would be the padding this KB forbids.
+
+| Repo | Licence (BYTES + word-sequence) | ★ | Pushed | Scope | What it actually is |
+|---|---|---|---|---|---|
+| https://github.com/tvcuong1802/agentic-star-fatf-travel-rule-vasp-compliance-check-agent | **MIT** 1,068 B / `be1056662503` → word **`fe2a9817987f`** (canonical) | 0 | 2026-09-25 | **PLANE-SPECIFIC** | **The only travel-rule agent found.** Validates one virtual-asset transfer instruction for the originator/beneficiary fields that **R.16 and Japan's amended Payment Services Act** require, reporting each missing or malformed field against the rule that demands it. Its README is explicit that it **does not screen sanctions, score risk, or decide whether a transfer may proceed** — a narrow, honest scope. ⛔ **Does not run standalone: requires SoftBank's AGENTIC STAR platform and raises `PlatformRequired` at start-up, with "no fallback or degraded mode".** Catalogue entry `FIN-C2-041`; its owner published **80 of 88 repos in one day** (T159). **Use as a FIELD-RULE REFERENCE, not as a deployable** |
+| https://github.com/cyanheads/sanctions-screening-mcp-server | **Apache-2.0** 11,317 B / `7915fc5b0477`, `APPENDIX`=1 — **40 B** below canonical, deviation fully explained and benign (T164) | 4 | 2026-11-26 | Adjacent — screening | **The strongest permissive agent in reach of this plane.** MCP server screening names against the **consolidated OFAC, EU, UK and UN** lists. Apache-2.0 means an **express patent grant**, which matters most on exactly this layer (T157). The row to start from |
+| https://github.com/mambalabsdev/mcp-sanctions-list-screening | **MIT** 1,067 B / `ea71547badb9` → word **`fe2a9817987f`** (canonical) | 0 | **2026-12-04** | Adjacent — screening | Sanctions-list screening MCP over OFAC, UN and EU. **Pushed two days before this pass** — the layer is live, not archival. 0★, so a reference implementation rather than a dependency |
+| https://github.com/apifyforge/crypto-compliance-intelligence-mcp | **MIT** 1,067 B / `8e7d7c588c53` → word **`fe2a9817987f`** (canonical) | 0 | 2026-03-21 | Adjacent — crypto intel | Crypto compliance intelligence for AI agents: sanctions screening plus wallet/counterparty context. The closest thing found to a **crypto-native** agent surface, but it addresses the screening control, not the transmission one |
+| https://github.com/ahmeraza/fraud-ai-investigator | **MIT** 1,078 B / `360a264f546f` → word **`fe2a9817987f`** (canonical) | 0 | 2026-05-24 | Adjacent — investigation | **LangGraph multi-agent** fraud investigation with an explicit **human-in-the-loop** gate. Relevant because a travel-rule exception (a sunrise-gap or unhosted-wallet transfer) is resolved by an **investigation and a documented decision**, which is precisely this shape |
+| https://github.com/Lazy-Jack-Ltd/OpenKYCAML | **Apache-2.0** 11,357 B / `c71d239df917` — **byte-identical to canonical**, `APPENDIX`=1 | 1 | 2026-10-11 | Adjacent — platform | Open-source KYC/AML platform that **describes itself as an IVMS 101 superset supporting TRISA, TRP and OpenVASP**. ⚠️ **The claim is the repo's own and was not verified functionally this pass** — only its licence was (and it is clean, canonical Apache-2.0). The one candidate that would, if the claim holds, span both controls. **Flagged for a dedicated audit, not recommended on its own description** |
+
+**Six rows, six real repos, six verified licences, zero header rows and zero
+filler.** ⚠️ **Only one is on the plane. This KB's floor is five agents *when
+they exist*; here they do not, and the table says so in the `Scope` column
+rather than padding to five with tourism repos** — which is exactly what a
+`travel rule mcp` query returns (**27 results, all hotel-booking and
+trip-planning**; `vasp mcp server` returns the **Vienna Ab initio Simulation
+Package**, a DFT physics code — see **T162**).
+
+### Verification performed, first-hand, 2026-12-06
+
+- **Resolution:** `git ls-remote --exit-code -h` on **29 distinct slugs, 29/29 live**,
+  with **2 invented negative controls** (`gmilano/THIS-REPO-DOES-NOT-EXIST-ctl1`,
+  `trisacrypto/nonexistent-ctl2`) **both correctly ABSENT**.
+- **Licences:** every file **byte-read onto disk** over
+  `raw.githubusercontent.com/<slug>/HEAD/<file>` — never into a shell variable,
+  since command substitution strips trailing newlines and silently costs a byte
+  — then `wc -c` + `sha256sum`, **plus verification by CONTENT**
+  (`without restriction` = 1 for all **21** MIT bodies; `APPENDIX` = 1 for all three
+  Apache-2.0 bodies; `CC0 1.0 Universal` for the CC0).
+- **Probe list exhausted per repo**, 9 filenames including the British
+  `LICENCE`, `LICENCE.txt`, `LICENCE.md` (the spelling that `legal` 28's T147
+  added to the fleet list) and `apache-2.0.LICENSE`, with **`README.md` as the
+  positive control** whenever all 9 missed.
+- **Word-sequence normalisation** applied to every MIT body: **21/21 collapse to
+  `fe2a9817987f`**, the canonical MIT grant. **Zero modified grants on this
+  plane.** The method, and the correction it forces on this KB's own reporting
+  convention, is **T156**.
+- **No target repository was cloned.** Everything above came from
+  `search/repositories`, raw file reads, `git ls-remote` and README reads.

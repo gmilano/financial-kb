@@ -4771,3 +4771,201 @@ disclaimer — not for a byte count. `lib-cove-bods` is **990 B**, below legal
 27's floor, and is a valid AGPL-3.0 grant by incorporation by reference; legal
 27's 3-byte specimen failed for having **no clause at all**. Where the grant is
 by reference, flag it for counsel rather than treating it as missing.
+
+## Pattern 90 — The private-consortium travel-rule node: the one shape the permissive stack fully supports today (Global / cross-region)
+
+**Problem.** A client must comply with a bilateral duty, and no amount of
+software makes its counterparties reachable (**T154**). Global reachability is
+sold by commercial networks; a *defined group* of counterparties is not.
+
+**Recipe — all MIT, all byte-verified this pass.**
+
+1. **Fork `trisacrypto/directory`** (MIT 1,086 B / `564976e4a5b2`) and run it as
+   the **consortium's own** registration + discovery + **mTLS certificate
+   authority**. This is the move: the directory is the membership gate, and
+   forking it means *the consortium* decides membership instead of inheriting a
+   global network's.
+2. **Deploy `trisacrypto/envoy`** (MIT, pushed 2026-11-30) as each member's
+   node. It is self-hostable and exposes **REST/JSON over IVMS 101**, so members
+   integrate against HTTP, not protobuf.
+3. **Validate payloads with `trisacrypto/ivms101`** (MIT, 42 KB, pushed
+   2026-12-02) inside each member's own systems *before* transmission — cheapest
+   possible conformance gate.
+4. **Stand up `trisacrypto/testnet`** (MIT) as the consortium's integration
+   environment. ★ **Do not skip this.** T163 shows a bilateral control is
+   untestable alone; the testnet is what makes the whole build verifiable.
+5. **Wire the screening control separately** with
+   `cyanheads/sanctions-screening-mcp-server` (**Apache-2.0**, express patent
+   grant, OFAC + EU + UK + UN) called before any transfer is released.
+6. **Copy the trust boundary from `sumsub/gtr-gateway`** (MIT): credential auth,
+   **Ed25519 PII encryption** and egress all inside the member's perimeter.
+
+**Who this is for.** A bank with subsidiaries across jurisdictions; an exchange
+group; a national VASP association; a CBDC/tokenised-deposit pilot whose
+participants are known in advance.
+
+**Acceptance test (⚠️ NOT EXECUTED — see the open items).** Two `envoy`
+instances registered in a forked `directory`, exchanging an IVMS 101 payload
+over mTLS on `testnet`, where (a) the payload validates against
+`trisacrypto/ivms101`, (b) a deliberately malformed `originator` is rejected,
+and (c) the screening MCP blocks a seeded OFAC-listed name.
+
+## Pattern 91 — North America: sell the recordkeeping file, not the message (North America)
+
+**The regional fact that decides the architecture.** The US has **no final
+crypto-specific travel-rule rule**; FinCEN applies the **wire-transfer
+recordkeeping standard** (31 CFR 1010.410(f), threshold **$3,000**) to
+virtual-currency transmittals, and the proposal to cut the cross-border
+threshold to **$250 is not final** (sources conflict on its status — see
+`intel/market.md`). Canada is the opposite: **FINTRAC**, **CAD 1,000**, in force
+since **June 2021**, MSB registration mandatory.
+
+**Recipe.** The deliverable in this region is an **auditable record**, not a
+network connection.
+
+1. `trisacrypto/ivms101` (MIT) as the **canonical internal schema** even where no
+   transmission occurs — it gives a defensible field set and survives a later
+   rule change.
+2. `cyanheads/sanctions-screening-mcp-server` (Apache-2.0) + `mambalabsdev/mcp-sanctions-list-screening` (MIT, pushed 2026-12-04) for the screening control, which **is** squarely in force.
+3. `ahmeraza/fraud-ai-investigator` (MIT, LangGraph, **human-in-the-loop**) for
+   the exception file: Canada has issued **no specific verification requirements
+   for self-hosted-wallet transfers**, so the output must be a *documented
+   judgement*, which is exactly this repo's shape.
+4. **Threshold as configuration, never as code.** Two live thresholds
+   ($3,000 / CAD 1,000) and one pending ($250) in one region ⇒ parameterise by
+   jurisdiction **and effective date**.
+
+**Why not a TRISA node first.** With no binding transmission mandate in the US,
+a node is a cost without a regulatory driver; the record is the obligation.
+
+## Pattern 92 — EMEA: the zero-threshold build, and the one divergence that breaks a shared codebase (EMEA)
+
+**The regional fact.** **Regulation (EU) 2023/1113** has applied since
+**30 December 2024** alongside MiCA and carries **no de minimis for crypto
+transfers** — every transfer, any amount, full data set. A separate **€1,000**
+trigger governs the **ownership assessment for self-hosted wallets**
+(Arts 14(5), 16(2)). The UK runs **Part 7A MLR 2017** since **1 September 2023**
+on a **different** basis, and the **£800** figure reported from 30 June 2026 is
+**contested** between sources as a travel-rule trigger versus a CDD trigger
+(**unresolved — do not hard-code it**).
+
+**Recipe.**
+
+1. `trisacrypto/envoy` (MIT) as the node — **and here the dual-protocol support
+   is the requirement, not a nicety**, because EU counterparties are spread
+   across several commercial networks that do not interoperate.
+2. **Configure the EU leg with no threshold at all.** The commonest defect this
+   plane invites is a `if amount > threshold` guard inherited from a wire-transfer
+   codebase; under the TFR that guard is a compliance failure.
+3. Implement the **€1,000 self-hosted-wallet ownership assessment as a distinct
+   control** with its own evidence trail — it is a *different* obligation from
+   the transfer data, and conflating them is the second commonest defect.
+4. **Keep the UK as a separate ruleset, not a parameter.** ⚠️ Different
+   instrument, different trigger basis, and a **genuinely unresolved threshold**.
+   A shared EU/UK rule table is where this engagement goes wrong.
+5. `Global-Travel-Rule/pii-matching-tools` (MIT, 3★) for name matching — the
+   operational bottleneck once thresholds stop filtering volume.
+
+## Pattern 93 — APAC: build for threshold *elimination*, because it is already scheduled (APAC)
+
+**The regional fact, and it is a dated migration.** **South Korea** approved
+rules on **11 August 2026** extending the travel rule from the **KRW 1 million**
+threshold to **transfers of all amounts between registered VASPs from February
+2027**. **Japan** has had the rule since **June 2023**, **updated its
+cross-border scope in August 2026**, and a **July 2026** law brought
+crypto-assets under **securities-law** rules. **Singapore** requires an
+**approved travel-rule solution** (threshold reported as **SGD 1,500** under the
+PSA or **$1,000** under MAS **PSN02** — sources conflict). **Pakistan's** VASP
+regulations took effect **21 August 2026**; **Australia** extended transfer-
+information obligations in **July 2026**.
+
+**Recipe.**
+
+1. **Design for zero threshold from day one.** Korea's own migration makes the
+   thresholded design obsolete on a known date — build the end state, then gate
+   it by effective date, exactly as Pattern 91 requires.
+2. `trisacrypto/envoy` + `trisacrypto/ivms101` (MIT) for the transport and model.
+3. **Use the one plane-specific agent as a field-rule reference.**
+   `tvcuong1802/agentic-star-fatf-travel-rule-vasp-compliance-check-agent` (MIT)
+   encodes the **R.16 + Japan Payment Services Act** field requirements
+   explicitly. ⛔ **Do not deploy it** — it requires SoftBank's AGENTIC STAR
+   platform and raises `PlatformRequired` without it (**T154**). **Read it;
+   reimplement its rule mapping against `trisacrypto/ivms101`.**
+4. **Singapore needs a vendor-approval step in the plan**, not just code: an
+   "approved solution" requirement means the regulator, not the architect,
+   picks part of the stack.
+
+**Declared gap:** **India** — `FIU-IND` handles VASP registration and **no
+travel-rule threshold or implementation detail was located this pass.** Do not
+quote one.
+
+## Pattern 94 — LATAM: Brazil is a dated build and Argentina is not a build at all (LATAM)
+
+**The regional fact.** **Brazil** is the region's only real travel-rule
+programme: **BCB Resolutions 519, 520 and 521 (November 2025)** create VASP
+authorisation plus a **two-phase travel-rule rollout**, with **full VASP
+authorisation due 30 October 2026**. ⚠️ **The rollout dates are in open conflict
+across four secondary sources** (enforceable 2 Feb 2026 with a 270-day
+adaptation window / domestic VASP transfers in force Feb 2026 / implementation
+2 Feb 2027 / phased through 2028) — **they are listed, not averaged.**
+**Argentina** has **no travel-rule framework in force**: Resolution 49/2024
+sets originator/beneficiary identification but is **not in force**, and CNV
+Resolution **1058/2025** requires only VASP *registration*. **Mexico** is in
+**late-stage rulemaking**.
+
+**Recipe.**
+
+1. **Brazil — build the phased engine, and make the phase itself a parameter.**
+   `trisacrypto/envoy` + `trisacrypto/ivms101`, with the domestic-vs-cross-border
+   distinction as a first-class rule dimension (the two-phase structure is
+   explicitly domestic-first). ⚠️ **Confirm the phase dates against the BCB
+   resolutions before quoting** — this KB could not resolve them.
+2. **Argentina — sell registration and readiness, not transmission.** Building a
+   messaging layer against a rule that is not in force is building against
+   nothing. The sellable artefact is the **CNV 1058/2025 registration** workflow
+   plus the internal record that makes a later switch-on cheap.
+3. **Mexico — the window is the rulemaking itself.** Late-stage rulemaking is
+   when a parameterised engine can be specified before the parameters are fixed.
+4. Across the region, `cyanheads/sanctions-screening-mcp-server` (Apache-2.0)
+   remains in force regardless of travel-rule status — **the screening control
+   does not wait for the messaging control** (T163).
+
+**Declared gaps:** **Colombia, Chile, Peru, Uruguay and Central America were
+not measured on this plane.** Only Brazil, Argentina and Mexico, all by
+secondary channel.
+
+## Pattern 95 — The licence and runnability gate for this plane: route by tether, not by licence (Global / cross-region)
+
+**The decision rule this pass forces.** On every prior plane the licence decided
+whether a repo was usable. **Here it does not**, and a studio that routes by
+SPDX identifier alone will ship a dependency it cannot run.
+
+**Apply in this order.**
+
+1. **Is the grant real?** Verify by **word sequence**, not bytes. Collapse
+   whitespace from `^Permission` to EOF; canonical MIT is **`fe2a9817987f`**.
+   **21/21 MIT bodies on this plane passed.** A differing raw `sha256` means
+   different *line wrapping*, not a different grant (**T156**). For Apache-2.0
+   use a different normalisation that **excludes the appendix placeholder**, or
+   every correctly-filled-in file reads as deviant (**T164**).
+2. **Does it grant patents?** **Apache-2.0 yes; MIT silent; CC0 expressly
+   withholds them** (**T157**). On a messaging/matching layer — patentable
+   subject matter — prefer **Apache-2.0**. This is why
+   `cyanheads/sanctions-screening-mcp-server` and
+   `TravelRule/Attestation-Registry` outrank their MIT equivalents **for that
+   layer specifically**.
+3. **Can it run without buying something?** ⛔ **The new gate.** Check for a
+   proprietary runtime (`agentic-star`: `PlatformRequired`, no degraded mode),
+   a network membership (`envoy`: mTLS certificates from the directory), or a
+   retained-logic vendor split (`gtr-gateway`: payload building stays with
+   Sumsub). **All three are MIT. None is independently sufficient.**
+4. **Is it one opinion or many?** Group by licence `sha256` before counting:
+   `Global-Travel-Rule`'s four repos are **one** file (`827abb5711e4`),
+   `TravelRule`'s three MIT repos are **one** (`5fb3d1a28d74`), but
+   `trisacrypto`'s five repos are **five distinct files** — so probe every repo
+   even inside a tidy organisation (**T165**).
+5. **Is there a grant at all?** `codevasp-lab/IVMS101` (2★, the best
+   documentation on the plane), `s-bhole/ivms101-java-validator`,
+   `ComplyRail/complyrail-app` and `OpenVASP/ovips` are **all unlicensed** —
+   including the standards association's own proposals repo. **Byte-probed, not
+   API-assumed.**

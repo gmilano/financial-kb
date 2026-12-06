@@ -1297,6 +1297,51 @@ the fourth consecutive fleet pass to declare Canada an unmeasured gap.** Recorde
 as an informed gap, not an absence — and note this KB's own finding that Canada
 holds the strictest binding model-risk rule in the Americas, which makes the
 omission more expensive here than it looks.
+#### Pass 25 (2026-12-06) — the crypto travel rule: the region with the rule it never finished writing, and the only one where Canada is the stricter half
+
+**Instrument.** There is **no final crypto-specific travel-rule regulation in
+the United States.** FinCEN applies the existing **wire-transfer recordkeeping
+and transmittal standard — 31 CFR 1010.410(f), threshold $3,000** — to
+virtual-currency transmittals. The proposal to cut the **cross-border** crypto
+threshold to **$250** is **not final**; sources conflict on its status (one
+describes the $3,000 position as settled, another states no crypto-specific
+final rule exists). ⚠️ **Both readings are recorded; neither is resolved here,
+and no primary FinCEN text was reachable — see the network-policy item below.**
+
+**Canada is the clearer regime and the stricter one.** **FINTRAC** rules cover
+electronic funds *and* virtual-currency transfers, with identity-verification
+and recordkeeping duties at **CAD 1,000 or more**, in force since **June 2021**.
+Required data: name, address and account/reference number of **both originator
+and beneficiary**. A business dealing in virtual currency is an **MSB and must
+register with FINTRAC before operating**. ⚠️ **FINTRAC has issued no specific
+verification requirements for self-hosted-wallet transfers to date.**
+
+✅ **Canada measured.** The fleet has declared Canada an unmeasured gap for
+**four consecutive passes**; on this plane it is measured, and it inverts the
+usual asymmetry — **Canada has the binding threshold and the registration
+mandate while the US has an unfinished rule.** ⚠️ Both by **secondary channel**
+(vendor and law-firm compliance guides); the primary texts (31 CFR 1010.410,
+FINTRAC virtual-currency guidance) were **not read**.
+
+**Market consequence.** The sellable artefact in this region is an **auditable
+record**, not a network connection: with no binding transmission mandate in the
+US, a TRISA node is a cost without a driver. **Pattern 91** builds the record
+instead, using `trisacrypto/ivms101` (MIT) as the internal schema and routing
+the screening control — which *is* unambiguously in force — to
+`cyanheads/sanctions-screening-mcp-server` (Apache-2.0).
+
+**Supply placed in this region:** the plane's open-source estate is
+**not** North American in origin, but **TRISA itself is the North
+American-anchored effort** (`trisacrypto`, 11 repos, 10/11 licensed, 51★ on the
+protocol repo) and is the one stack a US or Canadian institution can adopt
+outright. **No US-regulator-published open source was found on this plane** —
+in contrast to pass 23's finding that the strongest disclosure artefact in the
+world is American.
+
+⚠️ **Three thresholds live or pending in one region ($3,000 / CAD 1,000 /
+proposed $250) ⇒ threshold is configuration, parameterised by jurisdiction AND
+effective date.** Never a literal.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2718,6 +2763,54 @@ only as **ingesters in Open Ownership's now-archived register**
 3. **Do not sell a public-data product inside the access-restricted
    jurisdictions.** Germany's zero is not a gap in the market; it is the market
    being closed by law.
+#### Pass 25 (2026-12-06) — the crypto travel rule: the only zero-threshold regime in the world, and a UK divergence this KB could not resolve
+
+**Instrument — EU.** **Regulation (EU) 2023/1113**, the recast Transfer of Funds
+Regulation, **has applied since 30 December 2024**, deliberately in step with
+MiCA. ★ **It carries NO de minimis for crypto-asset transfers**: the full
+originator/beneficiary data set attaches to **every transfer, at any amount**.
+A **separate €1,000 trigger** governs the **ownership assessment for
+self-hosted (unhosted) wallet** transfers (Arts 14(5), 16(2)) — **a different
+obligation from the transfer data, and conflating the two is a design defect,
+not a simplification.**
+
+**Instrument — UK.** **Part 7A of the Money Laundering Regulations 2017**, in
+force since **1 September 2023** — a *different* instrument on a *different*
+basis. ⚠️ **UNRESOLVED:** one channel reports the threshold changed from
+**€1,000 to £800 effective 30 June 2026** (citing **SI 2026/621**); a second
+states **£800 is a customer-due-diligence trigger, not a travel-rule trigger**;
+a third describes it as governing when extra originator data is required for
+transfers involving a **non-UK** business. **The three readings are
+irreconcilable from secondary sources and are recorded unreconciled.** **Do not
+hard-code £800, and do not share a rule table between the EU and UK legs**
+(Pattern 92).
+
+**Enforcement.** ⚠️ **No concrete 2026 enforcement action under either regime
+was located.** Sources conflict on whether enforcement is "still in early
+stages" or "already active across the US, UK and EU"; none names a case.
+**Recorded as an informed gap, not as an absence of enforcement.**
+
+**Market consequence — this is the strongest regional play on the plane.** A
+zero-threshold regime removes the amount filter entirely, so **volume lands on
+the name-matching layer**, which is the one operational problem the open source
+addresses directly: `Global-Travel-Rule/pii-matching-tools` (**MIT**, 3★). And
+because EU counterparties are distributed across several non-interoperating
+commercial networks, **`trisacrypto/envoy`'s dual TRISA+TRP support stops being
+a convenience and becomes the requirement.**
+
+**Supply placed in this region.** EMEA holds the **standards lineage and the
+JVM tooling**: `OpenVASP` (Swiss association — specification MIT, 5★, **last
+pushed 2020-06-08**) and `epam/openvasp-java-client` (**MIT**, 6★, the only JVM
+client found). ⚠️ **The association now stewards `trisacrypto/envoy` and has the
+worst licence hygiene of the four owners (2/4), including its own unlicensed
+`ovips` proposals repo** (T158). `sumsub/gtr-gateway` (MIT) is the region's
+other contribution and the best trust-boundary reference on the plane.
+
+⚠️ **Not measured:** whether any EU member state has published its own
+travel-rule or TFR connector as open source; **Germany and France not measured
+separately; Africa and the Middle East not measured at all** (second
+consecutive pass with Africa as a declared gap).
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -4121,6 +4214,49 @@ measured.** All queries on this plane were run **in English only**; energy 33's
 recipe — query in the local language using the instrument's local name — was
 **not applied** and is the cheapest available improvement for whoever retakes
 this plane. Australia remains **unresolved** per the source conflict above.
+#### Pass 25 (2026-12-06) — the crypto travel rule: the region that has scheduled the END of thresholds, and the only one where the plane's single agent was written
+
+**Instruments, and this is the densest regional cluster of dated change on the
+plane.**
+
+| Jurisdiction | Position measured this pass |
+|---|---|
+| **South Korea** | Threshold **KRW 1 million** today. ★ **Rules approved 11 August 2026 extend the duty to transfers of ALL AMOUNTS between registered VASPs from February 2027.** The region's — and the world's — second zero-threshold regime, on a known date |
+| **Japan** | Travel rule in force since **June 2023**. **Cross-border scope updated August 2026.** A **July 2026** law brought crypto-assets under **securities-law** rules. ⚠️ Thresholds conflict across sources: "no threshold" vs **JPY 100,000** for registered exchanges — **unresolved** |
+| **Singapore** | Requires an **approved travel-rule solution** — i.e. the regulator chooses part of the stack. ⚠️ Threshold reported as **SGD 1,500** (Payment Services Act) or **$1,000** (MAS **PSN02**); a third source says it applies to every transfer. **Unresolved** |
+| **Pakistan** | **VASP regulations took effect 21 August 2026** |
+| **Australia** | **Extended transfer-information obligations in July 2026** |
+| **India** | ⛔ **No travel-rule threshold or implementation detail located.** `FIU-IND` handles VASP registration. **Declared gap — do not quote a figure** |
+
+**Market consequence — build the end state, not the current state.** Korea's own
+migration makes a thresholded design obsolete on a scheduled date, and the EU is
+already at zero. **A threshold-free engine gated by effective date is the
+correct architecture for this region** (Pattern 93), and it is the same
+conclusion the North American threshold spread forces for the opposite reason.
+
+★ **And the plane's one agent is an APAC artefact.**
+`tvcuong1802/agentic-star-fatf-travel-rule-vasp-compliance-check-agent` (**MIT**)
+encodes **R.16 *and* Japan's amended Payment Services Act** field requirements —
+**the only jurisdiction-specific rule mapping found in code anywhere on this
+plane.** ⛔ It requires SoftBank's proprietary **AGENTIC STAR** platform and
+raises `PlatformRequired` without it, so it is a **reference, not a
+deployable** (T154). **This is the clearest case on the plane of regional
+regulatory detail existing in code and still being unusable.**
+
+⚠️ **Supply otherwise: no APAC-origin permissive travel-rule infrastructure was
+found.** The region has the densest regulation, a scheduled move to zero
+threshold, and **its contribution to the open-source layer is one
+platform-locked template.** ⇒ **Same shape `legal` 28 measured for Japan's
+shared-custody reform: the instrument arrives, the localised code does not.**
+
+⚠️ **Not measured:** **Korea, Taiwan, Hong Kong and ASEAN** have no measured
+open-source layer; **China was not reached on this plane** — the fleet's China
+gap continues, though pass 24 did reach it via a GSXT/SAMR repo. Japan's
+position was taken **in English, by secondary channel only** — the
+consult-in-the-language recipe was **not** applied, and it is the most expensive
+omission in this block, because Japan is where the dated change and the code
+coincide.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -5527,6 +5663,63 @@ NOT established in this pass.**
 
 ⚠️ **Not measured in this region:** Peru, Uruguay, Central America and the
 Caribbean. Recorded as informed gaps.
+#### Pass 25 (2026-12-06) — the crypto travel rule: Brazil is the region's only real programme, its dates are in four-way conflict, and Argentina has no rule at all
+
+**Instrument — Brazil, the only LATAM travel-rule programme measured.** The
+**Banco Central do Brasil** issued **Resolutions 519, 520 and 521 in November
+2025**, creating **VASP authorisation** plus a **two-phase travel-rule
+rollout** (domestic transfers first). **Full VASP authorisation is due
+30 October 2026.**
+
+⚠️ **The rollout dates are in open four-way conflict across secondary sources
+and are NOT averaged:**
+
+| Channel | Date given |
+|---|---|
+| A | Enforceable **2 February 2026**, with a **270-day adaptation period** for existing operators |
+| B | Travel rule for **domestic** VASP transfers in force **February 2026** |
+| C | Implementation date **2 February 2027** |
+| D | Phased implementation **through 2028** |
+
+⇒ **Listed, labelled, unreconciled. Confirm against the BCB resolutions before
+quoting any of them** — this KB could not reach the primary text.
+
+**Instrument — Argentina: there is no travel rule in force.** **Resolution
+49/2024** sets out originator and beneficiary identification but is **not in
+force**; a FATF-based tally counts Argentina among the **four jurisdictions with
+no travel-rule framework**. The live obligation is **registration**: **CNV
+Resolution 1058/2025**. ⇒ **Selling a messaging build here is building against
+nothing** (Pattern 94).
+
+**Instrument — Mexico: late-stage rulemaking.** Authorisation is required for
+custody or crypto-linked services offered through regulated entities; there is
+**no dedicated AI-specific financial regulation**, with supervisors reviewing
+model governance, explainability and bias under existing risk and
+consumer-protection rules.
+
+**Market consequence, and it breaks this KB's own LATAM pattern.** Pass 24 and
+`legal` 28 both measured **LATAM ahead on the norm and absent in code**. **This
+plane does not replicate that**: Brazil is genuinely ahead *procedurally*
+(authorisation deadline already past-dated for October 2026) but **the region is
+behind on the norm itself** — one real programme, one non-implementation, one
+rulemaking. ⇒ **The LATAM-ahead-on-norm finding is plane-specific, not
+regional.** Second-order consequence: **phase and jurisdiction must both be
+first-class parameters**, because Brazil's own rule distinguishes domestic from
+cross-border by phase.
+
+⚠️ **Supply: no LATAM-origin permissive travel-rule repository was found.** The
+one architecturally LATAM-adjacent artefact is
+`ComplyRail/complyrail-app` — on-chain travel rule for **Stellar anchors**, a
+network with heavy LATAM remittance use — and it is **unlicensed**
+(`NOASSERTION`, byte-probed). **The region's most relevant artefact has no
+grant.**
+
+⚠️ **Not measured: Colombia, Chile, Peru, Uruguay, Paraguay, Bolivia, Ecuador,
+Venezuela, Central America and the Caribbean.** Only Brazil, Argentina and
+Mexico, all by secondary channel. **Chile and Colombia are the expensive gaps**
+— Colombia carried this KB's 5%-threshold procurement-integrity play on the
+previous plane.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -6579,6 +6772,121 @@ register is gone. **The permissive chain for all four exists and is verified**
 (Pattern 83); **the one thing that does not exist is a maintained, permissively
 licensed, runnable register platform** — and that absence, not the regulation, is
 the engagement.
+#### Pass 25 (2026-12-06) — the crypto travel rule: the cross-region picture, the law this plane extended, and the instrument rule it corrected
+
+**The duty, stated precisely — and the trap that nearly mis-stated it.** ★★★
+**FATF's revised Recommendation 16, agreed 12–13 June 2025 with global
+implementation expected by end-2030, DOES NOT APPLY TO CRYPTO.** FATF chose not
+to extend it directly to virtual assets; **crypto obligations remain anchored in
+the Interpretative Note to Recommendation 15, which dates to June 2019.** A
+draft implementation-guidance consultation on the revised R.16 ran to
+**21 August 2026**. ⇒ **The live crypto instrument is seven years old and the
+newly amended one governs wires.** Anyone selling "revised R.16 readiness" to a
+VASP is selling against a rule that does not bind it (**T155**) — the same
+failure mode as `legal` 28's maintenance-obligation finding, in a second
+industry.
+
+**Adoption — four figures that measure different things, listed not averaged.**
+
+| Channel | Figure | What it measures |
+|---|---|---|
+| **FATF 7th Targeted Update, published 16 July 2026** | **83%** of surveyed jurisdictions — **91 of 109** — have enacted travel-rule legislation, up from **73%** a year earlier | Legislation passed |
+| Secondary, January 2026 | **85 of 117** jurisdictions | Legislation, different denominator |
+| Secondary, March 2026 | **42 countries** "now compliant" | Compliance, undefined |
+| Secondary | **~60%** enacted, with enforcement lagging; **59%** have not enforced | Enforcement |
+
+⚠️ **The denominators and the verbs differ (enacted vs compliant vs enforced),
+so these are not four estimates of one quantity. The FATF row is the only
+primary-attributed one and is the one to quote — and it was NOT read first-hand
+(see the network item).**
+
+**★★★ The structural finding, and it is this KB's contribution to the fleet's
+central law.** The law after pass 24 read *publication recruits code; a duty does
+not* (T144, repaired by T145). **This plane confirms it for a fifth consecutive
+pass and then extends it.** IVMS 101 **is** published, and code duly exists — 21
+byte-verified canonical-MIT bodies, largest 51★, most active pushed six days
+before this pass. **But not one artefact is independently usable**, because the
+duty is **bilateral**: compliance needs a reachable, compatible counterparty.
+
+⇒ **THE UNIT OF COMPLIANCE ON THIS PLANE IS A COUNTERPARTY, NOT A FILE.** Every
+earlier plane in this KB produced a **file** (a KID, a BODS record, a depositor
+file, an AEOI XML); this one produces a **message**, and a message needs someone
+at the other end. The three tethers measured — **network membership** (`envoy`
+needs mTLS certificates from the directory), **retained vendor logic**
+(`sumsub/gtr-gateway`, whose README says Sumsub keeps all payload-building and
+matching), and **a proprietary runtime** (`agentic-star`, `PlatformRequired`,
+no degraded mode) — **are all MIT-licensed and none is sufficient alone**
+(**T154**).
+
+**And the standard-setter has declined to close the gap.** FATF's own framing
+names **four structural gaps** — the **sunrise issue**, **tool
+interoperability**, **supervisory capacity**, **unhosted wallets** — and
+**FATF's standards do not require interoperability between tools.** **10+
+competing networks** exist and most do not interoperate. Consolidation is
+private: **TRP and TRISA announced interoperability in November 2023**;
+**VerifyVASP acquired Sygna in April 2026**. ⇒ **The fragmentation is a design
+decision by the body that wrote the duty, not an implementation lag** — which is
+why `envoy`'s **dual-protocol support is the single most commercially relevant
+feature on the plane.**
+
+**The supply-side mechanism (T163), and the most actionable sentence in this
+pass.** The rule needs two controls: **screen the parties** (unilateral,
+published lists) and **transmit to the counterparty** (bilateral, over a
+network). `sanctions screening mcp` returns **79** repositories; travel-rule
+**messaging** agents number **one**. ⇒ **The agent layer forms where a developer
+can TEST IT ALONE.** Testability, not difficulty, predicts whether an agent gets
+written. **Build the screening half speculatively; sell the messaging half as an
+integration.**
+
+**Where a studio should stand, cross-region.** **EMEA** for the zero-threshold
+TFR build and the name-matching layer it loads; **APAC** for the scheduled move
+to zero thresholds (Korea, February 2027) and the only jurisdiction-specific
+rule mapping that exists in code; **North America** for the recordkeeping file,
+since the US rule is unfinished and Canada's is clear; **LATAM** for Brazil's
+phased BCB programme and nothing else yet. **Cross-region, the one unclaimed
+engagement is the private-consortium deployment (Pattern 90)** — fork
+`trisacrypto/directory` so the *client's* consortium owns the membership gate,
+which is the only way the permissive stack delivers compliance without buying a
+network.
+
+**Instrument corrections this plane forced, carried in `intel/trends.md`:**
+**T156** — this KB's `fe2a9817987f` is a **word-sequence** hash, not a byte hash;
+three word-identical MIT grants measure exactly **1,020 B with three different
+`sha256`**, differing only in **line wrapping**, so raw `sha256` fingerprints
+formatting and **a mismatch is not evidence of a modified grant**. **T164** — the
+Apache-2.0 appendix is **designed to be filled in**, so it needs its own
+normalisation, and the MIT recipe applied to an Apache file correctly returns the
+empty-string sentinel `e3b0c44298fc`. **T157** — **CC0-1.0 expressly withholds
+patent and trademark rights**, reversing the usual permissiveness ordering where
+it costs money. **T165** — group by licence `sha256` to count *opinions*, probe
+per repo to establish *facts*; two owners here cloned one file across all repos
+while a third wrote five distinct ones.
+
+⚠️ **Network policy, and it is a configuration item rather than a research
+defect (T160).** `www.finos.org` and `www.linuxfoundation.org` both return
+**`getaddrinfo ENOTFOUND`**, with the error stating the host is **outside this
+session's allowed network domains** — **a second confirmation, in a second
+industry, of this KB's T152.** Probing stopped at the second host. **No primary
+text on this plane was read**: FATF's 7th Targeted Update, 31 CFR 1010.410,
+FINTRAC guidance, Regulation 2023/1113, SI 2026/621 and BCB Resolutions
+519/520/521 are **all secondary-channel here**. ⇒ **"Primary source not read"
+means blocked by session policy, not unavailable to the world. A run under a
+different network policy closes most of the conflicts flagged above with no
+further research** — and that, not more searching, is what this plane needs
+next.
+
+⚠️ **The inherited FINOS item is discharged and closed.** The **64%**
+agentic-AI-in-production figure at `agents/trending.md:883` is recorded as
+**`[UNVERIFIED — host blocked by session policy; 64% not located in either
+candidate publication]`**. There are **two distinct 2026 FINOS/LF
+publications** — the **State of Open Source in Financial Services survey**
+(fielded **25 June 2026**, results first unveiled at OSFF New York) and a
+**separate** report synthesising a **June 2026 London summit** — and the KB's
+single attribution to "FINOS/LF's 2026 survey" **conflates them**. ⚠️ **Its
+withdrawal could NOT be confirmed either.** The KB's own counter-measurement
+beside it (seven MIT repos on open-finance rails, largest 336★) was measured
+in-house and stands.
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |

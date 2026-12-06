@@ -9,6 +9,77 @@ updated: 2026-12-06
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-06 (pass 25)
+
+**Plane: the crypto travel rule.** Unlike the last two planes, the foundations
+here are **complete, permissive and current** — and still insufficient on their
+own, for a reason that is architectural rather than legal.
+
+### The stack that exists, under one owner
+
+`trisacrypto` holds **11 repositories, 10/11 licensed** (`total_count` ==
+`items`, **no 100-cut, so this is a true organisation figure**):
+
+| Repo | Licence (bytes → word-sequence) | ★ | Pushed | Layer |
+|---|---|---|---|---|
+| https://github.com/trisacrypto/trisa | **MIT** 1,088 B / `4e20b717d4b0` → `fe2a9817987f` | 51 | 2026-01-05 | Protocol + Go reference impl; **IVMS 101 integrated since 2020-06-01** |
+| https://github.com/trisacrypto/envoy | **MIT** 1,088 B / `1552af3fb786` → `fe2a9817987f` | 15 | **2026-11-30** | **Self-hostable node, REST/JSON over IVMS 101, speaks TRISA *and* TRP** |
+| https://github.com/trisacrypto/directory | **MIT** 1,086 B / `564976e4a5b2` → `fe2a9817987f` | 9 | 2026-09-23 | Global directory + **mTLS certificate issuance** — the membership gate |
+| https://github.com/trisacrypto/ivms101 | **MIT** 1,068 B / `f0a5f99609f6` → `fe2a9817987f` | 1 | **2026-12-02** | Standalone 42 KB Go IVMS 101 library |
+| https://github.com/trisacrypto/testnet | **MIT** 1,086 B / `735a0310dd50` → `fe2a9817987f` | 4 | 2026-01-05 | ★ Test harness — **the only way to exercise a bilateral duty alone** |
+
+**Plus the second and third networks:**
+`Global-Travel-Rule/IVMS101-Protocols`, `/pii-matching-tools` (3★),
+`/encryption-tools` (**all MIT, all 1,075 B / `827abb5711e4` — one file cloned
+four times**); `TravelRule/Schema`, `/Api`, `/Screening-service` (**all MIT, all
+1,067 B / `5fb3d1a28d74`**) and `TravelRule/Attestation-Registry`
+(**Apache-2.0**, canonical 11,357 B — the deliberate exception, on the
+patent-exposed layer); `epam/openvasp-java-client` (**MIT**, 6★, the only JVM
+client); `OpenVASP/openvasp-specification` (**MIT**, 5★, **last pushed
+2020-06-08**); `sumsub/gtr-gateway` (**MIT**, the reference trust boundary);
+`tomalaerts-dev/pacs.crypto` (**CC0-1.0**, 7★, ISO 20022 `pacs`-shaped crypto
+transfer); `CoKeeps/travel-rule-sdk` (**MIT**, 2026-11-30).
+
+### ★★★ The instrument result: `fe2a9817987f` is a WORD-SEQUENCE hash, not a byte hash
+
+Three word-identical MIT grants on this plane measure **exactly 1,020 B with
+three different `sha256`**; `cmp -l` shows the differing bytes are
+**newline↔space swaps and nothing else** (4 bytes for `trisa`/`envoy`, 12 for
+`epam`) — the paragraphs are wrapped at different columns, and a newline and a
+space are both one byte. Collapsing whitespace makes **21/21 MIT bodies** hash
+to **`fe2a9817987f`**, the value this KB has printed since pass 24.
+
+⇒ **For a licence, raw `sha256` fingerprints the FORMATTING, not the GRANT. A
+sha mismatch is not evidence of a modified grant.** The "1,020 B" this KB prints
+beside that fingerprint is **not a property of it** (three distinct texts share
+that length; the two word-identical `OpenVASP` files are 1,023 B). **Zero
+modified grants measured on this plane.** Full method in `intel/trends.md`
+**T156**; the Apache-2.0 variant of the rule, and the empty-string sentinel
+`e3b0c44298fc` that correctly fired when the MIT recipe was applied to an Apache
+file, in **T164**.
+
+### Also measured
+
+- **CC0-1.0 expressly withholds patent and trademark rights** (line 104 of the
+  7,048 B body) ⇒ the mental ordering "CC0 > MIT > Apache" is **reversed** on
+  patents (**T157**). `pacs.crypto` is a schema; treat it as one.
+- **`OpenVASP` has the worst licence hygiene of the four owners (2/4)** and the
+  stalest repo (2020-06-08) **while stewarding `envoy`, pushed 2026-11-30** —
+  the specification is frozen and the implementation is alive (**T158**).
+- **Unlicensed but real:** `codevasp-lab/IVMS101` (2★, the best developer guide
+  on the plane), `s-bhole/ivms101-java-validator`, `ComplyRail/complyrail-app`
+  (on-chain Soroban travel rule for Stellar anchors) and **`OpenVASP/ovips`, the
+  association's own improvement-proposals repo**.
+- `notabene-id/openvasp-node-client` is **`archived: true`** — the plane's one
+  dead permissive artefact.
+
+**Verification:** `git ls-remote` **29/29 live** + **2 negative controls both
+correctly absent**; every licence **byte-read onto disk** (never a shell
+variable) with `wc -c` + `sha256sum` + **content check**; probe list of 9
+filenames per repo including `LICENCE`/`LICENCE.txt`/`LICENCE.md` and
+`apache-2.0.LICENSE`, with `README.md` as positive control. **No target repo was
+cloned.**
+
 ## 2026-12-06 (pass 24)
 
 **Plane: beneficial ownership / UBO registers.** The foundations here are, for
