@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Foundational Repositories — Financial Services
@@ -2571,3 +2571,66 @@ reads**. `findatex.eu` was not fetched. **Reading one EPT workbook and writing
 down its field list would be the single highest-value hour on this plane**, and
 it is the obligatory first step for whoever retakes it — exactly the role
 `site/js/engine/hasan.js` played for the legal KB's insolvency plane.
+## Pass 24 (2026-12-06) — the beneficial-ownership foundations: a real standard with a real ecosystem, and the licence is split by layer
+
+**Unlike pass 23, this plane has genuine foundations.** Where retail disclosure
+rested on a private consortium's Excel workbook, beneficial ownership rests on
+**BODS — the Beneficial Ownership Data Standard**, maintained by **Open
+Ownership** (a non-profit, not a regulator), with a 40-repository ecosystem
+around it. `beneficial ownership data standard` returns **37** repositories and
+`BODS beneficial ownership` **35**.
+
+**The structural fact a studio must know before quoting: Open Ownership splits
+its licence by layer, deliberately and consistently.** The **standard and
+everything an adopter would build with** is permissive (Apache-2.0 / MIT /
+BSD-3-Clause). The **running register and its ingestion pipelines** are
+**AGPL-3.0**. Four AGPL bodies measured in this pass are byte-identical at
+**34,523 B / `8486a10c4393`**. This is not sloppiness — it is a coherent
+position, and it is the licence-routing decision at the centre of Pattern 89.
+See T147.
+
+**And the headline caveat: the register itself is gone.**
+`openownership/register` — the demonstration transnational register over UK,
+Denmark, Slovakia and Armenia data — is **`archived: true`**, created 2020-03-19,
+**last pushed 2024-10-30**, 20★, AGPL-3.0. The public Open Ownership Register was
+closed on **2024-11-29** (named source), and the repository's archive flag is
+first-hand corroboration. **The standard outlived the register.** The datasets
+remain downloadable and the tooling remains maintained, so the foundations are
+usable — but anyone planning to "just point at the Open Ownership Register" is
+planning against something that no longer runs.
+
+### The foundational repos — 11 verified by bytes, 8 permissive
+
+| Repo | Licence (bytes) | ★ | Layer | Pushed | Why it is foundational |
+|---|---|---|---|---|---|
+| https://github.com/openownership/data-standard | **Apache-2.0 for the schema, GFDL-1.3 for the prose** — single compound `LICENSE`, 31,729 B / `bae3fbd3b6be` | 85 | The standard | 2026-11-10 | **The plane's centre of gravity**, 427 refs. Its `LICENSE` is a Markdown document that splits the grant by artefact: `### Schema` → Apache-2.0 by reference, `### Documentation` → GNU Free Documentation License 1.3. **Build on the schema; do not relicense the prose.** GitHub reports `NOASSERTION` and is right to (T150) |
+| https://github.com/openownership/visualisation-tool | **Apache-2.0** 10,173 B / `a6cba85bc92e` (appendix-stripped variant, grant intact) | 29 | Presentation | 2026-03-29 | The ownership-structure visualisation library — the one piece of UI nobody should rewrite. Permissive, and the most reusable asset in the org for a client-facing build |
+| https://github.com/openownership/bods-dev-handbook | **Apache-2.0** 10,173 B / `a6cba85bc92e` | 6 | Guidance | 2026-04-03 | Schema-development guidance. Matters because BODS versioning (0.3 → 0.4) is the main integration hazard on this plane |
+| https://github.com/openownership/register-sources-bods | **Apache-2.0** **11,357 B / `c71d239df917`** (exact canonical) | 1 | Library | 2024-08-05 | Designed for inclusion as a library against **any** BODS data source. This is the correct starting point for a bespoke register — and its licence body reproduces the fleet's Apache constant to the byte |
+| https://github.com/openownership/register-ingester-psc | **Apache-2.0** **11,357 B / `c71d239df917`** (exact canonical) | 2 | Ingestion | 2024-07-17 | Ingests the UK Companies House PSC bulk data. The reference implementation for the only corpus on the plane that actually recruits code (T144) |
+| https://github.com/openownership/bodsanalysis | **MIT** 1,070 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 13 | Analysis | 2026-03-27 | Notebooks and code for analysing BODS-published data. The fastest route from "we have the corpus" to "we have findings" |
+| https://github.com/openownership/bodsld | **MIT** 1,074 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 4 | Mapping | 2026-03-06 | Maps BODS 0.4 to RDF. The bridge to graph reasoning, which is what UBO work is (ownership chains, circularity, control through nominees) |
+| https://github.com/openownership/indonesia-bods-mapping | **MIT** 1,098 B → norm **1,020 B / `fe2a9817987f`** (canonical, once the title line is handled — T148) | 3 | Mapping | 2026-05-03 | Worked example mapping **Indonesia's** BO API to BODS. The only APAC-specific foundation found on the plane, and the template for any new-country mapping. Default branch is **`master`** |
+| https://github.com/openownership/bods-uk-psc-pipeline | **AGPL-3.0** 34,523 B / `8486a10c4393` | 5 | Pipeline | 2026-04-13 | Produces BODS v0.4 statements from UK Companies House PSC and company data. **Functionally the most valuable repo on the plane and copyleft** — which is precisely the routing problem Pattern 89 solves |
+| https://github.com/openownership/bods-gleif-pipeline | **AGPL-3.0** 34,523 B / `8486a10c4393` | 3 | Pipeline | 2025-02-25 | Produces BODS statements from the GLEIF database — the join between this plane and the LEI stack this KB already holds |
+| https://github.com/openownership/lib-cove-bods | **AGPL-3.0 by incorporation by reference** — 990 B / `34689e350b15`, **notice only, licence text absent** | 1 | Validation | 2026-03-27 | Checks data against BODS from the command line. Its `LICENSE` is the standard AGPL *notice*, not the licence text — a valid grant, but confirm it with counsel before shipping. Default branch **`master`**. See T151 |
+
+### Proven absences on this plane — four repos with no grant at all
+
+Each absence was tested with 5 filename variants **and** a second-path control on
+the same branch, so these are the repository's absence and not the instrument's:
+
+| Repo | ★ | Branch | Control that proved the branch resolves | Consequence |
+|---|---|---|---|---|
+| https://github.com/OpenDataServices/cove | 46 | **`live`** | `.gitignore` = 200 | **The upstream of `lib-cove-bods` ships no licence** while its downstream ships the AGPL notice. The highest-starred unlicensed repo on the plane |
+| https://github.com/openownership/bodsdata | 16 | `main` | `README.md` = 200 | Data-analysis tooling for BODS publications; unusable in a client deliverable as-is |
+| https://github.com/openownership/bodsriskdetection | 8 | `main` | `README.md` = 200 | The RDF risk-and-compliance proof-of-concept — i.e. the closest thing to this plane's agentic use case, with no grant |
+| https://github.com/cloudbadal007/ubo-detection-system | 5 | `master` | `README.md` = 200 | Claims graph reasoning and agent memory; see `agents/top.md` |
+
+**Note for whoever retakes this plane:** `openownership/bodsdata` and
+`bodsriskdetection` are Open Ownership's own repositories and the organisation
+licenses almost everything else explicitly. **Opening an issue asking for a
+grant on those two is a cheap, high-value action** — pass 23 attempted exactly
+this upstream route on `findatex-validator` and, measured today, it did not
+land (T152 note). This one has a better prior, because the publisher is a
+transparency non-profit whose other 30 repositories carry licences.

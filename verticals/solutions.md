@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Vertical Platforms — Financial Services
@@ -1711,3 +1711,46 @@ scoped as a build, not a configuration. **And do not scope it for the UK:** the
 FCA's CCI regime (PS25/20, effective 2026-04-06, mandatory 2027-06-08) **removed
 the prescribed templates, page limits and formatting entirely**, so there is no
 artefact to produce. See T137.
+## Pass 24 (2026-12-06) — the beneficial-ownership plane: the platform exists, it is AGPL, and the one that was running has been switched off
+
+This file's job is to name **working systems a studio can fork and put an
+agentic layer on** — the Fineract-for-banking, Odoo-for-ERP role. On this plane,
+measured rather than assumed, the answer is unusually specific: **a forkable
+platform does exist, which is more than pass 23 could say — but the two best
+pieces are copyleft, and the hosted instance is dead.**
+
+### What occupies the platform slot
+
+| Candidate | Licence (bytes) | ★ | Status | Verdict for a studio |
+|---|---|---|---|---|
+| https://github.com/openownership/register | **AGPL-3.0** 34,523 B / `8486a10c4393` | 20 | **ARCHIVED** (`archived: true`, last push 2024-10-30) | **The only full transnational register implementation in the open — and it is switched off.** Ran over UK, Denmark, Slovakia and Armenia data; the public instance closed 2024-11-29. Forkable as an architecture reference; **not** forkable as a maintained base |
+| https://github.com/openownership/bods-uk-psc-pipeline | **AGPL-3.0** 34,523 B / `8486a10c4393` | 5 | Live (2026-04-13) | **The most functionally valuable component on the plane.** Turns the UK PSC bulk corpus into BODS v0.4 statements. AGPL, so it governs the service built around it — route per Pattern 89 |
+| https://github.com/openownership/beneficial-ownership-explorer | **AGPL-3.0** 34,523 B / `8486a10c4393` | 3 | 2025-10-15 | Web app for dynamic querying of BO APIs. The nearest thing to a ready front end, also copyleft |
+| https://github.com/openownership/register-sources-bods | **Apache-2.0** **11,357 B / `c71d239df917`** | 1 | 2024-08-05 | **The permissive route.** A library explicitly designed for inclusion against any BODS source. Lower level than the archived register, and the correct base when the client needs to own the result outright |
+| https://github.com/openc/WhoControlsIt | **GPL-3.0** 35,120 B / `fe3eea6c599e` (`LICENSE.md`) | 10 | 2026-07-15 | A proof-of-concept BO database, independent of Open Ownership. GPL-3.0; useful as a second architecture opinion |
+| https://github.com/mysociety/bluetail | **MIT** 1,066 B → norm **1,020 B / `fe2a9817987f`** | 13 | **Stale** — last push 2021-06-09 | Combines beneficial ownership **with contracting data** — the procurement-integrity use case, which is the highest-value LATAM application of this plane. **Permissive but five years cold:** treat as a design, not a dependency |
+
+### The honest conclusion, stated as the licence routing it actually is
+
+**There is no permissively-licensed, maintained, runnable beneficial-ownership
+platform.** The choices are: a **permissive library** at too low a level
+(`register-sources-bods`), a **copyleft pipeline** at exactly the right level
+(`bods-uk-psc-pipeline`), an **archived** full implementation, or a **stale MIT**
+prototype. **This is a build with a strong head start, not a configuration** —
+and which of the four you start from is decided by the client's licence
+tolerance, not by engineering preference. Pattern 89 makes that routing explicit.
+
+**What you are not short of is the data layer and the agent layer.** The UK
+publishes a free monthly PSC corpus; Norway and Denmark publish bulk; BODS gives
+a target schema with an Apache-2.0 grant; `visualisation-tool` (Apache-2.0, 29★)
+gives the graph UI; and seven MCP/agent repos already wrap live registers. **The
+missing middle is the register service itself** — and that is the engagement.
+
+**Do not scope this for the United States.** The Corporate Transparency Act's
+reporting duty was **permanently repealed for all domestic entities and US
+persons** by FinCEN's final rule of 2026-08-11, effective **2026-08-14**. There
+is no domestic register artefact left to produce, populate or validate. What
+survives is the **CDD Rule** obligation on financial institutions to collect
+beneficial ownership at account opening — a *private* KYC workflow, not a
+register — and that is a different product with a different buyer. See T146 and
+Pattern 86.

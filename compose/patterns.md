@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Composition Patterns — Financial Services
@@ -4484,3 +4484,290 @@ by reference** (`Arelle/Arelle`, Apache-2.0 pointing at apache.org plus a
 dependency attribution list). ⇒ **`NOASSERTION` is an absence of signal and
 nothing more. It predicts neither care nor risk. Only the bytes decide — and for
 a non-canonical count, only the diff decides.**
+## Pattern 83 — The BODS-native ownership-graph service, on a fully permissive chain (Global / cross-region)
+
+**The gap this fills, stated as a measurement:** the one repository on the plane
+that advertises exactly this product — `cloudbadal007/ubo-detection-system`,
+"UBO detection with semantic contracts, graph reasoning, and agent memory" —
+**has no licence file** (proven, 5 names on `master`, `README.md` = 200
+control). The capability is described and unavailable. Build it.
+
+**Every component permissive, so the client owns the result outright:**
+
+| Role | Repo | Licence (verified bytes) |
+|---|---|---|
+| Target schema | https://github.com/openownership/data-standard | **Apache-2.0** for the schema (31,729 B compound `LICENSE`; prose is GFDL — use the schema only) |
+| Source-agnostic library | https://github.com/openownership/register-sources-bods | **Apache-2.0** 11,357 B / `c71d239df917` |
+| BODS → RDF bridge | https://github.com/openownership/bodsld | **MIT** → 1,020 B / `fe2a9817987f` |
+| Graph UI | https://github.com/openownership/visualisation-tool | **Apache-2.0** 10,173 B / `a6cba85bc92e` |
+| Entity resolution | https://github.com/opensanctions/nomenklatura | **MIT** (already in this KB, `repos/foundations.md:576`) |
+| Entity data model | https://github.com/opensanctions/followthemoney | **MIT** (already in this KB, `repos/foundations.md:575`) |
+| Agent surface | https://github.com/aicayzer/companies-house-mcp | **MIT** → 1,020 B / `fe2a9817987f` |
+
+**Wiring.** `register-sources-bods` normalises each source into BODS 0.4 →
+`bodsld` projects BODS into RDF → load into any triple store or property graph →
+`followthemoney` supplies the entity/relationship model and `nomenklatura`
+deduplicates across sources → `visualisation-tool` renders the ownership
+structure → `companies-house-mcp` is the agent's tool surface for live lookups
+that fill gaps in the corpus.
+
+**What the agent actually does, because "graph reasoning" is not a deliverable:**
+(1) **unwind the chain** to natural persons and report the depth at which it
+terminates or fails; (2) **flag circularity** (A owns B owns A) which registers
+accept and humans miss; (3) **compute effective control** through multi-path
+holdings rather than reporting direct percentages; (4) **detect nominee
+patterns** — one address or one director across many unrelated companies;
+(5) **report what is missing**, since on this plane the absence of a declared
+owner is the finding.
+
+⚠️ **Do not skip the AGPL decision.** The pipeline that would make this trivial
+for the UK — `openownership/bods-uk-psc-pipeline` — is **AGPL-3.0 (34,523 B /
+`8486a10c4393`)** and is excluded from this chain on purpose. See Pattern 89.
+
+## Pattern 84 — The UK PSC corpus product: the only plane-region pair where the data layer is already solved (EMEA)
+
+**Why the UK and not elsewhere:** per T144/T145 the UK is the single jurisdiction
+publishing a **free monthly full bulk snapshot** of beneficial-ownership data,
+and it has the supply to prove it (`companies house psc` **28**,
+`companies house bulk data` **8**). Under ECCTA, Companies House is now the
+**sole** PSC register — companies no longer keep their own — so one corpus is
+the whole national picture.
+
+**Recipe.** Ingest the monthly PSC snapshot with
+`openownership/register-ingester-psc` (**Apache-2.0, 11,357 B /
+`c71d239df917`**) → statements in BODS via
+`openownership/register-sources-psc` (Apache-2.0, per API) → graph and agent
+layer per Pattern 83 → live top-ups through `companieshouse/api-sdk-node`
+(**MIT** → 1,020 B / `fe2a9817987f`, the registrar's **own** SDK, 1,490 refs,
+pushed 2026-12-04).
+
+**The product is longitudinal, which is what only a corpus allows.** Monthly
+snapshots back-to-back give **ownership change over time**: who was swapped out
+of a structure and when, which companies lost their PSC declaration, which
+declarations became "no individual has significant control". A tap cannot answer
+any of these, which is the whole of T145.
+
+**The ECCTA angle to sell alongside it, and its honest limit.** Identity
+verification became mandatory for new directors and PSCs on **2025-11-18**, with
+a 12-month transition for **7M+ existing officers** running through the annual
+confirmation statement. The register shows **that** verification happened, not
+the underlying documents. ⇒ **A new, dated, machine-visible trust signal is
+appearing across the whole corpus during 2026** — "unverified PSC on a company
+with these characteristics" is a risk feature that did not exist before and that
+no commercial dataset has had time to productise. ⚠️ **Verify the corporate-
+director/corporate-PSC extension timing against GOV.UK before quoting it: our
+source for "spring 2026" is secondary commentary and was not confirmed.**
+
+## Pattern 85 — The registry-MCP fleet: one agent surface over many public registers (Global / cross-region)
+
+**This pattern exists because the supply arrived four days ago.** Five of the
+seven agent repos on this plane were pushed between 2026-12-02 and 2026-12-05,
+all MIT bar one, each wrapping a *different* national register. Nobody has
+composed them. That composition is the engagement.
+
+| Register | Repo | Licence | What it uniquely gives |
+|---|---|---|---|
+| UK Companies House | https://github.com/aicayzer/companies-house-mcp | **MIT** 1,020 B / `fe2a9817987f` | Ownership, officers, filings, due diligence; 35★ |
+| Norway Brreg | https://github.com/apier-no/apier-mcp | **MIT** 1,020 B / `fe2a9817987f` | **Signing authority** (`signaturrett`, `prokura`) — the control question most registers never expose |
+| Spain BORME | https://github.com/ENTIA-IA/entia-mcp-server | **MIT** 1,020 B / `fe2a9817987f` | Commercial-gazette identity + VAT + **GLEIF** join |
+| China GSXT/SAMR | https://github.com/ballcheung/china-company-check-mcp | **MIT** 1,020 B / `fe2a9817987f` | Official mainland-China verification — the fleet's first measured China registry asset |
+| LEI + BODS + open corporate data | https://github.com/StephenAbbott/opencheck | **MIT** (code) 1,262 B / `8aa4a7d8acec` | An existing CDD workflow already wired to BODS |
+
+**Wiring.** Run them as parallel MCP tools behind one orchestrator; normalise
+every response into **BODS statements** (Pattern 83) rather than into a bespoke
+shape, so the registers stay swappable and a new country is a new mapping rather
+than a new product — `openownership/indonesia-bods-mapping` (**MIT**, `master`)
+is the worked template for adding one.
+
+**Where the value is: the disagreements.** Per-register answers conflict —
+different thresholds (5% Colombia, 10% India SBO, 20% Argentina, 25% Singapore /
+Hong Kong / Indonesia), different definitions of control, different staleness.
+**An orchestrator that reports the conflict and its cause is worth more than one
+that silently picks a winner**, and it is the only honest output when the inputs
+disagree by design.
+
+⚠️ **Two cautions, both measured.** (1) Four of these are at 0–4★ with as few as
+2 refs: read the code before depending on it, and expect to fork rather than
+consume. (2) `stefanoamorelli/companies-house-mcp` (31★) does the same job as
+the `aicayzer` row but is **AGPL-3.0** — a drop-in substitution would change the
+licence of the client's service. See Pattern 89.
+
+## Pattern 86 — North America after the repeal: sell the CDD workflow, not the register (North America)
+
+**Do not scope a US beneficial-ownership filing product.** FinCEN's final rule of
+**2026-08-11, effective 2026-08-14**, permanently exempts **all** domestic
+reporting companies and US persons. The artefact is gone, and the measured
+supply across the mandate's entire life was **one unlicensed repo abandoned on
+its creation day** (T146).
+
+**What survives is the buyer, not the register.** The **CDD Rule** still
+obliges covered financial institutions to collect and verify beneficial
+ownership at account opening. The duty moved from *the company filing* to *the
+bank asking* — and the bank's problem is now **harder**, because the federal
+register it might have reconciled against no longer collects domestic data.
+
+**Recipe — a private UBO graph, built because the public one was switched off.**
+Pattern 83's permissive chain, with three changes: (1) the corpus is the
+institution's **own** onboarding records plus commercial and foreign-register
+sources, not a national file; (2) `opensanctions/nomenklatura` (**MIT**, already
+in this KB) carries more weight, because entity resolution across inconsistent
+private records is the whole difficulty; (3) the deliverable is an **evidence
+pack per account** — what was asked, what was answered, what could not be
+verified and why — because the examinable artefact is now the bank's own file.
+
+**Sell it as examination readiness, not as transparency.** The client's risk is
+a CDD finding, and the agent's job is to make the "could not verify" population
+small, explained and auditable rather than to produce a beautiful graph.
+
+⚠️ **Canada is unmeasured on this plane — fourth consecutive fleet pass to say
+so.** Do not extend this pattern north without measuring: Canada holds the
+strictest binding model-risk rule in the Americas per this KB's own North
+America section, and its federal/provincial BO regimes were **not searched**.
+
+## Pattern 87 — LATAM: Colombia and Brazil are buildable, Mexico is a build from zero (LATAM)
+
+**The regional asymmetry, and it is sharper than elsewhere.** Colombia runs the
+region's most advanced register (**RUB**, implemented 2021–2022) with the
+**lowest threshold in the world at 5%**, which means its data captures
+structures every other regime filters out. Argentina has an operating register
+at a **20%** threshold. Brazil collects beneficial ownership through the **tax
+authority** (Receita Federal) rather than a companies register, and extends the
+obligation to foreign entities holding Brazilian assets. **Mexico has no single
+operating register** — and it is the region's second-largest market.
+
+⚠️ **Sourcing warning, declared rather than hidden: the LATAM register map above
+rests on secondary sources dated 2022–2025** (Tax Justice Network 2022, Global
+Financial Integrity 2025, IADB), **not on 2026 primary reads.** No regulator site
+was fetched. **A 2026 search in Spanish and Portuguese returned no state-of-play
+material and surfaced football fixtures instead** — the token collision is
+recorded so the next pass does not repeat the query shape. **Treat every
+threshold and status here as dated, and confirm against SAT (Mexico), Receita
+Federal (Brazil), Superintendencia de Sociedades (Colombia) and ARCA/AFIP
+(Argentina) before a client commitment.**
+
+**Recipe where a corpus plausibly exists — Brazil.** Brazil already publishes
+CNPJ company data openly, and this KB holds the Brazil-publishes-the-whole-
+population finding on another plane (T142). Join the open CNPJ/QSA corporate
+structure to the BODS model via a new mapping modelled on
+`openownership/indonesia-bods-mapping` (**MIT**, `master`), then Pattern 83.
+**Verify the open-data scope first:** `registro beneficiario final` returns **1**
+repository in all of GitHub, so there is no local commons to stand on and this
+is a genuine build.
+
+**Recipe for Colombia — procurement integrity, the region's highest-value
+application.** The 5% threshold plus public contracting data is exactly what
+`mysociety/bluetail` (**MIT** → 1,020 B / `fe2a9817987f`) prototyped — beneficial
+ownership joined to contracting data to find bidders who are the same people.
+⚠️ **It was last pushed 2021-06-09: use it as a design, not a dependency.**
+
+**Mexico, stated plainly:** with no register there is no corpus, no artefact and
+no commons. An engagement there is a **private** UBO graph for a specific
+institution (Pattern 86's shape, not Pattern 84's), and should be scoped and
+priced as a build.
+
+## Pattern 88 — APAC: the registers are closed, so the product is the client's own register (APAC)
+
+**The regional fact that decides the pattern:** APAC's registers largely exist
+and are largely **not public**. Singapore's register of registrable controllers
+is filed with **ACRA** (since 2020-07-30) and **access is limited to
+authorities**; Hong Kong's **Significant Controllers Register** has been
+mandatory since 2018-03-01 but is **kept by each company** and is not publicly
+searchable; India requires **significant beneficial owner** declarations
+(Companies Act 2013 + SBO Rules 2018, 10% threshold) without confirmed public
+access. Measured supply follows exactly: `significant controllers register`
+**1** repo in all of GitHub.
+
+⇒ **Nobody will sell an APAC client access to a corpus, because there isn't
+one. What a Hong Kong or Singapore company needs is to keep its own statutory
+register correctly** — which is a software product, just not the one the other
+regions need.
+
+**Recipe — the statutory-register system of record.** A BODS-shaped internal
+register (`register-sources-bods`, **Apache-2.0, 11,357 B /
+`c71d239df917`**) + validation on every change (`lib-cove-bods` — ⚠️ **AGPL by
+reference, 990 B notice**, see T151 and Pattern 89) + the agent layer doing the
+work humans get wrong: **chase the chain to natural persons, diff this quarter's
+register against last quarter's, and produce the inspection-ready extract**.
+Keeping BODS as the internal shape is the arbitrage — the client gets a register
+that is already in the format the rest of the world publishes, so later
+cross-border reconciliation is a mapping and not a migration.
+
+**Where a corpus does exist, say so precisely.** **Indonesia** publishes via
+`bo.ahu.go.id` (register 2019, 25% threshold) with API access, and
+`openownership/indonesia-bods-mapping` (**MIT**, `master`) already maps it —
+**but it is not published as BODS and the API is a tap, not a corpus**
+(`indonesia beneficial ownership` → 2 repos). **China** is reachable through the
+official GSXT/SAMR registry via `ballcheung/china-company-check-mcp` (**MIT**,
+1,020 B / `fe2a9817987f`) — per-entity lookup only.
+
+⚠️ **Declared gaps:** Australia's commitment to a register with a **2026** target
+is **unconfirmed and our sources conflict** — one states a 2026 go-live, another
+that no register exists; do not quote a date. **Japan, Korea, Taiwan, Malaysia,
+Thailand, Vietnam and the Philippines were not measured.** Queries were run in
+**English only**; energy 33's recipe (query in the local language with the
+instrument's local name) was **not applied** here and is the cheapest available
+improvement for the next pass.
+
+## Pattern 89 — The licence gate for this plane: route by layer, and three instrument fixes this pass forced (Global / cross-region)
+
+This **adds to** the probe defined by Patterns 24, 24-addendum-1/2/3 and 82. It
+does not supersede them. Each item below cost a real error today.
+
+**Gate A — route by LAYER, because this plane's best components are copyleft on
+purpose (T147).** Open Ownership licenses the standard and adopter libraries
+permissively and the **running register and pipelines AGPL-3.0**. That is a
+coherent position, not an oversight, so it cannot be negotiated away — it must
+be routed around:
+
+| Client requirement | Take | Do **not** take |
+|---|---|---|
+| Client owns the result outright, closed distribution | `register-sources-bods` (Apache 11,357 B), `register-ingester-psc` (Apache 11,357 B), `bodsld` / `bodsanalysis` (MIT 1,020 B), `visualisation-tool` (Apache 10,173 B), the MIT MCP servers | `bods-uk-psc-pipeline`, `bods-gleif-pipeline`, `beneficial-ownership-explorer`, `register` (**all AGPL 34,523 B / `8486a10c4393`**), `stefanoamorelli/companies-house-mcp` (AGPL 34,510 B) |
+| Internal use, or the client accepts AGPL for a hosted service | The AGPL pipelines — **they are the fastest path and genuinely better**; `bods-uk-psc-pipeline` is the most valuable single repo on the plane | — |
+
+**Gate B — the MIT filter as written under-matches the title line. Fix it
+(T148).** Pattern 82's filter drops lines equal to `MIT License`; the common
+variants `The MIT License` and `The MIT License (MIT)` survive and fake a
+**+16 B / +22 B** delta. Three of eleven bodies tripped it, and **two
+independent repos produced the identical false hash** `dcdd5bec314a`, which is
+what proves it is the instrument. Corrected:
+
+```
+grep -vE '^(The )?MIT License( \(MIT\))?$' LICENSE | grep -v '^Copyright' \
+  | tr -s ' \t\n' ' ' | sed 's/^ //; s/ $//'
+# true canonical MIT ⇒ 1,020 B / fe2a9817987f
+```
+
+With the fix, **11 of 11 MIT bodies this pass are canonical.** And: `chwrapper`
+measures **1,082 B raw — identical in length to `findatex-schemas`, different
+body**. ⇒ **Length screens; only the hash identifies.**
+
+**Gate C — accept both Apache close-lines, and locate every delta relative to
+the end-of-grant marker (T149, T152).** Apache-2.0 appears in **at least three
+valid lengths** — **11,357** (full), **10,731** (appendix header stripped),
+**10,173** (appendix stripped entirely, ends `END OF TERMS AND CONDITIONS`).
+Legal 27's "must end in `limitations under the License.`" test **false-positives
+on the 10,173 variant**. ⇒ Test for the presence of `END OF TERMS AND
+CONDITIONS`; treat everything after it as template. Same logic for GPL/AGPL: a
+13-byte delta inside "How to Apply These Terms" is the author filling in the
+blanks (`stefanoamorelli`, T152), while an 89-byte delta inside §4 and §9 is a
+modified grant (`findatex-validator`, still modified at **11,268 B /
+`5fcf4ec6c692`** as re-measured today). **Diff, then classify by position.**
+
+**Gate D — three absence rules, all exercised today.** (1) Read `default_branch`
+from the search payload: it was **`live`** for `OpenDataServices/cove` and
+**`master`** for `indonesia-bods-mapping`. (2) Prove every absence with a
+**second-path control** on the same branch — `README.md` or `.gitignore` = 200 —
+so "no licence" is the repo's and not the branch's. (3) **Measure bytes on a
+file on disk, never through `$(curl ...)`**: command substitution strips trailing
+newlines and silently shortens every body by one byte, invalidating every hash
+in the run. Carry the positive control (`apache/.github` = **11,357 B /
+`c71d239df917`**) and the empty-file hash (`e3b0c44298fc`) in the **same**
+execution — it is the only thing that distinguishes "the file changed" from "my
+instrument is broken".
+
+**Gate E — a short file that names a licence may still grant (T151).** Test for a
+permission sentence, a named licence **with a version**, and a warranty
+disclaimer — not for a byte count. `lib-cove-bods` is **990 B**, below legal
+27's floor, and is a valid AGPL-3.0 grant by incorporation by reference; legal
+27's 3-byte specimen failed for having **no clause at all**. Where the grant is
+by reference, flag it for counsel rather than treating it as missing.

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Financial Services AI — Current Trends
@@ -3143,3 +3143,323 @@ date is not a durable fact") predicts.
 ⚠️ **Still not primary-read:** APRA's own letter, the CRS 230.0 consultation
 paper and the APRA Connect return instructions were **not opened**. The
 pass-22 gap register's items 4 is therefore **narrowed, not closed.**
+### T144 — ★★★ Publication recruits code; a duty does not. Measured inside ONE jurisdiction, which corrects T137's "format" framing
+
+T137 (pass 23) concluded: *a disclosure **duty** recruits no code; a disclosure
+**format** does.* That rule mispredicts this plane. **The UK prescribes no
+beneficial-ownership format whatsoever and holds the richest open-source supply
+on Earth.** The active ingredient is not the format — it is the **published
+corpus**.
+
+The UK gives the cleanest natural experiment this fleet has produced, because a
+single registrar ran **both instruments under one statute inside fourteen
+months**, which holds jurisdiction, language, legal system, developer population
+and market size constant in a way no cross-country comparison can:
+
+| Companies House — same registry, same statute (ECCTA 2023) | Instrument | Repos, first-hand `gh api search/repositories`, 2026-12-06 |
+|---|---|---|
+| **Identity verification.** Mandatory for new directors and PSCs from **2025-11-18**; 12-month transition for **7M+ existing officers** via the annual confirmation statement; breach is a criminal offence | a **duty** | `companies house identity verification` **4** · `ECCTA identity verification` **1** |
+| **The PSC register.** Free, public, **monthly full bulk snapshot**; under ECCTA, Companies House is now the **sole** PSC register (companies no longer keep their own) | a **publication** | `companies house psc` **28** · `companies house bulk data` **8** · plus **two independent MCP servers** (`aicayzer` MIT 35★, `stefanoamorelli` AGPL 31★) and the registrar's **own MIT SDK** (`companieshouse/api-sdk-node`, 1,490 refs, pushed 2026-12-04) |
+
+**Roughly seven-to-one in favour of the publication, on the same registry, in
+the same year.** ⇒ **Restated law: a duty creates filers; a published corpus
+creates builders. Open source follows the corpus.**
+
+The corollary matters commercially: the thing a studio should ask a client's
+regulator-facing roadmap is not *"what must we file?"* but *"what does the
+registry publish, and in what shape?"* The second question predicts whether a
+commons exists to stand on.
+
+🧪 **Falsifier pre-registered:** a jurisdiction that publishes a full bulk BO
+corpus and still shows near-zero supply after twelve months, **or** a duty with
+no corresponding publication that accumulates a double-digit repo ecosystem,
+kills this. **Note that T145 below is already a partial hit on the first branch —
+read them together.**
+
+### T145 — 🔴 The prediction I made from T144, FALSIFIED in the same pass by Nigeria, and the repair: a corpus is not a tap
+
+The naive form of T144 — *"public access recruits code"* — makes a sharp
+prediction about **Nigeria**, and the prediction is wrong.
+
+Nigeria's Corporate Affairs Commission runs **Africa's first public beneficial
+ownership register** (launched 2023, named source: Open Ownership). It has
+**full-economy scope, more than 4 million companies, publishes structured data
+publicly, and provides an API**. On the naive law it should hold the second-best
+supply in the world. **Measured 2026-12-06: `nigeria CAC beneficial ownership`
+= 0. `nigeria company registration API` = 0.**
+
+**Publication is necessary and not sufficient.** The repair, measured across
+eight registries in one pass:
+
+| Registry | Publicly accessible? | **Bulk corpus?** | Repos |
+|---|---|---|---|
+| UK Companies House PSC | Yes, free | **Yes** — monthly full snapshot | **28** (+8 bulk-specific) |
+| Norway Brønnøysund (Brreg) | Yes | **Yes** — open bulk | **22** |
+| Indonesia (bo.ahu.go.id, 2019/2022, 25% threshold) | API; **not published as BODS** | No | 2 |
+| China GSXT / SAMR | Public lookup | No | 2 |
+| **Nigeria CAC BO** (4M+ companies) | **Yes, with API** | **No — tap only** | **0** |
+| Germany Transparenzregister | **Access-restricted** post-CJEU | No | 0 |
+| Hong Kong Significant Controllers Register | Company-held, not searchable | No | 1 |
+| US FinCEN BOI | **Never public**; repealed 2026-08-14 | No | 1, abandoned on creation day |
+
+⇒ ★★★ **An API tap answers a question; a bulk corpus supports a product.** You
+cannot build a comparison, an outlier detector, a graph or a model on a tap —
+only a lookup. Every registry above with double-digit supply publishes a file
+you can download in full; every one with ≤2 publishes only per-entity answers.
+
+**This independently confirms pass 23's T142** (Brazil publishing the *entire
+population* of retail fund disclosure sheets as open data, and being alone in
+doing so) **on a completely different plane** — corpus-versus-tap is the same
+distinction, found twice in two days by two different measurements. **It is
+therefore promoted from an observation to this KB's operative test.**
+
+⚠️ **Declared limit of this measurement:** repo counts are a proxy for supply and
+undercount non-English and non-GitHub ecosystems. Nigeria's zero was measured in
+**English only**; I did not query in Hausa, Yoruba or Igbo, and `nigeria` as a
+token may itself be the undercount. Energy 33's recipe (query in the language,
+with the instrument's local name) was **not** applied to Nigeria and should be
+before the zero is treated as settled.
+
+### T146 — 🔴 The United States deleted the artefact, and the deletion cost nothing because nothing was ever built on it
+
+FinCEN issued a **final rule on 2026-08-11, effective 2026-08-14**, that
+**permanently exempts all domestic reporting companies — and US persons — from
+beneficial ownership reporting**, making permanent the interim final rule of
+**2025-03-26**. Reporting is now confined to foreign reporting companies, and
+even those need not report US-person beneficial owners or company applicants.
+
+The Corporate Transparency Act reached on the order of **32 million entities**
+under civil **and criminal** penalty. It is, by that measure, one of the largest
+compliance artefacts ever created in financial services. **Supply measured
+across the mandate's entire lifetime:**
+
+> `beneficial ownership information report FinCEN` returns **exactly one
+> repository in all of GitHub**: `jerkean2139/fincen-compliance-tool` — **0★,
+> created 2026-03-02, pushed 2026-03-02** (the same day; never touched again),
+> **no licence file** (5 names tried on `main`, absence proven with a
+> `README.md` = 200 control on the same branch).
+>
+> Supporting: `corporate transparency act` **3** · `BOI filing FinCEN` **1**.
+
+⇒ **A criminal-penalty duty on 32 million filers recruited one unlicensed
+repository that was abandoned on the day it was created.** This is the strongest
+specimen the fleet has for T144/T137, and it is strong precisely because the
+duty was enormous: the null result cannot be explained by the artefact being
+obscure or small.
+
+**The commercially important nuance, which the headline hides.** The **CDD Rule**
+obligation on covered financial institutions to collect beneficial ownership at
+account opening **was not touched**. The KYC *demand* did not disappear — only
+the *register* did. That is why the commercial UBO-data market is unaffected by
+the repeal, and why Pattern 86 sells the CDD workflow rather than the register.
+
+⚠️ **Canada: not measured on this plane.** No comparison against Canada's federal
+or provincial BO regimes was searched for or located. **This is the fourth
+consecutive fleet pass to declare Canada an unmeasured gap** and it is recorded
+as an informed gap, not an absence.
+
+### T147 — ★★ One organisation, the licence split by LAYER — and it refines legal 27's "copied vs enclosed" rule
+
+Legal 27 derived a rule from housing-law publishers: *ask whether the publisher
+wants to be **copied** or wants to avoid being **enclosed**.* Open Ownership
+applies both answers **inside a single organisation**, split by layer, and does
+it consistently across 40 repositories:
+
+| Layer | Licence | Specimens byte-measured this pass |
+|---|---|---|
+| **The standard, and anything an adopter builds with** | **Apache-2.0 / MIT / BSD-3-Clause** | `data-standard` (schema → Apache-2.0 by reference); `visualisation-tool`, `bods-dev-handbook` (**10,173 B / `a6cba85bc92e`**); `register-sources-bods`, `register-ingester-psc` (**11,357 B / `c71d239df917`**, exact canonical); `bodsanalysis`, `bodsld`, `indonesia-bods-mapping` (**MIT, all → 1,020 B / `fe2a9817987f`**); `bods-babel`, `data-standard-sphinx-theme` (BSD-3, per API) |
+| **The running register and its ingestion pipelines** | **AGPL-3.0** | `register`, `bods-uk-psc-pipeline`, `bods-gleif-pipeline`, `beneficial-ownership-explorer` — **all four byte-identical at 34,523 B / `8486a10c4393`** |
+
+⇒ **The standard wants to be copied; the service must not be enclosed.** A
+transparency non-profit's product *is* adoption, so the schema and the adopter
+libraries are permissive; its adversary is a data vendor running a closed fork
+of the register, so the register and the pipelines are AGPL. **The split is not
+between organisations, as legal 27 framed it, but between layers within one.**
+
+🧪 **Falsifier pre-registered:** an Open Ownership **library for adopters**
+appearing under AGPL-3.0, or the **register implementation** relicensed
+permissive, kills the layer rule. Record the result.
+
+### T148 — 🔴 INSTRUMENT: this KB's own MIT filter has a blind spot, measured on three repos, and the fix is one line
+
+Pattern 82's MIT normalisation filter is specified as: *drop lines equal to
+`MIT License` and lines starting with `Copyright`; collapse whitespace runs;
+strip* ⇒ canonical **1,020 B / `fe2a9817987f`**.
+
+**It drops only the exact line `MIT License`.** Three of this pass's eleven MIT
+bodies carry a different, equally common title, which therefore **survives
+normalisation and fakes a non-canonical delta**:
+
+| Repo | Raw | Normalised by the filter as written | Surviving title | Delta |
+|---|---|---|---|---|
+| `openownership/indonesia-bods-mapping` | 1,098 B | 1,036 B / `eeaddfde63ee` | `The MIT License` | **+16 B** (15 chars + 1 space) |
+| `JamesGardiner/chwrapper` | 1,082 B | 1,042 B / `dcdd5bec314a` | `The MIT License (MIT)` | **+22 B** (21 chars + 1 space) |
+| `kevbite/CompaniesHouse.NET` | 1,079 B | 1,042 B / `dcdd5bec314a` | `The MIT License (MIT)` | **+22 B** |
+
+Attributed by **diff**, per Pattern 82 Check A, not by recording the delta. The
+corrected filter — `grep -vE '^(The )?MIT License( \(MIT\))?$'` — resolves all
+three to **1,020 B / `fe2a9817987f`** exactly. ⇒ **11 of 11 MIT bodies in this
+pass are true canonical MIT.**
+
+**What makes this a filter defect and not a repo defect: two independent
+repositories produced the identical false delta** (1,042 B / `dcdd5bec314a`,
+different authors, different languages, different years). A per-repo explanation
+cannot account for a collision; an instrument bug can.
+
+⚠️ **And a near-miss worth recording: `JamesGardiner/chwrapper` measures 1,082 B
+raw — the same raw byte count as `CaptorAB/findatex-schemas`, whose canonical
+hash is `ce4ae09ece0e`. Different bodies, identical length.** ⇒ **Never identify
+a licence body by length alone; the hash is the identifier and the length is
+only a screen.**
+
+### T149 — ★★ INSTRUMENT: Apache-2.0 exists in at least three byte-lengths, and legal 27's closing-line test false-positives on one of them
+
+Legal 27's T143 established — correctly, and against pass 23's `grep -c APPENDIX`
+— that the test for a truncated licence body is the **operative close**, and
+specified that close as the body ending in `limitations under the License.`
+
+Measured today, in one run, against the canonical positive control:
+
+| Specimen | Bytes / sha256 | Final line | Status |
+|---|---|---|---|
+| `apache/.github` (**positive control**) | **11,357 B / `c71d239df917`** | `   limitations under the License.` | Canonical, full appendix |
+| `openownership/register-sources-bods`, `register-ingester-psc` | **11,357 B / `c71d239df917`** | same | Exact canonical, reproduced twice |
+| `openownership/visualisation-tool`, `bods-dev-handbook` | **10,173 B / `a6cba85bc92e`** | **`   END OF TERMS AND CONDITIONS`** | **Appendix removed entirely — grant intact** |
+| (legal 27) `borghei/AI-Skills-German-Law` `LICENSE-APACHE` | 10,731 B / `38cf854eb6d8` | `limitations under the License.` | Appendix header removed, boilerplate retained |
+
+11,357 − 10,173 = **1,184 B**, which is the whole appendix *including* its
+`APPENDIX:` header and the sample notice. ⇒ **T143's test marks the 10,173 B
+variant as truncated, and it is not.** Sections 1–9 are complete and the file
+ends at the formal end of the terms — which is T143's own reasoning applied one
+step further: if the appendix is boilerplate and not part of the grant, then a
+body that omits it *entirely* is as complete as one that omits it partially.
+
+⇒ ***Corrected test: a complete Apache-2.0 body contains the line
+`END OF TERMS AND CONDITIONS`. Everything after that marker is a template.
+Accept both `END OF TERMS AND CONDITIONS` and `limitations under the License.`
+as valid final lines.*** The three lengths — **11,357 / 10,731 / 10,173** — are
+all valid Apache-2.0 grants and should be recognised as a known family rather
+than investigated again.
+
+### T150 — The 85★ repo on this plane is not software-licensed at all, and `NOASSERTION` was right
+
+`openownership/data-standard` (**85★**, 427 refs, pushed 2026-11-10) is the most
+starred repository on the plane. Its `LICENSE` measures **31,729 B /
+`bae3fbd3b6be`** and **is not a licence**: it is a Markdown document that
+**splits the grant by artefact type**.
+
+- `## License` → `### Schema`: *"Schema contents … Copyright (C) 2016-2026 Open
+  Ownership. Licensed under the Apache License, Version 2.0"*, by **incorporation
+  by reference** to `apache.org/licenses/LICENSE-2.0`.
+- `### Documentation`: *"Permission is granted to copy, distribute and/or modify
+  this document under the terms of the **GNU Free Documentation License, Version
+  1.3** … with no Invariant Sections, no Front-Cover Texts, and no Back-Cover
+  Texts"*, with the GFDL text included inline (4 markers).
+
+**Operative fact for a studio: the BODS schema is Apache-2.0 and safe to build
+on; the BODS prose is GFDL-1.3 and is not.** Anyone who read the GitHub badge
+and stopped would have concluded "no licence"; anyone who read only the first
+section would have concluded "Apache-2.0, ship it".
+
+⚠️ **A truncation scare I raised against myself and then disproved — recorded
+because the method is the point.** The file's last line is GFDL §11's relicensing
+clause, which my first look (`cut -c1-58`) showed cut mid-sentence. Read in full
+it is a **complete sentence** ending `provided the MMC is eligible for
+relicensing.`, and `ADDENDUM` = 0 is **expected**, because the GFDL's operative
+text ends at §11 and the ADDENDUM is its how-to-apply boilerplate — the exact
+distinction T149 draws for Apache. **Not truncated. My column-truncated preview
+was the defect.**
+
+**This is the fleet's third declared-partition specimen in two days**, after
+legal 27's `lobojoel2003/Tenantkit` (code AGPL / content CC-BY, declared three
+times in the README) and this pass's `StephenAbbott/opencheck` (**1,262 B /
+`8aa4a7d8acec`**, MIT over its own source, third-party data under each source's
+terms, **declared in the licence file itself** pointing at `ATTRIBUTIONS.md`).
+⇒ **Legal 27's T144 generalises: partitioned grants are normal and workable when
+declared in or beside the licence file. Three for three were declared.** The
+audit question is not *"is the grant partitioned?"* but *"is the partition
+declared, and where is the boundary?"*
+
+### T151 — A 990 B copyleft file that is a NOTICE, not a grant — and it corrects the fleet's byte-floor rule
+
+`openownership/lib-cove-bods` (`master`) `LICENSE` = **990 B /
+`34689e350b15`**, API `NOASSERTION`. Read in full, it is the **standard AGPL-3.0
+notice**: program description, *"is free software: you can redistribute it
+and/or modify it under the terms of the GNU Affero General Public License …
+either version 3 of the License, or (at your option) any later version"*, the
+warranty disclaimer, and *"You should have received a copy … If not, see
+gnu.org/licenses"*. It also carves out the BODS theme and logo. **The licence
+text is absent; the grant is by incorporation by reference, and it is valid.**
+
+Legal 27 set a floor: *a body presenting as MIT and measuring < 1,000 B is not
+an MIT*, from a 3-byte file containing the word `MIT`. **This specimen is 990 B,
+is under that floor, and does grant.** The difference is not length:
+
+| Specimen | Bytes | Permission sentence? | Licence identified + version? | Grants? |
+|---|---|---|---|---|
+| legal 27's `tobyf99/docassemble-fairscreening` | **3 B** | No | Name only, no version | **No — a label** |
+| `openownership/lib-cove-bods` | **990 B** | **Yes** | **Yes** — AGPL "version 3 … or any later" | **Yes — by reference** |
+
+⇒ ***The byte floor is the wrong discriminator; the operative clause is. Test
+for (1) a permission sentence, (2) a named licence with a version, (3) a
+warranty disclaimer. Length is a screen for finding candidates, never the
+verdict.*** Legal 27's 3-byte specimen failed because it had **no clause**, not
+because it was short — the floor was the right alarm for the wrong reason.
+
+⚠️ **And its upstream is worse than the downstream.**
+`OpenDataServices/cove` (**46★**, 670 refs, default branch **`live`**) — the
+generic CoVE tool that `lib-cove-bods` derives from — has **no licence file at
+all**, proven with 5 filename variants plus a `.gitignore` = 200 control on
+`live`. **The downstream ships the notice the upstream omits.** Confirms pass
+23's Check B: assuming `main` here produces a confident, wrong answer twice over.
+
+### T152 — A byte difference in a copyleft licence is NOT evidence of a modified grant: the boilerplate is designed to be edited
+
+`stefanoamorelli/companies-house-mcp` `LICENSE` = **34,510 B /
+`b71b2d2c180c`** — **13 bytes shorter** than the AGPL-3.0 body measured four
+times in this pass at **34,523 B / `8486a10c4393`**. Pass 23's rule says: *for a
+non-canonical count, only the diff decides.* Diffed:
+
+```
+632,633c632,633
+<     <one line to give the program's name and a brief idea of what it does.>
+<     Copyright (C) <year>  <name of author>
+---
+>     companies-house-mcp - MCP server for the companies house API
+>     Copyright (C) 2025  Stefano Amorelli
+```
+
+**The entire difference is two lines inside the "How to Apply These Terms to Your
+New Programs" boilerplate, where the author did exactly what the licence
+instructs.** Every operative section is byte-identical.
+
+⇒ **Confirms pass 23's diff rule with a clean *negative* specimen** — the first
+one the fleet has recorded, which matters because the rule had only ever been
+exercised on a genuine modification (`findatex-validator`, −89 B in §4 and §9).
+⇒ ***Added rule: locate the delta relative to the end-of-grant marker.
+After `END OF TERMS AND CONDITIONS` (Apache) or the "How to Apply" heading
+(GPL/AGPL), the text is a fill-in template and edits are expected and harmless.
+Before it, any delta is a modified grant until proved otherwise.***
+
+🧪 **And the cross-industry reproduction, one day apart on another continent:**
+the AGPL-3.0 body at **34,523 B / `8486a10c4393`** is **byte-identical to the
+one legal 27 measured in `lobojoel2003/Tenantkit`** (tenant law, 2026-12-06).
+The fleet's byte instrument now reproduces across industries for **Apache-2.0
+(11,357 B / `c71d239df917`)**, **GPL-3.0 (35,149 B / `3972dc9744f6`)** and
+**AGPL-3.0 (34,523 B / `8486a10c4393`)**.
+
+### T153 — Inherited falsifiable prediction from pass 23: DISCHARGED, all three legs, and one leg failed
+
+Pass 23 left a three-part prediction. Run first-hand 2026-12-06:
+
+| Leg | Predicted | Measured today | Verdict |
+|---|---|---|---|
+| `CaptorAB/findatex-schemas` `LICENSE` (`master`) still **1,082 B / `ce4ae09ece0e`** with its 4 curly quotes | stable | **1,082 B / `ce4ae09ece0e`, curly-quote count 4** | ✅ **Confirmed exactly** |
+| `consumer composite investments` on `search/repositories` still **0** | 0 | **0** | ✅ **Confirmed** (though the real test date is the UK mandatory date, **2027-06-08**) |
+| `karlkauc/findatex-validator` `LICENSE` becomes **11,357 B / `c71d239df917`** ⇒ "the upstream issue worked and the repo becomes the plane's best asset" | conditional | **11,268 B / `5fcf4ec6c692`** — still modified, now **−89 B** from canonical | ❌ **Failed. The upstream fix did not land; the repo is still not Apache-2.0 and remains blocked** |
+
+⇒ **The artefact-obligation rule holds for a fourth consecutive pass** (23, 24,
+and legal 25–27): a legal duty with no published corpus recruits no code. And
+**the inherited-prediction discipline earned its keep**: leg 3 would otherwise
+have been quietly inherited as "pending upstream", when it is in fact a measured
+negative that keeps a repo off the recommended list.

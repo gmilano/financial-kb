@@ -1,13 +1,91 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-06 (pass 24)
+
+**Plane: beneficial ownership / UBO registers** — the EU AMLR/AMLD6 central
+registers and BORIS, the US Corporate Transparency Act and its **permanent
+repeal**, the UK PSC register under ECCTA, and the LATAM/APAC map. Nominated by
+pass 23 as "the cleanest remaining plane" and confirmed virgin by a 29-term
+census over 24,982 lines (`beneficial owner` 0, `BODS` 0, `Open Ownership` 0,
+`ownership graph` 0, `corporate registry` 0, `Transparenzregister` 0, …), with
+all six non-zero anchors attributed to pass 23's own nomination text or to the
+already-catalogued GLEIF/FollowTheMoney stack.
+
+**The headline, and it is a within-jurisdiction measurement rather than a view:
+publication recruits code; a duty does not.** The UK gives the cleanest natural
+experiment the fleet has produced, because one registrar ran both instruments
+under one statute inside fourteen months:
+
+| Companies House, same registry, same statute (ECCTA 2023) | Instrument | Repos measured 2026-12-06 |
+|---|---|---|
+| Identity verification — mandatory 2025-11-18, **7M+ existing officers**, criminal offence to breach | a **duty** | `companies house identity verification` **4** · `ECCTA identity verification` **1** |
+| PSC register — free monthly **full bulk snapshot** | a **publication** | `companies house psc` **28** · `companies house bulk data` **8**, plus 2 independent MCP servers (35★ MIT, 31★ AGPL) and the registrar's own MIT SDK (1,490 refs) |
+
+Jurisdiction, language, legal system and market size are all held constant.
+**This refines T137** ("a disclosure *duty* recruits no code; a *format* does"):
+the UK prescribes **no** BO format at all and still holds the world's richest
+supply, so the active ingredient is not the format — it is the **published
+corpus**. See T144.
+
+**🔴 And the prediction I made from that, falsified in the same pass — which is
+the more useful half.** The naive law "public access recruits code" predicts
+supply in **Nigeria**, which runs **Africa's first public BO register** (CAC,
+launched 2023, full-economy scope, **4M+ companies**, structured data published
+publicly **with an API**). Measured: `nigeria CAC beneficial ownership` **0**,
+`nigeria company registration API` **0**. **Publication is necessary and not
+sufficient.** The repair, measured across eight registries: what recruits code
+is a **bulk corpus**, not an **API tap**. A tap answers a question; a corpus
+supports a product. See T145 — and note this independently confirms pass 23's
+T142 (Brazil publishing an entire population as open data) on a different plane.
+
+**🔴 The US deleted the artefact, and the deletion cost nothing because nothing
+was ever there.** FinCEN's final rule of **2026-08-11, effective 2026-08-14**,
+permanently exempts **all** domestic reporting companies *and* US persons,
+making permanent the 2025-03-26 interim final rule. The Corporate Transparency
+Act reached roughly 32 million entities under civil and criminal penalty.
+Supply measured across the mandate's entire life:
+`beneficial ownership information report FinCEN` returns **exactly one
+repository in all of GitHub** — `jerkean2139/fincen-compliance-tool`, **0★,
+created 2026-03-02, pushed 2026-03-02** (same day, never touched again),
+**no licence file** (absence proven). **One abandoned unlicensed repo for a
+criminal-penalty duty on 32 million filers.** The surviving obligation is the
+CDD Rule on financial institutions — the KYC *demand* did not die, only the
+register did. See T146.
+
+**The agent wave is four days old.** Four of the seven agent repos on this plane
+were pushed between **2026-12-02 and 2026-12-04**: `aicayzer/companies-house-mcp`
+(MIT, 35★), `ENTIA-IA/entia-mcp-server` (MIT, Spain BORME + GLEIF),
+`apier-no/apier-mcp` (MIT, Norway Brreg, **exposes signing authority** —
+`signaturrett`/`prokura`, the control question most registers hide), and
+`kavisszeto/mini-company-verification-tool` (MIT). Plus
+`StephenAbbott/opencheck` (MIT, 27★) pushed **2026-12-05**. **Every one wraps a
+register that publishes openly; none wraps FinCEN.**
+
+**🇨🇳 A fleet gap closed in passing:** `ballcheung/china-company-check-mcp`
+(**MIT**, 4★, 2026-07-03) is an MCP server and agent skill over the **official
+GSXT/SAMR** mainland-China registry. The fleet has recorded China as unreached
+for ten consecutive passes; on this plane it is reached, measured and
+permissively licensed.
+
+**Licence findings this pass, all byte-measured with the canonical positive
+control (`apache/.github` = 11,357 B / `c71d239df917`) in the same run:**
+**11 of 11 MIT bodies are true canonical MIT** (1,020 B / `fe2a9817987f`) —
+but **three only after fixing a blind spot in this KB's own MIT filter**, which
+drops lines equal to `MIT License` and therefore lets `The MIT License` and
+`The MIT License (MIT)` survive and fake a +16 B / +22 B delta (T148).
+Open Ownership **splits its licence by layer** — permissive standard, AGPL
+register (T147). Apache-2.0 exists in **at least three byte-lengths**, and
+legal 27's closing-line test false-positives on one of them (T149).
+
 
 ## 2026-12-05 (pass 23)
 

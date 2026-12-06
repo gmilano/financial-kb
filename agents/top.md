@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2398,3 +2398,68 @@ has zero despite having the strongest artefact.
   file, 12 variants". **Its default branch is `master`.** The absence was my
   instrument's, not the repo's, and the API's MIT claim was right. **Read
   `default_branch` from the search payload before probing; never assume `main`.**
+## Pass 24 (2026-12-06) — the beneficial-ownership plane: seven real agents, and every one of them wraps a register that publishes in bulk
+
+**Plane: beneficial ownership / ultimate beneficial owner (UBO) registers** — the
+EU AMLR/AMLD6 central registers and BORIS, the US Corporate Transparency Act and
+its permanent repeal, the UK PSC register under ECCTA, and the LATAM/APAC
+register map. **Nominated by pass 23 as "the cleanest remaining plane"** and
+confirmed virgin here by a 29-term census over 24,982 lines before any search
+(`beneficial owner` 0, `BODS` 0, `Open Ownership` 0, `openownership` 0, `OCDS` 0,
+`ICIJ` 0, `OCCRP` 0, `ownership graph` 0, `shareholding` 0, `company register` 0,
+`corporate registry` 0, `transparency register` 0, `nominee` 0,
+`Transparenzregister` 0, `Registro de Beneficiarios` 0, `QSA` 0,
+`register of overseas entities` 0, `CTA` 0, `libcove` 0, `cove` 0, `oc4ids` 0,
+`neo4j` 0, `rdf` 0, `datashare` 0, `Sayari` 0, …). The six non-zero anchors were
+**attributed, not resold**: `beneficial ownership` 3 / `UBO` 3 / `PSC` 2 /
+`Corporate Transparency` 3 are **pass 23's own nomination text and census line**;
+`GLEIF` 23 and `followthemoney` 4 are the **already-catalogued LEI and
+entity-resolution stack from the AML plane** (`repos/foundations.md:575-576`) and
+are deliberately **not** re-listed as findings here. Full reasoning in
+`intel/trends.md` T144–T152.
+
+**Unlike pass 23's plane, this one has a real agent layer — and its shape is the
+finding.** Seven agentic/MCP repositories were found, **six of them MIT**, and
+**every single one wraps a company register that publishes its data openly**:
+Companies House (UK) ×3, Brønnøysund/Brreg (Norway), BORME+GLEIF (Spain),
+GSXT/SAMR (China). **Not one wraps FinCEN**, whose register was never public and
+was permanently repealed on 2026-08-14. That is not a coincidence; it is T144.
+
+**Four of these seven were pushed in the last five days** (2026-12-02 → 12-04),
+so this is a live wave rather than a settled layer. Treat star counts
+accordingly: the largest is 35★ and four are at 1–4★.
+
+**Verification, first-hand, 2026-12-06:** every licence byte-read over
+`raw.githubusercontent.com` **onto a file on disk** (never a shell variable —
+command substitution strips trailing newlines and silently costs one byte per
+body); every absence proved with **5 filename variants plus a second-path
+control** on the same branch; resolution checked with `git ls-remote`
+(**30/30 live, and 2 invented negative controls —
+`gmilano/negative-control-does-not-exist` and
+`openownership/also-not-real-control` — both correctly DEAD at 0 refs**).
+Positive control in the same run: `apache/.github` = **11,357 B /
+`c71d239df917`** ✓, empty-file sha `e3b0c44298fc` ✓. `default_branch` was read
+from the search payload for every repo before probing, per pass 23's Check B —
+it mattered twice (`OpenDataServices/cove` is **`live`**,
+`openownership/indonesia-bods-mapping` is **`master`**).
+
+### The agent layer — 7 repos, 6 permissive, all verified by bytes
+
+| Repo | Licence (bytes) | ★ | Register wrapped | Pushed | Why it matters for a studio |
+|---|---|---|---|---|---|
+| https://github.com/aicayzer/companies-house-mcp | **MIT** 1,089 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 35 | UK Companies House | 2026-12-02 | **The reference agent surface on this plane.** Unofficial CLI *and* MCP server over company search, profiles, officers, filings and **ownership**, framed as due diligence. Highest-starred agent found; MIT, so it can be forked into a client engagement outright |
+| https://github.com/stefanoamorelli/companies-house-mcp | **AGPL-3.0** 34,510 B / `b71b2d2c180c` | 31 | UK Companies House | 2026-06-21 | The **copyleft** twin of the row above — same registry, same job, incompatible licence. Useful as a design reference and as the licence-routing decision in Pattern 89. Its 13-byte deviation from the canonical AGPL body is **boilerplate fill-in, not a modified grant** (T152) |
+| https://github.com/ballcheung/china-company-check-mcp | **MIT** 1,087 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 4 | **China GSXT / SAMR** | 2026-07-03 | **The fleet's first measured China-registry repo.** MCP server *and* agent skill to search and verify mainland-China companies against the official GSXT/SAMR registry. The fleet has declared China an unreached gap for ten consecutive passes; on this plane it is reached, and it is MIT |
+| https://github.com/ENTIA-IA/entia-mcp-server | **MIT** 1,089 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 1 | **Spain BORME** + VAT + GLEIF | 2026-12-03 | Verified business-identity intelligence built for MCP clients: company verification across BORME (the Spanish commercial registry gazette), VAT and GLEIF. The only EMEA-continental agent found, and it composes with the LEI stack this KB already holds |
+| https://github.com/apier-no/apier-mcp | **MIT** 1,071 B → norm **1,020 B / `fe2a9817987f`** (canonical) | 1 | **Norway Brreg** | 2026-12-04 | Norwegian company verification **plus signing authority** (`signaturrett`, `prokura`) from Brønnøysund. Signing authority is the control question UBO work actually needs and almost no register exposes — this is the one that does |
+| https://github.com/kavisszeto/mini-company-verification-tool | **MIT** 1,067 B (`LICENSE.txt`) → norm **1,020 B / `fe2a9817987f`** (canonical) | 0 | UK Companies House | 2026-12-03 | Minimal UK KYB checker. Listed for completeness and as evidence of the wave's breadth, **not** as a production candidate: 0★ and 2 refs |
+| https://github.com/StephenAbbott/opencheck | **MIT (code only)** 1,262 B / `8aa4a7d8acec` → norm 1,205 B / `51716a2d5ebb` | 27 | LEI + open corporate data + **BODS** | 2026-12-05 | Customer due-diligence checks composed from the LEI, open corporate data and BODS — i.e. **the only repo found that already wires the standard to a CDD workflow**. Its licence file declares a **code/data boundary** in its own text: MIT covers OpenCheck's source, third-party data stays under each source's terms (`ATTRIBUTIONS.md`). Declared, therefore safe — see T150 |
+
+**Honest row count: 7 agents, 6 permissive, 1 copyleft, 0 fabricated.** No row
+in this table is a header, a placeholder or an example.
+
+### The one repo on the plane that claims to be agentic and cannot be used
+
+| Repo | Licence | ★ | Verdict |
+|---|---|---|---|
+| https://github.com/cloudbadal007/ubo-detection-system | **NO LICENCE FILE** — 5 names tried on `master`, absence **proven** (`README.md` = 200 on the same branch) | 5 | Self-describes as "enterprise-grade Ultimate Beneficial Ownership detection with semantic contracts, graph reasoning, and agent memory" — exactly this plane's agentic ideal. **With no grant it is unusable for a client build.** Pushed 2026-02-14. The gap it describes is real and unfilled; see Pattern 83 |

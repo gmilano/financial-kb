@@ -1,13 +1,80 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-06 (pass 24)
+
+**Plane: beneficial ownership / UBO registers.** The foundations here are, for
+once, a genuine open standard with a genuine ecosystem — **BODS, the Beneficial
+Ownership Data Standard**, maintained by **Open Ownership**, a non-profit rather
+than a regulator. `beneficial ownership data standard` → **37** repos,
+`BODS beneficial ownership` → **35**, `beneficial ownership` → **156**.
+
+**🪦 The register died and the standard outlived it.**
+`openownership/register` — the demonstration transnational register over UK,
+Denmark, Slovakia and Armenia data — is **`archived: true`**, created
+2020-03-19, **last pushed 2024-10-30**, 20★, AGPL-3.0. The public Open Ownership
+Register closed **2024-11-29** (named source); the archive flag is first-hand
+corroboration. Datasets remain downloadable and the tooling remains maintained.
+**Anyone scoping "point the agent at the Open Ownership Register" is scoping
+against something that no longer runs.**
+
+**The licence is split by layer, and the split is the integration decision.**
+Measured across the organisation's 40 repositories:
+
+| Layer | Licence | Specimens measured this pass |
+|---|---|---|
+| The standard and anything an adopter builds with | **Apache-2.0 / MIT / BSD-3** | `data-standard` (schema: Apache by reference), `visualisation-tool` & `bods-dev-handbook` (**10,173 B / `a6cba85bc92e`**), `register-sources-bods` & `register-ingester-psc` (**11,357 B / `c71d239df917`**, exact canonical), `bodsanalysis` · `bodsld` · `indonesia-bods-mapping` (**MIT, all norm 1,020 B / `fe2a9817987f`**) |
+| The running register and its pipelines | **AGPL-3.0** | `register`, `bods-uk-psc-pipeline`, `bods-gleif-pipeline`, `beneficial-ownership-explorer` — **all four byte-identical at 34,523 B / `8486a10c4393`** |
+
+⇒ **The standard wants to be copied; the service must not be enclosed.** This
+confirms the rule legal 27 derived from housing-law repos ("ask whether the
+publisher wants to be COPIED or to avoid being ENCLOSED") and **refines it**: the
+split is not between organisations but **between layers inside one
+organisation**, declared consistently across 40 repos. See T147.
+
+**🧪 Cross-industry byte reproduction, one day apart and on another continent:**
+the AGPL-3.0 body at **34,523 B / `8486a10c4393`** measured four times here is
+**byte-identical to the body legal 27 measured in `lobojoel2003/Tenantkit`**
+(tenant law, 2026-12-06). The fleet's byte instrument now reproduces across
+industries for Apache-2.0 (11,357 B), GPL-3.0 (35,149 B) and AGPL-3.0
+(34,523 B).
+
+**Trending in the register-client layer — a four-day wave.** The new repos this
+week are not BO-specific libraries; they are **MCP servers over public company
+registers**: `aicayzer/companies-house-mcp` (MIT, 35★, 2026-12-02),
+`ENTIA-IA/entia-mcp-server` (MIT, 2026-12-03), `apier-no/apier-mcp` (MIT,
+2026-12-04), `kavisszeto/mini-company-verification-tool` (MIT, 2026-12-03),
+`StephenAbbott/opencheck` (MIT, 27★, 2026-12-05). Supporting counts:
+`KYB agent MCP` **61**, `corporate registry MCP server` **11**.
+
+**Supply tracks the corpus, not the mandate — eight registries measured:**
+
+| Registry | Public? | Bulk corpus? | Repos |
+|---|---|---|---|
+| UK Companies House PSC | Yes, free | **Yes** — monthly full snapshot | **28** (+8) |
+| Norway Brønnøysund (Brreg) | Yes | **Yes** — open bulk | **22** |
+| Indonesia (bo.ahu.go.id) | API, **not** BODS | No | 2 |
+| China GSXT / SAMR | Public lookup | No | 2 |
+| Nigeria CAC BO (4M+ companies) | **Yes, with API** | **No — tap only** | **0** |
+| Germany Transparenzregister | Access-restricted post-CJEU | No | 0 |
+| Hong Kong Significant Controllers Register | Company-held | No | 1 |
+| US FinCEN BOI | Never public; **repealed 2026-08-14** | No | 1, abandoned on creation day |
+
+**Unresolved, carried forward:** four repos on this plane have **no grant at
+all**, proven with a second-path control — `OpenDataServices/cove` (46★, branch
+**`live`**), `openownership/bodsdata` (16★), `openownership/bodsriskdetection`
+(8★) and `cloudbadal007/ubo-detection-system` (5★). The middle two are Open
+Ownership's own, in an org that licenses its other ~30 repos explicitly, so an
+upstream request has a good prior.
+
 
 ## 2026-12-05 (pass 23)
 

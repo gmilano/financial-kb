@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1242,6 +1242,61 @@ fund is. See **T138**.
 - **Canada: not measured on this plane.** No CSA equivalent of the tagged
   risk/return summary was searched for or located. Recorded as an informed gap,
   not as an absence.
+
+#### Pass 24 (2026-12-06) — beneficial ownership: the region deleted its own register, and the measured cost was one abandoned repo
+
+**The regime, and it now runs backwards.** FinCEN issued a **final rule on
+2026-08-11, effective 2026-08-14**, that **permanently exempts all domestic
+reporting companies — and US persons — from beneficial ownership reporting**,
+making permanent the **interim final rule of 2025-03-26**. Reporting is confined
+to **foreign** reporting companies, which need not report US-person beneficial
+owners or company applicants. The Corporate Transparency Act reached on the
+order of **32 million entities** under civil and criminal penalty. It is now, for
+domestic purposes, a dead letter.
+
+**Measured supply across the mandate's entire lifetime, first-hand
+`gh api search/repositories`, 2026-12-06:**
+`beneficial ownership information report FinCEN` → **exactly one repository in
+all of GitHub**: `jerkean2139/fincen-compliance-tool`, **0★, created
+2026-03-02, pushed 2026-03-02** (same day, never touched again), **no licence
+file** (5 names on `main`, absence proven with a `README.md` = 200 control).
+Supporting: `corporate transparency act` **3** · `BOI filing FinCEN` **1**.
+
+⇒ 🔴 **The largest beneficial-ownership duty ever enacted recruited one
+unlicensed repository that was abandoned on its creation day.** The null result
+cannot be blamed on obscurity or scale — the artefact was neither obscure nor
+small. **It was never published.** FinCEN's register was law-enforcement-only
+from the start: no bulk file, no public API, no corpus. See **T144** and
+**T146**.
+
+**What survives, and it is the commercially important half.** The **CDD Rule**
+obligation on covered financial institutions to collect and verify beneficial
+ownership at account opening **was not touched**. The duty shifted from *the
+company filing* to *the bank asking*, and the bank's job got **harder**: the
+federal dataset it might one day have reconciled against will now never exist
+for domestic entities. **This is why the repeal did not dent the commercial
+UBO-data market, and why the regional opportunity is a private graph rather than
+a public one** (Pattern 86).
+
+**The opportunity is therefore defensive and institution-side.**
+
+- **Do not build** a BOI filing product, a CTA compliance tracker, or anything
+  that assumes a domestic register. There is no artefact to produce or validate.
+- **Do build** examination-ready CDD evidence: a private UBO graph over the
+  institution's own onboarding records plus commercial and foreign-register
+  sources, whose deliverable is a per-account record of what was asked, what was
+  answered, and **what could not be verified and why**.
+- **The scarce skill is entity resolution over inconsistent private records**,
+  not graph rendering — so `opensanctions/nomenklatura` (**MIT**, already held in
+  `repos/foundations.md:576`) carries more weight here than anywhere else on this
+  plane.
+
+⚠️ **Canada: not measured on this plane.** No Canadian federal or provincial BO
+regime was searched for or located, and no comparison was attempted. **This is
+the fourth consecutive fleet pass to declare Canada an unmeasured gap.** Recorded
+as an informed gap, not an absence — and note this KB's own finding that Canada
+holds the strictest binding model-risk rule in the Americas, which makes the
+omission more expensive here than it looks.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -2588,6 +2643,81 @@ Africa, and any Member State's national gold-plating of the KID. **Query
 languages run:** English only, plus a Portuguese and a Spanish query aimed at
 LATAM. **German, French, Italian, Dutch and Nordic queries were not run**, and
 given this plane's EU centre of gravity that is the likeliest gap.
+
+#### Pass 24 (2026-12-06) — beneficial ownership: the EU is building the register the US just deleted, and the UK proves what actually recruits code
+
+**This region holds both the plane's regulatory momentum and effectively all of
+its open-source supply** — and the two facts have different causes, which is the
+pass's central finding.
+
+**The EU is building.** The beneficial-ownership register provisions of
+**AMLD6 — Directive (EU) 2024/1640** — fall due for **national transposition on
+2026-07-10**, with the directive's rules applying from **2027-07-10**. National
+registers are to be linked through **BORIS** (the Beneficial Ownership Registers
+Interconnection System) via the European Central Platform; the separate
+**bank-account** registers interconnection runs to **2029-07-10**. **AMLA**
+became operational **2025-07-01**, with direct supervision of selected high-risk
+entities from **January 2028** and technical standards landing across 2026–2027.
+⚠️ **One date is genuinely contested in our sources and is not resolved here:**
+whether the register-*access* provisions fell due **2025-07-10** (with a third of
+member states missing it and infringement proceedings opened) or **2026-07-10**.
+**Confirm against the EUR-Lex text of Directive 2024/1640 before quoting it.**
+
+**But the EU's registers are access-restricted, and that is why the code is not
+there.** `transparenzregister germany api` → **0** repositories. Germany's
+register is the clearest case: post-CJEU, general public access was curtailed,
+and the open-source supply is nil.
+
+**The UK is the opposite, and it is the cleanest natural experiment this fleet
+has produced** — one registrar, one statute (ECCTA 2023), two instruments,
+fourteen months, everything else held constant:
+
+| Companies House | Instrument | Repos measured 2026-12-06 |
+|---|---|---|
+| **Identity verification** — mandatory for new directors and PSCs **2025-11-18**; 12-month transition for **7M+ existing officers** via the annual confirmation statement; criminal offence to breach | a **duty** | `companies house identity verification` **4** · `ECCTA identity verification` **1** |
+| **The PSC register** — free, public, **monthly full bulk snapshot**; Companies House is now the **sole** PSC register, companies no longer keep their own | a **publication** | `companies house psc` **28** · `companies house bulk data` **8** · two independent MCP servers (35★ MIT, 31★ AGPL) · the registrar's **own MIT SDK** (1,490 refs, pushed 2026-12-04) |
+
+⇒ ★★★ **Roughly seven-to-one in favour of the publication, inside one
+jurisdiction.** The UK prescribes **no** beneficial-ownership format at all, so
+pass 23's T137 ("a duty recruits no code, a format does") cannot explain this.
+**What recruits code is the published corpus.** See **T144**.
+
+**Nigeria — recorded in this region as a measured gap, not as coverage, and it
+is the finding that falsified the simple version of the law.** Nigeria's
+Corporate Affairs Commission runs **Africa's first public BO register** (2023),
+**full-economy scope, 4M+ companies, structured data published publicly with an
+API**. Measured: `nigeria CAC beneficial ownership` **0** ·
+`nigeria company registration API` **0**. An OGP commitment schedules a pilot
+API integration between the CAC BO register and NOCOPO from **Q1 2026 to Q3
+2028**, with broader interoperability targeted **January 2028**. ⇒ **Public
+access without a bulk corpus recruits nothing** (**T145**). ⚠️ **Measured in
+English only** — the zero is not settled until the query is repeated in local
+languages.
+
+**Continental supply exists where registers publish in bulk.**
+`brreg norway api` → **22** repositories, and Norway's Brønnøysund register
+publishes open bulk data; `apier-no/apier-mcp` (**MIT**) uniquely exposes
+**signing authority** (`signaturrett`, `prokura`) — the control question most
+registers never surface. Spain appears via `ENTIA-IA/entia-mcp-server`
+(**MIT**, BORME + VAT + GLEIF). Denmark, Slovakia, Armenia and Ukraine survive
+only as **ingesters in Open Ownership's now-archived register**
+(`register-ingester-dk`, `-sk`, `ua-edr-extractor`), several themselves archived.
+
+**Opportunity, in priority order.**
+
+1. **The UK PSC corpus product (Pattern 84).** The only plane-region pair where
+   the data layer is already solved. Longitudinal ownership change — who was
+   swapped out of a structure and when — is buildable **only** from stacked bulk
+   snapshots, and nobody has productised the new ECCTA verification signal
+   appearing across the whole corpus during 2026.
+2. **AMLD6/BORIS readiness, sold to member-state registrars and to obliged
+   entities, against the 2026-07-10 transposition and 2027-07-10 application
+   dates.** BODS is the natural internal shape: Apache-2.0 for the schema, and
+   `register-sources-bods` (**11,357 B / `c71d239df917`**) is built to be
+   source-agnostic.
+3. **Do not sell a public-data product inside the access-restricted
+   jurisdictions.** Germany's zero is not a gap in the market; it is the market
+   being closed by law.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -3923,6 +4053,74 @@ paper and the APRA Connect return instructions. Pass 22 gap item 4 is
 ⇒ **APAC on this plane is Australia, and that is a one-country region until
 somebody runs the Japanese and Korean queries.** Written down so it is an
 informed gap and not mistaken for coverage.
+
+#### Pass 24 (2026-12-06) — beneficial ownership: the registers exist and are closed, so the sellable product is the client's own register
+
+**The regional pattern, and it is consistent enough to be a rule: APAC largely
+has beneficial-ownership registers, and they are largely not public.**
+
+- **Singapore.** The register of registrable controllers is held by the company
+  and **filed with ACRA since 2020-07-30**; **access is limited to authorities**,
+  not the public. The 2025 reforms add a **Corporate Service Providers Act** and
+  **nominee registers (ROND/RONS)** — a nominee-transparency step with **no Hong
+  Kong equivalent**. Threshold **25%**.
+- **Hong Kong.** The **Significant Controllers Register** has been mandatory
+  since **2018-03-01**, but each company **keeps its own** at its registered
+  office and it is **not publicly searchable**. Threshold **25%**.
+- **India.** **Significant beneficial owner** declarations under the Companies
+  Act 2013 and the **Companies (SBO) Rules 2018**, threshold **10%** (sources
+  differ: one gives 10% for listed and 25% for others). **Public access not
+  confirmed.**
+- **Indonesia.** Register from **2019** (sources also cite a public registry at
+  **bo.ahu.go.id** from July 2022), threshold **25%**, **API access** — but
+  **not published as BODS**.
+- **China.** Reachable through the official **GSXT / SAMR** registry as
+  per-entity lookup.
+- ⚠️ **Australia: our sources conflict and no date should be quoted.** One
+  reports a government commitment with a **2026** go-live target; another, dated
+  2026, states no register exists yet. **Unresolved.**
+
+**Measured supply tracks closure exactly:**
+`significant controllers register` → **1** repository in all of GitHub ·
+`indonesia beneficial ownership` → **2** · `GSXT company china` → **2**.
+Compare the UK's **28**. ⇒ **Where the register is company-held or
+authority-only, there is no corpus and therefore no commons** (**T144**,
+**T145**).
+
+**🇨🇳 A standing fleet gap closed in passing, and it is permissively licensed.**
+`ballcheung/china-company-check-mcp` — **MIT**, 1,087 B → canonical **1,020 B /
+`fe2a9817987f`**, 4★, pushed 2026-07-03 — is an **MCP server and agent skill over
+the official GSXT/SAMR registry**. The fleet has recorded China as unreached for
+**ten consecutive passes**; on this plane it is reached and measured. It is a
+lookup tap, not a corpus, so it does not change the regional conclusion — but it
+is a real, usable, MIT asset for a China-touching engagement.
+
+**The only APAC-specific foundation on the plane is Indonesian, and it is MIT.**
+`openownership/indonesia-bods-mapping` (**MIT**, 1,098 B → canonical 1,020 B,
+default branch **`master`**, 3★) maps Indonesia's BO API to BODS. **It is the
+worked template for adding any new country**, which makes it more valuable as a
+pattern than as a dependency.
+
+**The opportunity, and it is a different product from the one the West needs.**
+
+- **Nobody can sell an APAC client access to a corpus, because none exists.**
+  What a Hong Kong or Singapore company genuinely needs is to **keep its own
+  statutory register correctly** — a system of record, with agent-assisted
+  chain-walking to natural persons, quarter-on-quarter diffs, and an
+  inspection-ready extract (**Pattern 88**).
+- **Keep BODS as the internal shape.** The client then holds a register already
+  in the format the rest of the world publishes, so later cross-border
+  reconciliation is a mapping rather than a migration.
+- **Singapore's nominee registers (ROND/RONS) are the region's most interesting
+  near-term artefact** — nominee arrangements are exactly what ownership graphs
+  are built to expose, and no open-source supply addresses them.
+
+⚠️ **Declared gaps, stated so they are not mistaken for coverage.** **Japan,
+Korea, Taiwan, Malaysia, Thailand, Vietnam and the Philippines were not
+measured.** All queries on this plane were run **in English only**; energy 33's
+recipe — query in the local language using the instrument's local name — was
+**not applied** and is the cheapest available improvement for whoever retakes
+this plane. Australia remains **unresolved** per the source conflict above.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -5260,6 +5458,75 @@ confirmed against an official source and not asserted**.
 usable — CNBV's retail fund disclosure instrument is **unmeasured**),
 **Chile, Colombia, Argentina, Peru**. **Brazil is this plane's LATAM**, and that
 is a measurement, not an inference from regional commentary.
+
+#### Pass 24 (2026-12-06) — beneficial ownership: Colombia has the world's lowest threshold, Brazil routes it through the tax authority, and Mexico has no register at all
+
+⚠️ **Sourcing warning first, because it governs everything below.** The LATAM
+register map in this section rests on **secondary sources dated 2022–2025** —
+Tax Justice Network (2022), Global Financial Integrity (2025) and an IADB
+publication — **not on 2026 primary reads. No regulator site was fetched.** A
+2026 search run **in Spanish and Portuguese** returned no state-of-play material
+and surfaced **football fixtures** instead; the token collision is recorded so
+the next pass does not repeat the query shape. **Every threshold and status here
+is dated and must be confirmed** against SAT (Mexico), Receita Federal (Brazil),
+Superintendencia de Sociedades (Colombia) and ARCA/AFIP (Argentina) before any
+client commitment.
+
+**The map, as of the most recent sources available.**
+
+- **Colombia — the region's most advanced, and the world's lowest threshold.**
+  The **Registro Único de Beneficiarios Finales (RUB)** was implemented
+  **2021–2022**, with a **5%** threshold — lower than the 25% used across the EU
+  and APAC. It also reaches **foreign entities holding more than half their
+  assets in the country**. A 5% threshold captures structures every other regime
+  filters out, which makes Colombian data unusually rich.
+- **Argentina — an operating register**, threshold **20%** (shared with the
+  Dominican Republic). Reported as the region's functioning register in the
+  2025 GFI review.
+- **Brazil — collected by the tax authority, not a companies register.**
+  Beneficial ownership is reported to the **Receita Federal**, and the
+  obligation extends to **foreign entities holding Brazilian assets** or
+  carrying out certain operations.
+- **Mexico — no single operating register.** Other mechanisms have been
+  contemplated, but the 2025 review records no Registro Único in active
+  operation. **This is the region's most expensive gap: Mexico is its
+  second-largest market.**
+- **Chile — in implementation or strengthening**, with no operating register
+  confirmed in the sources consulted.
+
+**Measured supply, and it is close to nil.** `registro beneficiario final` →
+**1** repository in all of GitHub. There is **no local open-source commons** on
+this plane in this region. ⇒ Consistent with **T145**: none of these registers
+publishes a downloadable bulk corpus, so none has recruited code.
+
+**The one genuine corpus in the region is Brazil's, and it sits one layer
+sideways.** Brazil publishes **CNPJ** corporate data openly, and this KB already
+holds the finding — **T142**, pass 23 — that **Brazil publishes an entire
+population as open data where nobody else does**, measured on a different plane
+entirely. **That is the same corpus-versus-tap distinction this pass arrived at
+independently** (T145), found twice in two days by two different measurements.
+**Brazil is therefore the region's only buildable public-data engagement**: join
+the open CNPJ/QSA structure to BODS with a new mapping modelled on
+`openownership/indonesia-bods-mapping` (**MIT**, `master`), then Pattern 83.
+⚠️ **Verify the open-data scope before scoping: whether the published CNPJ/QSA
+data reaches beneficial owners or stops at the corporate shareholder chain was
+NOT established in this pass.**
+
+**Opportunity, in priority order.**
+
+1. **Colombia, procurement integrity — the region's highest-value application.**
+   The 5% threshold joined to public contracting data finds bidders who are the
+   same people. `mysociety/bluetail` (**MIT**, 1,066 B → canonical **1,020 B /
+   `fe2a9817987f`**, 13★) prototyped exactly this — beneficial ownership plus
+   contracting data. ⚠️ **Last pushed 2021-06-09: a design, not a dependency.**
+2. **Brazil, the CNPJ corpus** (above), subject to the scope check.
+3. **Mexico, scoped honestly as a build.** No register means no corpus, no
+   artefact and no commons. The engagement is a **private** UBO graph for a
+   specific institution — Pattern 86's shape, not Pattern 84's — and should be
+   priced as a build from zero, not as a configuration.
+
+⚠️ **Not measured in this region:** Peru, Uruguay, Central America and the
+Caribbean. Recorded as informed gaps.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -6223,6 +6490,95 @@ analysis where the format is generic** (North America), **the firm-to-firm
 exchange gateway where the format is bespoke** (EU), **content governance where
 there is no format** (UK), and **the corpus-based comparability product where the
 population is public** (Brazil). **Do not sell a document generator anywhere.**
+
+#### Pass 24 (2026-12-06) — beneficial ownership: the cross-region picture, the law this plane corrected, and the prediction it falsified
+
+**One plane, opposite signs in two regions inside eighteen months.** The **United
+States permanently repealed** domestic beneficial-ownership reporting (final rule
+2026-08-11, effective **2026-08-14**) while the **European Union is building**
+the same artefact to a **2026-07-10** transposition and **2027-07-10**
+application deadline, interconnected through **BORIS**. The same plane is being
+dismantled in one region and constructed in another, which makes it an unusually
+clean setting for this KB's recurring question: **does a mandated artefact
+recruit open source?**
+
+**The answer, measured across eight registries in one pass, is that the mandate
+is not the variable at all.**
+
+| Registry | Publicly accessible? | **Bulk corpus?** | Repos |
+|---|---|---|---|
+| UK Companies House PSC | Yes, free | **Yes** — monthly full snapshot | **28** (+8 bulk-specific) |
+| Norway Brønnøysund (Brreg) | Yes | **Yes** — open bulk | **22** |
+| Indonesia (bo.ahu.go.id) | API; not published as BODS | No | 2 |
+| China GSXT / SAMR | Public lookup | No | 2 |
+| **Nigeria CAC BO** (4M+ companies, Africa's first) | **Yes, with API** | **No — tap only** | **0** |
+| Germany Transparenzregister | **Access-restricted** post-CJEU | No | 0 |
+| Hong Kong Significant Controllers Register | Company-held, not searchable | No | 1 |
+| US FinCEN BOI (~32M entities, criminal penalty) | **Never public**; repealed | No | 1, abandoned on creation day |
+
+**★★★ The law, corrected twice in one pass.** Pass 23's **T137** held that *a
+duty recruits no code and a format does*. The UK breaks it: **no prescribed
+beneficial-ownership format exists, and the UK holds the richest supply on
+Earth.** The first repair — *public access recruits code* — then broke on
+**Nigeria**, which publishes a public register over 4 million companies with an
+API and has **zero** repositories. The surviving form, and the one this KB should
+carry forward:
+
+> **A duty creates filers. A published *corpus* creates builders. An API *tap*
+> creates neither — it answers a question, where a corpus supports a product.**
+
+The UK supplies the decisive evidence because it ran **both instruments on one
+registry under one statute inside fourteen months** — identity verification, a
+criminal-penalty duty on 7M+ officers, returned **4 and 1** repositories; the
+free monthly PSC bulk snapshot returned **28 and 8**, two independent MCP
+servers and the registrar's own MIT SDK. Jurisdiction, language, legal system and
+developer population are all held constant, which no cross-country comparison
+achieves. See **T144** and **T145**.
+
+**🔴 And this corrects T138, which is the more uncomfortable half.** T138
+concluded that *machine-readability does not recruit code; bespokeness does*,
+explaining pass 23's North American zero by the generic toolchain already
+covering it. On this plane the generic-toolchain explanation is unavailable —
+there is no generic beneficial-ownership reader — and yet the pattern still
+splits by **publication shape** rather than by bespokeness. ⇒ **T138 is
+narrowed: it explains why a tagged filing attracts no plane-specific code, but
+it does not generalise to planes without a generic reader. Publication shape
+does.**
+
+**🧪 This independently confirms T142 on a different plane.** Pass 23 found that
+Brazil alone publishes the *entire population* of retail fund disclosure sheets
+as open data. That is the corpus-versus-tap distinction, arrived at twice in two
+days from two unrelated measurements. **It is therefore promoted from
+observation to this KB's operative test**, and the question to put to any
+client's regulatory roadmap is no longer *"what must we file?"* but **"what does
+the registry publish, and in what shape?"**
+
+**The supply picture, cross-region.** `beneficial ownership` returns **156**
+repositories, `beneficial ownership data standard` **37**. The ecosystem is real
+and it has a centre: **BODS**, maintained by **Open Ownership**, a non-profit
+rather than a regulator — which **confirms pass 23's T139** (the code sits on the
+*industry body's* artefact, not the regulator's) on a second plane. But the
+organisation **splits its licence by layer** — permissive standard and adopter
+libraries, **AGPL-3.0 register and pipelines** (**T147**) — and **the running
+register has been switched off**: `openownership/register` is `archived: true`,
+last pushed 2024-10-30, the public instance closed **2024-11-29**. **The standard
+outlived the register.**
+
+**The agent layer is four days old and regionally lopsided.** Seven agent/MCP
+repos, six MIT, pushed mostly **2026-12-02 → 12-05**: UK ×3, Norway, Spain,
+China, plus one BODS-wired CDD tool. **Every one wraps a register that publishes
+openly; none wraps FinCEN.** Nobody has composed them into a single surface, and
+that composition — normalising every register into BODS so countries stay
+swappable — is the clearest unclaimed engagement on the plane (**Pattern 85**).
+
+**Where a studio should stand, cross-region.** EMEA for the UK corpus and the
+AMLD6/BORIS build-out; LATAM for Colombia's 5%-threshold procurement-integrity
+play and Brazil's open CNPJ corpus; APAC for internal statutory registers, since
+no corpus exists to sell; North America for private CDD graphs, since the public
+register is gone. **The permissive chain for all four exists and is verified**
+(Pattern 83); **the one thing that does not exist is a maintained, permissively
+licensed, runnable register platform** — and that absence, not the regulation, is
+the engagement.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -7067,3 +7423,139 @@ run it:**
 > its own deadline.** And re-measure `karlkauc/findatex-validator`'s `LICENSE`:
 > if it becomes 11,357 B / `c71d239df917`, the upstream issue worked and the
 > repo becomes the plane's best asset.
+
+### Gap register — pass 24 additions (2026-12-06)
+
+Plane: **beneficial ownership / ultimate beneficial owner (UBO) registers** — EU
+AMLR/AMLD6 and BORIS, the US Corporate Transparency Act and its permanent
+repeal, the UK PSC register under ECCTA, and the LATAM/APAC map. **Nominated by
+pass 23 as "the cleanest remaining plane"** and confirmed virgin by a **29-term
+census over 24,982 lines** before any search, with all six non-zero anchors
+attributed rather than resold (`beneficial ownership` 3, `UBO` 3, `PSC` 2,
+`Corporate Transparency` 3 = **pass 23's own nomination text and census line**;
+`GLEIF` 23 and `followthemoney` 4 = **the already-catalogued LEI and
+entity-resolution stack from the AML plane**, deliberately not re-listed).
+
+**Closed this pass:**
+
+- **Pass 23's inherited three-part prediction — DISCHARGED, with one leg
+  failing.** `CaptorAB/findatex-schemas` is still **1,082 B / `ce4ae09ece0e`**
+  with its 4 curly quotes ✅; `consumer composite investments` is still **0** ✅;
+  but `karlkauc/findatex-validator` is **11,268 B / `5fcf4ec6c692`**, **not** the
+  canonical 11,357 — **the upstream fix did not land and the repo remains
+  blocked** ❌. See **T153**.
+- **Pass 23's nomination of the beneficial-ownership plane — taken and
+  completed**, including the "virgin legal hook, occupied supply layer" trap it
+  warned about: the supply layer was censused **before** searching and the
+  GLEIF/FollowTheMoney overlap was attributed and excluded.
+- **The fleet's China gap — closed on this plane, after ten consecutive passes
+  declaring it.** `ballcheung/china-company-check-mcp` (**MIT**, canonical
+  1,020 B / `fe2a9817987f`) wraps the official GSXT/SAMR registry. A lookup tap,
+  not a corpus, so it does not alter the regional conclusion.
+- **Legal 27's T143 Apache close-line test — CORRECTED.** It false-positives on
+  the 10,173 B appendix-stripped variant, which is a complete grant. See
+  **T149**.
+- **Legal 27's byte-floor rule for short licence files — CORRECTED to the
+  operative-clause test.** See **T151**.
+- **This KB's own MIT normalisation filter — FIXED.** It under-matched the title
+  line and faked deltas on three of eleven bodies. See **T148**.
+
+**Declared open, not quietly left out:**
+
+1. **No primary regulatory text was byte-read — the 20th consecutive fleet
+   pass.** Every regulatory figure in this pass (FinCEN's final-rule dates,
+   AMLD6 deadlines, ECCTA commencement, ACRA/SCR/SBO thresholds, the LATAM map)
+   is a **named-source search result, not a primary read**. `eur-lex.europa.eu`,
+   `federalregister.gov`, `fincen.gov`, `gov.uk` and the LATAM regulators were
+   **not fetched**. **Every date here is second-hand and should be treated as
+   such.**
+2. **One EU date is contested and unresolved:** whether AMLD6's register-*access*
+   provisions fell due **2025-07-10** or **2026-07-10**. Sources conflict
+   directly. Confirm against the EUR-Lex text of Directive 2024/1640.
+3. **Australia is unresolved:** one source reports a committed register with a
+   **2026** target, another that none exists. **No date should be quoted.**
+4. **Canada: not measured on this plane — fourth consecutive fleet pass to
+   declare it.**
+5. **All queries were run in English only.** Energy 33's recipe — query in the
+   local language with the instrument's local name — was **not applied**. This
+   most affects **Nigeria** (whose measured zero is therefore provisional),
+   **Japan, Korea, Taiwan, Malaysia, Thailand, Vietnam, the Philippines** (not
+   measured at all), and the LATAM map, where the Spanish/Portuguese query
+   returned **football fixtures** rather than regulatory material.
+6. **LATAM rests on 2022–2025 secondary sources**, not 2026 reads: Tax Justice
+   Network 2022, Global Financial Integrity 2025, IADB. **Peru, Uruguay, Central
+   America and the Caribbean were not measured.**
+7. **Not verified by execution — nothing was run.** No repository was cloned,
+   built or executed. Whether `openownership/bods-uk-psc-pipeline` actually
+   produces valid BODS 0.4 from a current PSC snapshot is the viability test for
+   **Pattern 84** and is **UNEXECUTED**. Likewise `visualisation-tool` was not
+   rendered and `lib-cove-bods` was not run against a sample file.
+8. **Whether Brazil's published CNPJ/QSA open data reaches beneficial owners or
+   stops at the corporate shareholder chain was NOT established**, and Pattern
+   87's Brazil recipe depends on it.
+9. **Repo counts are a proxy for supply** and undercount non-GitHub and
+   non-English ecosystems. The eight-registry table in the Global section should
+   be read as a strong signal, not a census.
+10. **Unverified claims deliberately not propagated:** that the Open Ownership
+    Register's closure date (2024-11-29) is exact — the repository's
+    `archived: true` and 2024-10-30 last push corroborate it but do not
+    establish it; that any repo on this plane has production users (the largest
+    is 35★ and most are 0–5★); and the "spring 2026" UK corporate-director
+    verification extension, which is secondary commentary only.
+11. **`openownership/bodsdata` (16★) and `bodsriskdetection` (8★) have no
+    licence** in an organisation that licenses its other ~30 repositories
+    explicitly. **Opening an upstream issue is the cheap high-value action and
+    was NOT done this pass.**
+
+**Nominated for a future pass — censused 0 across all eight files before
+nominating, so these are virgin and not guesses:**
+
+- **Securities settlement cycle / T+1 migration** — `settlement cycle` 0,
+  `post-trade` 2, `T+1` 1, `CSDR` 1. Anchors: the **EU/UK/Switzerland move to
+  T+1 on 2027-10-11**, the US/Canada/Mexico transition of May 2024, India
+  already at T+1 and testing T+0. **Four regions with genuinely different
+  states — the best regional spread left on the board.** ⚠️ Attribute
+  `ISO 20022` (**54**) first: the messaging layer is occupied.
+- **MiCA stablecoin reserve attestation** — `e-money token` 0, `stablecoin` 1,
+  `MiCA` 3. Hook: reserve composition and redemption-right reporting.
+- **Mortgage servicing / loss mitigation** — `mortgage servicing` 1, `escrow` 1,
+  `loss mitigation` 3. ⚠️ **Pass 23 already warned this needs a new door, not a
+  re-search**: this KB declared the mortgage plane an informed gap and measured
+  MISMO absent (`agents/top.md:1189`).
+- **Chargeback / dispute management** — but ⚠️ `chargeback` **12** and
+  `interchange` **15** were measured and **not attributed**; census those before
+  opening, or it is the occupied-supply trap again.
+- **Consumer credit reporting *disputes*** — **still open, carried from pass 23
+  unchanged** (`credit report` 0, `credit bureau` 0, `Cadastro Positivo` 0,
+  `CIBIL` 0), with pass 23's warning intact: `FCRA` 5 and `moov-io/metro2`
+  occupy the *furnisher* side.
+- **FINOS / Linux Foundation 2026 report on AI and open source in financial
+  services** — **still open, fifth consecutive pass.** Surfaced 2026-08-31,
+  never read. It is the single document most directly about this KB's own
+  subject and it keeps being deferred.
+
+**🆕 My own falsifiable prediction, in the same format as the one I was left —
+run it:**
+
+> **Leg 1 (the law).** Re-measure `nigeria CAC beneficial ownership` and
+> `nigeria company registration API`, **and this time run the query in local
+> languages**. **If both remain 0 while Nigeria's public register and API
+> continue to operate, T145 is confirmed a second time: publication without a
+> bulk corpus recruits nothing.** If local-language querying surfaces a real
+> ecosystem, **T145's Nigeria leg is an instrument artefact and must be
+> withdrawn** — and the English-only limitation declared in gap item 5 becomes
+> the fleet's most expensive measurement defect.
+>
+> **Leg 2 (the layer rule).** Re-measure the four Open Ownership AGPL bodies
+> (`register`, `bods-uk-psc-pipeline`, `bods-gleif-pipeline`,
+> `beneficial-ownership-explorer`) and confirm they are still **34,523 B /
+> `8486a10c4393`**, and that no *adopter library* has moved to AGPL. **An
+> adopter library under AGPL, or the register relicensed permissive, kills
+> T147.**
+>
+> **Leg 3 (the upstream ask).** Open an issue on `openownership/bodsdata` and
+> `openownership/bodsriskdetection` requesting an explicit grant, then record
+> the outcome. Pass 23 tried this route on `findatex-validator` and, measured
+> today, **it did not land** — this is a better-prior test of the same tactic,
+> because the publisher is a transparency non-profit that licenses everything
+> else.
