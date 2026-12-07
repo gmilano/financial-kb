@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2531,3 +2531,75 @@ Package**, a DFT physics code — see **T162**).
   convention, is **T156**.
 - **No target repository was cloned.** Everything above came from
   `search/repositories`, raw file reads, `git ls-remote` and README reads.
+
+## Pass 26 (2026-12-07) — the accessibility plane: the richest agent layer this KB has ever measured, and it cannot certify the duty it is bought for
+
+**Plane: digital accessibility as a financial-services obligation** — the
+European Accessibility Act (**Directive (EU) 2019/882**), whose Annex I reaches
+**consumer banking services** and **self-service terminals (ATMs and payment
+terminals)**; **EN 301 549**; and the national instruments beside them
+(Germany's **BFSG**, Argentina's **BCRA Comunicación "A" 7517/2022**, US **ADA
+Title III**, Brazil's **e-MAG**, Colombia's **MinTIC 1519/2020**, Japan's **JIS
+X 8341-3**, Korea's **KWCAG 2.1**). Confirmed virgin by a **24-term census over
+27,610 lines before any search** — `WCAG` **0**, `EN 301 549` **0**, `axe-core`
+**0**, `pa11y` **0**, `ATM` **0**, `self-service terminal` **0**, `screen
+reader` **0**, `a11y` **0**, `2019/882` **0**, `European Accessibility Act`
+**0**, `VPAT` **0**, `eMAG` **0** — with all five non-zero anchors attributed to
+pass 18's government-org sweep and one cross-KB reference. Full reasoning in
+`intel/trends.md` **T166–T179**.
+
+### The two findings that govern every row below
+
+**First: the supply is enormous and that is a measurable consequence of
+testability, not of market size.** `accessibility mcp server` returns **826**
+repositories; `a11y agent` **404**; `wcag mcp` **298**. Pass 25 measured
+**one** travel-rule messaging agent on a plane carrying criminal AML exposure.
+**826 : 1**, and the discriminator is that a developer can run an accessibility
+check to completion alone, against criteria the W3C publishes for free, with no
+counterparty to provision (**T171**, confirming **T163** at the opposite
+extreme).
+
+**Second, and this is what a studio must say out loud: none of these rows can
+discharge the duty.** Automated coverage of WCAG success criteria is reported
+between **13% and 31%** depending on the study, against a widely-quoted **57%**
+that measures *share of issues by volume* and is acknowledged to be dominated by
+colour contrast (**T172**). ⚠️ **An agent that passes every row below has
+evidence about roughly a third of the criteria. Sold as "compliance", that is a
+misrepresentation; sold as "the automatable third, with the remainder
+documented by hand", it is the correct deliverable** — and under **T166** there
+is no cited harmonised standard to lean on either, so the human half is not
+optional.
+
+| Repo | Licence (BYTES + ladder stage) | ★ | Pushed | Region | What it actually is |
+|---|---|---|---|---|---|
+| https://github.com/Community-Access/accessibility-agents | **MIT** 1,069 B / `63ec85a190f2`, canonical at **S3** (`d39f4bb1c6e7`, 162 tok) | 466 | 2026-12-07 | Global | **The strongest permissive pick on the plane.** WCAG 2.2 AA review packaged as Agent Skills plus an **edit gate** — it blocks a change rather than reporting on it afterwards. The gate is the part worth taking: it moves accessibility from audit to CI |
+| https://github.com/squirrelscan/squirrelscan | **MIT** 1,069 B / `db74f428b820` | 344 | 2026-12-04 | Global | 350+ audit rules across SEO, performance, security **and** accessibility, driven by a coding agent. **Breadth is the attraction and the risk**: accessibility is one axis of many, so its WCAG coverage is shallower than a dedicated engine's |
+| https://github.com/Muhnad/a11y-checker | **MIT** 1,076 B / `1c754b223002`, canonical at **S3** | 117 | 2026-12-05 | Global | "Accessibility scanner for humans and AI agents" — a dual-interface scanner. Copyright line dates to **2016**, so this is a pre-LLM tool retrofitted for agents, which is why its rule set is more mature than its star count suggests |
+| https://github.com/mgifford/ACCESSIBILITY.md | **MIT** 1,086 B / `bb10518e53bb` | 86 | 2026-12-07 | Global | **A FORMAT, not a scanner** — an `ACCESSIBILITY.md` convention deliberately aligned with `AGENTS.md`, telling a coding agent the accessibility rules of *this* repository. **The cheapest thing on this list to adopt and the only one that addresses the 69–87% of criteria automation cannot reach**, by carrying human decisions to the agent |
+| https://github.com/ginader/born-accessible-ui | **Apache-2.0** 11,358 B / `cfc7749b96f6`, grant body canonical at **S1** (`59d8f0ba87ad`, 1,413 tok) | 14 | 2026-10-25 | Global | Agent Skill **plus a Playwright/axe-core verification loop** — the agent writes, the loop checks, the agent repairs. **The only row that closes the loop rather than reporting**, and the only Apache-2.0 agent found. ⚠️ Its checker is axe-core, which is MPL-2.0 (**T168**) |
+| https://github.com/priyankark/a11y-mcp | **MPL-2.0** 16,725 B / `1f256ecad192`, canonical at **S3** (`5d0e91148e60`) | 53 | 2026-12-06 | Global | MCP server performing axe-based audits on webpages. **Copyleft wrapper over a copyleft engine — at least honest about it.** Weak, file-level copyleft: usable by a studio that does not modify the MPL files themselves |
+| https://github.com/visionably/outloud | **Apache-2.0** 11,358 B / `cfc7749b96f6` (same sha as Lighthouse) | 18 | 2026-10-06 | Global | **"What a PDF says out loud"** — a **PDF/UA-1 + WCAG** checker that runs anywhere. **The most financially specific row here**: bank statements, terms and fee documents are PDFs, and the EAA reaches the documents a banking service hands a consumer, not only the web page |
+| https://github.com/adamopoulosa1980/pdf_accessibility | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 9 | 2026-05-26 | Global | PDF **remediation** engine combining AI structural tagging with validation — the repair half of the statement problem. Low stars, recent-but-not-current push; **treat as a reference implementation, not a dependency** |
+| https://github.com/ericovirgy/agentic-web-check | **MIT** 1,087 B / `6f4e0ca9db28` | 3 | 2026-10-12 | Global | **43 checks for whether an AI AGENT can use a website** — not whether a human with assistive technology can. **Catalogued because the distinction is the plane's most interesting edge**: agent-usability and accessibility overlap in semantics and diverge on everything sensory. **It is not an EAA control and must not be sold as one** |
+| https://github.com/zivtech/accessibility-skills | **GPL-3.0** 35,149 B / `3972dc9744f6` | 16 | 2026-11-27 | Global | Planner/critic/auditor agent skills for WCAG 2.2 in Claude Code — **architecturally the most interesting design on the list** (an explicit critic stage, which is the right shape for the non-automatable criteria). **COPYLEFT: catalogue the design, do not vendor the code** |
+| https://github.com/ctoldigital/axuse | ⛔ **PolyForm Noncommercial 1.0.0** 4,666 B / `1745b3b09051` — API says `NOASSERTION` | **819** | 2026-11-03 | Global | **The highest-starred artefact on the plane and a studio may not bill against it.** "Accessibility-first browser & computer use for AI agents — one MCP server for every harness." **NONCOMMERCIAL. Do not put it in a client engagement** (**T169**). PolyForm was at **0** occurrences in this KB before this pass |
+
+**Eleven rows, all eleven byte-verified and all eleven re-resolved live by
+`git ls-remote` at publication time.** Licence split: **six MIT/Apache-2.0
+usable**, **two MPL-2.0** (weak copyleft, usable with care), **one GPL-3.0**
+(catalogue only), **one PolyForm Noncommercial** (forbidden), and one row
+(`outloud`/`pdf_accessibility`) that is permissive but immature.
+
+⚠️ **REGION: every row is marked `Global` and that is a measurement, not
+laziness.** Each targets **WCAG**, which is jurisdiction-neutral; **not one
+agent found implements a national technical reference** — no ONTI Disposición
+6/19, no e-MAG, no NTC 5854, no KWCAG 2.1, no JIS X 8341-3. **The regional
+instruments of T174/T175 have no agent layer at all**, which is the pass's
+clearest commercial opening and is recorded as a declared gap in
+`intel/market.md`, not as silence.
+
+⚠️ **No target repository was cloned.** Every row came from
+`search/repositories`, `raw.githubusercontent.com/<slug>/HEAD/` byte reads with
+a positive channel control, `git ls-remote <url> HEAD` (**without `-h`** —
+see **T173**, the inherited form reports every live repo dead), and README
+reads.

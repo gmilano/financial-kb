@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Foundational Repositories — Financial Services
@@ -2713,3 +2713,61 @@ usable in client work without contacting the author.
 | https://github.com/ComplyRail/complyrail-app | **NOASSERTION** | 0 | 2026-11-29 | **On-chain travel rule for Stellar anchors** — a Soroban contract with a VASP registry and thresholds. The only on-chain enforcement attempt found. No grant |
 | https://github.com/OpenVASP/ovips | **NOASSERTION** | 1 | 2024-01-15 | OpenVASP improvement proposals — **the association's own process repo, unlicensed**, which is half of why its hygiene is 2/4 (T158) |
 | https://github.com/notabene-id/openvasp-node-client | MIT | 1 | 2021-03-25 | **`archived: true`.** A commercial vendor's abandoned OpenVASP client. Recorded as the plane's one dead permissive artefact |
+
+## Pass 26 (2026-12-07) — the accessibility foundations: the engines are copyleft, the wrappers are permissive, and the criteria themselves are not open source at all
+
+**This plane inverts pass 25's licence picture exactly.** The travel rule gave a
+**full MIT protocol stack under one owner** with no routing dilemma and an
+architectural constraint instead. Accessibility gives the opposite: **a licence
+routing problem at the centre and no architectural constraint at all** — every
+engine below runs standalone on a laptop.
+
+**The structural finding is that the permissive licence sits on the glue.** Two
+independent project families, measured by bytes:
+
+- **`dequelabs/axe-core` is MPL-2.0** and is the detection engine behind most of
+  the agent layer in `agents/top.md`.
+- **`pa11y/pa11y` is LGPL-3.0.**
+- **`veraPDF/veraPDF-library` is GPL-3.0 per the API while `veraPDF/veraPDF-rest`
+  is MIT** — copyleft engine, permissive REST wrapper, same organisation.
+
+==> **An ingestor that records the licence of the repository it found records
+MIT and is wrong about the deliverable.** The MIT governs the integration; the
+thing that decides whether a control passed is copyleft (**T168**).
+**GENERALISATION: on any plane whose valuable artefact is a RULE ENGINE, expect
+the engine to be copyleft and the integration permissive — the permissive
+licence lands on the part that is cheap to rewrite.**
+
+🟢 **The actionable half: three permissive engines genuinely exist, so the
+copyleft route is a choice rather than a necessity.** Lighthouse (Apache-2.0,
+31,332★), IBM `equal-access` (Apache-2.0) and Microsoft
+`accessibility-insights-web` (MIT) are all real and maintained. **A studio that
+needs to ship a detector inside a client deliverable should route to these three
+deliberately, not inherit axe-core by accident through a wrapper.**
+
+| Repo | Licence (bytes) | ★ | Layer | Pushed | Why it is foundational |
+|---|---|---|---|---|---|
+| https://github.com/dequelabs/axe-core | **MPL-2.0** 15,921 B / `af175b9d96ee` — the **plain-text variant**; grant proven identical to canonical MPL at ladder **S3** (`5d0e91148e60`, 2,344 tok) | **7,991** | The engine | 2026-12-07 | **The centre of gravity of the entire plane.** Nearly every agent row in `agents/top.md` is a wrapper over this. Its 804-byte shortfall against the canonical MPL file is **decorative ASCII rules, not a modified grant** (**T178**). **Weak, file-level copyleft: a studio may ship it unmodified; modifying the MPL files themselves triggers disclosure of those files** |
+| https://github.com/GoogleChrome/lighthouse | **Apache-2.0** 11,358 B / `cfc7749b96f6`, grant body canonical at **S1** (`59d8f0ba87ad`, 1,413 tok) | **31,332** | The engine (permissive) | 2026-12-04 | **The permissive detector a studio should reach for first.** Ships an accessibility category built on axe rules but is itself Apache-2.0 and already present in most CI estates. ⚠️ Its accessibility score is a **weighted subset**, not a WCAG conformance statement — do not hand a client a Lighthouse number as evidence |
+| https://github.com/IBMa/equal-access | **Apache-2.0** 11,362 B / `9da592e47301` — **placeholder filled** (`Copyright 2020 International Business Machines`); grant body canonical at **S1**, identical to Lighthouse | 789 | The engine (permissive) | 2026-11-13 | IBM's accessibility checker engine and rule set — **the only enterprise-grade permissive ALTERNATIVE rule set to axe-core**, which matters because two independent rule sets disagreeing is the cheapest signal that a finding is real. Its `LICENSE` is the worked example behind **T167**: four deviations, **+4 B**, grant intact |
+| https://github.com/microsoft/accessibility-insights-web | **MIT** 1,092 B / `46fd53997e81` — opens with a Microsoft copyright preamble, canonical MIT at ladder **S3** (`d39f4bb1c6e7`, 162 tok) | 964 | Tooling (permissive) | 2026-12-02 | Microsoft's accessibility tooling, including **guided manual assessments** — which is precisely the 69–87% of criteria the automated engines cannot reach (**T172**). **The most under-rated row here: it is the only foundational repo that structures HUMAN judgement**, and that is the scarce deliverable on this plane |
+| https://github.com/pa11y/pa11y | **LGPL-3.0** 7,651 B / `da7eabb7bafd` | **4,610** | The engine (copyleft) | 2026-11-16 | The long-standing CI-first accessibility runner, and the second-most-cited engine in the literature after axe. **LGPL-3.0: usable as a linked/invoked tool, hazardous to vendor into a proprietary deliverable.** Run it as an external process; do not bundle it |
+| https://github.com/w3c/wcag | **NOASSERTION, correctly** — `LICENSE.md` is **155 B** / `7a3ad7d36b88` and is a **POINTER** to the W3C Document License, not a grant | 1,540 | The criteria | 2026-12-07 | **The normative success criteria themselves — and they are not open source.** The file contains one sentence and a URL. ⚠️ **Cite the criteria, apply them freely, and do NOT ship the specification prose inside a client deliverable.** This is the case that proves `NOASSERTION` carries no information in either direction (**T170**) |
+| https://github.com/veraPDF/veraPDF-library | **GPL-3.0 per API; NO LICENCE FILE LOCATED** across 16 probed names, with `README.md` = 200 as channel control | 354 | Document validation | 2026-12-06 | **The industry-supported PDF/A and PDF/UA validator** — the reference implementation for whether a bank statement is a tagged, accessible document. **Copyleft and byte-unverified: catalogue, do not derive** (**T179**) |
+| https://github.com/veraPDF/veraPDF-rest | **MIT** 1,080 B / `649c4c96f880` | 30 | Document validation (wrapper) | 2026-11-27 | **The second instance of the wrapper/engine split, and the usable escape hatch.** MIT REST services over the GPL-3.0 validator: a studio can ship its own client against this interface and run the engine as a separate service. **This is the architecture the licence split forces, and it is a legitimate one** |
+| https://github.com/lucasm/barra-acessibilidade-emag | **MIT** 1,069 B / `39e5c4da3300` | 4 | Regional reference (LATAM) | **2021-08-12** | **The best Brazilian e-MAG asset found, and it is five years stale.** An accessibility bar implementing the Brazilian federal government's e-MAG standard. **Recorded as the measured ceiling of the LATAM layer, not as a recommendation** (**T175**) — the honest finding is that the region with the only supervisor-enforced mandate has nothing current to fork |
+| https://github.com/manuelfernandezdg/accesibilidadColor | **MIT** 1,074 B / `b8fc92afea32` | 2 | Regional reference (EMEA/LATAM, Spanish) | 2026-08-28 | A dependency-free static contrast evaluator in Spanish. **Catalogued for one reason: it is the highest-starred Spanish-language accessibility tool found in a `total_count` of 5**, against 826 in English. **A 2★ repo is the top of a regional layer — that is the finding** |
+
+**Ten rows, all ten re-resolved live by `git ls-remote <url> HEAD` at
+publication time, nine of ten byte-read** (`veraPDF-library` is the declared
+exception and the reason is recorded, not glossed).
+
+⚠️ **The scarcity measurement that frames the whole layer:** the query
+`banking core open source accessibility` returns a `total_count` of **1**, and
+the single row is a 0★ abandoned project. **No open-source core-banking platform
+advertises accessibility conformance** — including `apache/fineract` (2,713★),
+whose own licence file could not be located at 16 probed names (**T179**).
+**For a bank, the accessible surface is the front end, and the front end of the
+leading open-source banking stack — `openMF/web-app`, 406★ — is MPL-2.0**
+(16,725 B / `1f256ecad192`, canonical at S3), **i.e. the one layer where a
+studio would do its accessibility work is the copyleft one.**

@@ -1,13 +1,72 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-07 (pass 26)
+
+**Plane: accessibility as a financial-services duty** (EAA / Directive (EU)
+2019/882 Annex I — consumer banking services and self-service terminals;
+EN 301 549; BFSG; BCRA "A" 7517/2022; ADA Title III; e-MAG; KWCAG 2.1;
+JIS X 8341-3). Virgin by a 24-term census over 27,610 lines (`WCAG` **0**,
+`axe-core` **0**, `ATM` **0**, `2019/882` **0**). Reasoning in `intel/trends.md`
+**T166–T179**.
+
+**What is new this week, in one sentence: the agent layer on this plane is the
+largest this KB has measured and it is growing on a duty whose measuring stick
+is not yet cited.**
+
+- 🥇 **`Community-Access/accessibility-agents` — 466★, MIT, pushed 2026-12-07
+  (the day of this pass).** WCAG 2.2 AA review as Agent Skills **plus an edit
+  gate**. The gate is the novelty: it refuses a change rather than reporting on
+  it later. **The strongest permissive pick on the plane.**
+- ⛔ **`ctoldigital/axuse` — 819★, pushed 2026-11-03, and it is NOT usable by a
+  consultancy.** The API reports `NOASSERTION`; the file is **PolyForm
+  Noncommercial 1.0.0** (4,666 B / `1745b3b09051`). **The most popular artefact
+  on the plane is the one Globant may not bill against** (**T169**). `PolyForm`
+  and `Noncommercial` were both at **0** occurrences in this KB before today.
+- **`mgifford/ACCESSIBILITY.md` — 86★, MIT, pushed 2026-12-07.** Not a scanner:
+  an `ACCESSIBILITY.md` convention deliberately shaped after `AGENTS.md`, so a
+  coding agent inherits a repository's accessibility decisions. **The cheapest
+  adoption on this list, and the only one aimed at the criteria automation
+  cannot reach.**
+- **`ginader/born-accessible-ui` — 14★, Apache-2.0.** Agent Skill **plus a
+  Playwright/axe-core verification loop** — write, check, repair. **The only row
+  that closes the loop, and the only Apache-2.0 agent found.**
+- **`priyankark/a11y-mcp` — 53★, MPL-2.0, pushed 2026-12-06.** axe-based MCP
+  audits; copyleft wrapper over a copyleft engine.
+- **`squirrelscan/squirrelscan` — 344★, MIT** and **`Muhnad/a11y-checker` —
+  117★, MIT** (copyright line dates to **2016**: a pre-LLM scanner retrofitted
+  for agents).
+- ⚠️ **`ericovirgy/agentic-web-check` — 3★, MIT — catalogued for its edge, not
+  its size.** 43 checks for whether **an AI agent** can use a website, which is
+  *not* whether a human with assistive technology can. **It overlaps
+  accessibility in semantics and diverges on everything sensory. It is not an
+  EAA control and must not be sold as one.**
+- 🟡 **`zivtech/accessibility-skills` — 16★, GPL-3.0.** Planner/critic/auditor
+  skills — **the best architecture on the plane** (an explicit critic stage is
+  the right shape for non-automatable criteria) and **copyleft: take the design,
+  not the code.**
+
+**Supply measurement (T171): `accessibility mcp server` 826 · `a11y agent` 404 ·
+`wcag mcp` 298 · `axe-core accessibility agent` 86. Against ONE travel-rule
+messaging agent in pass 25. 826 : 1 — and the discriminator is testability, not
+market size or regulatory pressure.**
+
+⚠️ **And the counterweight, which belongs in the same breath: automated coverage
+of WCAG criteria is reported at 13–31%, against a widely-quoted 57% that
+measures issues BY VOLUME and is dominated by colour contrast (T172). The agent
+layer is abundant and structurally cannot certify compliance.**
+
+⚠️ **Region: all rows `Global`. NOT ONE agent implements a national technical
+reference** — no ONTI 6/19, e-MAG, NTC 5854, KWCAG 2.1 or JIS X 8341-3.
+**Declared gap, not silence.**
 
 ## 2026-12-06 (pass 25)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1341,6 +1341,51 @@ world is American.
 ⚠️ **Three thresholds live or pending in one region ($3,000 / CAD 1,000 /
 proposed $250) ⇒ threshold is configuration, parameterised by jurisdiction AND
 effective date.** Never a literal.
+
+#### Pass 26 (2026-12-07) — accessibility as a financial duty: no federal web rule, no deadline, and a litigation market instead
+
+**The instrument a US bank faces is not a regulation.** **ADA Title III** makes
+banks and insurance offices places of public accommodation, and **the DOJ has
+issued no web accessibility regulation under Title III** — so there is **no
+federal technical standard and no compliance date** for a US bank's digital
+channels. One compliance guide reports that in **February 2026** the DOJ told a
+federal court that Title III's nondiscrimination and auxiliary-aids provisions
+reach web accessibility; **that page's own date metadata conflicts with its
+content and the filing was not verified through this session's channels** —
+recorded as a claim, not a fact.
+
+🔴 **THE CROSS-KB TRAP THIS PASS NEARLY FELL INTO, AND IT IS THE REGION'S MOST
+IMPORTANT ENTRY (T176).** This KB already contains, at `intel/trends.md:1190`,
+**technology pass 13**'s correctly-researched finding that **ADA Title II was
+pushed to 2027-04-26 / 2028-04-26**. **Those dates do not apply to banks.**
+Title II binds **state and local government entities** (its April 2024 DOJ rule
+sets **WCAG 2.1 AA** for them); banks are **Title III**. ==> **A sound citation
+from a sibling KB becomes false data when carried across an industry boundary,
+because the two titles of the same statute bind different parties. Before
+reusing a fleet cross-reference, check that the OBLIGED PARTY matches.**
+
+**What the region actually has is volume, and the figures are irreconcilable —
+recorded as a RANGE, never a point:** **5,114** web-accessibility ADA suits in
+2025 (one source); **more than 4,600** in 2025 (another); **3,117** federal web
+suits in 2025, **up 27%**, attributed to Seyfarth. A claimed **+37% in Q1 2026**
+with "financial institutions the fastest-growing defendant segment" **could not
+be verified** and sits uneasily against another source putting financial
+services at **~6%** of all ADA website suits. ⚠️ **Vendors routinely present the
+Title II rule's WCAG 2.1 AA as the de facto Title III standard of care; that is
+a VENDOR CHARACTERISATION, not a holding.**
+
+**Credit unions carry an extra layer** (NCUA guidance, plus Section 508 exposure
+for some), and one source makes the commercially relevant point plainly: **a
+credit union cannot transfer liability to its core banking or digital banking
+vendor.** ==> **In NA the buyer is the general counsel, not the compliance
+officer, and the sale is litigation-cost avoidance rather than a deadline** —
+consistent with this KB's standing rule that NA never buys the deadline.
+
+🟢 **The permissive engine layer is American-anchored** (`lighthouse`
+Apache-2.0 31,332★, `accessibility-insights-web` MIT 964★, `equal-access`
+Apache-2.0 789★ — Google, Microsoft and IBM respectively), **so the region that
+has the weakest duty publishes the strongest permissive tooling.** A studio
+building for EMEA or LATAM obligations will nonetheless be building on NA code.
 
 ### EMEA
 
@@ -2811,6 +2856,68 @@ travel-rule or TFR connector as open source; **Germany and France not measured
 separately; Africa and the Middle East not measured at all** (second
 consecutive pass with Africa as a declared gap).
 
+#### Pass 26 (2026-12-07) — accessibility as a financial duty: the duty binds, the measuring stick is uncited, and the Commission is prosecuting the transposition
+
+**EMEA is the only region with a dated, in-force accessibility obligation
+naming consumer banking, and the region where the standard to measure it
+against is missing.** The **European Accessibility Act (Directive (EU)
+2019/882)** has applied since **28 June 2025**, with **no general grace period**
+for consumer banking and payment services and only narrow transition
+arrangements. Annex I reaches **online banking, payment and account services,
+consumer credit, e-money and certain investment services**, plus
+**self-service terminals (ATMs, payment terminals)**. ⚠️ One source states
+**insurance is excluded** — single-source, verify before relying on it.
+
+🔴 **THE CENTRAL FINDING (T166): on the evidence available through this
+session's channels, NO HARMONISED STANDARD HAS BEEN CITED IN THE OFFICIAL
+JOURNAL UNDER THE EAA.** One advisory reports no citation under 2019/882 as of
+**mid-August 2026**; another reports a **EUR-Lex search in mid-September 2026**
+finding no citation of the current version. **EN 301 549 v4.1.1** was published
+**2 September 2026** and takes web requirements to **WCAG 2.2**; the previously
+cited **v3.2.1 (2021)** rests on **WCAG 2.1**. **Expected citation dates
+CONFLICT and are left unreconciled: ~30 November 2026 versus 22 January 2027.**
+The **Web Accessibility Directive (2016/2102)** citation still points at
+**v3.2.1**. ==> **There is no presumption-of-conformity route; conformity must
+be argued against Annex I directly, and the WCAG version is a supplier choice
+to be defended rather than a citation to inherit** (**Pattern 97**).
+
+**Germany — enforcement has started and the transposition is itself under
+challenge.** BFSG fine ceilings cited at **€100,000** (§37, certain violations)
+and **€10,000** otherwise. An enforcement strategy was published **29 January
+2026** and **first formal administrative fine proceedings began in Q1 2026** —
+yet as of **August 2026** one source reports **no published German court
+decision and no publicly documented individual fine**. ⚠️ **The enforcing
+authority is in CONFLICT across sources — the MLBF (joint body of the 16
+Länder, seated in Magdeburg) versus BAFA as unified market-surveillance
+authority. LEFT UNRESOLVED: do not name a single authority to a client.** A
+single-source claim worth testing: a **2025–2026 market-surveillance work plan
+prioritising consumer banking** — banking-app accessibility, online-banking
+checkout, and **ATM and self-service terminal conformance**.
+
+🔴 **And the fact that reframes the region: the European Commission sent Germany
+a REASONED OPINION in March 2026 over incomplete transposition of
+2019/882.** ==> **The EU's largest banking market is an infringement respondent
+on this directive, so the national rule a studio builds against may change.
+Conform to Annex I, not to a national checklist.**
+
+**Netherlands — the second financial supervisor on the plane.** The **AFM** has
+run an investigation into banking services since **April 2026**, with the
+**ACM** expecting formal enforcement in **H2 2026**. **Luxembourg:**
+administrative fines **€250–€15,000**. One tracker reports **no confirmed
+regulator fine under any national EAA law** as of its stated date. ==> **The
+measured state of EAA enforcement eighteen months in is "proceedings opened,
+nothing concluded" — which is a commercial window with a closing date, not a
+reprieve.**
+
+⚠️ **Terminals carry the long tail: member states may let terminals in use
+before 28 June 2025 run to the end of their economically useful life, capped at
+20 years.** ==> **Procurement, not remediation** (**Pattern 100**).
+
+⚠️ **DECLARED GAPS: France, Spain, Italy and the Nordics were NOT measured
+separately this pass; no member state's open-source EAA conformance connector
+was found; and AFRICA AND THE GULF WERE NOT REACHED — the THIRD consecutive pass
+in which this KB declares the Africa gap on a different plane.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -4256,6 +4363,50 @@ position was taken **in English, by secondary channel only** — the
 consult-in-the-language recipe was **not** applied, and it is the most expensive
 omission in this block, because Japan is where the dated change and the code
 coincide.
+
+#### Pass 26 (2026-12-07) — accessibility as a financial duty: general discrimination law everywhere, a banking rule nowhere
+
+**APAC inverts the usual shape of this KB's APAC findings.** On the travel rule
+(pass 25) the region held the densest cluster of dated change. Here it holds
+**the least specific obligation of any region measured**: real
+anti-discrimination statutes with technical references attached, and **not one
+banking-specific accessibility rule found**.
+
+| Jurisdiction | Instrument | Technical reference | State |
+|---|---|---|---|
+| **Japan** | 2013 anti-discrimination law covering public and private sectors | **JIS X 8341-3** | Described as **voluntary but increasingly tracking WCAG 2.1**. ⚠️ One source renders the standard as "JIS X 8413-3" — a transposition typo; the correct designation is **JIS X 8341-3** |
+| **South Korea** | anti-discrimination act, public and private sectors | **KWCAG 2.1** | Described as based on **WCAG 2.0 Level A** — **the weakest technical baseline measured this pass**, and notably behind the EU's 2.1/2.2 question |
+| **Australia** | **Disability Discrimination Act**, covering goods and services | **WCAG 2.2 AA** mandatory for *government* digital services under the Digital Experience Policy / Digital Service Standard | ⚠️ **Version CONFLICT in the sources: one 2026 guide reports the Human Rights Commission recommending WCAG 2.2 AA, an older guide 2.0 AA. Recorded as a conflict.** For private banks the DDA applies but the WCAG version is a **recommendation, not a mandate** |
+
+==> ***!!! **THE REGIONAL FINDING: in APAC the duty is REAL (statutory
+anti-discrimination law binding private businesses) while the STANDARD is
+ADVISORY — the exact inverse of EMEA, where the duty names banking explicitly
+and the standard is in force but uncited. A studio selling a WCAG 2.2 programme
+into Japan or Korea is selling above the legal baseline and must say so; a
+studio selling KWCAG 2.1 compliance in Korea is selling to WCAG 2.0 Level A,
+which will not satisfy the same bank's EU-facing obligations.** !!!*** **For a
+multinational bank the binding constraint is therefore the EU's, and the APAC
+programme should be scoped as a subset of it rather than separately.**
+
+⚠️ **DECLARED GAPS, measured rather than assumed: the four mandated regional
+searches returned digital-banking LICENSING, open banking and stablecoin
+regulation instead of accessibility — no 2026 banking accessibility rule was
+located for Japan, Korea or Australia** (**T161**, fourth consecutive
+confirmation that the regional search template does not reach a regulatory
+plane; the fix is to search the INSTRUMENT, not the industry). **India,
+Singapore, Hong Kong, China and ASEAN were not reached on this plane at all.**
+**No APAC-authored accessibility tooling was identified** — and per `agents/
+top.md` **no agent anywhere implements KWCAG 2.1 or JIS X 8341-3**, so the two
+national references with the largest banking populations behind them have **no
+open-source implementation**.
+
+🟢 **The opening: Japan and Korea both publish national technical references
+with no tooling layer, and both have large, consolidated banking sectors. A
+mapping harness from WCAG 2.2 criteria to JIS X 8341-3 and KWCAG 2.1 — the
+Pattern 99 shape applied to a different national reference — has no competitor.**
+⚠️ **And the inherited recipe still unapplied: Japan was again measured ONLY in
+English and only through secondary sources. Pass 25 declared this its most
+expensive APAC gap; it is now declared twice.**
 
 ### LATAM
 
@@ -5720,6 +5871,81 @@ Mexico, all by secondary channel. **Chile and Colombia are the expensive gaps**
 — Colombia carried this KB's 5%-threshold procurement-integrity play on the
 previous plane.
 
+#### Pass 26 (2026-12-07) — accessibility as a financial duty: the only financial-regulator mandate in the world, and the thinnest code layer measured
+
+🥇 **Argentina holds the single most distinctive instrument of this pass.**
+**BCRA Comunicación "A" 7517/2022**, issued **26 May 2022**, published in the
+Boletín Oficial **30 May 2022**, folded into the **PUSF** (Protección de los
+Usuarios de Servicios Financieros) rulebook. Its operative requirements, as
+surfaced through official channels (`bcra.gob.ar`, `argentina.gob.ar/normativa`,
+`boletinoficial.gob.ar`):
+
+- **text-to-speech readers in home banking and mobile banking**, with a comment
+  to the norm setting **180 calendar days** from 26 May 2022 — **so the deadline
+  passed in late 2022; this is overdue, not upcoming**;
+- **web accessibility per ONTI Disposición N° 6/19** — a **national** technical
+  reference, **not WCAG by name and not EN 301 549**;
+- **audio output on ATMs**;
+- **staff training in disability perspective and Lengua de Señas Argentina**;
+- distribution of service points for maximum coverage.
+
+==> ***!!! **OF EVERY INSTRUMENT MEASURED THIS PASS THIS IS THE ONLY ONE ISSUED
+BY A FINANCIAL REGULATOR TO SUPERVISED FINANCIAL ENTITIES. The EAA is horizontal
+consumer law that happens to name banking; the BFSG is its transposition; ADA
+Title III is general civil-rights law. Argentina's central bank legislated
+accessibility AS PRUDENTIAL CONDUCT REGULATION, inside the user-protection
+rulebook, with a 180-day clock, THREE YEARS BEFORE THE EAA APPLIED. The buyer is
+therefore different: in EMEA accessibility is sold to legal and digital; in
+Argentina it is EXAMINABLE BY THE SUPERVISOR.** !!!*** **The deliverable is an
+examination evidence pack (Pattern 99), not a remediation report.**
+
+**Brazil** rests on the **LBI (Lei 13.146/2015)**, the Libras law, **Decreto
+5.296/2004**, the federal **e-MAG** standard and the CRPD. ⚠️ **e-MAG is binding
+on the FEDERAL PUBLIC ADMINISTRATION and the source does not establish that it
+applies directly to private banks** — recorded as unresolved, not assumed.
+**Colombia:** the concrete web requirement sits in **Resolución MinTIC 1519 de
+2020** with **Ley 1712 de 2014**, the Gobierno Digital policy and **NTC 5854**
+(the local WCAG 2.1 equivalent) — **all aimed at obligated public entities; no
+bank-specific rule was found.** ⚠️ **No information on sanctions for Brazilian
+banks was located.**
+
+🔴 **AND THE CODE LAYER, MEASURED IN PORTUGUESE AND SPANISH RATHER THAN ASSUMED
+FROM ENGLISH (T175):**
+
+| Query | `total_count` | Best row |
+|---|---|---|
+| `acessibilidade WCAG ferramenta` | **10** | `GuiaAcesso/...-Plataforma-VIA` — **3★**, NOASSERTION |
+| `accesibilidad web herramienta WCAG` | **5** | `manuelfernandezdg/accesibilidadColor` — **2★**, MIT |
+| `eMAG acessibilidade governo` | **5** | `lucasm/barra-acessibilidade-emag` — **4★**, MIT, **pushed 2021-08-12** |
+| `accessibility mcp server` (English) | **826** | — |
+
+**Twenty rows in the two regional languages against 826 in English, and the
+ceiling is a 4★ e-MAG accessibility bar five years stale.** The rest is 0–3★
+coursework.
+
+==> ***!!! **THE REGION WITH THE WORLD'S ONLY SUPERVISOR-ENFORCED ACCESSIBILITY
+MANDATE HAS ESSENTIALLY NO OPEN-SOURCE CONFORMANCE LAYER IN ITS OWN LANGUAGES,
+AND NO AGENT ANYWHERE IMPLEMENTS ONTI 6/19, e-MAG OR NTC 5854. THERE IS NOTHING
+TO FORK. A studio serving Argentine or Brazilian banks must bring the
+Apache-2.0 engines from the English-language ecosystem and supply the national
+reference mapping itself — which is precisely why the mapping table is the
+billable artefact.** !!!***
+
+🟢 **This RESTORES the "LATAM ahead in the norm, behind in the code" pattern
+that pass 24 and `legal` 28 found and that pass 25 explicitly FAILED to
+replicate on the travel rule — and in doing so it CONFIRMS pass 25's conclusion
+rather than contradicting it: the pattern belongs to planes where a duty is
+cheap to legislate and expensive to tool. Accessibility is the purest such plane
+this KB has measured.**
+
+⚠️ **DECLARED GAPS: Chile, Peru, Uruguay and Mexico were not reached on this
+plane. No primary regulatory text was read — the BCRA PDF and
+`argentina.gob.ar` both failed with `getaddrinfo ENOTFOUND`, i.e. OUTSIDE THIS
+SESSION'S ALLOWED NETWORK DOMAINS (T160); probing stopped at the second host per
+the inherited discipline. The BCRA requirements above are attributable to
+official URLs AS SURFACED THROUGH THE SEARCH CHANNEL, not to a primary text this
+pass read.**
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -6887,6 +7113,78 @@ withdrawal could NOT be confirmed either.** The KB's own counter-measurement
 beside it (seven MIT repos on open-finance rails, largest 336★) was measured
 in-house and stands.
 
+#### Pass 26 (2026-12-07) — accessibility as a financial duty: 826 repositories against 1, and why abundance is not discharge
+
+**This plane is the thick end of the axis pass 25 measured at its thin end, and
+the ratio is the most extreme this KB has recorded.**
+
+| Query | `total_count` |
+|---|---|
+| `accessibility mcp server` | **826** |
+| `a11y agent` | **404** |
+| `wcag mcp` | **298** |
+| `axe-core accessibility agent` | **86** |
+| travel-rule messaging agents (pass 25, T163) | **1** |
+
+**826 : 1, across two planes of the same industry — and the discriminator is
+neither market size nor regulatory severity.** The travel rule carries criminal
+AML exposure; accessibility carries administrative fines of €250–€100,000. **It
+is TESTABILITY (T171):** accessibility conformance is maximally unilateral — you
+test your own property, against criteria the W3C publishes free, with no
+counterparty to provision and no credential to obtain. **A control a lone
+developer can run to completion on a laptop gets an agent layer; a control
+needing a willing second party gets one repository.** T163 is now measured at
+both ends of its own axis and holds at both.
+
+🔴 **AND THE COUNTERWEIGHT THAT MUST TRAVEL WITH THAT NUMBER (T172): the 826
+repositories cannot certify the duty, and the literature does not agree how far
+they get.** Automated coverage of WCAG success **criteria** is reported at
+**15 of 50 ≈ 30%** (WCAG 2.1 AA), **17 of 55 = 31%** (a W3C task force figure as
+cited), **7 of 55 = 13%** at high accuracy with 25 more partial, and **~one
+sixth** in older academic work — against a widely-quoted **~57%** from Deque's
+2021 audit data which measures **share of issues BY VOLUME** and is acknowledged
+to be dominated by **colour contrast**, where automation is near-perfect. ⚠️ **A
+2026 ScienceDirect paper reporting axe-core and Pa11y at "100.0%" of 39 criteria
+is irreconcilable with every other figure and its method was not verified —
+recorded as a conflict and NOT adopted.** **USE THE RANGE, NEVER A POINT.**
+
+==> ***!!! **THE TWO MOST-QUOTED NUMBERS ANSWER DIFFERENT QUESTIONS AND THE
+INDUSTRY QUOTES THE WRONG ONE. A compliance claim is a statement about CRITERIA;
+"57%" is a QA statement about ISSUE VOLUME. A studio reporting "57% automated
+coverage" to a bank's compliance function has substituted a QA metric for a
+legal one. Combined with the uncited harmonised standard (T166), the scarce
+deliverable on this plane is DOCUMENTED HUMAN JUDGEMENT — which is what a studio
+sells and what the 826 repositories do not contain.** !!!***
+
+**The licence geometry, cross-region (T168).** The permissive licence sits on
+the glue and the engine is copyleft, in **two independent project families**:
+`axe-core` is **MPL-2.0** (7,991★) and `pa11y` **LGPL-3.0** (4,610★) while the
+agent layer wrapping them is MIT; `veraPDF-library` is **GPL-3.0** while
+`veraPDF-rest` is **MIT**. ==> **An ingestor that records the licence of the
+repository it found records MIT and is wrong about the deliverable.
+GENERALISATION FOR ANY INDUSTRY: where the valuable artefact is a RULE ENGINE,
+expect the engine to be copyleft and the integration permissive — the permissive
+licence lands on the part that is cheap to rewrite.** The permissive escape is
+real and must be chosen deliberately: **Lighthouse (Apache-2.0),
+`IBMa/equal-access` (Apache-2.0), `microsoft/accessibility-insights-web`
+(MIT)** — all three byte-verified.
+
+⛔ **And the commercial trap at the top of the star ranking: `ctoldigital/axuse`,
+819★, the most popular artefact on the plane, is PolyForm Noncommercial 1.0.0
+while the API reports `NOASSERTION` (T169). A shortlist ordered by stars puts a
+forbidden licence first, and an SPDX-keyed filter mislabels it "unlicensed"
+rather than "prohibited".** `PolyForm` and `Noncommercial` were both at **0**
+occurrences in this KB before this pass.
+
+**Control group, labelled: the four mandated regional searches again returned
+generic AI-adoption material** — CCAF/Cambridge **81%** of financial-services
+firms adopting AI, **four of the top five use cases in the back office**,
+**55%** of industry and **63%** of regulators finding AI value hard to measure.
+⚠️ **This is the same survey pass 25 catalogued; it is NOT this plane and NOT
+new. Fourth consecutive confirmation of T161: search the INSTRUMENT (2019/882,
+BFSG, BCRA "A" 7517, ONTI 6/19, e-MAG, NTC 5854, KWCAG 2.1, JIS X 8341-3), never
+the industry.**
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -7867,3 +8165,69 @@ run it:**
 > today, **it did not land** — this is a better-prior test of the same tactic,
 > because the publisher is a transparency non-profit that licenses everything
 > else.
+
+### Gap register — pass 26 additions (2026-12-07)
+
+**Plane: accessibility as a financial-services duty.** Declared gaps, in
+descending order of what they would cost to close. **An informed gap is
+information; silence looks exactly like coverage.**
+
+1. ***NO PRIMARY REGULATORY TEXT WAS READ, AND THE CAUSE IS SESSION NETWORK
+   POLICY, NOT RESEARCH EFFORT.*** `www.bcra.gob.ar` and `www.argentina.gob.ar`
+   both returned **`getaddrinfo ENOTFOUND`**, the error naming the host as
+   outside this session's allowed network domains. **Probing stopped at the
+   second host per the T152/T160 discipline rather than accumulating failures.**
+   Unread: Directive (EU) 2019/882 Annex I, EN 301 549 v3.2.1 and v4.1.1, the
+   EUR-Lex citation state, §37 BFSG, BCRA "A" 7517, ONTI Disposición 6/19.
+   ⚠️ **This is a CONFIGURATION item, not a defect — a run with a different
+   network policy closes the EAA citation question, the MLBF/BAFA authority
+   conflict and the WCAG-version question with no further research. It is the
+   cheapest and most valuable item left open, and this is the SECOND consecutive
+   pass declaring it on a different plane.**
+2. **Whether a harmonised standard has since been cited under the EAA.** The
+   two expected dates found (**~30 November 2026** and **22 January 2027**)
+   **straddle the date of this pass**. ⚠️ **A citation may already exist as of
+   2026-12-07 and this pass could not confirm either way. CHECK EUR-LEX FIRST
+   NEXT PASS — it is the single fact most likely to have changed, and T166
+   depends on it.**
+3. **The self-service terminal layer has NO open source** — no toolkit, no
+   checklist, no harness for EN 301 549 clauses 5 and 8 (**Pattern 100**). **The
+   clearest build opportunity of the pass, with buyers in two regions.**
+4. **No national technical reference has an agent or tool implementation** —
+   ONTI 6/19, e-MAG, NTC 5854, KWCAG 2.1, JIS X 8341-3 all at zero. **Every one
+   of the 826 agents targets WCAG, which no national regulator cites verbatim.**
+5. **APAC measured only in English and only through secondary sources.** Japan
+   again not consulted in Japanese with the instrument name — **pass 25 declared
+   this its most expensive APAC gap and it is now declared twice.** India,
+   Singapore, Hong Kong, China and ASEAN not reached on this plane.
+6. **EMEA beyond Germany, the Netherlands and Luxembourg is unmeasured** —
+   France, Spain, Italy and the Nordics not taken separately; **no member
+   state's open-source EAA conformance connector was found**; and **AFRICA AND
+   THE GULF NOT REACHED for the THIRD consecutive pass on a third different
+   plane.**
+7. **LATAM: Chile, Peru, Uruguay and Mexico not reached.** Whether Brazil's
+   **e-MAG binds private banks** is **unresolved** on the available source, as is
+   whether any sanction has been applied to a Brazilian bank.
+8. **`apache/fineract`'s grant could not be byte-verified** — API asserts
+   Apache-2.0, no licence file at 16 probed names, `README.md` = 200 as channel
+   control (**T179**). **Cheap dedicated audit: use the `legal` 29 recipe —
+   shallow clone to DISCOVER the filename, `raw/HEAD` to CONFIRM the bytes.**
+   Same for `veraPDF/veraPDF-library`.
+9. **The DOJ's February 2026 Title III court position is a vendor-reported
+   claim** whose source page has internally inconsistent dates. **Unverified;
+   do not cite it to a client as a DOJ position.**
+10. **The 2026 "100.0% automated coverage" paper is unreconciled** with five
+    other estimates ranging 13–31%. **Its method was not checked. Nothing in
+    this KB should be built on it.**
+11. **EVERY ACCEPTANCE TEST IN PATTERNS 96–100 IS UNEXECUTED** — fifth
+    consecutive pass of this fleet shipping unexecuted recipes (Pattern 90,
+    P100, P95, Receta 125). ⚠️ **Pattern 96 needs no counterparty, no credential
+    and no test network: two Apache-2.0 detectors, a broken branch and a laptop.
+    It is the most executable recipe this KB has produced and it was still not
+    run.**
+12. **Carried, not adopted, and not of this plane:** the CKP (Belgium) / FICP
+    (France) item of `retail` 26, now **twelfth** consecutive pass untouched;
+    **Apache OFBiz and Dolibarr module by module**; and the `energy` 32/33
+    question of whether `Alliance for Energy Innovation, LLC` and `Alliance for
+    Sustainable Energy, LLC` are one entity or two — **eighth** pass untouched
+    and still not this industry's to close.

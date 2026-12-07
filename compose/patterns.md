@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Composition Patterns — Financial Services
@@ -4969,3 +4969,208 @@ SPDX identifier alone will ship a dependency it cannot run.
    `ComplyRail/complyrail-app` and `OpenVASP/ovips` are **all unlicensed** —
    including the standards association's own proposals repo. **Byte-probed, not
    API-assumed.**
+
+## Pattern 96 — The permissive-only accessibility gate for a banking front end (Global)
+
+**Problem.** A studio must put an accessibility gate in a client bank's CI and
+ship it as part of the deliverable. The default choice — any of the 826
+`accessibility mcp server` repos — pulls in **axe-core (MPL-2.0)** or
+**pa11y (LGPL-3.0)** transitively (**T168**), putting copyleft inside a
+proprietary engagement.
+
+**Recipe — three named permissive components, no copyleft anywhere.**
+
+1. **Detector A: `GoogleChrome/lighthouse`** (Apache-2.0, 11,358 B /
+   `cfc7749b96f6`). Run `lighthouse --only-categories=accessibility
+   --output=json`. ⚠️ **Do not report its score to the client as conformance** —
+   it is a weighted subset. Use the individual audit failures only.
+2. **Detector B: `IBMa/equal-access`** (Apache-2.0, 11,362 B / `9da592e47301`).
+   Run its CI runner over the same URL set. **The reason for two detectors is
+   not coverage, it is corroboration:** a finding both independent rule sets
+   report is real; a finding only one reports goes to human triage.
+3. **The human half: `microsoft/accessibility-insights-web`** (MIT, 1,092 B /
+   `46fd53997e81`). Its guided manual assessment is the only permissive
+   structure found for the **69–87% of criteria automation cannot reach**
+   (**T172**).
+4. **Carry decisions to the agents: `mgifford/ACCESSIBILITY.md`** (MIT,
+   1,086 B). Write the bank's decisions — chosen WCAG version, known
+   exceptions, component conventions — into `ACCESSIBILITY.md` so every coding
+   agent in the estate inherits them.
+5. **Gate on change, not on report: `Community-Access/accessibility-agents`**
+   (MIT, 1,069 B, 466★) supplies the **edit gate** pattern.
+
+**Acceptance test.** Introduce a known 1.4.3 contrast failure and a known 4.1.2
+name/role/value failure into a branch. **Both detectors must flag the contrast
+failure; at least one must flag the name/role/value failure; the edit gate must
+block the merge; and the manual-assessment checklist must list the criteria
+NEITHER detector covered.** 🧪 **UNEXECUTED — see the closing note.**
+
+**Licence posture.** Apache-2.0 + Apache-2.0 + MIT + MIT + MIT. **Zero
+copyleft, every grant byte-verified, every stage of identity reported
+(T178).**
+
+## Pattern 97 — The EAA evidence file: conformance without a harmonised standard to cite (EMEA)
+
+**Problem.** Under **T166** the EAA has bound consumer banking services since
+**28 June 2025**, yet on the evidence available through this session's channels
+**no harmonised standard has been cited in the Official Journal under
+Directive (EU) 2019/882**. **EN 301 549 v4.1.1** (published **2 September
+2026**, taking web requirements to **WCAG 2.2**) is not cited; the previously
+cited **v3.2.1** rests on **WCAG 2.1**; expected citation dates conflict
+(**~30 November 2026** vs **22 January 2027**); and the **Web Accessibility
+Directive (2016/2102)** still points at v3.2.1. **A supplier therefore cannot
+discharge a conformance claim by citing a standard.**
+
+**Recipe — build the artefact that survives "against what?".**
+
+1. **Enumerate Annex I functional requirements directly**, not WCAG criteria.
+   The directive's requirements are functional (perceivable, operable,
+   understandable, robust, plus service-specific duties); WCAG is one possible
+   *means* of satisfying them.
+2. **Declare the chosen technical reference AND the reason**, in writing: state
+   whether the bank is conforming to **EN 301 549 v3.2.1 / WCAG 2.1 AA** or
+   **v4.1.1 / WCAG 2.2 AA**, and record that the choice is the supplier's
+   because no citation exists. **Recommend v4.1.1 / WCAG 2.2 AA** — it is the
+   superset, so conformance to it satisfies the older reference, and it survives
+   the citation whenever it lands.
+3. **Map each Annex I requirement to evidence of three kinds** — automated
+   (Pattern 96 detectors, with the stage of corroboration), manual (Accessibility
+   Insights assessment), and **design/process** (the decisions in
+   `ACCESSIBILITY.md`). **Any requirement with only automated evidence is
+   flagged as weakly evidenced**, because 13–31% criteria coverage cannot carry
+   a requirement alone.
+4. **Record the conflicts as conflicts** inside the file: the uncited standard,
+   the two expected citation dates, and — for Germany — the **European
+   Commission's reasoned opinion of March 2026 over incomplete transposition of
+   2019/882** and the unresolved **MLBF vs BAFA** authority question (**T177**).
+   ⚠️ **Conform to the directive's Annex I, not to a national checklist that is
+   itself under infringement proceedings.**
+
+**Acceptance test.** Hand the file to someone who has not seen the build and ask
+them to answer, for one Annex I requirement: *what was tested, by what, against
+which WCAG version, and who decided?* **If any of the four cannot be answered
+from the file, the file is not yet the deliverable.**
+
+## Pattern 98 — The accessible statement pipeline: the document half of the duty (EMEA / Global)
+
+**Problem.** The EAA reaches the documents a banking service hands a consumer.
+A bank can have a conformant portal and still fail, because its **statements,
+terms and fee schedules are untagged PDFs** — unreadable by a screen reader.
+No row in the web-oriented agent layer tests this.
+
+**Recipe — gate, then repair, and keep the copyleft out of the deliverable.**
+
+1. **Gate: `visionably/outloud`** (Apache-2.0, 11,358 B / `cfc7749b96f6`) —
+   **PDF/UA-1 + WCAG** checking, permissive, runs anywhere. Put it in the
+   statement-generation pipeline so an untagged statement never reaches a
+   customer.
+2. **Authoritative second opinion: `veraPDF`** (PDF/A + **PDF/UA, ISO 14289**),
+   the industry-supported validator. ⚠️ **It is GPL-3.0 per the API and its
+   licence file could not be located at 16 probed names (T179), so DO NOT VENDOR
+   IT.** Run it via **`veraPDF/veraPDF-rest`** (**MIT**, 1,080 B /
+   `649c4c96f880`) as a **separate service**, with the studio's own MIT client
+   against that interface. **This is the architecture the licence split forces,
+   and it is legitimate.**
+3. **Repair: `adamopoulosa1980/pdf_accessibility`** (Apache-2.0) for AI
+   structural tagging of the back catalogue. **Reference implementation, not a
+   dependency** — 9★ and last pushed 2026-05-26.
+4. **Fix the generator, not the output.** Tagging a generated statement after
+   the fact is unbounded work; the durable fix is the template in the
+   statement-composition engine. **Use step 3 for the archive and step 1 as the
+   permanent gate.**
+
+**Acceptance test.** Take one real (synthetic-data) statement template through
+the pipeline: **`outloud` must fail the untagged original, pass the remediated
+one, and `veraPDF` over REST must agree on both verdicts.** Disagreement between
+the two is the interesting result and must be recorded, not averaged.
+🧪 **UNEXECUTED.**
+
+## Pattern 99 — The BCRA "A" 7517 conformance harness: accessibility as prudential conduct regulation (LATAM)
+
+**Problem.** **Argentina's BCRA Comunicación "A" 7517/2022** (issued **26 May
+2022**, Boletín Oficial **30 May 2022**, folded into the **PUSF** rulebook) is
+the only instrument measured this pass that was **issued by a financial
+regulator to supervised financial entities** (**T174**). Its requirements are
+**not WCAG-shaped**, and **no agent or tool found implements them** (**T175**:
+the best Brazilian e-MAG asset is 4★ and five years stale; the top
+Spanish-language tool is 2★ in a `total_count` of 5).
+
+**Recipe — four evidence streams, because the norm has four limbs.**
+
+1. **Text-to-speech in home banking and mobile banking.** The comment to the
+   norm sets **180 calendar days** from 26 May 2022, so this is **long
+   overdue, not upcoming** — build the evidence pack for an examination that
+   can already happen. Test with a real screen reader on both channels; the
+   automated detectors do **not** cover this.
+2. **Web accessibility per ONTI Disposición N° 6/19** — the **national**
+   technical reference. ⚠️ **Do not substitute WCAG and assume equivalence.**
+   Build an explicit mapping table from ONTI 6/19 to the WCAG criteria your
+   Pattern 96 detectors emit, and **mark every ONTI requirement with no
+   detector coverage as manual.**
+3. **ATM audio output.** Covered by **Pattern 100**; the Argentine norm gives it
+   a second, non-EU buyer.
+4. **Staff training in disability perspective and Lengua de Señas Argentina.**
+   **Not a software control** — but it is in the same norm, so the evidence pack
+   is incomplete without it. Record it as a process artefact and say plainly
+   that no repository addresses it.
+
+**Why it sells differently from EMEA.** In the EU this is bought by legal and
+digital. In Argentina it is **examinable by the supervisor under the
+user-protection rules**, which is a different budget and a different urgency.
+**The deliverable is an examination evidence pack, not a remediation report.**
+
+**Acceptance test.** For each of the four limbs, produce one artefact a
+supervisor could read. **Limb 4 will have no automated artefact — that is the
+correct answer, and recording it is the test.**
+
+## Pattern 100 — The EN 301 549 clauses 5 and 8 terminal procurement gate (EMEA)
+
+**Problem.** **The self-service terminal layer has no open source at all** — no
+toolkit, no checklist, no harness (measured, `verticals/solutions.md`). And it
+is the layer with the longest exposure: terminals in use before **28 June 2025**
+may remain in service to the end of their **economically useful life, capped at
+20 years**, while every terminal **ordered after** that date must conform.
+==> **ATM accessibility is decided at purchase and cannot be patched later.**
+
+**Recipe — a procurement and acceptance gate, since there is no code to run.**
+
+1. **Write EN 301 549 clauses 5 (generic hardware) and 8 (self-service
+   terminals) into the tender** as acceptance criteria, itemised: **speech
+   output; support for a personal headset for private listening via standard
+   wired or wireless connection; tactile controls; time-limit extension;
+   contrast.** ⚠️ Some widely-repeated specifics (tactile keypad details, reach
+   ranges) **appear only in vendor sources and are not confirmed** — tender
+   against the clause, not against a blog.
+2. **Require the supplier's conformance evidence per clause**, not a blanket
+   statement, and require it **before acceptance** — this is the one point of
+   leverage in a 20-year asset life.
+3. **Keep a terminal register** recording, per unit, the **in-service date**
+   (before or after 28 June 2025), so the grandfathering position is a fact
+   rather than an argument. **This register is the artefact a market-surveillance
+   authority will ask for**, and Germany's work plan reportedly prioritises
+   terminal conformance.
+4. **Reuse the gate outside the EU.** Argentina's BCRA "A" 7517 requires **ATM
+   audio output** (**Pattern 99**, limb 3), so one procurement gate serves two
+   regions.
+
+**Why this is the pass's clearest build opportunity.** **No open-source
+competitor exists**, the control is procurement-shaped rather than
+code-shaped — which is why the 826-repo agent layer never reached it
+(**T171**: the agent layer forms where a lone developer can test the control,
+and nobody can test an ATM on a laptop) — and it has buyers in two regions.
+
+**Acceptance test.** Run the gate against one real tender document. **It passes
+when a terminal that lacks a headset jack is rejected BEFORE purchase.**
+
+---
+
+🧪 **CLOSING NOTE ON EXECUTION — THE FLEET'S STRUCTURAL GAP, FIFTH CONSECUTIVE
+PASS.** The acceptance tests in Patterns 96, 98, 99 and 100 are **UNEXECUTED**,
+exactly like `Pattern 90` (pass 25), `P100` (legal 28), `P95` (legal 27) and
+`Receta 125` (gaming 40). **Pass 25 noted that its plane was the first to bring
+its own test bench, so "nothing to test against" no longer applied. On THIS
+plane the excuse is weaker still:** Pattern 96 needs no counterparty, no
+credential and no test network — **two Apache-2.0 detectors, a deliberately
+broken branch and a laptop.** ⚠️ **It is the most executable recipe this KB has
+produced, and it was still not run. A dedicated execution pass on Pattern 96 is
+the cheapest high-value work available to the next run of this industry.**

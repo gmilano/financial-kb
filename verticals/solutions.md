@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Vertical Platforms — Financial Services
@@ -1816,3 +1816,89 @@ shapes, in descending order of how well the open source supports them:
 publishes a conformance test suite a studio could build against, and whether
 `OpenKYCAML`'s multi-protocol claim is real. Both are cheap, both are declared
 open rather than guessed.
+
+## Pass 26 (2026-12-07) — the accessibility vertical: the platforms a bank actually exposes to a consumer, and the one layer with no open source at all
+
+**Plane: accessibility as a financial-services duty** (EAA / Directive (EU)
+2019/882 Annex I, EN 301 549, BFSG, BCRA "A" 7517/2022, ADA Title III, e-MAG,
+MinTIC 1519/2020, KWCAG 2.1, JIS X 8341-3). Reasoning in `intel/trends.md`
+**T166–T179**.
+
+**The EAA does not regulate a bank's core ledger. It regulates the surfaces a
+consumer touches** — the web channel, the mobile app, the documents the service
+hands over, and the **self-service terminal**. That maps onto four platform
+layers, and they are in very different states.
+
+### Layer 1 — The banking platform a studio would customise
+
+| Platform | Licence | ★ | What it is | Accessibility state |
+|---|---|---|---|---|
+| **Apache Fineract** — https://github.com/apache/fineract | **Apache-2.0 per API; licence file NOT located at 16 probed names** (`README.md` = 200 channel control) | 2,713 | The leading open-source core banking platform; the ERP-equivalent of this industry | **Backend. Largely out of EAA scope** — it exposes no consumer surface. Its grant could not be byte-verified this pass (**T179**) |
+| **Mifos X Web App** — https://github.com/openMF/web-app | **MPL-2.0** 16,725 B / `1f256ecad192`, canonical at ladder **S3** | 406 | The web UI over Fineract — **the actual consumer-facing surface** of the leading open banking stack | ⚠️ **This is where the entire duty lands, and it is the COPYLEFT layer.** A studio's accessibility remediation work would be done on MPL-2.0 files; modifying them triggers disclosure of those files |
+| **Mifos Pay** — https://github.com/openMF/mifos-pay | **MPL-2.0** (same family) | 353 | Reference wallet and payment capabilities | Payment services are squarely in EAA Annex I scope |
+
+==> ***!!! **THE VERTICAL FINDING, AND IT IS A LICENCE-ARCHITECTURE PROBLEM
+RATHER THAN A TECHNICAL ONE: in the leading open-source banking stack the
+backend is permissive and the consumer surface is copyleft — which is the exact
+inverse of what an accessibility engagement needs, because the backend carries
+no duty and the surface carries all of it. A studio taking Mifos X to an EAA
+engagement must plan its remediation as separable components around the MPL
+files, not as edits to them.** !!!***
+
+⚠️ **And the measured scarcity that frames the layer: the query `banking core
+open source accessibility` returns a `total_count` of 1, and that single row is
+a 0★ abandoned project. No open-source core-banking platform advertises
+accessibility conformance.**
+
+### Layer 2 — The conformance platforms that sit on top
+
+| Platform | Licence | ★ | Why it belongs here |
+|---|---|---|---|
+| **IBM Equal Access Accessibility Checker** — https://github.com/IBMa/equal-access | **Apache-2.0** 11,362 B / `9da592e47301` | 789 | A full toolkit — engine, browser extension, CI runner — and **the only permissive ALTERNATIVE rule set to axe-core**. Two independent rule sets agreeing is the cheapest evidence a finding is real |
+| **Microsoft Accessibility Insights** — https://github.com/microsoft/accessibility-insights-web | **MIT** 1,092 B / `46fd53997e81` | 964 | **The only platform here that structures HUMAN assessment** via guided manual checks — i.e. the 69–87% of criteria the engines cannot reach (**T172**). On this plane that is the product, not the fallback |
+| **Lighthouse** — https://github.com/GoogleChrome/lighthouse | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 31,332 | Already in most CI estates, permissive, zero adoption cost. ⚠️ Its score is a **weighted subset**, never a conformance statement |
+
+### Layer 3 — Documents: the statement, the terms, the fee schedule
+
+**The EAA reaches what a banking service HANDS a consumer, not only the page it
+renders.** A bank statement is a PDF, and an untagged PDF is unreadable by a
+screen reader regardless of how conformant the portal is.
+
+| Platform | Licence | ★ | Role |
+|---|---|---|---|
+| **veraPDF** — https://github.com/veraPDF/veraPDF-library | **GPL-3.0 per API; no licence file at 16 names** | 354 | The industry-supported **PDF/A + PDF/UA (ISO 14289)** validator — the reference answer to "is this statement an accessible document?" **Copyleft and byte-unverified: catalogue, do not derive** |
+| **veraPDF REST** — https://github.com/veraPDF/veraPDF-rest | **MIT** 1,080 B / `649c4c96f880` | 30 | **The escape hatch.** MIT services over the GPL engine: ship your own client, run the engine as a separate service |
+| **outloud** — https://github.com/visionably/outloud | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 18 | PDF/UA-1 + WCAG checker, permissive, runs anywhere — **the gate to put in a statement pipeline** |
+| **pdf_accessibility** — https://github.com/adamopoulosa1980/pdf_accessibility | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 9 | AI structural tagging plus validation — **the repair half**. Low stars: reference implementation, not a dependency |
+
+### Layer 4 — Self-service terminals: the layer with NO open source, and the longest exposure
+
+⛔ **Declared gap, measured rather than assumed: no open-source project was
+found addressing EN 301 549 clause 5 (hardware) or clause 8 (self-service
+terminal) conformance for ATMs or payment terminals.** Not a toolkit, not a
+procurement checklist, not a test harness.
+
+**And this is the layer where a wrong decision persists longest.** Member states
+may allow terminals in use before **28 June 2025** to remain in service to the
+end of their **economically useful life, capped at 20 years**. ==> **ATM
+conformance is a PROCUREMENT control, not a remediation project: the
+specification of terminals ordered after 28 June 2025 — speech output, headset
+jack for private listening, tactile controls, time extension, contrast —
+determines a bank's exposure for up to two decades.** A single-source claim
+worth testing is that Germany's market-surveillance work plan for 2025–2026
+explicitly prioritises **ATM and self-service terminal conformance** alongside
+banking-app accessibility and online-banking checkout.
+
+🟢 **For a studio this is the clearest build opportunity on the plane: an
+EN 301 549 clauses 5 and 8 procurement and acceptance harness has no open-source
+competitor, and the regional instruments (ONTI 6/19's ATM audio requirement,
+BCRA "A" 7517) give it a second buyer outside the EU.**
+
+### What is NOT in scope, recorded so a later pass does not re-derive it
+
+- **Insurance is excluded** from the EAA's consumer banking services category
+  per one source — a bank's insurance arm is governed differently from its
+  banking arm. **Single-source; verify before relying on it.**
+- **The criteria themselves are not redistributable** (`w3c/wcag`'s licence is a
+  155-byte pointer to the W3C Document License, **T170**). Cite them; do not
+  ship the spec prose in a deliverable.

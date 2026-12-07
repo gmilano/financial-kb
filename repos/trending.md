@@ -1,13 +1,55 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-07 (pass 26)
+
+**Plane: accessibility as a financial-services duty** (EAA / 2019/882 Annex I,
+EN 301 549, BFSG, BCRA "A" 7517/2022, ADA Title III). Reasoning in
+`intel/trends.md` **T166–T179**; licence method in **T178**.
+
+**The week's structural finding: the permissive licence is on the glue, the
+engine is copyleft — and it reproduced in two independent project families.**
+
+| Repo | Licence (bytes) | ★ | Pushed | HEAD | Note |
+|---|---|---|---|---|---|
+| https://github.com/dequelabs/axe-core | **MPL-2.0** 15,921 B / `af175b9d96ee` | 7,991 | 2026-12-07 | `f0d05bbbe1d5` | The engine under most of the agent layer. Plain-text variant; grant identical to canonical MPL at ladder **S3** |
+| https://github.com/GoogleChrome/lighthouse | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 31,332 | 2026-12-04 | `86849fcf957c` | The permissive detector to reach for first |
+| https://github.com/pa11y/pa11y | **LGPL-3.0** 7,651 B / `da7eabb7bafd` | 4,610 | 2026-11-16 | `5c3b4182f752` | Invoke as a process; do not vendor |
+| https://github.com/IBMa/equal-access | **Apache-2.0** 11,362 B / `9da592e47301` | 789 | 2026-11-13 | `9c48551b80eb` | The only permissive **alternative rule set** to axe-core |
+| https://github.com/microsoft/accessibility-insights-web | **MIT** 1,092 B / `46fd53997e81` | 964 | 2026-12-02 | `97ad835b33c8` | Structures the **manual** assessment — the scarce half |
+| https://github.com/w3c/wcag | **NOASSERTION, correctly** — 155 B pointer / `7a3ad7d36b88` | 1,540 | 2026-12-07 | `1c963c2e30c4` | The criteria themselves are **not** open source |
+| https://github.com/veraPDF/veraPDF-library | **GPL-3.0 per API; no licence file at 16 names** | 354 | 2026-12-06 | `95be96345a77` | PDF/UA validation for statements. Byte-unverified, declared |
+| https://github.com/veraPDF/veraPDF-rest | **MIT** 1,080 B / `649c4c96f880` | 30 | 2026-11-27 | `8bf0cc73dc7b` | The MIT wrapper over the GPL engine — the escape hatch |
+| https://github.com/visionably/outloud | **Apache-2.0** 11,358 B / `cfc7749b96f6` | 18 | 2026-10-06 | `f3fc62eca065` | PDF/UA-1 + WCAG checker — the most financially specific row |
+| https://github.com/openMF/web-app | **MPL-2.0** 16,725 B / `1f256ecad192` | 406 | 2026-12-07 | `1830dcf0d6f4` | Mifos X web UI: the front end of the leading open banking stack **is the copyleft layer** |
+| https://github.com/lucasm/barra-acessibilidade-emag | **MIT** 1,069 B / `39e5c4da3300` | 4 | **2021-08-12** | `936f5b084c5e` | Best Brazilian e-MAG asset found — **five years stale** |
+
+**Instrument notes from this pass, both corrections to inherited practice:**
+
+- 🔴 **`git ls-remote --exit-code -h <url> HEAD` — the form in the inherited
+  instrument list — reported 16/16 of these repos DEAD**, including repos whose
+  `LICENSE` had just been downloaded with HTTP 200. **`-h` asks for a branch
+  literally named `HEAD`, which never exists.** Correct form: **`git ls-remote
+  --exit-code <url> HEAD`**, which returns 16/16 LIVE with both negative
+  controls correct (**T173**). **When a probe fails in a block, the probe is the
+  first hypothesis.**
+- 🟢 **A three-stage normalisation ladder now settles licence identity across
+  MIT, Apache-2.0 and MPL-2.0, and reports the STAGE at which identity was
+  reached as part of the result** (**T178**). It supersedes comparing raw
+  `sha256`, which this KB printed for two passes and which fingerprints
+  formatting rather than the grant.
+- ⚠️ **`apache/fineract` (2,713★) and `veraPDF/veraPDF-library`: API asserts a
+  licence, no licence file at 16 probed names, `README.md` = 200 as channel
+  control.** The claim is only safe because the channel was tested first
+  (**T179**).
 
 ## 2026-12-06 (pass 25)
 

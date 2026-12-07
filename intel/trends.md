@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial Services AI — Current Trends
@@ -3842,3 +3842,550 @@ and PROBE EVERY REPO when you are establishing what a *given* repo grants.**
 organisation; `Global-Travel-Rule` is the one that forbids reporting four
 clones as four decisions. **An auditor who does only one of the two will be
 wrong in one direction or the other on this plane.**
+
+## Pass 26 (2026-12-07) — the accessibility-as-a-financial-duty trend line, and the duty that binds while its measuring stick does not
+
+**Plane: digital accessibility as a financial-services obligation** — the
+European Accessibility Act (**Directive (EU) 2019/882**), whose Annex I reaches
+**consumer banking services** and **self-service terminals (ATMs and payment
+terminals)**, the harmonised standard **EN 301 549**, and the national
+instruments that sit beside them: Germany's **BFSG**, Argentina's **BCRA
+Comunicación "A" 7517/2022**, US **ADA Title III**, Brazil's **e-MAG**,
+Colombia's **Resolución MinTIC 1519/2020**, Japan's **JIS X 8341-3** and
+Korea's **KWCAG 2.1**.
+
+Chosen by a **24-term census over 27,610 lines before any search**, and the
+census is the justification: `WCAG` **0**, `EN 301 549` **0**, `axe-core` **0**,
+`axe` **0**, `pa11y` **0**, `ATM` **0**, `ATMs` **0**, `self-service terminal`
+**0**, `screen reader` **0**, `a11y` **0**, `assistive technology` **0**,
+`2019/882` **0**, `Directive (EU) 2019/882` **0**, `EAA` **0**, `European
+Accessibility Act` **0**, `VPAT` **0**, `accessibility conformance` **0**,
+`eMAG` **0**, `JIS X 8341` **0**, `disabilities` **0**. **A financial KB of
+27,610 lines that has already worked beneficial ownership, AEOI/CARF, MiCA
+registers, dormant accounts, Islamic finance and the crypto travel rule
+contained not one occurrence of `WCAG` — while the EAA has bound consumer
+banking services since 28 June 2025.**
+
+The five non-zero anchors were **attributed, not assumed**: `accessibility`
+**5**, `Section 508` **2**, `ADA` **1**, `Title II` **1**, `disability` **1**.
+Four of the five are incidental residue of **pass 18's government-GitHub-org
+sweep** (`SSAgov`'s `ANDI` tool at 410★, the `dwp` org, an
+`accessibility-manual`) and one is a stray row in
+`repos/foundations.md:631` about mortality tables. **The fifth is the important
+one and it is a cross-KB reference, not a financial finding:**
+`intel/trends.md:1190` records that **technology pass 13** found ADA Title II
+pushed to **2027-04-26 / 2028-04-26**. See **T176** — those dates do not
+transfer to banks, and reusing them would have been this pass's cheapest
+available error.
+
+### T166 — The duty is in force and the measuring stick is not: a binding obligation on consumer banking with no presumption-of-conformity route
+
+**This is the headline and it is a conjunction of two dated facts that point in
+opposite directions.** The EAA's obligations have applied since **28 June
+2025** — there is no general grace period for consumer banking and payment
+services, only narrow transition arrangements for existing terminals and
+contracts. But **no harmonised standard appears to have been cited in the
+Official Journal under the EAA**: one advisory source reports that as of
+**mid-August 2026** no harmonised standard had been cited under 2019/882 at
+all, and a second reports a **EUR-Lex search in mid-September 2026** finding no
+citation of the current standard version.
+
+The standard itself moved while the citation did not. **EN 301 549 v4.1.1 was
+published on 2 September 2026** by ETSI/CEN/CENELEC and takes the web
+requirements to **WCAG 2.2**; the previously cited **v3.2.1 (2021)** rests on
+**WCAG 2.1**. Expected citation dates **conflict and are left unreconciled
+here: ~30 November 2026** (one advisory) versus **22 January 2027** (Deque,
+in a post updated after original release). And the neighbouring instrument
+diverges: the **Web Accessibility Directive (2016/2102)** citation still points
+at **v3.2.1** until the Commission's implementing decision is updated — so one
+directive's cited version is not the other's.
+
+==> ***!!! **A supplier cannot discharge an EAA conformance claim by pointing at
+a harmonised standard, because for this duty there is (on the evidence
+available through this session's channels) no cited one to point at. Conformity
+has to be argued directly against the Annex I functional requirements, and the
+WCAG version is a CHOICE THE SUPPLIER MUST DEFEND rather than a citation it can
+inherit.** For a studio this inverts the usual deliverable: the artefact of
+value is not a passing scan, it is a **reasoned functional-requirement
+register** that survives a regulator asking "against what?"** !!!***
+
+🔴 **And this is the same failure mode as `T155`, third occurrence in the fleet
+and the sharpest form yet.** T155: FATF's revised R.16 is not the instrument
+that governs crypto. `legal` 28: maintenance is outside Brussels II ter. Here:
+**the most recently PUBLISHED version of a standard is not the one that confers
+conformity, and the version that does confer it under a neighbouring directive
+does not confer it under yours.** T155 was about picking the wrong instrument
+from a family; this is about picking the wrong *version* of the right
+instrument — and the newest version is the wrong answer both times.
+
+### T167 — The T156 falsifier fired, in the mirror direction: different word sequence, identical grant — and the fix is to scope the test to the grant body
+
+**Pass 25 pre-registered a falsifier for T156** ("if two files share a word
+sequence but differ in legal effect, word-equality is necessary but not
+sufficient"). **It fired this pass, but in the direction T156 did not
+anticipate: different word sequence, identical legal effect.** Three
+Apache-2.0 bodies, byte-read:
+
+| File | Raw bytes | Raw `sha256` | Whole-file word-seq | Grant-body word-seq |
+|---|---|---|---|---|
+| `GoogleChrome/lighthouse` | 11,358 B | `cfc7749b96f6` | `0ffddef9e48f` | **`59d8f0ba87ad`** |
+| `ginader/born-accessible-ui` | 11,358 B | `cfc7749b96f6` | `0ffddef9e48f` | **`59d8f0ba87ad`** |
+| `IBMa/equal-access` | 11,362 B | `9da592e47301` | `cd24bf350766` | **`59d8f0ba87ad`** |
+
+**Three byte counts, two raw hashes, two whole-file word hashes — and ONE
+grant-body hash across all three: `59d8f0ba87ad`, 1,413 words.** `diff` isolates
+IBM's deviations and there are exactly four: a leading blank line removed
+(**−1 B**), the boilerplate instruction `"[]"` changed to `"{}"` (**0 B**), the
+placeholder filled as the licence directs — `Copyright [yyyy] [name of
+copyright owner]` → `Copyright 2020 International Business Machines`
+(**+4 B**) — and a trailing blank line added (**+1 B**). **−1 + 0 + 4 + 1 = +4,
+exactly the measured delta. The arithmetic closes.**
+
+==> ***!!! **THE CORRECTED RULE, SUPERSEDING THE NAIVE READING OF T156: for
+Apache-2.0 the word-sequence test MUST be scoped to the grant body — everything
+before `APPENDIX` — because the appendix contains BOTH a placeholder the licence
+instructs you to fill AND instructional prose that implementers demonstrably
+alter. Whole-file word equality is SUFFICIENT for grant identity but NOT
+NECESSARY. T164 said "exclude the placeholder"; that is too narrow — IBM also
+edited the instruction text around it, and only dropping the whole appendix
+restores identity.** !!!***
+
+⚠️ **And this corrects an anchor this KB has been printing.** Pass 25 recorded
+canonical Apache-2.0 as **11,357 B / `c71d239df917`**. I measure **11,358 B /
+`cfc7749b96f6`** on two independent repos. The difference is **exactly the final
+newline**: `wc -c` minus one is 11,357, and the last byte is `0a`. **Neither
+figure is wrong and neither is "the" canonical length — they are the
+with-newline and without-newline variants of the same grant.** Record both or
+record neither; T156's warning against printing a length as if it were a
+property of the text now has a second, concrete instance inside this KB's own
+published anchors.
+
+### T168 — The wrapper is MIT and the engine is copyleft: two independent instances in one plane, and it decides what a studio can ship
+
+**The permissive layer on this plane is real but it is a GLUE layer.** Byte-read:
+
+- **`dequelabs/axe-core`** — **MPL-2.0**, 15,921 B / `af175b9d96ee`, **7,991★**,
+  pushed 2026-12-07. The detection engine behind most of the agent layer.
+- **`pa11y/pa11y`** — **LGPL-3.0**, 7,651 B / `da7eabb7bafd`, **4,610★**.
+- **`priyankark/a11y-mcp`** — **MPL-2.0**, 16,725 B / `1f256ecad192`. An MCP
+  server whose own description says it audits "using axe" — **copyleft wrapper
+  over copyleft engine**, at least consistent.
+- **`veraPDF/veraPDF-library`** — **GPL-3.0**, 354★, the PDF/A + PDF/UA
+  validator — **while `veraPDF/veraPDF-rest` is MIT**, 30★.
+
+==> ***!!! **TWO INDEPENDENT PROJECT FAMILIES, SAME SHAPE: the permissive
+licence sits on the REST wrapper or the agent skill, and the thing that actually
+decides whether a control passed is MPL-2.0, LGPL-3.0 or GPL-3.0. An ingestor
+that records the licence of the repo it found will record MIT and be wrong about
+the deliverable, because the MIT governs the glue and not the detector.
+GENERALISATION: on any plane where the valuable artefact is a RULE ENGINE,
+expect the engine to be copyleft and the integration to be permissive — the
+permissive licence is on the part that is cheap to rewrite.** !!!***
+
+🟢 **And the actionable half: permissive detectors DO exist and a studio should
+route to them deliberately.** **`GoogleChrome/lighthouse`** (Apache-2.0,
+11,358 B, **31,332★**) and **`IBMa/equal-access`** (Apache-2.0, 11,362 B, 789★,
+placeholder filled by IBM in 2020) are both real, maintained, permissive
+engines; **`microsoft/accessibility-insights-web`** is **MIT** (1,092 B /
+`46fd53997e81`, `without restriction` = 1, 964★) despite opening with a
+Microsoft copyright preamble rather than the bare MIT header. **Three permissive
+engines, byte-verified. The copyleft route is a choice, not a necessity.**
+
+### T169 — The most popular artefact on the plane is the one a consultancy may not bill against
+
+**`ctoldigital/axuse`** — **819★**, pushed 2026-11-03, described as
+"accessibility-first browser & computer use for AI agents — one MCP server for
+every harness". The GitHub API reports **`NOASSERTION`**. The file, read by
+bytes (**4,666 B / `1745b3b09051`**), is **PolyForm Noncommercial License
+1.0.0**, preceded by a `Required Notice: Copyright CTOL Digital Solutions`.
+
+**It is the highest-starred accessibility-for-agents MCP server found this pass,
+and its licence permits only noncommercial purposes.** For Globant AI Studios
+that is dispositive: it cannot go into a client engagement. **Catalogue, never
+derive.**
+
+⚠️ **`PolyForm` and `Noncommercial` were both at ZERO in this KB before this
+pass** (censused: `PolyForm` 0, `Noncommercial` 0) — so this is a **new licence
+form for financial-kb**, joining MPL-2.0 (74 prior refs), LGPL (39) and GPL-3.0
+(108), all of which this KB already knew. **The source-available noncommercial
+grant is the form a star-ranked shortlist will surface first and a licence
+filter keyed to SPDX identifiers will mislabel as "unlicensed".**
+
+### T170 — `NOASSERTION` is uninformative in BOTH directions, and this pass supplies the missing half
+
+**`w3c/wcag`** — 1,540★, pushed 2026-12-07, the repository of the normative
+criteria themselves. Its `LICENSE.md` is **155 bytes** (`7a3ad7d36b88`) and is
+read here **in full**:
+
+> All documents in this Repository are licensed by contributors
+> under the
+> [W3C Document License](https://www.w3.org/Consortium/Legal/copyright-documents).
+
+**It is a POINTER, not a grant.** There is no licence text in the file to read,
+only an external reference — and the W3C Document License is not a permissive
+software licence. The API's `NOASSERTION` is **correct** here.
+
+==> ***!!! **Pass 25 (and pass 5 before it) established that an automatic
+`NOASSERTION` filter discards usable MIT repos — `Emet-afik/jewish-legal-
+assistant` was integral MIT degraded by a second copyright line. This pass
+supplies the symmetric case: `NOASSERTION` that is RIGHT, over a 155-byte
+pointer, on the most important repository in the plane. CONCLUSION:
+`NOASSERTION` carries no information in either direction. It is not a
+false-negative signal to be corrected for, it is NOISE. THE FILE SETTLES IT,
+AND NOTHING ELSE DOES — including the inherited instinct to distrust the API in
+one particular direction.** !!!***
+
+⚠️ **Operational consequence for this plane: the success criteria a studio
+tests against are themselves not permissively licensed.** The rules are free to
+read and apply; the *text* is not free to redistribute as your own artefact.
+Cite the criteria; do not ship the spec prose in a deliverable.
+
+### T171 — T163 confirmed at the opposite extreme of the same axis: 826 against 1
+
+Pass 25's **T163** proposed that an agent layer forms where the task is
+**unilateral** and the reference data is **published**, because a developer can
+test a unilateral control alone. It measured the thin end: **one**
+travel-rule messaging agent, against **79** sanctions-screening repos.
+
+**This plane is the thick end of the same axis, and the ratio is brutal.**
+Accessibility conformance is maximally unilateral — you test your own property,
+against criteria published for free by the W3C, with no counterparty to
+provision and no credential to obtain. Measured by `search/repositories`:
+
+| Query | `total_count` |
+|---|---|
+| `accessibility mcp server` | **826** |
+| `wcag mcp` | **298** |
+| `a11y agent` | **404** |
+| `axe-core accessibility agent` | **86** |
+| travel-rule messaging agents (pass 25) | **1** |
+
+==> **826 : 1 across two planes of the same industry, and the discriminator is
+neither market size nor regulatory pressure — the travel rule carries criminal
+AML exposure and accessibility mostly carries administrative fines. It is
+TESTABILITY. A control a lone developer can run to completion on a laptop gets
+an agent layer; a control requiring a willing second party gets one repo.**
+T163 is now measured at both ends and holds at both.
+
+### T172 — But abundance does not discharge the duty: the coverage figures conflict irreconcilably, and the most-quoted one answers a different question
+
+**The 826 repos cannot certify compliance, and the literature does not agree on
+how far they get.** Collected this pass, **left as a range and NOT averaged**:
+
+| Claim | Figure | What it actually measures |
+|---|---|---|
+| Deque (2021), own audit data | **~57%** | share of issues **by volume** |
+| Secondary summary, WCAG 2.1 AA | **15 of 50 ≈ 30%** | share of **criteria** |
+| W3C task force figure, as cited | **17 of 55 = 31%** | share of **criteria** (2.2 A/AA) |
+| Vendor analysis | **7 of 55 = 13%** high-accuracy, 25 more partial | share of **criteria** |
+| Older academic work | **~one sixth**; WAVE 13 of 86 | share of **criteria** |
+| ScienceDirect (2026) | **axe-core and Pa11y "100.0%" of 39 criteria** | conflicts with all of the above; method unchecked |
+
+==> ***!!! **THE TWO MOST-QUOTED NUMBERS ANSWER DIFFERENT QUESTIONS AND THE
+INDUSTRY QUOTES THE WRONG ONE. "57%" is share of issues by VOLUME and is
+acknowledged to be dominated by colour contrast, which automation detects at
+near-perfect accuracy. A COMPLIANCE claim is a statement about CRITERIA, and the
+criteria figures cluster at 13–31%. A studio that reports "57% automated
+coverage" to a bank's compliance function has substituted a QA metric for a
+legal one.** !!!*** ⚠️ **The 2026 "100.0%" claim is irreconcilable with every
+other figure here and its method was not verified through this session's
+channels — it is recorded as a conflict, not adopted, and nothing in this KB
+should be built on it.**
+
+**Combined with T166 this is the plane's commercial thesis:** the duty binds,
+the harmonised standard is uncited, the automated layer covers at best a third
+of the criteria, and therefore **the scarce deliverable is documented human
+judgement — which is exactly what a studio sells and exactly what the 826 repos
+do not contain.**
+
+### T173 — Instrument defect: the inherited liveness probe returns a universal false negative, and the block-failure rule caught it
+
+**The inherited instrument list prescribes `git ls-remote --exit-code -h` as the
+existence test.** Run in that exact form against 16 slugs it reported
+**16/16 DEAD** — including repos whose `LICENSE` I had just downloaded with HTTP
+200 in the preceding command.
+
+**The probe was wrong, not the world.** `-h` restricts the listing to *heads*,
+so `git ls-remote --exit-code -h <url> HEAD` asks for a branch literally named
+`HEAD`, which never exists; the command exits non-zero for every live
+repository. Dropping `-h` — **`git ls-remote --exit-code <url> HEAD`** — returns
+**16/16 LIVE** with HEAD SHAs, and both negative controls
+(`dequelabs/axe-core-nosuchrepo`, `thisorgdoesnotexist12345/nope`) correctly
+report DEAD.
+
+==> ⚠️⚠️ **`legal` 29 recorded this rule after an 18/18 block failure of a raw
+probe: WHEN A PROBE FAILS IN A BLOCK, THE FIRST HYPOTHESIS IS THE PROBE. It
+fired again here, in a different instrument, two passes later, and it saved the
+pass — a 16/16 DEAD reading would have deleted every finding above.** The
+correction is to the instrument list itself: **use `git ls-remote --exit-code
+<url> HEAD`, never with `-h`, and always with a known-good/known-bad pair.**
+Pass 25 reported 28/28 live by this instrument, which means **pass 25 did not
+run the form its own notes prescribe** — the discrepancy is recorded, not
+resolved.
+
+### T174 — LATAM is the only region whose FINANCIAL regulator imposes accessibility directly, it did so three years before the EAA, and this restores the pattern pass 25 found broken
+
+**Argentina: BCRA Comunicación "A" 7517/2022**, issued **26 May 2022**,
+published in the Boletín Oficial **30 May 2022**, folded into the **PUSF**
+(Protección de los Usuarios de Servicios Financieros) rules. Its operative
+requirements, as surfaced through official channels (`bcra.gob.ar`,
+`argentina.gob.ar/normativa`, `boletinoficial.gob.ar`):
+
+- **text-to-speech readers in home banking and mobile banking**, with a comment
+  to the norm setting **180 calendar days** from 26 May 2022;
+- **web accessibility per ONTI Disposición N° 6/19** — a **national** technical
+  reference, *not* WCAG by name and *not* EN 301 549;
+- **audio output on ATMs**;
+- **staff training in disability perspective and Lengua de Señas Argentina**;
+- distribution of service points for maximum coverage.
+
+==> ***!!! **OF EVERY INSTRUMENT MEASURED THIS PASS, THIS IS THE ONLY ONE ISSUED
+BY A FINANCIAL REGULATOR TO SUPERVISED FINANCIAL ENTITIES. The EAA is
+horizontal consumer-protection law that happens to name banking; the BFSG is
+its German transposition; ADA Title III is general civil-rights law. Argentina's
+central bank legislated accessibility AS PRUDENTIAL CONDUCT REGULATION, inside
+the user-protection rulebook, with a 180-day clock, THREE YEARS BEFORE THE EAA
+APPLIED.** For a studio this changes the buyer: in EMEA accessibility is sold to
+legal and digital; in Argentina it is **examinable by the supervisor**, which is
+a different budget and a different urgency.** !!!***
+
+🟢 **And it restores a pattern pass 25 declared broken.** Pass 24 and `legal` 28
+found "LATAM ahead in the norm, behind in the code"; pass 25 explicitly failed
+to replicate it on the travel rule and concluded the finding was
+**plane-specific, not regional**. **This plane reproduces it exactly** — and in
+doing so *confirms pass 25's conclusion rather than contradicting it*: the
+pattern is a property of planes where the duty is cheap to legislate and
+expensive to tool, and accessibility is the purest such plane yet measured.
+
+### T175 — The LATAM code layer, measured rather than assumed, and it is the thinnest of any region on this plane
+
+**Searched in Portuguese and Spanish, not only English** — the recipe pass 25
+declared it had failed to apply to Japan:
+
+| Query | `total_count` | Best row |
+|---|---|---|
+| `acessibilidade WCAG ferramenta` | **10** | `GuiaAcesso/...-Plataforma-VIA` — **3★**, NOASSERTION |
+| `accesibilidad web herramienta WCAG` | **5** | `manuelfernandezdg/accesibilidadColor` — **2★**, MIT |
+| `eMAG acessibilidade governo` | **5** | `lucasm/barra-acessibilidade-emag` — **4★**, MIT, **pushed 2021-08-12** |
+| `accessibility mcp server` (English) | **826** | — |
+
+==> **The highest-starred Brazilian e-MAG asset found is a 4★ accessibility bar
+last touched in August 2021 — more than five years stale — and the rest of the
+pt/es layer is 0–3★ coursework.** `10 + 5 + 5 = 20` rows in the two regional
+languages against **826** in English.
+
+⚠️ **THIS IS A DECLARED GAP, NOT A SILENCE, AND IT IS THE COMMERCIAL OPENING OF
+THE PASS: the region with the only supervisor-enforced accessibility mandate
+(T174) has essentially no open-source conformance layer in its own languages.**
+The honest read is that a studio serving Argentine or Brazilian banks must
+bring Apache-2.0 engines from the English-language ecosystem and supply the
+**national** reference mapping (ONTI 6/19, e-MAG, NTC 5854) itself — **there is
+nothing to fork.**
+
+### T176 — The cross-KB reuse hazard that this pass nearly committed: the fleet's ADA Title II dates do not apply to banks
+
+`intel/trends.md:1190` records **technology pass 13**'s finding that ADA Title
+II was pushed to **2027-04-26 / 2028-04-26**. **Those dates are real and they
+are irrelevant to this industry.** ADA **Title II** binds **state and local
+government entities**; its April 2024 DOJ rule sets **WCAG 2.1 AA** for them.
+**Banks and insurance offices are places of public accommodation under Title
+III**, for which **the DOJ has issued no web accessibility regulation at all** —
+so there is **no federal deadline and no federal technical standard** for a US
+bank's website.
+
+==> ***!!! **A sibling KB's correctly-researched date, carried across an industry
+boundary, becomes wrong data — because the two titles of the same statute bind
+different parties. THE CITATION WAS SOUND AND THE TRANSFER WOULD HAVE BEEN
+FALSE. Before reusing a fleet cross-reference, check that the OBLIGED PARTY in
+the source KB is the obliged party in yours.** This is the mirror of pass 25's
+`Pattern 125` trap: there the cross-reference broke a counter, here it would
+have broken a fact.** !!!***
+
+⚠️ **What a US bank actually faces is litigation volume, and the figures
+conflict beyond reconciliation — recorded as a RANGE, never a point:** **5,114**
+web-accessibility ADA suits in 2025 (one source), **>4,600** in 2025 (another),
+**3,117** federal web suits in 2025 **up 27%** (attributed to Seyfarth). A
+claimed **+37% in Q1 2026** and "financial institutions the fastest-growing
+defendant segment" **could not be verified and sits uneasily** with another
+source putting financial services at **~6%** of all ADA website suits. **Vendors
+routinely offer the Title II rule's WCAG 2.1 AA as the de facto Title III
+standard of care; that is a VENDOR CHARACTERISATION, not a holding, and this KB
+records it as such.**
+
+### T177 — EMEA enforcement has started and the Commission is prosecuting the transposition, not just the banks
+
+**Germany (BFSG, the EAA transposition).** Fine ceilings cited at **€100,000**
+(§37 BFSG, certain violations) and **€10,000** for others. An enforcement
+strategy was published **29 January 2026** and **first formal administrative
+fine proceedings began in Q1 2026** — yet as of **August 2026** one source
+reports **no published German court decision on the BFSG and no publicly
+documented individual fine**. ⚠️ **The enforcing authority is in CONFLICT across
+sources — the **MLBF**, a joint body of the 16 Länder seated in Magdeburg,
+versus **BAFA** as unified market-surveillance authority. LEFT UNRESOLVED; do
+not name a single authority to a client.** A single-source claim worth testing:
+a **2025–2026 market-surveillance work plan prioritising consumer banking**
+specifically — banking-app accessibility, online-banking checkout, and **ATM and
+self-service terminal conformance**.
+
+🔴 **And the fact that reframes the region: the European Commission sent Germany
+a REASONED OPINION in March 2026 over incomplete transposition of Directive
+(EU) 2019/882.** ==> **The EU's largest banking market is itself an
+infringement respondent on this directive. The regulatory risk is not only
+"will my bank be fined" but "will the national rule I am building against
+change under me" — which argues for conforming to the directive's Annex I
+functional requirements rather than to a national checklist.**
+
+**Netherlands:** the **AFM** — a *financial* regulator — has run an
+investigation into banking services since **April 2026**, with the **ACM**
+expecting formal enforcement in **H2 2026**. **This is the second financial
+supervisor on the plane after Argentina's BCRA (T174), and the only one in
+EMEA.** **Luxembourg:** administrative fines **€250 to €15,000**. One tracker
+reports **no confirmed regulator fine under any national EAA law** as of its
+stated date — **so the measured state of EAA enforcement 18 months in is
+"proceedings opened, nothing concluded."**
+
+⚠️ **Self-service terminals carry the one real grandfathering clause and it is
+long: member states may allow terminals in use before 28 June 2025 to remain in
+service to the end of their economically useful life, capped at 20 years.**
+==> **ATM conformance is therefore a PROCUREMENT control, not a remediation
+project: the specification of terminals ordered after 28 June 2025 (EN 301 549
+clauses 5 and 8 — speech output, headset jack, tactile controls, time
+extension, contrast) determines a bank's exposure for up to two decades.**
+
+### Control group — the generic adoption numbers, labelled as such for the FOURTH consecutive pass
+
+The four mandated regional searches again returned **generic AI-adoption
+material rather than plane evidence**, exactly as `T161` recorded: CCAF/Cambridge
+**81%** of financial-services firms adopting AI at some level, **four of the top
+five use cases in the back office**, **55%** of industry and **63%** of
+regulators finding AI value hard to measure, fintechs ahead of incumbents.
+⚠️ **NONE OF THIS IS THIS PLANE AND NONE OF IT IS NEW — it is the same CCAF
+survey pass 25 catalogued. It is retained ONLY as a labelled control group.**
+**T161 is now at its fourth consecutive confirmation: the regional searches as
+specified do not reach a regulatory plane, and the recipe that rescues them is
+to search for the INSTRUMENT (2019/882, BFSG, BCRA "A" 7517, ONTI 6/19, e-MAG,
+NTC 5854, KWCAG 2.1, JIS X 8341-3), never the industry.**
+
+### T178 — Instrument: a three-stage normalisation ladder that settles licence identity across MIT, Apache-2.0 and MPL-2.0, with the stage of agreement reported as the result
+
+**T156 established that a licence's raw `sha256` fingerprints formatting, not
+the grant. T167 showed whole-file word equality is not necessary either. This
+is the generalised instrument, built and regression-tested this pass.** Each
+family gets a **span**, then three cumulative stages:
+
+| Family | Span to normalise |
+|---|---|
+| MIT | from the first `Permission` to EOF |
+| Apache-2.0 | from the start of file to `APPENDIX` (exclusive) |
+| MPL-2.0 | the whole file |
+
+- **S1 — collapse whitespace.** Detects the newline↔space re-folding of T156.
+- **S2 — drop every token containing no alphanumeric character.** Removes
+  decorative ASCII rules (`======`, `------`) so a Markdown-styled licence and a
+  plain-text one compare equal.
+- **S3 — strip punctuation and case-fold each token.** Removes attached commas
+  and title-case differences.
+
+**Measured results — the ladder earns each stage:**
+
+| Family | Files | S1 | S2 | S3 |
+|---|---|---|---|---|
+| MPL-2.0 | `axe-core`, `openMF/web-app`, `a11y-mcp` | **2 hashes** (2,346 vs 2,435 tok) | **2 hashes**, token counts converge to 2,344 | **1 hash `5d0e91148e60`**, 2,344 tok |
+| Apache-2.0 (grant body) | `lighthouse`, `born-accessible-ui`, `equal-access` | **1 hash `59d8f0ba87ad`**, 1,413 tok | unchanged | **1 hash `05f4631ad33d`**, 1,413 tok |
+| MIT (span) | `accessibility-agents`, `a11y-checker`, `accessibility-insights-web` | — | — | **1 hash `d39f4bb1c6e7`**, 162 tok |
+
+==> **Three findings fall out of the table.** (1) **`axe-core`'s MPL-2.0 is the
+same grant as the canonical one** — it is the plain-text variant without the
+`====` underlines and with a lowercase `version` in the title; **89 of its
+"missing" words were decorative rules**, and S3 proves grant identity. (2) **The
+ladder does not over-fire: the Apache bodies that already agreed at S1 still
+agree at S3**, so the added stages do not manufacture agreement where there was
+a real difference — they are regression-tested, not assumed. (3) **Microsoft's
+`accessibility-insights-web` LICENSE opens with `Copyright (c) Microsoft
+Corporation / All rights reserved.` and is nonetheless word-for-word canonical
+MIT inside its span** (`d39f4bb1c6e7`, 162 tokens, identical to two unrelated
+MIT repos) — **a corporate preamble is not a modified grant.**
+
+⚠️ **THE HONEST LIMIT, PRE-REGISTERED AS A FALSIFIER: S3 discards punctuation
+and case, and in a legal text punctuation can carry meaning. S3 equality is
+therefore WEAKER EVIDENCE than S1 equality. Report the STAGE at which identity
+was reached — "canonical at S1" is a stronger claim than "canonical at S3" —
+and never collapse the two into the word "identical". If a pass ever finds two
+licences agreeing at S3 with a real difference in effect, the ladder must be
+truncated at S2 for that family. ANNOTATE IT IF IT HAPPENS.**
+
+🟢 **Reusable by any KB in the fleet. It replaces "compare the `sha256` of the
+licence" — which this KB printed for two passes — with a test that measures the
+grant and states its own strength.**
+
+### T179 — Two API-asserted licences with no licence file, and the channel control is what makes the claim safe
+
+**`apache/fineract`** (Apache-2.0 per API, 2,713★) and
+**`veraPDF/veraPDF-library`** (GPL-3.0 per API, 354★) both returned **404 for
+`LICENSE` across 16 probed filenames** via `raw.githubusercontent.com/<slug>/
+HEAD/`.
+
+**The claim is only safe because the channel was controlled first:**
+`README.md` returned **200** for both repos in the same command. ==> **The raw
+channel serves these repositories; the licence file is genuinely not at any of
+the 16 paths probed.** Without that control this would be indistinguishable from
+T173's universal false negative, and declaring "an ASF top-level project ships
+no LICENSE" on a broken probe would have been the worst error available this
+pass.
+
+==> ***!!! **THIS IS THE INVERSE OF THE INHERITED RULE AND BOTH HALVES ARE NOW
+NEEDED. Pass 25: "the file rules, the API is a hint" — derived from repos where a
+file existed and the API understated it. Here there is NO FILE TO RULE WITH, and
+the API is the only assertion available. The rule becomes: THE FILE RULES WHEN
+THERE IS ONE; WHERE THERE IS NONE, THE API IS AN UNVERIFIED ASSERTION AND MUST
+BE LABELLED AS SUCH — not upgraded to a fact, and not downgraded to
+"unlicensed".** !!!*** **For `fineract` this matters commercially: it is the
+largest open-source core-banking platform in this KB's verticals layer, and its
+grant could not be byte-verified this pass. Declared, not guessed; a dedicated
+and cheap audit for a later pass is to locate the file by listing the tree
+rather than guessing names — the `legal` 29 recipe of using a shallow clone to
+DISCOVER the filename and raw/HEAD to CONFIRM the bytes.**
+
+### T180 — The inherited QA counter has been reporting "0 duplicates" over four real collisions, because it counts into a SET
+
+**Pass 25 reported: "Patterns defs 89 → 95, series 1..95 CONTIGUOUS, 0
+duplicates." The contiguity was right. The zero was an artefact of the
+instrument.** Its own notes record the method as `pd=set()` — **and a set cannot
+represent a duplicate.** Counting definitions into a set makes a colliding
+heading invisible by construction, so the check could only ever return zero.
+
+**Counted into a LIST and measured against `HEAD` by content (not by line
+number, since insertion shifts lines):**
+
+| Pattern number | Definitions in `HEAD` | Status |
+|---|---|---|
+| `Pattern 12` | **2** — "Back-office agent pilot…" (line 589) and "Counterparty-emissions estimation for EBA Pillar 3…" (line 1981) | **pre-existing collision** |
+| `Pattern 13` | **2** — "Bank-statement reconciliation agent…" and "Physical-risk valuation on `physrisk`…" | **pre-existing collision** |
+| `Pattern 14` | **2** — "Verification of Payee…" and "Brazil GRSAC open-data publisher…" | **pre-existing collision** |
+| `Pattern 15` | **2** — "Governance pack a bank's second line will accept…" and "ESRS/CSRD filing validation…" | **pre-existing collision** |
+| `Pattern 24` | **4** — one definition plus **three dated "addendum" headings** | **not a collision** — the regex `^## Pattern (\d+)\b` matches `Pattern 24 addendum`; addenda are not definitions |
+
+**`HEAD`: 102 headings, 95 distinct. After this pass: 107 headings, 100
+distinct — five added, five distinct, zero new collisions.** The arithmetic
+closes exactly: `100 distinct + 4 collisions + 3 addenda = 107`.
+
+==> ***!!! **TWO INDEPENDENT DEFECTS IN ONE CHECK, AND BOTH MATTER TO THE WHOLE
+FLEET. (1) A SET-BASED COUNTER CANNOT DETECT DUPLICATES — count into a list and
+compare `len(list)` against `len(set)`, or the check is decorative. This KB has
+printed "0 duplicates" for at least two passes over four real collisions.
+(2) `\b` AFTER A CAPTURED NUMBER MATCHES A CONTINUATION WORD, so "addendum"
+headings inflate the count — distinguish DEFINITION from ADDENDUM with an
+anchored terminator (`— ` or end of line), exactly as pass 25 had to exclude
+`### T91–T98` as a RANGE rather than a definition. The same class of regex error
+in the same file, found twice from opposite directions.** !!!***
+
+⚠️ **THE COLLISIONS ARE PRE-EXISTING AND I LEFT THEM INTACT AND DECLARED.** They
+are the residue of an earlier pass restarting its numbering around
+Patterns 12–15 — the same shape as the anomaly pass 25 declared in this file's
+sibling (pass 24's `T144–T153` with no `## ` of their own). **Renumbering
+another pass's recipes would rewrite content that is not mine, cost deletions,
+and break every cross-reference pointing at `Pattern 12`–`Pattern 15`.** ⚠️
+**If a later pass fixes this, do it as a DEDICATED pass that first greps for
+inbound references to each colliding number, and declare it. Do NOT fold it into
+a content pass.** 🟢 **The next free number is unaffected: it is computed from
+the maximum DEFINITION, which was 95, so this pass correctly took 96–100.**
