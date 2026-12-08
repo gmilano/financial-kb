@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2603,3 +2603,89 @@ clearest commercial opening and is recorded as a declared gap in
 a positive channel control, `git ls-remote <url> HEAD` (**without `-h`** —
 see **T173**, the inherited form reports every live repo dead), and README
 reads.
+
+## Pass 27 (2026-12-08) — the shutdown-and-audit plane: the agent layer here governs *other* agents, and only two projects in it are built for the control the examiner names
+
+**The duty.** OCC Bulletin **2026-54** (4 Nov 2026) tells national-bank
+examiners to treat an agent that keeps running while causing harm as a
+**resilience** problem, and names four containment tools: **circuit breakers,
+rate limits, least-privilege permissions and kill switches**. Commentary on the
+framework adds that examiners want the **efficacy and speed** of a kill switch
+*tested*, that internal audit must sit apart from the teams that build and
+validate the agent, and that the operative question is whether **logs could
+reconstruct a disputed decision**. The framework is explicitly non-binding — it
+*"does not establish supervisory expectations"* — which is exactly why a studio
+can win work on it: there is no certificate to buy, only evidence to produce.
+
+**The honest framing of this table.** Most rows below are **not agents**. They
+are the control surface an agent runs inside. This KB's own rule is to say so
+rather than relabel a library as an agent to fill a table. **Three rows are
+genuinely agentic** (they plan and act: the red-team runner, the scan
+generator, the governance kernel's hypervisor), and they are marked **[agentic]**.
+The rest are marked **[harness]** or **[gate]**. All 14 rows are byte-verified
+and live-resolved at publication time.
+
+| Agent / component | Repo | Licence (bytes) | ★ | Pushed | Kind | What it does on this plane |
+|---|---|---|---|---|---|---|
+| Agent Governance Toolkit | https://github.com/microsoft/agent-governance-toolkit | **MIT** 1,074 B | 6,654 | 2026-12-07 | **[agentic]** + [gate] | **The one project on this plane built for the examiner's checklist.** Intercepts every tool call, message send and delegation in deterministic code *before* the model's intent reaches the wire; denied actions are structurally impossible rather than merely unlikely. Ships policy kernel (YAML/OPA/Cedar), agent identity (SPIFFE/DID/mTLS), tamper-evident ledger, and an **Agent SRE** package with kill switch, circuit breakers, SLOs, error budgets and chaos testing. Specs include *Agent Hypervisor Execution Control* (privilege rings, saga orchestration, kill switch). In-repo mappings to **EU AI Act**, NIST AI RMF and SOC 2 with audit-trail export |
+| Agenthof | https://github.com/agenthof/agenthof | **Apache-2.0** 11,318 B | **0** | 2026-12-08 | [gate] | Per-agent scoped identity and **kill switch**; least privilege by default (an agent reaches a tool only because you granted it); **hash-chained control ledger** in which every `apply` and every kill-switch flip is recorded. **Zero stars, pushed today.** Its README states the limit itself: *"the ledger is tamper-evident, not tamper-proof"* |
+| OPA (Open Policy Agent) | https://github.com/open-policy-agent/opa | **Apache-2.0** 11,358 B | 12,573 | 2026-12-08 | [gate] | The deterministic allow/deny decision point. Rego policy is a **reviewable artefact**: an examiner can read the rule that stopped the action, which prompt-level instruction never is. CNCF-graduated, so the operational story is already accepted inside banks |
+| HumanLayer | https://github.com/humanlayer/humanlayer | **Apache-2.0** 11,358 B | 13,011 | 2026-12-06 | [gate] | Human approval as a library call: the agent requests, a named person approves or refuses, the decision is recorded with its approver. **This is FSB "human oversight" and OCC "can the reviewer actually intervene" expressed as code rather than as a policy document** |
+| LangGraph | https://github.com/langchain-ai/langgraph | **MIT** 1,072 B | 45,980 | 2026-12-08 | [harness] | Checkpointed, interruptible graph execution. The **interrupt** is the hook: a halt or a human gate can be inserted at a node without rewriting the agent, and the checkpoint is the state an auditor replays from |
+| Temporal | https://github.com/temporalio/temporal | **MIT** 1,152 B | 24,946 | 2026-12-08 | [harness] | Durable execution. Every step persisted, so a disputed decision is **replayed**, not reconstructed. The strongest answer in this table to OCC 2026-54's log question, and it predates the AI question entirely — which is why a bank's platform team may already run it |
+| promptfoo | https://github.com/promptfoo/promptfoo | **MIT** 1,053 B | 28,126 | 2026-12-08 | **[agentic]** | Declarative eval **and adversarial red-team runner** in CI. The red-team mode plans and executes attack sequences, which is the agentic part. The declarative test file doubles as the evidence artefact an examiner can read |
+| Giskard | https://github.com/Giskard-AI/giskard | **Apache-2.0** 11,352 B | metadata **422** — 2,636 refs | — | **[agentic]** | Scans an ML/LLM system and **generates** the test suite rather than running one you wrote. Metadata channel returned a false negative; existence and licence verified on the other two channels |
+| DeepEval | https://github.com/confident-ai/deepeval | **Apache-2.0** 11,352 B | 19,957 | 2026-12-04 | [harness] | Pytest-shaped LLM evaluation. Chosen here over fancier runners because it drops into a bank's existing CI with no new test runner to get approved |
+| NeMo Guardrails | https://github.com/NVIDIA/NeMo-Guardrails | **Apache-2.0** (SPDX tag; `LICENSE.md` 654 B) | metadata **422** — 2,498 refs | — | [gate] | Programmable dialogue rails in Colang. **Complements the deterministic gate; never substitutes for it** — the AGT README's point about prompt-level safety applies to rails too |
+| Guardrails AI | https://github.com/guardrails-ai/guardrails | **Apache-2.0** 11,357 B | 7,676 | 2026-12-01 | [gate] | Input/output validators with a hub of pre-built checks |
+| Presidio | https://github.com/microsoft/presidio | **MIT** 1,084 B | metadata **422** — 2,131 refs | — | [harness] | PII detection and redaction. **Not optional on this plane:** a retail-finance agent's decision log contains customer data, and a seven-year audit trail must not become a second data-protection exposure |
+| InterpretML | https://github.com/interpretml/interpret | **MIT** 1,085 B | 7,002 | 2026-12-07 | [harness] | Glassbox models (Explainable Boosting Machines). **The adverse-action-reason tool:** CFPB's Reg B rule effective 21 Jul 2026 removed disparate-impact liability under ECOA but **kept** the duty to give specific, accurate adverse-action reasons |
+| Fairlearn | https://github.com/fairlearn/fairlearn | **MIT** 1,168 B | 2,313 | 2026-12-06 | [harness] | Fairness assessment and mitigation. Pairs with the row above for the fair-lending file |
+
+**Fourteen rows: all fourteen licence-verified by byte read, all fourteen
+re-resolved live by `git ls-remote` at publication time.** Licence split:
+**fourteen MIT / Apache-2.0 — no copyleft, no source-available, no
+noncommercial.** This is the first plane in this KB where **every** usable row
+is permissive. That is not luck: the buyers of agent-governance tooling are
+enterprises that refuse copyleft, so the supply was built permissive from the
+start.
+
+**Excluded after verification, with the reason:**
+
+- `Arize-ai/phoenix` — **Elastic-2.0**, 3,794 B. Source-available. Self-hosting
+  by the bank is likely fine; shipping it inside a studio-managed offering is
+  not. Use `Arize-ai/openinference` (Apache-2.0, 11,357 B) for instrumentation.
+- `protectai/llm-guard` — **`archived=true`**. MIT, 3,227★, last push
+  2026-07-08. No security fixes will come.
+- `uptrain-ai/uptrain` — last push **2024-08-18**.
+- `AgentOps-AI/agentops` — MIT, usable, but **2026-06-25** and a homonym for
+  the AgentOps *function* this KB already cites five times (**T193**).
+- `langfuse/langfuse` — **not excluded, but not a row here**: it is a platform,
+  not an agent, and its grant is directory-scoped (`ee/` carve-out, copyright
+  **ClickHouse, Inc.**). It is in `repos/trending.md` with the full carve-out.
+
+⚠️ **REGION: every row is marked `Global`, and that is a measurement.** The
+*duty* is regional and dated — OCC 2026-54 is US, MAS's phase-in is Singaporean,
+the AI Act plus DORA stack is European — but **not one project in this table
+implements a named national instrument.** There is no OCC-2026-54 evidence
+exporter, no MAS-guidelines control map, no DORA incident-register binding.
+AGT's in-repo compliance mappings cover **EU AI Act, NIST AI RMF and SOC 2** —
+three frameworks, none of them a financial supervisor's instrument. **The
+mapping layer between generic agent governance and a specific supervisor's
+checklist is empty, and that is this pass's clearest commercial opening.** It is
+recorded as a declared gap in `intel/market.md`, not as silence.
+
+⚠️ **No target repository was cloned.** Every row came from
+`search/repositories` (which returned **HTTP 422 on 3 of 32 live slugs** —
+T173's defect, unfixed), `raw.githubusercontent.com/<slug>/HEAD/<path>` byte
+reads with a positive channel control, `git ls-remote <url>` ref counts and HEAD
+SHAs, and README reads.
+
+⚠️ **A fourth channel was tested and dropped: `curl -sI https://github.com/<slug>`
+returns 403 for every slug in this environment — live repositories and
+deliberately nonexistent ones alike.** It carries no information here and must
+not be retried. Both controls and the full channel table are in **T198**. **A
+pass that had trusted it would have marked all 32 repositories on this plane
+unreachable.** **README term censuses were run on the downloaded text,
+not on search snippets** — that is how the kill-switch asymmetry in
+`agents/trending.md` was measured rather than asserted.

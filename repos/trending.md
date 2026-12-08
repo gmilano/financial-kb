@@ -1,13 +1,95 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-08 (pass 27)
+
+**Plane: the shutdown-and-audit duty** (OCC Bulletin 2026-54 of 4 Nov 2026;
+SR 26-2 / OCC 2026-13; FSB Sound Practices 15 Oct 2026; MAS AI risk guidelines
+7 Oct 2026). Reasoning in `intel/trends.md` **T181–T197**; licence method and
+its amendment in **T188/T189**.
+
+**The week's structural finding: this plane's supply is split into two tiers
+that were built by different people for different buyers — a trace tier of
+~175,000 permissive stars that answers "what happened", and a containment tier
+of 6,654 + 0 stars that answers "can you stop it". The regulator asks for
+both in the same sentence.**
+
+### Tier 1 — containment and policy (what the examiner's checklist actually names)
+
+| Repo | Licence (bytes) | ★ | Pushed | HEAD | Note |
+|---|---|---|---|---|---|
+| https://github.com/microsoft/agent-governance-toolkit | **MIT** 1,074 B | 6,654 | 2026-12-07 | `3483c7f18b4d` | Policy kernel + agent identity + tamper-evident ledger + Agent SRE (kill switch, circuit breakers, SLOs, chaos). In-repo EU AI Act / NIST AI RMF / SOC 2 mappings. **Start here on this plane** |
+| https://github.com/open-policy-agent/opa | **Apache-2.0** 11,358 B | 12,573 | 2026-12-08 | `964d30fbd5be` | CNCF policy engine. The deterministic "is this action allowed" gate, in front of the model rather than inside the prompt. Rego policies are reviewable artefacts an examiner can read |
+| https://github.com/humanlayer/humanlayer | **Apache-2.0** 11,358 B | 13,011 | 2026-12-06 | `08f6748f390c` | The human-approval gate as a library: an agent requests, a person approves, the approval is recorded. This is FSB "human oversight" as code |
+| https://github.com/langchain-ai/langgraph | **MIT** 1,072 B | 45,980 | 2026-12-08 | `729987ebfac9` | Checkpointed graph execution with interrupts. The interrupt is the point: it is where a human gate or a halt can be inserted without rewriting the agent |
+| https://github.com/temporalio/temporal | **MIT** 1,152 B | 24,946 | 2026-12-08 | `fb7a4a1f6902` | Durable execution. Every step is persisted, so a disputed decision is **replayable** rather than reconstructed from logs. The strongest answer in this table to "could logs reconstruct a disputed decision" |
+| https://github.com/agenthof/agenthof | **Apache-2.0** 11,318 B | **0** | 2026-12-08 | `6bfb77106d23` | Hash-chained control ledger, per-agent kill switch, least privilege by default. **Zero stars** — recorded as a measurement, not a recommendation |
+| https://github.com/Meilynx/meilynx-verify | **Apache-2.0** 11,358 B | **1** | 2026-12-01 | `4bcc384f06cc` | Offline verifier for an audit chain. One star. Same caveat |
+
+### Tier 2 — trace, eval and redaction (what the market actually built)
+
+| Repo | Licence (bytes) | ★ | Pushed | HEAD | Note |
+|---|---|---|---|---|---|
+| https://github.com/langfuse/langfuse | **hybrid** 1,646 B — MIT Expat outside `ee/` | 38,344 | 2026-12-08 | `548b3c5955bd` | ⚠️ Open core **by directory**. Copyright now **ClickHouse, Inc.** per the LICENSE text itself. `ee/LICENSE` is 2,633 B of commercial terms. API reports `NOASSERTION`. Check whether the files you import sit under `ee/`, `web/src/ee/`, `worker/src/ee/` or `packages/shared/src/server/ee/` |
+| https://github.com/comet-ml/opik | **Apache-2.0** 11,391 B | 23,583 | 2026-12-08 | `8c8644704b63` | **The clean permissive full platform.** Backend included, no open-core carve-out on the tracing engine. The default choice when the client must own the deployment outright |
+| https://github.com/mlflow/mlflow | **Apache-2.0** 11,382 B | 29,138 | 2026-12-08 | `1c775ee0b9c9` | Model registry + GenAI tracing. Banks already run it for classical MRM, which makes it the cheapest place to put agent artefacts that a validator already knows how to open |
+| https://github.com/promptfoo/promptfoo | **MIT** 1,053 B | 28,126 | 2026-12-08 | `9f59c6fa6a36` | Eval + red-team in CI. Declarative test files, so the test suite is itself an evidence artefact |
+| https://github.com/confident-ai/deepeval | **Apache-2.0** 11,352 B | 19,957 | 2026-12-04 | `65ccce3dfb35` | Pytest-shaped LLM eval. Fits an existing bank test pipeline with no new runner |
+| https://github.com/EleutherAI/lm-evaluation-harness | **MIT** 1,067 B | 14,616 | 2026-12-07 | `4490c7bfd244` | The reference academic harness. Use for model-level baselines, not agent behaviour |
+| https://github.com/traceloop/openllmetry | **Apache-2.0** 11,357 B | 7,567 | 2026-12-08 | `28d4d5ab024f` | OpenTelemetry SDK for LLM apps. Vendor-neutral emission — the trace outlives the vendor |
+| https://github.com/Arize-ai/openinference | **Apache-2.0** 11,357 B | 1,360 | 2026-12-08 | `26cfda5805bd` | OTel instrumentation, permissive — **unlike its sibling `Arize-ai/phoenix`** |
+| https://github.com/open-telemetry/semantic-conventions | **Apache-2.0** 11,357 B | **704** | 2026-12-08 | `40623ff489bd` | ⚠️ **The lowest star count in this file and structurally the most important row.** It holds the GenAI semantic conventions — the vendor-neutral *schema* for an agent trace. Agree the field names here and two banks' evidence files become comparable |
+| https://github.com/microsoft/presidio | **MIT** 1,084 B | metadata 422 — refs 2,131 | — | `b8b8a41f943e` | PII detection and redaction. **Required, not optional:** an agent decision log in retail finance contains customer data, and the audit trail must be retainable without becoming a second data-protection exposure |
+| https://github.com/Giskard-AI/giskard | **Apache-2.0** 11,352 B | metadata 422 — refs 2,636 | — | `6855c57f5e92` | ML/LLM scanning and test generation. Metadata channel false negative; existence and licence verified on the other two channels |
+| https://github.com/NVIDIA/NeMo-Guardrails | **Apache-2.0** via SPDX tag (`LICENSE.md` 654 B) | metadata 422 — refs 2,498 | — | `1ba083877108` | Programmable dialogue rails. **The 654-byte licence is an SPDX pointer, not a missing grant** — see T189 |
+| https://github.com/guardrails-ai/guardrails | **Apache-2.0** 11,357 B | 7,676 | 2026-12-01 | `06d0ff2c5f9b` | Input/output validators. Complements, never replaces, the deterministic gate |
+| https://github.com/pydantic/logfire | **MIT** 1,099 B | 4,582 | 2026-12-07 | `2af925853a67` | OTel-native observability from the Pydantic team. Natural fit where the agent already uses Pydantic models |
+| https://github.com/truera/trulens | **MIT** 1,069 B | 3,717 | 2026-12-04 | `89ae5cdfc549` | Feedback-function evaluation |
+| https://github.com/evidentlyai/evidently | **Apache-2.0** 11,353 B | 8,110 | 2026-09-29 | `34771fe41c08` | Drift and data-quality reports. The one the model-risk function already recognises |
+| https://github.com/openlit/openlit | **Apache-2.0** 11,346 B | 3,140 | 2026-12-08 | `2fb7a3d363ae` | OTel-native LLM observability, self-hostable |
+| https://github.com/interpretml/interpret | **MIT** 1,085 B | 7,002 | 2026-12-07 | `973ce933b16a` | Glassbox models (EBM). **The adverse-action-reason tool:** CFPB Reg B still requires specific, accurate reasons after 21 Jul 2026 |
+| https://github.com/fairlearn/fairlearn | **MIT** 1,168 B | 2,313 | 2026-12-06 | `5530f62b9834` | Fairness assessment and mitigation |
+| https://github.com/openai/evals | **MIT** 7,022 B — **datasets carved out** | 19,854 | **2026-04-14** | `8eac7a7de521` | ⚠️ Code is MIT; an appendix excludes the bundled datasets. **Eight months stale.** API reports `NOASSERTION` |
+
+### Not usable — recorded so the next pass does not re-derive it
+
+| Repo | Licence (bytes) | ★ | Pushed | Why not |
+|---|---|---|---|---|
+| https://github.com/Arize-ai/phoenix | **Elastic-2.0** 3,794 B | 12,579 | 2026-12-07 | **Source-available, not OSI-approved.** Forbids offering it as a hosted service to third parties. Free to self-host, so a bank running it internally is likely fine — but a studio cannot ship it as part of a managed offering. Use `Arize-ai/openinference` for the instrumentation and store elsewhere |
+| https://github.com/protectai/llm-guard | MIT 1,094 B | 3,227 | 2026-07-08 | **`archived=true`.** Read-only upstream, no security fixes |
+| https://github.com/uptrain-ai/uptrain | Apache-2.0 11,357 B | 2,365 | **2024-08-18** | Untouched for ~2 years 4 months while still appearing in 2026 roundups |
+| https://github.com/AgentOps-AI/agentops | MIT 1,068 B | 5,996 | **2026-06-25** | Usable, but 5.5 months stale **and a homonym** for the AgentOps *function* this KB already cites 5× — see T193 |
+| https://github.com/systempromptio/awesome-ai-agent-governance | **NOASSERTION** — no licence file on 5 probed paths | 60 | 2026-12-08 | A useful index, not redistributable content. Cite, do not vendor |
+
+### Star totals, since the asymmetry is the finding
+
+- **Containment tier (Tier 1), permissive:** 6,654 + 12,573 + 13,011 + 45,980 +
+  24,946 + 0 + 1 = **103,165★** — but only **6,655** of those stars belong to
+  projects that *name* a kill switch. LangGraph, Temporal and OPA are general
+  infrastructure that a studio must *assemble* into containment.
+- **Trace/eval tier (Tier 2), permissive or hybrid:** **~175,000★**.
+- **Purpose-built agent-containment projects on this plane: 2.** One at 6,654★,
+  one at **0★**.
+
+### Unresolved, carried forward
+
+1. **Kill-switch latency is unpublished.** Examiners reportedly want speed
+   *tested*; no README in this file states a time-to-halt. Measurable with
+   MIT/Apache repos and a laptop. **Not measured today.**
+2. **`agenthof/agenthof` star trajectory** — re-measure next pass rather than
+   re-discover. Pushed today at 0★ is a different signal from 0★ and stale.
+3. **No finance-vertical layer exists on this plane.** Searched; what came back
+   was arXiv method papers and generic tooling. The duty is financial, the
+   supply is horizontal. Recorded in `intel/market.md` as a declared gap, not
+   as silence.
 
 ## 2026-12-07 (pass 26)
 

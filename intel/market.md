@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1386,6 +1386,89 @@ Apache-2.0 31,332★, `accessibility-insights-web` MIT 964★, `equal-access`
 Apache-2.0 789★ — Google, Microsoft and IBM respectively), **so the region that
 has the weakest duty publishes the strongest permissive tooling.** A studio
 building for EMEA or LATAM obligations will nonetheless be building on NA code.
+#### Pass 27 (2026-12-08) — the shutdown-and-audit duty: North America has the only published containment checklist in the world, attached to a rule that excludes the technology
+
+**The instrument.** **OCC Bulletin 2026-54, issued 4 November 2026**, an
+examiner framework for national banks, federal savings associations and federal
+branches and agencies. As reported by practitioner commentary, it:
+
+- treats **an agent that keeps running while causing harm as a resilience
+  failure**, not a model-accuracy failure;
+- names four containment tools — **circuit breakers, rate limits,
+  least-privilege permissions, kill switches**;
+- is read by commentators as expecting the **efficacy and speed of a kill
+  switch to be tested**, not merely documented;
+- keeps **internal audit separate** from the teams that build and validate the
+  AI, with scope, cadence, skills and access scaled to the use cases;
+- poses the evidentiary question as **"could the logs reconstruct a disputed
+  decision?"**;
+- tells examiners to rank AI use **by consequence, not sophistication**;
+- keeps **accountability with the bank** even when development and hosting are
+  spread across providers;
+- and **disclaims itself**: it *"does not establish supervisory expectations for
+  banks, does not set enforceable standards or prescriptive requirements"* —
+  while being the document examiners reference at examination.
+
+**The gap is inside the rulebook.** Revised model-risk guidance **SR 26-2 / OCC
+Bulletin 2026-13** (17 April 2026) reportedly places **generative and agentic AI
+outside its scope, in a footnote** — so the instrument with teeth excludes
+agents, the framework that covers agents has no teeth, and examiners close the
+gap by asking directly. **Reuters reported in October 2026 that US supervisors
+were asking banks whether they can track and audit AI-agent decisions and shut
+autonomous systems down.**
+
+**The rest of the North American picture on this plane:**
+
+- **US Treasury**, February 2026 — a voluntary, **NIST-aligned Financial
+  Services AI Risk Management Framework**, plus an AI Innovation Series run with
+  FSOC.
+- **CSBS**, September 2026 — an examination-focused framework for
+  state-supervised institutions.
+- **CFPB Regulation B**, effective **21 July 2026** — eliminated
+  disparate-impact liability under ECOA, **and kept the duty to give specific,
+  accurate adverse-action reasons.** The theory removed was defended
+  statistically after the fact; **the duty that remains is per-decision,
+  contemporaneous and textual**, which an agentic origination flow makes harder,
+  not easier. Pattern 103 is this build.
+- **State law is where the binding AI rules are:** Colorado's **ADMT Act
+  (SB26-189)** takes effect **1 January 2027** and keeps lending and financial
+  services as "consequential decisions", having dropped impact-assessment duties
+  in favour of notice and explanation; Utah already requires disclosure when
+  consumers interact with generative AI in high-risk contexts such as financial
+  advice.
+- **Readiness, correctly stated:** the Wolters Kluwer **US Banking AI Risk and
+  Governance Index** surveyed **230 US banking professionals**; **72% is the
+  combined share who named one of two areas as their bank's *least prepared*** —
+  ~38% regulatory reporting of AI failures, ~34% model kill-switch protocols.
+  **It does not mean 72% of banks lack those controls** (T185). American
+  Banker's coverage is dated **10 June 2026**.
+- **Spend exists:** Bank of America was reported as planning **$4bn** on AI
+  initiatives. Secondary-sourced.
+- **Canada was not reached on this plane**, and that is the most valuable single
+  omission: **OSFI's model-risk guideline E-23 is cited elsewhere in this file
+  as the strictest binding model-risk rule in the Americas, and it was not
+  checked for agentic scope** — the exact question SR 26-2 answered badly.
+
+**Opportunity, placed.** This region is the only one on Earth with a **published
+list of the controls an examiner will ask about**, and the list is short, public
+and non-binding. There is no certification body, no accreditation to buy and no
+vendor lock — **only evidence to produce.** The deliverable the client cannot
+buy: a **tested kill-switch latency** (two numbers:
+time-to-first-denied-action, time-to-quiesce) and a **replay of a disputed
+decision** from the store alone. **No project on this plane publishes either**
+(T197). Pattern 101 is this engagement, built from `microsoft/agent-governance-toolkit`
+(MIT), `open-policy-agent/opa`, `humanlayer/humanlayer`, `temporalio/temporal`,
+`comet-ml/opik` and `microsoft/presidio` — all MIT or Apache-2.0, so the client
+owns the result outright.
+
+⚠️ **Do not sell "SR 26-2 compliance for agents."** It does not exist: the
+guidance excludes them. Sell the answer to the examiner's question.
+⚠️ **All of the above is secondary-grade.** `occ.gov`,
+`federalreserve.gov`, `americanbanker.com` and `wolterskluwer.com` were all
+refused at the network layer this session, and commentators disagree even on
+Bulletin 2026-54's title — one family of coverage calls it a framework for
+"super intelligence". **Read the bulletin before quoting it.**
+
 
 ### EMEA
 
@@ -2917,6 +3000,62 @@ before 28 June 2025 run to the end of their economically useful life, capped at
 separately this pass; no member state's open-source EAA conformance connector
 was found; and AFRICA AND THE GULF WERE NOT REACHED — the THIRD consecutive pass
 in which this KB declares the Africa gap on a different plane.**
+#### Pass 27 (2026-12-08) — the shutdown-and-audit duty: EMEA is the only region where one agent triggers two regimes with two different evidence consumers
+
+**The structural fact that makes EMEA different on this plane.** An EU bank
+running a credit-scoring agent is, at the same time:
+
+- an **AI Act deployer** — general application **2 August 2026**, with
+  credit-scoring high-risk obligations **deferred to 2 December 2027** by the
+  Digital Omnibus; and
+- a **DORA** regulated entity — DORA has applied since **January 2025**, with
+  the first annual report on major ICT incidents appearing **June 2026** — whose
+  **AI provider is an ICT third party**, bringing the register, the incident
+  classification and the resilience testing with it.
+
+**Two regimes, one agent, two evidence consumers who want different files.** The
+AI Act consumer wants logging, human oversight and explainability. The DORA
+consumer wants the third-party register entry, the incident record and the
+tested-resilience file. **Most vendors address one and leave the client to find
+out about the other** — and if the two halves are instrumented separately the
+bank pays twice **and the records do not reconcile, which is itself a DORA
+finding.**
+
+**The installed base precedes the rule.** The **ECB reports more than 85% of
+large banks under European supervision already use AI.** This is a retrofit
+market, not a greenfield one — which favours the OTel-schema-first order of
+assembly in Pattern 102, because existing agents can be re-instrumented without
+being rebuilt.
+
+**The deferral is the implementation window, not relief.** Credit-scoring
+high-risk duties at **2 December 2027** give roughly a year of build time with a
+hard edge. ⚠️ **This file has already had to correct itself once on this
+deadline** — see the earlier EMEA correction about the high-risk date being
+deferred by 16 months — and **the sources reached this pass still disagree**:
+several say high-risk obligations start 2 August 2026, while others give the
+credit-scoring deferral to December 2027. **Check the current status of the
+Digital Omnibus amendments before putting either date in a proposal.**
+
+**Forward signal, explicitly not a rule.** A Paris conference on **2 December
+2026** raised the prospect of DORA eventually reaching specialist AI companies
+under the same framework that already covers major cloud providers — i.e. an AI
+provider designated as a **critical ICT third party**. **Direction, not law.**
+Do not build on it; do mention it when a client asks what comes next, because it
+changes who carries the obligation.
+
+**Opportunity, placed.** `microsoft/agent-governance-toolkit` (MIT, 6,654★) is
+**the only permissive project found on this plane that ships an in-repo EU AI
+Act mapping with automated evidence export** — plus NIST AI RMF, SOC 2 and OWASP
+Agentic Top 10. That is a genuine head start on the AI Act half and **nothing at
+all on the DORA half.** The deliverable the client cannot buy is **one schema
+feeding both files**: the AI Act logging and human-oversight record, and the
+DORA incident and resilience record, cut from the same OTel GenAI trace.
+Pattern 105 is this engagement.
+
+**Not reached this pass:** the **UK** as a distinct jurisdiction (FCA/PRA
+treatment of agentic AI containment), **Africa** and **the Gulf** — fourth
+consecutive pass for the latter two. Declared, not inferred.
+
 
 ### APAC
 
@@ -4407,6 +4546,64 @@ Pattern 99 shape applied to a different national reference — has no competitor
 ⚠️ **And the inherited recipe still unapplied: Japan was again measured ONLY in
 English and only through secondary sources. Pass 25 declared this its most
 expensive APAC gap; it is now declared twice.**
+#### Pass 27 (2026-12-08) — the shutdown-and-audit duty: APAC holds the only dated requirement on this plane, and it is Singapore's
+
+**The finding that ranks the regions.** Everywhere else on this plane the
+requirement is a principle, a non-binding framework or an examiner's practice.
+**In Singapore it is a date.**
+
+- **MAS AI risk management guidelines, issued 7 October 2026.** Scope: banks,
+  insurers and payment providers; **all forms of AI**, scaled to risk.
+  **Phased compliance from October 2027, with sections 5 and 6 due by October
+  2028.**
+- **Third-party accountability is explicit:** firms remain accountable for
+  risks arising from third-party AI tools, and **Singapore-regulated operations
+  of multinational banks must meet MAS expectations even when the system was
+  built elsewhere.** For a global bank this makes the Singapore entity the
+  binding constraint on a group-wide agent platform — an asymmetry that gets a
+  regional engagement funded from the centre.
+- **MAS launched a Future of Finance Institute**, a public-private body, with
+  programmes on AI guidance and on implementing the risk guidelines **for
+  agentic AI** specifically.
+- **Already in production:** Bank of Singapore (OCBC) is reported to be using
+  agentic AI in **KYC** with human oversight, cutting cycle times from days to
+  hours. The installed base precedes the phase-in.
+
+**The rest of the region, measured and thin:**
+
+- **India** — principles-based, non-statutory AI governance. Financial
+  regulators signal expectations on explainability, governance and human
+  oversight; **DPDPA 2023 binds on data and says nothing AI-specific.**
+  Sector-specific controls are described as possibly coming.
+- **Australia, New Zealand, Malaysia** — sector-led approaches preferred over
+  standalone AI laws.
+- **Japan, Korea, Hong Kong** — **not reached this pass.** Declared, not
+  inferred.
+
+⚠️ **The agentic-scope question is unresolved and the sources conflict three
+ways.** One outlet reports MAS confirming on **5 August 2026** that autonomous
+agents fall inside its binding guidelines; a **January 2026** report (therefore
+earlier) says no APAC supervisor had yet issued agentic-specific rules; a third
+describes an **August 2026 supervisory notice with a December 2026 compliance
+deadline** that **could not be confirmed against any MAS source.** Sources also
+disagree on whether the guidelines are binding at all — one says Singapore has
+no AI-specific statute for banks, another says the MAS Technology Risk
+Management Guidelines make AI risk controls binding for licensed firms.
+**`mas.gov.sg` was refused at the network layer in this session. Do not put a
+MAS agentic date in a proposal before reading the guidelines.**
+
+**Opportunity, placed.** The dated phase-in is the only thing on this plane that
+converts a governance discussion into a funded programme with a deadline.
+**What the client cannot buy: a MAS control matrix.** The permissive supply is
+complete and horizontal; `microsoft/agent-governance-toolkit` ships mappings for
+EU AI Act, NIST AI RMF, SOC 2 and OWASP Agentic Top 10 — **no financial
+supervisor's instrument, MAS included.** Building that matrix is net-new work,
+it is a configuration artefact rather than a product, and **it has a date
+attached: discovery in Q1-2027 is already late for a bank that must also run
+procurement, so the sales conversation is H1-2027.** Pattern 104 is this
+engagement; the asset to have ready before the conversation is Pattern 101's
+measured kill-switch latency.
+
 
 ### LATAM
 
@@ -5945,6 +6142,62 @@ SESSION'S ALLOWED NETWORK DOMAINS (T160); probing stopped at the second host per
 the inherited discipline. The BCRA requirements above are attributable to
 official URLs AS SURFACED THROUGH THE SEARCH CHANNEL, not to a primary text this
 pass read.**
+#### Pass 27 (2026-12-08) — the shutdown-and-audit duty: LATAM has no instrument, and the honest pitch is better than a manufactured deadline
+
+**Declared gap, stated before anything else: no LATAM financial supervisor's
+agent-containment, kill-switch or AI-incident-reporting requirement was found.**
+What the searches returned instead was open-finance regulatory maps and
+fintech-law commentary — real material, on a different plane.
+
+**What is actually true per country, from this pass's searches:**
+
+- **Brazil** — **no finance-specific AI statute.** Algorithmic transparency and
+  automated decision-making in financial services run through **general
+  data-protection law plus sectoral financial rules**. What *is* dated here is
+  adjacent: **open finance phase 4**, with **credit portability live since
+  February 2026** (a customer moves debt between institutions in a fully digital
+  automated flow) and **payroll-deducted portability expected November 2026**,
+  plus the operational-resilience deadlines this KB recorded at pass 22.
+- **Mexico** — **no AI-specific statute for financial institutions**;
+  regulation is activity-based and entity-based, with the **2018 Fintech Law**
+  as the frame. Two measured failures of implementation: **Article 76 has
+  required standardised API data sharing since 2018 and the secondary
+  regulation on transactional data is still unpublished** (litigation over the
+  omission filed **January 2026**), and the **regulatory sandbox has approved
+  not one application**. A Fintech Law update was reported as expected by
+  October 2026; **no confirmation that it happened was found.**
+- **Colombia** — open finance reportedly **mandatory since April 2026**.
+  **Chile** — final rules published **June 2026**, mandatory interoperability
+  from **July 2027**. Both secondary-sourced, both on the open-finance plane,
+  **neither carrying an AI-agent containment duty.**
+
+⚠️ **This gap is declared at English-language confidence only.** This pass's
+searches were English. Passes 22–25 established that a **Portuguese and Spanish
+census is mandatory** before declaring a LATAM zero — pass 23 found Brazil
+publishing an entire regulated population as open data that an English-language
+search had missed entirely. **Closing that is the first task of whoever returns
+to this plane.**
+
+**Why the region is still a build, and what to say.** The agentic flow that
+LATAM actually has in production is **credit origination and debt portability**
+— Brazil's phase 4 is precisely an agent moving a customer's liability between
+institutions. That is the exact shape OCC 2026-54's four controls were written
+for, and **the obligation it attaches to is a payments and credit rule, not an
+AI rule.** So: build the containment harness, attach it to the dated
+payments obligation, and state the absence plainly rather than inventing an AI
+deadline the client can disprove in one search.
+
+**The sentence that works in a LATAM proposal:** *"No LATAM financial regulator
+has issued an agent-containment or AI-incident-reporting requirement that we
+could find. We are proposing these controls on engineering grounds and on the
+OCC's published list, so that when a requirement arrives the evidence already
+exists."* Pattern 106 is this engagement.
+
+**Supply note:** every component in Patterns 101–106 is MIT or Apache-2.0 and
+self-hostable, which matters more here than elsewhere — **data-residency
+expectations in the region are met by the licence, not by a vendor's regional
+cloud.**
+
 
 ### Global / cross-region
 
@@ -7184,6 +7437,76 @@ firms adopting AI, **four of the top five use cases in the back office**,
 new. Fourth consecutive confirmation of T161: search the INSTRUMENT (2019/882,
 BFSG, BCRA "A" 7517, ONTI 6/19, e-MAG, NTC 5854, KWCAG 2.1, JIS X 8341-3), never
 the industry.**
+#### Pass 27 (2026-12-08) — the shutdown-and-audit duty: 175,000 stars answer "what happened" and 6,654 answer "can you stop it"
+
+**The cross-region picture.** This is the first plane in this KB where the
+supply is **complete, permissive and horizontal**, and the missing piece is not
+code at all — it is the mapping from a supervisor's instrument to the controls
+the code already provides.
+
+**The asymmetry, measured.** A term census over the downloaded READMEs of the
+plane's candidates (not over search snippets):
+
+- Trace/eval tier, permissive or hybrid: **~175,000★**
+  (`langfuse/langfuse` 38,344 hybrid · `mlflow/mlflow` 29,138 ·
+  `promptfoo/promptfoo` 28,126 · `comet-ml/opik` 23,583 ·
+  `confident-ai/deepeval` 19,957 · `openai/evals` 19,854 ·
+  `EleutherAI/lm-evaluation-harness` 14,616 · `traceloop/openllmetry` 7,567 ·
+  `guardrails-ai/guardrails` 7,676 · `interpretml/interpret` 7,002 ·
+  `evidentlyai/evidently` 8,110 · and the rest).
+- Purpose-built **containment** projects: **two** —
+  `microsoft/agent-governance-toolkit` (MIT, 6,654★) and `agenthof/agenthof`
+  (Apache-2.0, **0★**).
+- `comet-ml/opik` and `langfuse/langfuse` — 61,927 stars between them — name
+  **`OpenTelemetry` 9 and 8 times** and **`kill switch` zero times.**
+
+**The duty is conjunctive and the market is not.** OCC 2026-54 asks for a
+demonstrable halt *and* a reconstructable decision in the same breath. Roughly
+96% of the permissive stars on this plane serve the second clause.
+
+**The law this plane corrected.** This KB had `OCC` **81 times**, `MAS` **263
+times**, `SR 26-2` **15 times** and `kill switch` **zero times** before today
+(T181). **The regulatory layer was dense and the instrument layer was empty** —
+which means every prior pass that cited a supervisor's AI expectation was
+describing a duty whose discharge this KB could not specify. Corrected.
+
+**The statistic this plane corrected.** The widely republished *"72% of banks
+lack AI kill switches and failure reporting"* is a misreading. The Wolters
+Kluwer US Banking AI Risk and Governance Index asked **230 US banking
+professionals** which area their bank was **least prepared for**; **72% is the
+combined share naming one of two areas** — ~38% regulatory reporting of AI
+failures, ~34% model kill-switch protocols (T185). **Second AI-adoption figure
+this KB has had to correct, after the republished "70%+ will deploy agentic
+AI".** Both corrections have the same shape: a narrow instrument, recombined
+into a broader claim, then republished.
+
+**Where the duty is strongest relative to the supply.** Ranked by how much of
+the gap a studio must close:
+
+| Region | Legal object | Dated? | What the client cannot buy |
+|---|---|---|---|
+| APAC (Singapore) | MAS AI risk management guidelines, 7 Oct 2026 | **Yes — Oct 2027, Oct 2028** | A MAS control matrix. Nothing permissive ships one |
+| EMEA | AI Act (deployer) **+** DORA (ICT third party) | Yes — 2 Aug 2026 / **2 Dec 2027** for credit scoring | A single evidence file that satisfies both consumers from one schema |
+| North America | OCC 2026-54 examiner framework over a model-risk rule (SR 26-2) that excludes agentic AI | No — examiner practice | A tested kill-switch latency and a replayed decision |
+| LATAM | **No instrument found** | — | A reason to build before a rule exists, stated honestly |
+
+**The licence geometry of this plane, and it is the cleanest this KB has
+measured.** Fourteen usable agent-tier rows, **all fourteen MIT or Apache-2.0** —
+no copyleft, no noncommercial, no source-available among the usable set. That is
+not luck: the buyers of agent-governance tooling are enterprises that refuse
+copyleft, so the supply was built permissive from the start. The two exceptions
+prove the rule by sitting at the **revenue** layer, not the adoption layer:
+`Arize-ai/phoenix` is Elastic-2.0 while its own instrumentation library
+`Arize-ai/openinference` is Apache-2.0, and `langfuse/langfuse` is MIT
+everywhere except four `ee/` directories (T186, T187).
+
+**Opportunity, stated once and placed per region below:** the supervisor's
+checklist is short, public and non-binding; the permissive supply underneath it
+is complete; **the mapping between them is a configuration artefact, not a
+product.** Build one evidence pack on MIT/Apache components and the same shape,
+with different cells, serves the OCC now, MAS from October 2027, and an EU
+deployer through December 2027.
+
 
 ## Regional asymmetry — the summary
 
@@ -8230,4 +8553,78 @@ information; silence looks exactly like coverage.**
     **Apache OFBiz and Dolibarr module by module**; and the `energy` 32/33
     question of whether `Alliance for Energy Innovation, LLC` and `Alliance for
     Sustainable Energy, LLC` are one entity or two — **eighth** pass untouched
+    and still not this industry's to close.
+
+### Gap register — pass 27 additions (2026-12-08)
+
+**Plane: the shutdown-and-audit duty.** Declared gaps, in descending order of
+what they would cost to close. **An informed gap is information; silence looks
+exactly like coverage.**
+
+1. ***NO PRIMARY REGULATORY TEXT WAS READ, AND THE CAUSE IS SESSION NETWORK
+   POLICY — THIRD CONSECUTIVE PLANE.*** Refused at the network layer, every one
+   returning `000` or `ENOTFOUND`: `www.occ.gov`, `www.federalreserve.gov`,
+   `www.fsb.org` (including the final report PDF `P151026-1.pdf`),
+   `www.mas.gov.sg`, `www.americanbanker.com`, `www.wolterskluwer.com`.
+   **Every date, deadline, percentage and quoted phrase in this pass's
+   regulatory material is practitioner commentary or trade press.** The repo
+   layer, by contrast, is primary-grade: `github.com` and
+   `raw.githubusercontent.com` were reachable, so licences were read byte by
+   byte. **Cost to close: one session with those hosts allowed.**
+2. **KILL-SWITCH LATENCY IS UNMEASURED AND IT IS THE CHEAPEST MEASUREMENT THIS
+   KB HAS EVER DECLINED TO MAKE.** Examiners reportedly want kill-switch
+   efficacy and **speed** tested; no project on this plane publishes a
+   time-to-halt. Needs two permissive repos, an agent in a loop and a
+   stopwatch — **no counterparty, no credential, no test network, no client
+   data.** Pattern 101 specifies it in two numbers
+   (time-to-first-denied-action, time-to-quiesce). **Sixth consecutive pass in
+   which this fleet ships an unexecuted recipe.**
+3. **THE LATAM GAP IS DECLARED AT ENGLISH-LANGUAGE CONFIDENCE ONLY.** No LATAM
+   financial supervisor's agent-containment or AI-incident-reporting instrument
+   was found, but **this pass's searches were English-language**. Passes 22–25
+   established that a Portuguese and Spanish census is mandatory before
+   declaring a LATAM zero — pass 23 found Brazil publishing an entire population
+   as open data that an English search had missed. **Cost to close: one census
+   in two languages.**
+4. **NO FINANCE-VERTICAL LAYER EXISTS ON THIS PLANE, AND THAT WAS SEARCHED
+   FOR.** Looked for an open-source bank model-risk framework covering AI
+   agents; found arXiv method papers (POMDP-based agentic validation, June 2026;
+   evidence-graded maturity models; agent-runtime governance-evidence
+   benchmarks) and horizontal tooling. **Not one released codebase targets a
+   financial supervisor's instrument.** AGT's mappings are EU AI Act, NIST AI
+   RMF, SOC 2, OWASP — no supervisor. **This is the pass's commercial opening,
+   recorded as a gap rather than claimed as a finding.**
+5. **AFRICA AND THE GULF WERE NOT REACHED — FOURTH CONSECUTIVE PASS.** No
+   search was run for an African or Gulf financial supervisor's AI governance
+   instrument on this plane. Declared, not inferred.
+6. **CANADA, UK AND JAPAN WERE NOT REACHED ON THIS PLANE.** OSFI's model-risk
+   guideline E-23 is cited elsewhere in this file as the strictest binding
+   model-risk rule in the Americas, and **it was not checked for agentic
+   scope** — which is precisely the question SR 26-2 answered badly (T184). The
+   UK appears only through the ECB/euro-area and FCA material already in this
+   file. **Highest-value single addition for the next pass on this plane.**
+7. **THE MAS AGENTIC-SCOPE QUESTION IS UNRESOLVED AND THE SOURCES CONFLICT
+   THREE WAYS.** One outlet reports a 5 August 2026 MAS confirmation that
+   autonomous agents fall inside binding guidelines; a January 2026 report says
+   no APAC supervisor had issued agentic-specific rules; a third describes an
+   August 2026 supervisory notice with a December 2026 deadline that **could
+   not be confirmed against MAS**. **Do not put a MAS agentic date in a
+   proposal until mas.gov.sg is read.**
+8. **RETENTION IS UNTOUCHED.** Nothing in this stack states how long a
+   hash-chained agent ledger must be kept, under which records schedule, or who
+   owns it after an engagement ends. Presidio reduces the data-protection
+   exposure of keeping it; it does not answer the question.
+9. **`agenthof/agenthof` AT 0★ IS A MEASUREMENT WITH NO TREND.** Pushed today
+   at zero stars is a different signal from zero and stale. **Re-measure next
+   pass rather than re-discover.** Same for `Meilynx/meilynx-verify` at 1★.
+10. **THE BYTE-LENGTH LICENCE DISCRIMINATOR WAS BEING USED AS A VERDICT AND
+    THREE SHAPES DEFEATED IT** (T189: the 654 B SPDX pointer, the 1,646 B
+    directory-scoped hybrid, the 7,022 B dataset carve-out). Amended in place.
+    **Any licence call made by a previous pass on byte length alone, against a
+    non-canonical file, is unverified** — not wrong, unverified.
+11. **Carried, not adopted, and not of this plane:** the CKP (Belgium) / FICP
+    (France) item of `retail` 26, now **thirteenth** consecutive pass untouched;
+    **Apache OFBiz and Dolibarr module by module**; and the `energy` 32/33
+    question of whether `Alliance for Energy Innovation, LLC` and `Alliance for
+    Sustainable Energy, LLC` are one entity or two — **ninth** pass untouched
     and still not this industry's to close.

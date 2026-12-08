@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Composition Patterns — Financial Services
@@ -5174,3 +5174,254 @@ credential and no test network — **two Apache-2.0 detectors, a deliberately
 broken branch and a laptop.** ⚠️ **It is the most executable recipe this KB has
 produced, and it was still not run. A dedicated execution pass on Pattern 96 is
 the cheapest high-value work available to the next run of this industry.**
+
+## Pattern 101 — The OCC 2026-54 containment harness: four controls, four permissive components, one measured latency (North America)
+
+**Buyer.** A national bank, federal savings association or federal branch whose
+examiner will reference OCC Bulletin 2026-54 at the next examination. Sponsor is
+the Chief Risk Officer or Head of Model Risk; internal audit is a **separate**
+stakeholder by the framework's own design and must not be the sponsor.
+
+**The duty, as four buildable controls.** OCC 2026-54 names circuit breakers,
+rate limits, least-privilege permissions and kill switches, and commentary adds
+that **efficacy and speed must be tested**.
+
+| Control named by the framework | Component | Licence | Wiring |
+|---|---|---|---|
+| Least-privilege permissions | `microsoft/agent-governance-toolkit` policy kernel + `open-policy-agent/opa` | MIT 1,074 B / Apache-2.0 11,358 B | Every tool call, message send and delegation is intercepted in deterministic code **before** the model's intent reaches the wire. Rego policies are the reviewable artefact |
+| Kill switch | AGT `agent-governance-toolkit-sre` + `agenthof/agenthof` control plane | MIT / Apache-2.0 11,318 B | AGT for the in-process halt; Agenthof for a per-agent scoped identity whose flip is itself ledgered. **Agenthof is 0★ — use it as the second opinion, not the primary** |
+| Circuit breakers, rate limits | AGT Agent SRE (SLOs, error budgets, chaos) | MIT | The SRE package is the only one in the permissive set that ships these as agent controls rather than as HTTP middleware |
+| Reconstructable decision | `temporalio/temporal` + `comet-ml/opik` + `microsoft/presidio` | MIT 1,152 B / Apache-2.0 11,391 B / MIT 1,084 B | Temporal makes the run **replayable**; Opik stores the trace; Presidio redacts PII before retention |
+
+**Human intervention, because the framework asks whether a reviewer *can*
+actually intervene:** `humanlayer/humanlayer` (Apache-2.0, 11,358 B) for the
+approval call, `langchain-ai/langgraph` (MIT, 1,072 B) interrupts for the point
+in the graph where the gate sits.
+
+**Acceptance test — and this one is the point of the pattern.** Run an agent in
+a tool-calling loop. Flip the kill switch. Measure **two** numbers separately:
+
+1. **time-to-first-denied-action** — from flip to the first tool call refused.
+2. **time-to-quiesce** — from flip to no in-flight request outstanding.
+
+They are different, and an agent with an in-flight payment instruction has not
+stopped when (1) is satisfied. **No project on this plane publishes either
+number** (T197). Produce them and the engagement has an artefact no competitor
+is carrying.
+
+**What to sell.** Not "SR 26-2 compliance for agents" — SR 26-2 excludes
+generative and agentic AI (T184). Sell **the evidence pack**: the policy
+bundle, the two latency measurements, the replay of a disputed decision, and the
+audit-separation note. Build once, re-sell across the examination cycle.
+
+⚠️ **Every regulatory claim here is secondary-grade (T196).** Read OCC Bulletin
+2026-54 before quoting its contents, and note that commentators disagree even on
+its title.
+
+---
+
+## Pattern 102 — The replayable decision file: the schema first, the platform second (Global)
+
+**Problem it solves.** A bank that instruments its agents with a vendor's SDK
+produces evidence that is vendor-shaped. Change the backend in year three of a
+seven-year retention obligation and the earlier evidence is not comparable with
+the later evidence — a defect no examiner has to name for it to be fatal.
+
+**The order of assembly, which is the whole pattern:**
+
+1. **Fix the schema.** `open-telemetry/semantic-conventions` (Apache-2.0,
+   11,357 B, **704★**) — the GenAI conventions. Agree the span kinds and
+   tool-call attributes **before** choosing a backend. This repo has the lowest
+   star count in this plane's set and is structurally its most important
+   component.
+2. **Emit through a neutral SDK.** `traceloop/openllmetry` (Apache-2.0, 11,357
+   B) or `Arize-ai/openinference` (Apache-2.0, 11,357 B). Both OTel-native, both
+   permissive.
+3. **Redact before storage.** `microsoft/presidio` (MIT, 1,084 B). A retail
+   agent's decision log contains customer data; satisfying the audit duty must
+   not create a data-protection exposure of equal size.
+4. **Store.** `comet-ml/opik` (Apache-2.0 11,391 B, backend included, no
+   open-core carve-out) for a greenfield deployment the client owns outright, or
+   `mlflow/mlflow` (Apache-2.0 11,382 B) where the model-risk function already
+   runs MLflow — the cheapest path through a validation committee is the tool
+   the validator already opens.
+5. **Make the run replayable, not just logged.** `temporalio/temporal` (MIT,
+   1,152 B).
+
+**Licence gate applied at step 4, and it is not optional.**
+`langfuse/langfuse` is the market leader at 38,344★ and is **open core by
+directory**: MIT Expat outside `ee/`, `web/src/ee/`, `worker/src/ee/` and
+`packages/shared/src/server/ee/`, which route to a 2,633 B commercial licence;
+copyright **ClickHouse, Inc.** (T186). **The question is never "is Langfuse
+MIT" — it is "do the files our build imports resolve under one of those four
+paths".** `Arize-ai/phoenix` is **Elastic-2.0** and may not be shipped inside a
+studio-managed offering at all (T187).
+
+**Acceptance test.** Take one disputed decision. Reconstruct it end to end from
+the store alone — policy in force at the time, inputs, tool calls, approvals,
+output — with no access to the running system. If a human has to ask an engineer
+a question, the pattern has not been implemented.
+
+---
+
+## Pattern 103 — The adverse-action file after Reg B: the duty that survived the rule change (North America)
+
+**The regulatory fact.** The CFPB's Regulation B rule effective **21 July 2026**
+eliminated disparate-impact liability under ECOA — the fair-lending theory most
+often applied to AI credit models — **and kept the duty to give specific,
+accurate adverse-action reasons.**
+
+**Why that is a build, not a relief.** The theory that was removed was the one a
+bank defended statistically, in aggregate, after the fact. The duty that remains
+is **per-decision, contemporaneous and textual**: this applicant, this reason,
+this true reason. An agentic origination flow makes that harder, not easier,
+because the decision is now distributed across tool calls.
+
+**Stack, all MIT:**
+
+- `interpretml/interpret` (MIT, 1,085 B, 7,002★) — Explainable Boosting
+  Machines. A glassbox model yields a reason that is **the model's actual
+  reason**, not a post-hoc attribution that happens to sound plausible.
+- `fairlearn/fairlearn` (MIT, 1,168 B, 2,313★) — fairness assessment retained
+  **even though disparate impact was removed**, because the bank's own policy
+  and its reputational exposure did not change when the liability theory did.
+- `confident-ai/deepeval` (Apache-2.0, 11,352 B) — pytest-shaped assertions that
+  the generated reason text matches the model's top attributions. This is the
+  test that catches the real failure mode: a fluent reason that is not the
+  reason.
+- `comet-ml/opik` + `microsoft/presidio` — store the reason, the attribution and
+  the model version together; redact the applicant.
+
+**Acceptance test.** Sample 50 declines. For each, assert that the reason given
+to the applicant appears in the model's top attributions for that decision.
+**Report the failure count, not a pass/fail** — the count is the finding.
+
+⚠️ **Not run.** Needs a lending model and real decisions; cannot be executed
+from a KB session.
+
+---
+
+## Pattern 104 — The MAS phase-in as a project plan, because it is the only dated requirement on this plane (APAC)
+
+**Why this region first, despite smaller budgets.** MAS issued AI risk
+management guidelines on **7 October 2026** covering banks, insurers and payment
+providers, all forms of AI, scaled to risk, with **phased compliance from
+October 2027 and sections 5 and 6 due by October 2028.** Everywhere else on this
+plane the requirement is a principle, a non-binding framework or an examiner's
+practice. **Here it is a date**, and a date is what converts a governance
+discussion into a funded programme.
+
+**Second lever:** firms remain accountable for risks from **third-party** AI
+tools, and Singapore-regulated operations of multinational banks must meet MAS
+expectations **even when the system was built elsewhere**. For a global bank
+this makes the Singapore entity the binding constraint on a group-wide agent
+platform — which is exactly the kind of asymmetry that gets a regional
+engagement funded centrally.
+
+**Build.** Pattern 101's stack unchanged. What changes is the **mapping
+artefact**: a control matrix whose rows are the MAS guideline sections and whose
+cells cite the component and the evidence it emits. AGT ships mappings for EU AI
+Act, NIST AI RMF, SOC 2 and OWASP Agentic Top 10 — **no financial supervisor's
+instrument, MAS included** — so the matrix is net-new work and is the
+deliverable the client cannot buy elsewhere.
+
+**Sequencing against the dates.** Oct 2027 for the first tranche means a
+discovery in Q1-2027 is already late for a bank that must also run procurement;
+the sales conversation is therefore **H1 2027**, and the asset to have ready
+before it is Pattern 101's measured kill-switch latency.
+
+⚠️ **Verify before quoting.** Sources conflict on whether MAS's guidelines bind
+**agentic** AI specifically, and one widely cited "August 2026 supervisory
+notice with a December 2026 deadline" **could not be confirmed against MAS**
+(T194). `mas.gov.sg` was unreachable from this session (T196). **Read the
+guidelines before putting a date in a proposal.**
+
+---
+
+## Pattern 105 — The double-entry evidence pack: one agent, two European regimes (EMEA)
+
+**The shape of the duty here is unique and it is the reason this pattern
+exists.** An EU bank running a credit-scoring agent is simultaneously:
+
+- an **AI Act deployer** — general application **2 August 2026**, with
+  credit-scoring high-risk obligations deferred to **2 December 2027** by the
+  Digital Omnibus; and
+- a **DORA** regulated entity — in force since January 2025 — whose **AI
+  provider is an ICT third party**, with the register, the incident reporting
+  and the resilience testing that follow.
+
+**Two regimes, one agent, two different evidence consumers.** The AI Act
+consumer wants logging, human oversight and explainability. The DORA consumer
+wants the third-party register entry, the incident classification and the
+tested-resilience file. **Most vendors address one and leave the client to
+discover the other.**
+
+**Build.**
+
+- AI Act half: `microsoft/agent-governance-toolkit` (MIT) — it is the only
+  permissive project found that ships an **in-repo EU AI Act mapping with
+  automated evidence export** — plus the Pattern 102 trace file for the logging
+  obligation and `humanlayer/humanlayer` for demonstrable human oversight.
+- DORA half: the same trace file re-cut as an **incident record**, plus
+  `open-policy-agent/opa` policy bundles as the tested control, plus AGT's
+  chaos-testing package for the resilience evidence.
+- **The join:** one OTel GenAI schema (Pattern 102 step 1) feeding both. **If
+  the two halves are instrumented separately the bank pays twice and the records
+  do not reconcile** — which is itself a DORA finding.
+
+**The window is the selling point.** The deferral of credit-scoring high-risk
+duties to **2 Dec 2027** is roughly a year of build time with a hard edge, and
+the ECB's figure that **more than 85% of large supervised banks already use AI**
+means the installed base to retrofit already exists. **The deferral is not
+relief; it is the implementation window, and this KB's market file has already
+had to correct itself once on this deadline (see the EMEA section).**
+
+**Forward signal, not a rule:** a Paris conference on 2 December 2026 raised
+DORA eventually reaching specialist AI companies under the same framework that
+covers major cloud providers. **Direction, not law. Do not build on it; do
+mention it when a client asks what comes next.**
+
+---
+
+## Pattern 106 — The LATAM build with no instrument to cite, and how to open it honestly (LATAM)
+
+**State the gap first, because the pitch depends on it.** Searching this plane
+for LATAM returned open-finance regulatory maps and fintech-law commentary and
+**no agent-containment rule, no AI-incident-reporting duty and no
+kill-switch expectation from any LATAM financial supervisor.** Brazil has no
+finance-specific AI statute; algorithmic transparency and automated
+decision-making run through general data-protection law and sectoral financial
+rules. Mexico has no AI-specific statute for financial institutions and
+regulates by activity and entity; its 2018 Fintech Law remains the frame, its
+Article 76 transactional-data secondary regulation is **still unpublished**
+(litigation over the omission filed January 2026), and its regulatory sandbox
+has **approved not one application**.
+
+**So do not sell compliance. Sell the two things that are real:**
+
+1. **Attachment to a dated obligation that already exists.** Brazil's
+   operational-resilience deadlines (recorded in this KB at pass 22) and open
+   finance phase 4 — **credit portability live February 2026**, payroll-deducted
+   portability expected November 2026 — are where agentic credit origination is
+   actually arriving. An agent that moves a customer's debt between institutions
+   is the exact shape the containment controls were designed for, and **the
+   obligation it attaches to is a payments/credit rule, not an AI rule.**
+2. **The first-mover evidence file.** Build Pattern 101's harness against the
+   **OCC 2026-54 control list** even though no LATAM supervisor has issued one.
+   Rationale to give the client plainly: the four controls are generic
+   engineering, a regional supervisor that acts later will name some subset of
+   them, and the alternative — waiting — means retrofitting containment onto a
+   live origination flow.
+
+**Method requirement inherited from passes 22–25, and it is not optional:**
+**run the term census in Portuguese and Spanish before declaring a LATAM gap.**
+This pass's searches were English-language. The gap above is therefore declared
+**at English-language confidence only**, and closing that is the first task of
+whoever returns to this plane.
+
+**Honest statement for a proposal:** *"No LATAM financial regulator has issued
+an agent-containment or AI-incident-reporting requirement that we could find.
+We are proposing the controls on engineering grounds and on the OCC's published
+list, so that when a requirement arrives the evidence already exists."* **That
+sentence is more persuasive than a manufactured deadline and it survives the
+client checking it.**

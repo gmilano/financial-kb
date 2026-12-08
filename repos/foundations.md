@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Foundational Repositories — Financial Services
@@ -2771,3 +2771,65 @@ whose own licence file could not be located at 16 probed names (**T179**).
 leading open-source banking stack — `openMF/web-app`, 406★ — is MPL-2.0**
 (16,725 B / `1f256ecad192`, canonical at S3), **i.e. the one layer where a
 studio would do its accessibility work is the copyleft one.**
+
+## Pass 27 (2026-12-08) — the shutdown-and-audit foundations: the schema matters more than the platform, and it has 704 stars
+
+The layer under the agent-governance tier is not a platform. It is a **wire
+format and a store**. Get those two right and the platform above them becomes
+replaceable; get them wrong and every evidence file a bank produces is
+vendor-shaped and non-comparable.
+
+### The foundation nobody stars
+
+| Repo | Licence (bytes) | ★ | Pushed | HEAD | Why it is the base layer |
+|---|---|---|---|---|---|
+| https://github.com/open-telemetry/semantic-conventions | **Apache-2.0** 11,357 B | **704** | 2026-12-08 | `40623ff489bd` | Holds the **GenAI semantic conventions**: the vendor-neutral field names for an agent trace — the span kinds, the tool-call attributes, the model and token fields. **This is the measuring stick of the whole plane.** Two banks that agree here produce comparable evidence files; two banks that each adopt a vendor's schema do not. 704 stars against 38,344 for one consumer of it |
+| https://github.com/traceloop/openllmetry | **Apache-2.0** 11,357 B | 7,567 | 2026-12-08 | `28d4d5ab024f` | The emission SDK for the conventions above. OTel-native, so the trace survives a change of backend — the licence-risk hedge that matters most on a seven-year retention obligation |
+| https://github.com/Arize-ai/openinference | **Apache-2.0** 11,357 B | 1,360 | 2026-12-08 | `26cfda5805bd` | The second permissive instrumentation family. **Apache-2.0 while its sibling platform `Arize-ai/phoenix` is Elastic-2.0** — the licence boundary runs between the instrumentation and the UI, which is the opposite of pass 26's finding and is recorded in **T187** |
+| https://github.com/comet-ml/opik | **Apache-2.0** 11,391 B | 23,583 | 2026-12-08 | `8c8644704b63` | **The store.** Fully Apache-2.0 including the backend, with no open-core carve-out on the tracing engine, so a client can be handed the whole deployment. The self-hosted build ships without user management — plan for the bank's own IdP, which it was going to insist on anyway |
+| https://github.com/mlflow/mlflow | **Apache-2.0** 11,382 B | 29,138 | 2026-12-08 | `1c775ee0b9c9` | The **model-risk artefact store a bank already runs.** Registry, lineage, versioned artefacts, plus GenAI tracing. On this plane its value is political as much as technical: a validator who already opens MLflow for a scorecard will open it for an agent |
+| https://github.com/temporalio/temporal | **MIT** 1,152 B | 24,946 | 2026-12-08 | `fb7a4a1f6902` | The **durable-execution substrate**. Persisted step history turns "reconstruct the decision from logs" into "replay the workflow", which is a materially stronger evidentiary claim |
+| https://github.com/microsoft/presidio | **MIT** 1,084 B | metadata **422** — 2,131 refs | — | `b8b8a41f943e` | The **redaction layer between the trace and the retention period.** Without it, satisfying the audit duty creates a data-protection liability of the same size |
+
+**Seven rows, seven byte-verified licences, seven live HEADs, and all seven
+MIT or Apache-2.0.**
+
+### The licence amendment this pass forced on the method
+
+`agents/top.md` documents a byte-length discriminator (MIT ≈ 1.05–1.1 kB,
+Apache-2.0 ≈ 11.35 kB, AGPL-3.0 ≈ 34.5 kB). **Three shapes defeated it today,
+and all three are now named so the next pass does not re-derive them:**
+
+1. **The SPDX pointer.** `NVIDIA/NeMo-Guardrails` ships `LICENSE.md` at **654
+   B** — too short for Apache by a factor of 17 — containing
+   `SPDX-License-Identifier: Apache-2.0` plus the standard "Licensed under the
+   Apache License, Version 2.0" paragraph and a URL. **Apache-2.0 confirmed from
+   the tag, not the length.** Rule added: read the first 400 bytes before
+   judging on size.
+2. **The directory-scoped hybrid.** `langfuse/langfuse` at **1,646 B** is
+   MIT-length-ish and is *not* MIT: it grants "MIT Expat" to everything outside
+   four named `ee/` directories and routes those to a 2,633 B commercial
+   licence. **Length put it in the MIT band; reading it did not.**
+3. **The carve-out appendix.** `openai/evals` at **7,022 B** is canonical MIT
+   for ~1.05 kB and then excludes the bundled datasets. **Code MIT, data not.**
+
+In all three cases GitHub's API reported `NOASSERTION` or nothing at all. **The
+byte-length channel is a triage filter, not a verdict** — it was being used as a
+verdict, and **T188/T189** record the correction.
+
+### What is NOT in scope, recorded so a later pass does not re-derive it
+
+- **There is no finance-vertical foundation on this plane.** Searched for an
+  open-source bank model-risk-management framework covering AI agents; what came
+  back was **arXiv method papers** (a POMDP-based validation framework for
+  agentic systems, June 2026; evidence-graded maturity models; agent-runtime
+  governance-evidence benchmarks) and **horizontal tooling**. Not one released
+  codebase targets a financial supervisor's instrument. **Declared gap, not
+  silence.**
+- **No kill-switch latency figure exists in any README in this file.** OCC
+  2026-54 commentary says examiners want the speed tested. Measurable here with
+  permissive repos alone; **not measured this pass.**
+- **The retention question is untouched.** Nothing in this stack states a
+  retention policy that matches a bank's records schedule. Presidio reduces the
+  exposure; it does not answer how long a hash-chained ledger must be kept, or
+  by whom.

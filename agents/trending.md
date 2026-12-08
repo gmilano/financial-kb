@@ -1,13 +1,137 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-08 (pass 27)
+
+**Plane: the shutdown-and-audit duty** — *can you stop the agent, and can you
+prove what it did?* (OCC Bulletin **2026-54**, 4 Nov 2026, examiner framework:
+circuit breakers, rate limits, least-privilege permissions, **kill switches**;
+SR **26-2** / OCC **2026-13**, 17 Apr 2026, which excludes generative and
+agentic AI; FSB **Sound Practices**, final report 15 Oct 2026, 12 practices;
+**MAS** AI risk management guidelines, 7 Oct 2026, phased Oct 2027 / Oct 2028;
+US Treasury Financial Services AI RMF, Feb 2026; CSBS examination framework,
+Sept 2026.) Virgin by a 28-term census over 29,043 lines: `Langfuse` **0**,
+`OpenTelemetry` **0**, `kill switch` **0**, `Opik` **0**, `Giskard` **0**,
+`DeepEval` **0**, `promptfoo` **0**, `mlflow` **0**, `shutdown` **0** — against
+`OCC` **81** and `SR 26-2` **15**. **The duty was already in this KB 96 times
+over; the instrument that discharges it was at zero.** Reasoning in
+`intel/trends.md` **T181–T197**.
+
+**What is new this week, in one sentence: the half of this duty that asks "what
+happened" has over 100,000 stars of permissive supply, and the half that asks
+"can you stop it" has two repositories, one of which has zero.**
+
+### The measurement that produced that sentence
+
+A term census of the candidate READMEs themselves, not of marketing copy. The
+question asked of each: does this project name the control the examiner names?
+
+| README | `kill switch` | `circuit breaker` | `tamper` | `OpenTelemetry` | ★ |
+|---|---|---|---|---|---|
+| `microsoft/agent-governance-toolkit` | **2** | **2** | **2** | 0 | 6,654 |
+| `agenthof/agenthof` | **7** | 0 | **5** | 0 | **0** |
+| `comet-ml/opik` | 0 | 0 | 0 | **9** | 23,583 |
+| `langfuse/langfuse` | 0 | 0 | 0 | **8** | 38,344 |
+| `open-policy-agent/opa` | 0 | 0 | 0 | 0 | 12,573 |
+| `humanlayer/humanlayer` | 0 | 0 | 0 | 0 | 13,011 |
+
+**The two leaders of the observability tier — 61,927 stars between them — do not
+name a kill switch once.** They are not deficient; they answer a different
+question. The point is that **the examiner's checklist has four items and the
+market has built one of them at scale.**
+
+### The containment tier, in full, because it is two rows long
+
+| Repo | Licence (bytes) | ★ | Pushed | HEAD | What it actually gives you |
+|---|---|---|---|---|---|
+| https://github.com/microsoft/agent-governance-toolkit | **MIT** 1,074 B | 6,654 | 2026-12-07 | `3483c7f18b4d` | **The only mature answer on this plane.** Policy kernel (YAML/OPA/Cedar), agent identity (SPIFFE/DID/mTLS), tamper-evident decision ledger, and an **Agent SRE** package carrying kill switch, SLOs, error budgets, chaos testing and circuit breakers. Ships in-repo compliance mappings for **EU AI Act**, NIST AI RMF and SOC 2 with audit-trail export. Python 3.11+, also npm and NuGet |
+| https://github.com/agenthof/agenthof | **Apache-2.0** 11,318 B | **0** | 2026-12-08 | `6bfb77106d23` | Scoped identity + kill switch per agent, least-privilege-by-default tool access, **hash-chained control ledger** where every `apply` and kill-switch flip is recorded. **Zero stars and pushed today** — pre-traction, not abandoned. Its README is unusually honest: *"the ledger is tamper-evident, not tamper-proof"*, and it cites Saltzer & Schroeder, NIST SP 800-207 and Crosby–Wallach rather than a vendor benchmark |
+
+⚠️ **`agenthof/agenthof` is 0★ and is listed anyway, with the zero in the
+table.** Pass 26's rule holds: a measured zero is information. A studio may not
+stake a bank engagement on it, but it is the only Apache-2.0 hash-chained
+control ledger this KB has found, and the next pass should re-measure its star
+count rather than re-discover it.
+
+### Licence findings that change what a studio may ship
+
+1. **`langfuse/langfuse` is open core *by directory*, and the LICENSE file is
+   itself primary evidence of the ClickHouse acquisition.** 1,646 B — not
+   canonical MIT's ~1.05 kB. It reads: *"Copyright (c) 2023-2026 **ClickHouse,
+   Inc.**"*, then carves out `ee/`, `web/src/ee/`, `worker/src/ee/` and
+   `packages/shared/src/server/ee/` to a separate commercial licence
+   (`ee/LICENSE`, 2,633 B), and grants **"MIT Expat"** to everything else.
+   GitHub's API reports `NOASSERTION`. **The carve-out is a path, not a
+   feature list** — so the only safe test is whether the files your build
+   imports sit under one of those four directories. 38,344★, pushed today.
+2. **Same vendor, two licences, split by layer:** `Arize-ai/phoenix` is
+   **Elastic-2.0** (3,794 B — source-available, *not* OSI-approved, forbids
+   offering it as a hosted service) while `Arize-ai/openinference` is
+   **Apache-2.0** (11,357 B). Instrument with the second; do not ship the
+   first to a client. This is the third consecutive pass to find permissive
+   glue over a restricted core — see **T187**.
+3. **`openai/evals` is MIT at 7,022 B because the datasets are carved out.**
+   The code grant is canonical MIT; an appendix states the licence *"applies to
+   all parts of this repository except for the datasets specified below."*
+   GitHub says `NOASSERTION`. Also **pushed 2026-04-14 — eight months stale.**
+4. **A 654-byte LICENSE is a pointer, not an absence.**
+   `NVIDIA/NeMo-Guardrails` ships `LICENSE.md` at 654 B containing
+   `SPDX-License-Identifier: Apache-2.0` and the standard boilerplate pointing
+   at apache.org. Apache-2.0 confirmed **from the SPDX tag**, not from byte
+   length. The byte-length discriminator in `agents/top.md` fails on this
+   shape; **T189** amends it.
+
+### Two dead ends, recorded so nobody wires them in
+
+- **`protectai/llm-guard` is ARCHIVED.** `archived=true`, MIT 1,094 B, 3,227★,
+  last pushed 2026-07-08. Read-only upstream. Do not build on it.
+- **`uptrain-ai/uptrain` was last pushed 2024-08-18.** Apache-2.0, 2,365★,
+  untouched for roughly **2 years 4 months**. It still ranks in "best open
+  source LLM eval" roundups, which is why the push date is recorded here.
+
+### The homonym this KB was already carrying
+
+`AgentOps` appears **5 times** in this KB already — all five as the *function*
+Accenture recommends banks create (`intel/market.md:112`, `:123`, `:5952`;
+`intel/trends.md:51`, `:53`). **`AgentOps-AI/agentops` is a different thing: an
+MIT repo (1,068 B), 5,996★, last pushed 2026-06-25 — 5.5 months stale.** A
+reader who greps this KB for "AgentOps" and lands on the repo will have
+confused a governance function with a tracing SDK. Flagged, both kept, both
+labelled. See **T193**.
+
+### The curated list is not redistributable and its ledger entries are empty
+
+`systempromptio/awesome-ai-agent-governance` (60★, pushed today) is where
+`agenthof` and `Meilynx/meilynx-verify` surface. **It carries no licence file —
+`NOASSERTION` on all five probed paths.** Cite it; do not vendor it. Of the two
+audit-ledger projects it promotes, one has **0★** and the other
+(`Meilynx/meilynx-verify`, Apache-2.0 11,358 B, pushed 2026-12-01) has **1★**.
+The list's curation is ahead of the ecosystem it curates.
+
+### Metadata-channel false negatives reproduced — T173's defect is not fixed
+
+`search/repositories` returned **HTTP 422 "resources do not exist or you do not
+have permission"** for **3 of 32** live slugs this pass: `Giskard-AI/giskard`
+(2,636 refs, Apache-2.0 11,352 B), `NVIDIA/NeMo-Guardrails` (2,498 refs) and
+`microsoft/presidio` (2,131 refs, MIT 1,084 B). **All three exist and all three
+were licence-verified by byte read.** A metadata miss remains not-evidence.
+
+### Open question forwarded to the next pass
+
+**Nobody has published a kill-switch latency.** OCC 2026-54 commentary says
+examiners want the *efficacy and speed* of a kill switch **tested**, and
+neither `microsoft/agent-governance-toolkit` nor `agenthof/agenthof` states a
+time-to-halt figure in its README. **This is measurable with two Apache/MIT
+repos and a laptop, and it was not measured today.** Carried as the pass's
+primary unresolved item.
 
 ## 2026-12-07 (pass 26)
 

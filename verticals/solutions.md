@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Vertical Platforms — Financial Services
@@ -1902,3 +1902,43 @@ BCRA "A" 7517) give it a second buyer outside the EU.**
 - **The criteria themselves are not redistributable** (`w3c/wcag`'s licence is a
   155-byte pointer to the W3C Document License, **T170**). Cite them; do not
   ship the spec prose in a deliverable.
+
+## Pass 27 (2026-12-08) — the shutdown-and-audit vertical: the platform layer is a GRC platform, and the agent half of it does not exist yet
+
+On most planes this file answers "what working system do we start from and put
+an agentic layer on top of?" On this plane the question inverts: **the platform
+is the thing that supervises the agents**, so the honest answer is a split one.
+
+### Permissive — safe to fork and build on
+
+| Platform | Repo | Licence (bytes) | ★ | Stack | Use case |
+|---|---|---|---|---|---|
+| Agent Governance Toolkit | https://github.com/microsoft/agent-governance-toolkit | **MIT** 1,074 B | 6,654 | Python 3.11+, also npm `@microsoft/agent-governance-sdk` and NuGet `Microsoft.AgentGovernance` | **The closest thing to a platform on this plane.** Policy kernel, agent identity, tamper-evident ledger, Agent SRE (kill switch, circuit breakers, SLOs, chaos). Published specs (Agent Hypervisor Execution Control; Agent SRE Governance) make it something a bank's architecture board can review before adoption, which is rare in this tier. In-repo compliance mappings: EU AI Act, NIST AI RMF, SOC 2, OWASP Agentic Top 10 |
+| Opik | https://github.com/comet-ml/opik | **Apache-2.0** 11,391 B | 23,583 | Java/Python backend + React UI, Docker/K8s self-host | **The permissive evidence store.** Traces, datasets, experiments, online scoring. Apache-2.0 *including the backend*, so the client owns the deployment outright. The self-hosted build has no user management — wire the bank's IdP |
+| MLflow | https://github.com/mlflow/mlflow | **Apache-2.0** 11,382 B | 29,138 | Python, tracking server, SQL backend | **The model-risk platform banks already have.** Putting agent traces and eval runs next to existing model artefacts is the cheapest path through a validation committee |
+| Temporal | https://github.com/temporalio/temporal | **MIT** 1,152 B | 24,946 | Go server, polyglot SDKs | Durable-execution platform. Replayable agent runs as a platform property rather than an application concern |
+| Agenthof | https://github.com/agenthof/agenthof | **Apache-2.0** 11,318 B | **0** | Go, OIDC + RBAC control plane | Control plane with kill switch, least privilege and a hash-chained control ledger. **Zero stars — listed with the zero shown.** Watch, do not stake |
+
+### Restricted or unusable — the licence boundary runs *through* this tier
+
+| Platform | Repo | Licence (bytes) | Verdict |
+|---|---|---|---|
+| Langfuse | https://github.com/langfuse/langfuse | **hybrid** 1,646 B (MIT Expat outside `ee/`; `ee/LICENSE` 2,633 B) | **Usable with a directory audit.** 38,344★, the market leader, copyright now **ClickHouse, Inc.** per the LICENSE file itself. The carve-out is `ee/`, `web/src/ee/`, `worker/src/ee/`, `packages/shared/src/server/ee/`. **The question is never "is Langfuse MIT" — it is "does the feature we need live under `ee/`".** Have legal read `ee/LICENSE` before a managed-service deal |
+| Arize Phoenix | https://github.com/Arize-ai/phoenix | **Elastic-2.0** 3,794 B | **Not OSI-approved.** Free to self-host; forbids offering it as a hosted service to third parties. A bank running it internally is likely fine. A studio putting it inside a managed offering is not. Substitute: `Arize-ai/openinference` (Apache-2.0) for instrumentation plus Opik or MLflow for the store |
+| `systempromptio/awesome-ai-agent-governance` | — | **NOASSERTION** — no licence file on five probed paths | A 60★ index, not a platform and not redistributable content |
+
+### The honest gap in this file
+
+**There is no vertical — no financial-services agent-governance platform.**
+Every row above is horizontal. The Fineract-for-banking equivalent of this plane
+does not exist: nothing ships an OCC 2026-54 control map, a MAS phase-in
+checklist, or a DORA incident register binding. AGT comes closest and its
+mappings are **EU AI Act, NIST AI RMF, SOC 2** — none of which is a financial
+supervisor's instrument.
+
+**That gap is the engagement.** The supervisor's checklist is short, public and
+non-binding; the permissive supply underneath it is complete; the mapping
+between them is a configuration artefact, not a product. A studio that builds
+one OCC-2026-54 evidence pack on MIT/Apache components builds it once and sells
+it to every national bank in the examination cycle — and the same shape, with
+different cells, serves MAS from October 2027.

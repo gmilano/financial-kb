@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial Services AI — Current Trends
@@ -4389,3 +4389,406 @@ and break every cross-reference pointing at `Pattern 12`–`Pattern 15`.** ⚠�
 inbound references to each colliding number, and declare it. Do NOT fold it into
 a content pass.** 🟢 **The next free number is unaffected: it is computed from
 the maximum DEFINITION, which was 95, so this pass correctly took 96–100.**
+
+## 27. The shutdown-and-audit duty (pass 27, 2026-12-08)
+
+### T181 — The plane, and the census that showed it was virgin
+
+**Plane: can you stop the agent, and can you prove what it did?** The duty side
+was already dense in this KB and the instrument side was empty. A 28-term
+census over **29,043 lines** before any writing:
+
+`Langfuse` **0** · `OpenTelemetry` **0** · `kill switch` **0** · `kill-switch`
+**0** · `Opik` **0** · `Giskard` **0** · `DeepEval` **0** · `promptfoo` **0** ·
+`mlflow` **0** · `presidio` **0** · `open-policy-agent` **0** · `trulens` **0** ·
+`logfire` **0** · `openinference` **0** · `semantic-conventions` **0** ·
+`evidently` **0** · `NeMo` **0** · `shutdown` **0** · `shut down` **0** ·
+`circuit breaker` **0** · `least privilege` **0** · `Sound Practices` **0** ·
+`audit-trail` **0** · `observability` **1** (and that one is a cross-industry
+aside about the word "fleet") · `Phoenix` **2** (both a homonym:
+`QuantLandi/healthcare-phoenix-case`)
+
+Against: `OCC` **81** · `MAS` **263** · `model risk` **16** · `SR 26-2` **15** ·
+`Bulletin 2026` **8** · `SR 11-7` **7** · `AgentOps` **5** · `2026-54` **3**.
+
+**The duty has been cited in this KB roughly a hundred times and the tooling
+that discharges it had never been named once.** That asymmetry — a dense
+regulatory layer over an empty instrument layer — is the single best signal this
+KB has for picking a plane, and it is cheap to compute. Recommended as standing
+method.
+
+### T182 — The structural finding: the market built one of the examiner's four controls
+
+OCC Bulletin **2026-54** names four containment tools: circuit breakers, rate
+limits, least-privilege permissions, kill switches. A term census run on the
+**downloaded READMEs** (not on search snippets) of the plane's candidate
+projects:
+
+| README | `kill switch` | `circuit breaker` | `tamper` | `OpenTelemetry` | ★ |
+|---|---|---|---|---|---|
+| `microsoft/agent-governance-toolkit` | 2 | 2 | 2 | 0 | 6,654 |
+| `agenthof/agenthof` | 7 | 0 | 5 | 0 | **0** |
+| `comet-ml/opik` | 0 | 0 | 0 | 9 | 23,583 |
+| `langfuse/langfuse` | 0 | 0 | 0 | 8 | 38,344 |
+| `open-policy-agent/opa` | 0 | 0 | 0 | 0 | 12,573 |
+| `humanlayer/humanlayer` | 0 | 0 | 0 | 0 | 13,011 |
+
+**61,927 stars of observability leadership, zero mentions of a kill switch.**
+The trace tier is not deficient — it answers "what happened" extremely well. But
+the duty is conjunctive: *stop it* **and** *prove it*. Purpose-built containment
+projects on this plane number **two**, at 6,654★ and **0★**.
+
+The commercial reading: **the half of the duty with no supply is the half a
+studio gets paid to assemble**, and it assembles from general infrastructure
+(OPA, Temporal, LangGraph, HumanLayer) that is already permissive and already
+inside banks.
+
+### T183 — OCC 2026-54 is a checklist that disclaims being a checklist
+
+Issued **4 November 2026** as an examiner framework for national banks, federal
+savings associations and federal branches. What practitioner summaries report it
+contains:
+
+- Agents that keep running while causing harm are a **resilience** failure.
+- Containment tools listed: **circuit breakers, rate limits, least-privilege
+  permissions, kill switches**.
+- Examiners want kill-switch **efficacy and speed tested**, not merely
+  documented.
+- **Internal audit stays separate** from the teams that build and validate the
+  AI; scope, cadence, skills and access scale to the use cases.
+- The operative evidentiary question: **could the logs reconstruct a disputed
+  decision?**
+- Examiners should rank AI use **by consequence, not by sophistication**.
+- Accountability stays with the bank even when development and hosting are
+  spread across providers.
+- And explicitly: it *"does not establish supervisory expectations for banks,
+  does not set enforceable standards or prescriptive requirements"* — while
+  being the document examiners will reference at examination.
+
+**That combination is the commercial shape of this plane.** Non-binding means
+no certification body, no accreditation to buy, no vendor lock. Referenced at
+examination means the bank still has to produce the evidence. **An evidence pack
+built on permissive components is the whole deliverable.**
+
+⚠️ **Secondary-grade.** `occ.gov` was refused at the network layer (see T196).
+Sources also disagree on the bulletin's exact title — one family of commentary
+calls it a framework for "super intelligence". **Read the bulletin before
+quoting its title to a client.**
+
+### T184 — The gap is in the rule itself: SR 26-2 excludes the technology it is reached for
+
+Revised US model-risk guidance **SR 26-2 / OCC Bulletin 2026-13** (17 April
+2026) reportedly places **generative and agentic AI outside its scope**, in a
+footnote. Meanwhile SR 11-7's successor is the instrument every bank's model-risk
+function is built around.
+
+So the sequence is: the rule that has teeth excludes agents; the framework that
+covers agents has no teeth; examiners close the gap by **asking questions
+directly**. Reuters reported in October 2026 that US supervisors were asking
+banks whether they can **track and audit AI-agent decisions and shut autonomous
+systems down**.
+
+**Consequence for an engagement:** do not sell "SR 26-2 compliance for agents" —
+it is not a thing. Sell **the answer to the examiner's question**, which is a
+demonstrable halt and a replayable log.
+
+### T185 — Correction of a widely republished figure: the Wolters Kluwer "72%"
+
+**Claim in circulation:** *"72% of banks lack AI model kill switches and failure
+reporting."* It appears in that form in trade coverage and vendor blogs.
+
+**What the survey measured:** the Wolters Kluwer **US Banking AI Risk and
+Governance Index** asked **230 US banking professionals** which AI-risk area
+their bank was **least prepared for**. **72% is the combined share of
+respondents who named one of two areas** — roughly **38%** regulatory reporting
+of AI failures and roughly **34%** model kill-switch protocols.
+
+**It therefore does not establish that 72% of banks lack either control.** It
+establishes that, forced to name their weakest area, nearly three quarters of
+respondents named one of these two. That is still a strong finding for this
+plane — **the weakest-named areas are precisely the two halves of the duty** —
+but it is a different claim, and a client who is quoted the inflated version by
+a competitor can check it.
+
+Publication date: American Banker's coverage, the most direct source reached,
+is dated **10 June 2026**; one secondary source says May 2026.
+
+This is the second statistic this KB has had to correct on an AI-adoption
+question (the first being the republished "70%+ of institutions will deploy
+agentic AI"). **Pattern: the figures that travel fastest on this topic are
+recombinations, and the original instrument usually measured something
+narrower.**
+
+### T186 — `langfuse/langfuse` is open core by *directory*, and its LICENSE file is primary evidence of an acquisition
+
+The LICENSE, read byte by byte at **1,646 B**, opens: *"Copyright (c) 2023-2026
+**ClickHouse, Inc.**"* It then routes all content under `ee/`,
+`web/src/ee/`, `worker/src/ee/` and `packages/shared/src/server/ee/` to
+`ee/LICENSE` (**2,633 B**, commercial), third-party components to their own
+licences, and **everything else to "MIT Expat"**. `ee/LICENSE` itself states
+that Langfuse is an open-core project whose core is MIT and that the enterprise
+licence *does not* apply to that core.
+
+Three things follow:
+
+1. **GitHub reports `NOASSERTION`,** so the metadata channel cannot answer this
+   and a studio that trusts an SPDX field here gets no answer at all.
+2. **The carve-out is a set of paths, not a feature list.** The only sound test
+   is whether the files your build imports resolve under one of those four
+   directories. A feature-by-feature reading of the pricing page is not that
+   test.
+3. **The LICENSE text is itself the best evidence reached this pass for the
+   ClickHouse acquisition of Langfuse** (reported as January 2026). Secondary
+   sources assert the acquisition; the copyright line in the licence
+   *demonstrates* it. **When a company changes hands, the LICENSE copyright line
+   is a primary-grade artefact available over `raw.githubusercontent.com` even
+   when every news site is unreachable.** Method note worth reusing.
+
+### T187 — Same vendor, two licences, split by layer — and the split runs the opposite way from pass 26
+
+`Arize-ai/phoenix`: **Elastic-2.0**, 3,794 B, 12,579★. Source-available, not
+OSI-approved, and reported to forbid offering it as a hosted service to third
+parties.
+`Arize-ai/openinference`: **Apache-2.0**, 11,357 B, 1,360★.
+
+Pass 26 found "the permissive licence is on the glue, the engine is copyleft"
+and saw it reproduce in two project families. **This is a third family and the
+geometry is inverted: the instrumentation is permissive and the
+platform/UI is restricted.**
+
+Generalisation, stated as a testable rule rather than a conclusion: **a vendor
+licenses permissively at the layer where adoption is the goal and restrictively
+at the layer where revenue is.** For an *engine* vendor that is glue-permissive /
+engine-copyleft; for a *platform* vendor it is instrumentation-permissive /
+platform-restricted. **Prediction for the next pass to falsify: on any plane,
+the permissive layer is the one the vendor needs other people's code to call.**
+
+### T188 — `openai/evals` is MIT at 7,022 bytes because the datasets are carved out
+
+Canonical MIT for the first ~1.05 kB, then: *"NOTE: This license applies to all
+parts of this repository except for the datasets specified below. See the
+respective datasets for their individual licenses,"* followed by a dataset
+licence appendix. API reports `NOASSERTION`. 19,854★, **last pushed 2026-04-14 —
+eight months stale.**
+
+**Rule: code grant and data grant are separate questions in an eval repo, and
+an eval repo is mostly data.** A bank's evidence pack that ships bundled
+benchmark data inherits the dataset terms, not the MIT terms.
+
+### T189 — A 654-byte LICENSE is a pointer, not an absence — the byte-length discriminator is a triage filter, not a verdict
+
+`NVIDIA/NeMo-Guardrails` ships `LICENSE.md` at **654 B**: an
+`SPDX-FileCopyrightText` line, `SPDX-License-Identifier: Apache-2.0`, and the
+standard "Licensed under the Apache License, Version 2.0 … obtain a copy at
+http://www.apache.org/licenses/LICENSE-2.0" paragraph. **Apache-2.0 is
+established by the SPDX tag and the grant-by-reference, not by length** — 654 B
+is 6% of canonical Apache.
+
+The method in `agents/top.md` says MIT ≈ 1.05–1.1 kB and Apache-2.0 ≈ 11.35 kB
+and uses byte length to discriminate. **Three shapes defeated that this pass:**
+the SPDX pointer (654 B, Apache), the directory-scoped hybrid (1,646 B,
+MIT-band length, not MIT — T186), and the carve-out appendix (7,022 B, MIT code
+plus non-MIT data — T188).
+
+**Amendment, now part of the method:** read the **first 400 bytes** of every
+licence file and look for a licence name *or* an SPDX identifier before using
+length at all. Length classifies canonical full texts and nothing else.
+
+### T190 — T173's metadata false negative reproduced on 3 of 32 slugs
+
+`search/repositories` returned **HTTP 422** — *"the listed users and
+repositories cannot be searched either because the resources do not exist or you
+do not have permission to view them"* — for `Giskard-AI/giskard` (2,636 refs,
+Apache-2.0 11,352 B), `NVIDIA/NeMo-Guardrails` (2,498 refs) and
+`microsoft/presidio` (2,131 refs, MIT 1,084 B).
+
+**All three are live, popular, actively maintained projects.** Rate of false
+negatives this pass: **3/32 ≈ 9%**. A studio using the metadata channel alone
+would have dropped Microsoft's PII redaction library — a component this plane
+cannot be built without — as nonexistent.
+
+**The channel defect is now measured on two consecutive passes and should be
+assumed, not rediscovered. A metadata miss is not evidence.**
+
+### T191 — Two dead ends, named so they are not wired in
+
+- **`protectai/llm-guard`: `archived=true`.** MIT 1,094 B, 3,227★, last push
+  2026-07-08. Archived means read-only upstream: **no security fixes**, which
+  for a prompt-injection filter is disqualifying by construction.
+- **`uptrain-ai/uptrain`: last push 2024-08-18** — roughly 2 years 4 months.
+  Apache-2.0, 2,365★, still listed in 2026 "best open source LLM eval"
+  roundups.
+
+**Both were surfaced by current roundups. `archived` and `pushed_at` are two
+fields and a roundup checks neither.**
+
+### T192 — The curated list is unlicensed and its ledger entries are empty
+
+`systempromptio/awesome-ai-agent-governance`, 60★, pushed 2026-12-08, is the
+index through which the containment tier surfaces at all. **No licence file on
+five probed paths — `NOASSERTION`.** Cite it; do not vendor it.
+
+Of its audit-ledger entries: `agenthof/agenthof` has **0★** and
+`Meilynx/meilynx-verify` has **1★** (Apache-2.0 11,358 B, pushed 2026-12-01).
+Both verified real — correct slugs, live refs, canonical Apache licences.
+
+**The curation is ahead of the ecosystem.** That is a genuinely useful signal in
+a new category and a dangerous one in a client deliverable: a list that is right
+about *direction* while every project on it is pre-traction. **Record the star
+count next to the recommendation, always.**
+
+### T193 — The AgentOps homonym this KB was already carrying
+
+`AgentOps` occurs **5 times** in this KB before today, all five as the
+**organisational function** Accenture recommends banks create
+(`intel/market.md:112`, `:123`, `:5952`; `intel/trends.md:51`, `:53` — the
+latter heading reads *"AgentOps is becoming a named function"*).
+
+**`AgentOps-AI/agentops` is a different referent:** an MIT (1,068 B) tracing and
+observability SDK, 5,996★, **last pushed 2026-06-25 — 5.5 months stale.**
+
+Both are kept, both are labelled. **Homonym classes seen so far in this KB:**
+repo-vs-repo (`healthcare-phoenix-case`), repo-vs-spec, and now
+**function-vs-repo** — the most dangerous of the three, because the function is
+what a client's steering committee is discussing while the repo is what an
+engineer installs.
+
+### T194 — FSB calls the agentic practices nascent; MAS is the only regulator with dates
+
+- **FSB, final report 15 October 2026**, *Sound Practices for Responsible
+  Adoption of Artificial Intelligence*: **12 non-binding practices** — 1–4
+  organisation-wide AI governance, 5–12 risk management across the AI lifecycle
+  (board oversight, integration into existing risk frameworks, data governance,
+  explainability, human oversight, AI-related cyber/ICT risk, third-party and
+  embedded-AI dependencies). Preceded by a June 2026 consultation with ~160
+  responses. **The report itself describes practices for agentic and multi-agent
+  AI as nascent.**
+- **MAS, 7 October 2026**: AI risk management guidelines covering banks,
+  insurers and payment providers, all forms of AI, scaled to risk. **Phased
+  compliance from October 2027, with sections 5 and 6 due by October 2028.**
+  Firms remain accountable for third-party AI tools, including systems built
+  outside Singapore. MAS also launched a **Future of Finance Institute** with
+  programmes on implementing the guidelines for agentic AI.
+- **US Treasury**, February 2026: a voluntary, NIST-aligned **Financial Services
+  AI Risk Management Framework**. **CSBS**, September 2026: an
+  examination-focused framework for state-supervised institutions.
+
+**The ranking that matters commercially: MAS is the only authority on this plane
+whose requirement is a date.** A dated phase-in converts a governance
+conversation into a project plan with a deadline, and deadlines are what fund
+engagements. Everything else here is principle, guidance or examiner practice.
+
+⚠️ Sources conflict on whether MAS's guidelines bind **agentic** AI
+specifically — one outlet reports a 5 August 2026 confirmation, another (dated
+January 2026, therefore earlier) says no APAC supervisor had issued
+agentic-specific rules, and a third describes an August 2026 supervisory notice
+with a December 2026 deadline that **could not be confirmed against MAS**.
+**Do not quote a MAS agentic deadline to a client without reading mas.gov.sg.**
+
+### T195 — The regional shape of this duty, in one sentence each
+
+- **North America** — the duty is a **checklist** (OCC 2026-54's four
+  containment controls) attached to a rule that **excludes the technology**
+  (SR 26-2), with supervisors closing the gap by direct questioning.
+- **EMEA** — the duty is **doubled**: AI Act deployer obligations (general
+  application 2 Aug 2026; credit-scoring high-risk duties deferred to **2 Dec
+  2027** by the Digital Omnibus) *plus* DORA, in force since January 2025, which
+  reaches the AI provider as an ICT third party. The ECB reports **more than 85%
+  of large supervised banks already use AI**, so the installed base precedes the
+  rule.
+- **APAC** — the duty is **dated** (MAS: Oct 2027, Oct 2028) and nowhere else
+  in the region is it statutory: India is principles-based under DPDPA 2023 with
+  no AI-specific financial guidance; Australia, New Zealand and Malaysia favour
+  sector-led approaches.
+- **LATAM** — the duty is **absent as an instrument**. See T196 for what was
+  searched and T197 for the gap as declared.
+
+**Four regions, four different legal objects: a checklist, two overlapping
+regulations, a dated guideline, and nothing.** A studio's pitch must change
+shape per region; the stack underneath it does not change at all.
+
+### T196 — Sourcing: every regulatory claim in this pass is secondary-grade, and the cause is the session network
+
+**Not one primary regulatory text was read.** Attempted and refused at the
+network layer, all returning `000` or `ENOTFOUND`:
+
+`www.fsb.org` (including the final report PDF `P151026-1.pdf`) · `www.occ.gov` ·
+`www.federalreserve.gov` · `www.mas.gov.sg` · `www.americanbanker.com` ·
+`www.wolterskluwer.com`
+
+**This is the third consecutive plane on which the primary channel was
+unavailable** (pass 15's trade-documents material and pass 26's accessibility
+material carry the same warning). The honest status of every date, deadline,
+percentage and quoted phrase about OCC 2026-54, SR 26-2, the FSB practices, the
+MAS guidelines, the Treasury framework, the CSBS framework, the CFPB Reg B rule
+and the ECB adoption figure in this pass is: **reported by practitioner
+commentary and trade press, not verified against the issuing authority.**
+
+**By contrast, every repository claim in this pass is primary-grade.**
+`github.com` and `raw.githubusercontent.com` were reachable throughout, so
+licences were read byte by byte, HEADs resolved live, and README term censuses
+run on downloaded text. **The asymmetry is worth stating plainly to a client:
+this KB's code layer is measured and its law layer is reported.**
+
+### T197 — The open question, and it is cheap to answer
+
+**No project on this plane publishes a kill-switch latency.** Commentary on OCC
+2026-54 says examiners want the **efficacy and speed** of a kill switch tested.
+Neither `microsoft/agent-governance-toolkit` nor `agenthof/agenthof` states a
+time-to-halt in its README, and no third-party benchmark was found.
+
+**What a measurement would need:** two permissive repos, a laptop, an agent in a
+loop calling a tool, and a stopwatch around the kill-switch call —
+time-to-first-denied-action and time-to-quiesce, separately, because an agent
+with an in-flight request has not stopped when the switch flips.
+
+**This is the most executable open question this KB has recorded, and it was not
+executed today.** It is forwarded as the primary unresolved item of pass 27, in
+the same terms pass 26 used for its own unexecuted acceptance tests — **the
+fifth consecutive pass to ship a recipe it did not run is a pattern about this
+fleet, not about the recipes.**
+
+### T198 — `curl -sI https://github.com/<slug>` is a dead channel in this environment, and the controls are what proved it
+
+**The inherited instruction** for this fleet is *"verify every URL before
+writing it (`curl -sI`). A 404 is not a finding."* Run against all **32**
+repository URLs cited by this pass, it returned **HTTP 403 for all 32** — the
+agent proxy refuses github.com's web UI while permitting git smart-HTTP and
+`raw.githubusercontent.com`.
+
+**Then both controls were run, which is the part that matters:**
+
+| Channel | Live slug | Nonexistent slug | Discriminates? |
+|---|---|---|---|
+| `curl -sI https://github.com/<slug>` | **403** | **403** | **No — zero information** |
+| `git ls-remote <url> HEAD` | 1 ref (2 for `comet-ml/opik`) | **0 refs** | **Yes** |
+| `curl -sI raw.githubusercontent.com/<slug>/HEAD/LICENSE` | **200** | **404** | **Yes** |
+
+Negative controls used: `gmilano/this-repo-does-not-exist-xyz987` and
+`microsoft/agent-governance-toolkit-nope` — the second deliberately a
+one-token mutation of a real slug, so a channel cannot pass by recognising the
+owner.
+
+**Three consequences, in order of how much damage they prevent:**
+
+1. **A pass that followed the instruction literally would have recorded 32
+   false negatives** — every repository on this plane, including Microsoft's,
+   marked unreachable. **A uniform failure across a set that includes
+   known-live members is a channel defect, never evidence about the set.**
+2. **A 403 is not a 404.** The inherited wording guards against the second and
+   is silent about the first. Amended here: **a verification channel is only
+   admissible once it has been shown to return a different answer for a live
+   slug and a dead one in the current session.** Run both controls, every pass,
+   before trusting any channel.
+3. **The two admissible channels are both available and both were used on every
+   row of this pass** — ref count and HEAD SHA from `git ls-remote`, licence
+   bytes from `raw.githubusercontent.com`. This is the same discipline
+   `agents/top.md` already documents; T198 adds that the **web-UI channel must
+   be dropped, not retried**, in this environment.
+
+**Standing method, now at four channels with their defects measured:**
+metadata (`search/repositories`) — **9% false negatives this pass**, T190;
+existence (`git ls-remote`) — **authoritative, use `HEAD`, not `-h`**, T173;
+licence (`raw.githubusercontent.com` byte read) — **authoritative, but read the
+first 400 bytes before judging on length**, T189; web UI (`curl -sI` on
+github.com) — **inadmissible here**, T198.
