@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Financial Services AI — Current Trends
@@ -4792,3 +4792,623 @@ existence (`git ls-remote`) — **authoritative, use `HEAD`, not `-h`**, T173;
 licence (`raw.githubusercontent.com` byte read) — **authoritative, but read the
 first 400 bytes before judging on length**, T189; web UI (`curl -sI` on
 github.com) — **inadmissible here**, T198.
+
+## 28. The post-quantum migration duty (pass 28, 2026-12-09)
+
+**The plane:** financial institutions are now being told, by name and with
+dates, to migrate off RSA and elliptic-curve cryptography. The duty is unusual
+in this KB's experience because **the thing the regulators actually made
+binding is a document, not a migration** — and because the exposure it
+addresses is *retroactive*: traffic captured today is decrypted later, so the
+compliance date and the risk date are not the same date.
+
+### T199 — The plane, and the census that showed it was virgin
+
+`grep -ric` over all 30,488 lines of this KB before writing: `quantum` **3**
+hits, `post-quantum` **2**, `liboqs` **0**, `cbom` **0**. All of the non-zero
+hits are incidental — two table rows from the pass-15 trade-documents plane
+(`mystiquemide/CargoDeed`, an ML-DSA-87-signed eBL) and one `VASP`
+disambiguation line from pass 25. **No prior pass treated cryptographic
+migration as a plane.** It is recorded as virgin on the measurement, not on
+impression.
+
+### T200 — 🥇🥇🥇 The structural finding: three of four regions made a *plan* binding, and none made *being quantum-safe* binding
+
+| Region | Instrument | Dated obligation | What is actually due |
+|---|---|---|---|
+| North America | EO 14412 (22 Jun 2026) + Treasury Quantum-Readiness Task Force (24 Aug 2026) | 31 Dec 2030 key establishment, 31 Dec 2031 signatures — **for federal systems** | **Nothing, for banks.** The order directs Sector Risk Management Agencies to *work with* owners and operators; the Task Force is reported to have no budget, timeline or binding mandate |
+| EMEA | FINMA Guidance 05/2026 (9 Jul 2026) | **PQC roadmap in place by mid-2027** | A roadmap. FINMA is reported to prescribe **no end date for the migration itself** |
+| APAC | MAS Consultation Paper **P019-2026** (6 Nov 2026, comments closed 23 Nov 2026) | **Migration plans submitted to MAS by 30 Jun 2027** by CIIOs, D-SIBs and NETS | A plan, filed with the supervisor. Reported as **not legally binding** |
+| LATAM | — none located | — | — (see T203) |
+
+⇒ **The deliverable the market is being paid to produce in 2027 is an
+inventory and a roadmap, in three regions, with no region requiring the
+cryptography to actually change by any date.** For a studio this is the
+commercially useful half of the plane: the dated work is discovery and
+documentation, and it is due inside eighteen months.
+
+🔴 **And the asymmetry runs opposite to pass 27.** On the shutdown-and-audit
+plane North America supplied the only examiner framework (OCC 2026-54) and the
+other regions trailed. Here **North America is the only region that declined to
+put a date on its banks**, while the earliest hard date in the world belongs to
+a single small EMEA jurisdiction. **The fleet should stop treating "NA leads on
+prudential technology rules" as a prior.** This is the second plane in three
+passes to contradict it.
+
+### T201 — North America: the duty attaches to the government, and reaches banks only through procurement
+
+EO 14412, reported title *Securing the Nation Against Advanced Cryptographic
+Attacks*, signed 22 Jun 2026, carries the two federal dates above. The
+financial-sector vehicle is the **Treasury Quantum-Readiness Task Force**,
+announced **24 Aug 2026**, a public-private body with three workstreams:
+**Sector Alignment & PQC Transition**, **Third-Party & Vendor Readiness**, and
+**Digital Assets and Emerging Technology Risk**. It is reported to build on the
+**G7 Cyber Expert Group roadmap** of January 2026 (planning 2025–2027, risk
+assessment through 2029, execution by 2034) rather than to create requirements.
+
+**The workstream that matters commercially is the second one.** A bank can
+complete its own migration and remain exposed through vendors, which is the
+explicit framing of the Treasury coverage. ⇒ **The sellable artefact in North
+America is a third-party cryptographic posture assessment**, and it is
+sellable *because* nothing binds the bank directly: there is no compliance
+date to wait for, so the trigger is procurement and contract renewal.
+
+### T202 — EMEA: the earliest date in the world is Swiss, and the EU's own instrument names no algorithm
+
+- **FINMA Guidance 05/2026**, published **9 Jul 2026**, is a supervisory
+  communication rather than a new circular. Central expectation: supervised
+  institutions should have a **PQC roadmap by mid-2027**. It rests on a survey
+  of **60** licensed banks, insurers, asset managers and financial market
+  infrastructures, run **Nov 2025 – Jan 2026**. Sources disagree on whether
+  mid-2027 is binding or advisory; **they agree it is not a migration
+  deadline.**
+- **ECB**: reported to have written to supervised euro-area banks that PQC
+  adoption "must start now". No date located.
+- **DORA**: requires "state-of-the-art" cryptography and **names no algorithm
+  and no date.** ⇒ This is the pass-23 shape again: an open-textured standard
+  that a supervisor can later read as having always required ML-KEM. A bank
+  cannot demonstrate compliance with it and cannot be found clearly outside it.
+- 🔴 **`BaFin Supervisory Communication 11/2026` is NOT CONFIRMED.** It appears
+  in one secondary roundup with a stated validity to 31 Dec 2028; a targeted
+  search for it returned **nothing**, while returning FINMA 05/2026 cleanly in
+  the same query. **Do not cite it.** Recorded as gap G28-2.
+- **Bank of Israel** is reported to have required banks and licensed payment
+  service providers to submit quantum transition preparedness plans by **early
+  2026** — which, if confirmed, is *earlier than FINMA* and makes Israel the
+  first mover. **One secondary source only; not confirmed.**
+
+### T203 — 🥇🥇🥇 LATAM inverts this KB's own pass-20 law: the code shipped where there is no rule
+
+Pass 20 concluded that **the form of the rule, not its existence, decides
+whether code gets written.** This plane supplies a clean counter-example in the
+region where the fleet least expects one.
+
+- **The Brazilian rule does not exist, and the existing rule points the other
+  way:** the BCB security manual (reported version **6.00**) *requires*
+  RSA-based digital signatures and RSA-plus-elliptic-curve connections and
+  **does not mention post-quantum cryptography at all.** A BCB regulation
+  official is quoted in March 2026 saying the subject is *emergent* and under
+  study.
+- **The deployment happened anyway.** A survey dated **1 Dec 2026** reports
+  **Itaú, Banco do Brasil, Bradesco and Caixa** already negotiating **hybrid
+  post-quantum key exchange** on the endpoints tested, and the **BCB's own
+  website** likewise. **Certificates remain classical** on the same measurement
+  — key exchange moved, signatures did not.
+- **ICP-Brasil**, the national certificate authority framework, is reported to
+  have added post-quantum algorithms to its standards in January.
+- **Febraban** reports **71%** of Brazilian banks judging quantum computing
+  relevant in the short or medium term.
+
+⇒ ***!!! **A region with no instrument, and a standing rule that mandates RSA,
+has more measured PQC in production than a region whose regulator set the
+world's earliest date. The driver was not regulation: hybrid key exchange
+arrived as a **default in the TLS libraries and CDNs the banks already use**,
+so it deployed without a decision, let alone a rule.** ⇒ **Pass 20's law
+describes code that someone must choose to write. It does not describe code
+that arrives switched on.*** !!!***
+
+🔵 **The commercial consequence is the opposite of the usual LATAM finding.**
+The gap in Brazil is not deployment, it is **evidence**: banks that are already
+hybrid cannot show it, because the duty that would have made them inventory it
+does not exist. **Sell the inventory, not the migration.**
+
+🔴 **Chile, Mexico, Colombia and Argentina: NOT MEASURED.** The LATAM search
+returned **exclusively Brazilian material**, and a Banxico-targeted query
+returned nothing on the Mexican side. Gap G28-1 — the cheapest item left open.
+
+### T204 — APAC: the only submitted-to-the-supervisor date, and a readiness index of 2.3/10
+
+- **MAS CP P019-2026**, **6 Nov 2026**, comments closed **23 Nov 2026**,
+  proposes a Circular with supervisory expectations and indicative milestones.
+  **CIIOs, D-SIBs and NETS submit migration plans to MAS by 30 Jun 2027.** It
+  builds on an advisory of **Feb 2024** and points firms at CSA's
+  *Quantum-Safe Migration Handbook* for the technical work. Reported as **not
+  legally binding** — i.e. APAC produced the most specific date on the plane
+  and attached it to the softest instrument.
+- **HKMA**: with **HKUST**, launched a **PQC Toolkit on 2 Nov 2026**. The
+  sector is reported to have scored **2.3 out of 10** on the HKMA's readiness
+  index. In a December statement the HKMA said banks' current cryptography
+  remains secure and effective while urging acceleration.
+- 🔴 **The HKMA/HKUST toolkit is NOT open source — measured, not assumed.** The
+  HKUST announcement describes a transition-planning resource and links no
+  repository; a GitHub search surfaced only unrelated projects (T207). **A
+  regulator-published "toolkit" on this plane is a PDF.** Gap G28-3: no
+  repository located for it.
+
+### T205 — 🥇🥇 The financial-specific layer of this plane DOES NOT EXIST
+
+`post-quantum banking` returns **49** repositories. Top eight by stars,
+measured:
+
+| Repo | ★ | Licence | What it actually is |
+|---|---|---|---|
+| `KOSASIH/PiNexus-Banking-Nexus` | 22 | MIT | "The Ultimate Decentralized AGI-Powered Ecosystem" — slop |
+| `qryptalabs/qrypta-iso-zk-core` | 9 | none | ISO 20022 layer on BNB Chain |
+| `chanukyachintada06/psb-quantum-security-scanner` | 3 | none | Student full-stack scanner |
+| `aminemanai2003/quantum-ready-banking-security-platform` | 2 | MIT | Local demo platform |
+| `sebastienrousseau/bankingonquantum.github.io` | 2 | NOASSERTION | A website |
+| `Ashwinchauhan89/CHAKRAVYUH.SVAS-Future-of-Digital-Banking-Security` | 2 | MIT | "AI-powered digital banking security platform" |
+| `AravindB98/quantumteller` | 2 | MIT | "The open-source ATM stack — COBOL core to quantum-safe crypto" |
+| `sebastienrousseau/sebastienrousseau.github.io` | 2 | NOASSERTION | **A personal multilingual website** |
+
+`post-quantum finance` **16**, `quantum safe banking` **18**. ⇒ ***!!! **Two of
+the eight best results for the plane's own industry token are one person's
+personal homepages, and the top result is an "AGI-powered ecosystem" at 22
+stars. There is no production-grade financial PQC open source. The code on this
+plane is entirely general-purpose cryptography plus general-purpose inventory
+tooling, and the financial content is **the estate, not the code**.*** !!!***
+⇒ **Globant cannot fork anything here. The engagement is integration and
+evidence, and that is the honest pitch.**
+
+### T206 — 🥇🥇 The licence classifier penalises disclosure: one owner, one grant body, three prefixes, two verdicts
+
+Three files from **the same owner**, with a **byte-identical grant body**:
+
+| Repo | LICENSE bytes | Header before the copyright line | GitHub badge |
+|---|---|---|---|
+| `open-quantum-safe/liboqs-python` | 1079 | **13 B** (`MIT License`) | **MIT** |
+| `open-quantum-safe/oqs-provider` | 1169 | **82 B** (one sentence) | **MIT** |
+| `open-quantum-safe/liboqs` | 1324 | **238 B / 37 words / 6 newlines** | **NOASSERTION** |
+
+The grant body is **1023 B / 162 words in all three** — verified by extracting
+from `Permission is hereby granted` to end of file. **The only variable is the
+prefix.**
+
+**What liboqs's extra 156 bytes say** is the whole point:
+
+> liboqs includes some third party libraries or modules that are licensed
+> differently; the corresponding subfolder contains the license that applies in
+> that case.
+
+⇒ ***!!! **The sentence that costs liboqs its MIT badge is the sentence that
+warns you liboqs is not uniformly MIT. The classifier downgrades the repo for
+telling the truth, and leaves a clean MIT badge on the sibling that omits the
+warning. **On this plane the NOASSERTION is the honest file and the clean badge
+is the quiet one** — which is legal's pass-31 conclusion arrived at from the
+opposite direction.*** !!!***
+
+📌 **This narrows legal's published threshold.** legal measured **109 B** of
+prepended copyright flipping an AGPL badge to NOASSERTION. Here **82 B of
+prefix did NOT flip an MIT badge** and **238 B did**. Different licence, so the
+intervals are not directly comparable — but **the flip is prefix-size-sensitive
+in both, and 82 B is now a measured negative.** The classifier tolerates a
+one-line prefix and breaks on a six-line one.
+
+### T207 — 🥇🥇🥇 Licence evidence gains an eighth tier: NOASSERTION because the grant is a DISJUNCTION
+
+`pq-code-package/mlkem-native` carries SPDX **NOASSERTION** and a **16,119-byte**
+LICENSE. Read, rather than inferred from the badge:
+
+> All source code in `mlkem/*` and `dev/*` is licensed under your choice of the
+> **Apache-2.0 license OR the ISC license OR the MIT license.**
+
+Test-only code under `test/notrandombytes/*` is
+`LicenseRef-PD-hp OR CC0-1.0 OR 0BSD OR MIT-0 OR MIT`, and the file also names
+a `MIT-0 AND Apache-2.0` combination for some files. Every file states its own
+`SPDX-License-Identifier`.
+
+⇒ ***!!! **This repo is **strictly more permissive than MIT** — the licensee
+*chooses* among three permissive grants — and its badge says "cannot
+determine". Tiers 1–7 of this KB's licence-evidence ladder treat NOASSERTION as
+an absence of information. **This is NOASSERTION as a consequence of
+generosity**, and a scanner that drops NOASSERTION rows drops the best-licensed
+code on the plane.*** !!!*** 📌 **Operational rule: on this plane,
+`NOASSERTION` + a LICENSE file over ~12 kB means "read it, it is probably a
+multi-grant document", not "risk".**
+
+### T208 — 🥇🥇🥇 The upstream of the mandated migration is RETIRED and has no top-level licence
+
+`PQClean/PQClean` — **954★**, SPDX **NONE**, **archived**, last push
+**2026-08-04** — carries this at the top of its README:
+
+> **Retirement Notice:** PQClean is retired and archived as read-only.
+
+It names successors under the **`pq-code-package`** organisation:
+**mlkem-native** (ML-KEM), **mldsa-native** (ML-DSA), **slhdsa-c** (SLH-DSA),
+and for broad coverage **liboqs** — plus off-GitHub pointers for Falcon/FN-DSA,
+HQC (GitLab) and Classic McEliece.
+
+**The licence absence is measured, not a probe failure.** Eighteen paths probed
+(`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`, `COPYING.txt`, `LICENCE`,
+`LICENSE-MIT`, `license`, `license.txt`, `License.txt`, `LICENSE.rst`,
+`license.md`, `doc/license.txt`, `license/LICENSE`, `LICENSES/LICENSE`, …) —
+**all 404** — while **`README.md` in the same repo returned 200** as the control
+file, and a nonexistent slug returned 404 on the same channel. PQClean's grants
+live **per scheme directory**, which is exactly what liboqs's own header warns
+about in T206.
+
+⇒ ***!!! **The chain is: a regulator tells a bank to migrate → the bank's
+vendor links **liboqs** → liboqs's badge is NOASSERTION because its crypto
+cores are vendored under third-party terms → those cores came from **PQClean**
+→ PQClean has **no top-level licence** and was **retired four months ago**.
+**The permissive badge at the top of this stack does not reach the bottom of
+it.*** !!!*** 🔵 **And the handoff is circular**: PQClean names liboqs as a
+successor, while liboqs's algorithm implementations came from PQClean. **Neither
+is a licence authority for the other.**
+
+🟢 **The successors are live and well-licensed, and that is the fix to carry to
+a client:** `mlkem-native` (282★, pushed 2026-12-07), `mldsa-native` (147★,
+2026-12-07), `slhdsa-c` (17★, 2026-12-06) — all three **NOASSERTION for the
+T207 reason**, all three multi-grant permissive. **Cite the successors, not
+PQClean.**
+
+### T209 — 🥇🥇🥇 INSTRUMENT: a `search/repositories` 422 plus a resolving `ls-remote` is an OWNERSHIP TRANSFER, not a search false negative
+
+This pass's census hit **four** slugs where `search/repositories` returned
+HTTP 422 (*"resources do not exist or you do not have permission"*) while
+`git ls-remote` resolved them. Pass 27 classified that pattern as the T190
+metadata false negative. **For all four it was something else**, and the
+discriminator is one line:
+
+| Owner path | `ls-remote` HEAD | refs | `search` |
+|---|---|---|---|
+| `IBM/cbomkit` | `26ed20907e11` | 416 | **422** |
+| `PQCA/cbomkit` | `26ed20907e11` | 416 | **422** |
+| **`cbomkit/cbomkit`** | `26ed20907e11` | 416 | **200 — 192★, Apache-2.0** |
+| `IBM/sonar-cryptography` | `904e0593c83a` | 617 | **422** |
+| `PQCA/sonar-cryptography` | `904e0593c83a` | 617 | **422** |
+| **`cbomkit/sonar-cryptography`** | `904e0593c83a` | 617 | **200 — 110★, Apache-2.0** |
+
+**Identical HEAD SHA and identical ref count across three owner paths is one
+repository behind two stale redirects.** `search` indexes **only the canonical
+slug**; `ls-remote` follows the redirect silently.
+
+⇒ ***!!! **Two different causes produce the same observable — "search says no,
+git says yes" — and they have opposite meanings. A **false negative** means the
+metadata is wrong and the row should be kept as measured. A **redirect** means
+the row's **slug is stale** and should be rewritten. Pass 27's reported **9%
+false-negative rate** must be re-read: some of those three slugs may have been
+redirects.*** !!!***
+
+📌 **The discriminator, and it is free:** when `search` 422s on a slug that
+`ls-remote` resolves, search the repository **name** and compare HEAD SHAs
+across the candidate owner paths. **Same HEAD + same ref count ⇒ redirect;
+rewrite the slug. No canonical match ⇒ genuine metadata false negative; keep the
+row.** 🔴 **I asserted the false-negative reading first and was wrong.** It is
+recorded because the wrong reading would have published two stale slugs as
+measured facts.
+
+### T210 — The governance of the regulator-facing artefact moved twice, and a near-homonym is 15 months stale
+
+The CBOM toolchain — the tooling that produces exactly the **cryptographic
+inventory** T200 says is the dated deliverable — has moved **IBM → PQCA (Linux
+Foundation) → its own `cbomkit` organisation**, Apache-2.0 throughout
+(**11,365 B / 1,581 w / `b42beaedf240`**, byte-identical in both repos).
+
+🔴 **And `IBM/CBOM` is a DIFFERENT repository, not the old path:** HEAD
+`09fbe5781bfa`, **27 refs**, 125★, last push **2025-09-17** — stale by fifteen
+months, and it resolves cleanly in `search` while the two `cbomkit` stale paths
+do not. **A roundup that says "IBM's CBOM tooling" is ambiguous between a live
+toolkit under new governance and a near-abandoned spec repo.** Procurement asks
+who owns the tool that produces the regulator-facing inventory; the answer
+changed twice in two years.
+
+### T211 — 🥇 Counter-result: the plane's anchor token is NOT colonised, the first clean one in this KB's vocabulary series
+
+| Token | Repos | Verdict |
+|---|---|---|
+| `cbom` | **749** | **CLEAN — 7 of top 8 are genuine CBOM/SBOM tooling** |
+| `pqc migration` | 411 | On-plane |
+| `cryptographic inventory` | 199 | On-plane |
+| `crypto agility` | 182 | On-plane |
+| `pqc inventory` | 126 | On-plane |
+| `harvest now decrypt later` | 82 | On-plane, and the threat model's name is a usable token |
+| `cryptographic bill of materials` | 67 | On-plane, the spelled-out term of art |
+| `post-quantum banking` | 49 | **Industry token — worthless (T205)** |
+
+Top eight for `cbom`: `cdxgen/cdxgen` (1151★, Apache-2.0), `CycloneDX/specification`
+(593★, Apache-2.0), `sbom-tool/sbom-tools` (276★, MIT), `cbomkit/cbomkit`
+(192★), `IBM/CBOM` (125★), `CycloneDX/cyclonedx-python-lib` (122★),
+`cbomkit/sonar-cryptography` (110★), `sbomify/sbomify` (63★).
+
+⇒ ***!!! **This refutes the generality of T162 and of legal's `T170`. gaming
+concluded full terms of art are clean and acronyms are decoys; legal concluded
+the exact opposite. **Here a four-letter acronym is the cleanest token on the
+plane and the full industry phrase is the dirtiest.** Three industries, three
+incompatible results ⇒ **there is no law of vocabulary; there is one per plane
+and it must be measured every time.*** !!!*** 📌 **The usable generalisation is
+narrower and holds in all three: the token that names the ARTEFACT is clean;
+the token that names the INDUSTRY is noise.**
+
+### T212 — 🥇🥇🥇 FIRST-PARTY MEASUREMENT, EXECUTED: the cost of post-quantum is BYTES, not CPU
+
+Run locally in this session (Go 1.24.7 `crypto/mlkem` and `crypto/ecdh`, Intel
+Xeon @ 2.30GHz, 4 vCPU, 20,000 iterations per operation, single-threaded),
+**behind a correctness gate** that asserts
+`Decapsulate(ciphertext) == sharedKey` before timing anything.
+
+**Wire sizes — exact, and fixed by FIPS 203, so these are implementation-independent:**
+
+| | client share | server share | total |
+|---|---|---|---|
+| X25519 only | 32 B | 32 B | **64 B** |
+| ML-KEM-768 | 1,184 B (encapsulation key) | 1,088 B (ciphertext) | 2,272 B |
+| **hybrid X25519MLKEM768** | **1,216 B** | **1,120 B** | **2,336 B — ×36.5** |
+
+**CPU cost — this machine, so the ratio is the portable part, not the absolute µs:**
+
+| Operation | µs/op |
+|---|---|
+| ML-KEM-768 keygen | 46.73 |
+| ML-KEM-768 encapsulate | 42.79 |
+| ML-KEM-768 decapsulate | 58.75 |
+| X25519 keygen | 38.24 |
+| X25519 ECDH | 35.13 |
+
+**Client** ML-KEM keygen+decap **105.47 µs** vs X25519 keygen+ECDH **73.37 µs**
+= **×1.44**. **Server** ML-KEM encapsulate **42.79 µs** vs X25519 keygen+ECDH
+**73.37 µs** = **×0.58 — the post-quantum half is CHEAPER than the classical
+curve it is added to.**
+
+⇒ ***!!! **The handshake grows by **2,272 bytes (×36.5)** and the CPU by at most
+**×1.44**, and on the server side the ML-KEM half **costs less than the X25519
+half it sits beside**. **Every vendor framing of PQC as a compute problem is
+backwards.** The binding constraints are byte-shaped: QUIC's 3× amplification
+limit, embedded and POS/ATM stacks with fixed buffers, smartcards, and
+middleboxes with handshake size assumptions.*** !!!***
+
+⚠️ **Stated limits of this measurement.** One machine, Go's standard library,
+no vendor-tuned assembly; `crypto/ecdh` X25519 includes an entropy read and
+allocations, so **the X25519 baseline may be pessimistic and the true ratio
+less favourable to ML-KEM.** The **byte figures carry none of this caveat** —
+they are the FIPS 203 parameter sizes. **This is the first first-party
+measurement in this KB's PQC plane and it ends a five-pass run of shipping
+recipes unexecuted** (T197) — though not by running T197's own recipe, which is
+recorded as still open in T216.
+
+### T213 — 🔴 INSTRUMENT TRAP, and I walked into it: a benchmark with no correctness gate times the error path
+
+My first run of T212 printed **"ciphertext 32 B, shared secret 1088 B"** and
+**ML-KEM decapsulation at 0.02 µs/op**. Both were wrong, from one cause: I
+assumed Go's `Encapsulate()` returns `(ciphertext, sharedKey)`. **It returns
+`(sharedKey, ciphertext)`.** So:
+
+1. The wire-size table was **inverted**, and the overhead arithmetic came out
+   **1,152 B instead of 2,272 B — wrong by a factor of two**, in the one number
+   on this plane that is supposed to be exact.
+2. `Decapsulate` was being handed the **32-byte shared key** as a ciphertext,
+   returned an error immediately, and I was discarding the error. **0.02 µs/op
+   was the cost of a length check**, published as the cost of ML-KEM
+   decapsulation — it would have been the fastest post-quantum number ever
+   recorded, by three orders of magnitude.
+
+**What caught it:** the 0.02 µs figure was *too good*, and the shared secret
+printing as 1,088 B contradicted the one thing I knew independently — an ML-KEM
+shared secret is 32 bytes. **The fix is structural, not attentional:** assert
+`Decapsulate(ct) == sharedKey` and `len(sharedKey) == 32` *before* the timing
+loop, and check every error. Both are in the published program.
+
+📌 **Generalises past this plane: a performance number that flatters the thing
+you are measuring is evidence about your harness first.** Same family as
+legal's `3031-R3` (a probe with no negative control) and gaming's `2044-R2`
+(measuring before filtering) — **and the third consecutive pass in which the
+instrument defect was the pass's own, not an inherited one.**
+
+### T214 — 🔴🔴 PROVEN: no third party's cryptographic posture is measurable from this environment, and the container is an instance of the plane's own problem
+
+The obvious verification for T203 — connect to the named Brazilian banks and
+read the negotiated key-exchange group — was attempted and is **impossible
+here**, proven rather than assumed:
+
+| Check | Result |
+|---|---|
+| Local OpenSSL | **3.0.13** — no ML-KEM at all; ML-KEM groups arrived in OpenSSL 3.5 |
+| Interception CA on disk | `CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic` |
+| `github.com` certificate issuer, measured through the proxy | **that same interception CA** |
+| `cloudflare.com`, `www.google.com` via proxy CONNECT | **HTTP 403** — *no rule or network setting allows this host* |
+
+**Every TLS session from this container terminates at the proxy.** Any key
+exchange observable here is the proxy's, not the origin's — so a PQC-support
+probe would have measured the measuring instrument. ML-KEM-capable toolchains
+*are* present (Go 1.24.7, Node 22 with OpenSSL 3.5.9, Chrome 158); the blocker
+is interception plus host allow-listing, not capability.
+
+⇒ ***!!! **And this is the plane's central engineering problem, instantiated in
+my own infrastructure. **A TLS-terminating middlebox breaks end-to-end
+post-quantum protection by construction.** A bank that enables hybrid ML-KEM at
+its CDN edge, and inspects traffic behind that edge with a classical proxy, has
+moved its harvest-now-decrypt-later exposure **inside its own perimeter** —
+where it is invisible to exactly the external scan that produced T203's
+evidence. **The survey that found four Brazilian banks "hybrid" measured their
+edge. Nobody has measured anyone's inspection layer.*** !!!*** 📌 **That is the
+highest-value unasked question on this plane and it is in the next pass's
+nominations.**
+
+### T215 — 🥇🥇🥇 Metrology: legal's fingerprints reproduce once the algorithm is named — and this KB's own reproduce under no method tested
+
+**The defect.** legal's pass 31 published `510e20da7765` for
+`nextcloud/server` `COPYING` and `a3693c3e84ec` for `grafana/loki` `LICENSE`,
+describing the recipe only as *"trd"* with **no hash algorithm named**. I
+measured the same file, same path, same session: **34,520 B / 5,535 w / 661 l —
+every length statistic matching legal exactly** — and got `343aad1535b3`.
+**Same file, different fingerprint.**
+
+**The cause, found by running eight recipes against the published anchor:**
+
+| Recipe over `nextcloud/server` `COPYING` | First 12 hex |
+|---|---|
+| `md5(raw)` | `73f1eb20517c` |
+| `md5(tr -d '[:space:]')` | `343aad1535b3` ← what I had computed |
+| `md5(tr -s '[:space:]' ' ')` | `451e57b3cc77` |
+| `sha256(raw)` | `57c8ff33c9c0` |
+| **`sha256(tr -d '[:space:]')`** | **`510e20da7765`** ← **legal's anchor** |
+| `sha1(tr -d '[:space:]')` | `a4db3d86fd75` |
+
+**The fleet recipe is SHA-256, not MD5.** Confirmed against the second anchor
+independently: `grafana/loki` → **`a3693c3e84ec`**, exact.
+
+🔴🔴🔴 **AND THEN THE SAME TEST WAS RUN AGAINST THIS KB'S OWN PUBLISHED COLUMN,
+WHICH REPRODUCES UNDER NO RECIPE AT ALL.** Three rows carried in
+`repos/foundations.md` since pass 27 were re-measured today:
+
+| Row as published here | Published bytes | Bytes measured today | Published fingerprint | Reproduced? |
+|---|---|---|---|---|
+| `temporalio/temporal` MIT | 1,152 B | **1,152 B — exact** | `fb7a4a1f6902` | **NO** |
+| `mlflow/mlflow` Apache-2.0 | 11,382 B | **11,382 B — exact** | `1c775ee0b9c9` | **NO** |
+| `microsoft/presidio` MIT | 1,084 B | **1,084 B — exact** | `b8b8a41f943e` | **NO** |
+
+**Recipes tried per row: 11 normalisations** (raw, whitespace-deleted,
+whitespace-collapsed, newline-stripped, CR-stripped, lower-cased ×2,
+alphanumeric-only ×2, word-sorted, line-rstripped) **× 7 digests** (MD5, SHA-1,
+SHA-256, SHA-512, BLAKE2b, BLAKE2s, SHA3-256), **plus the git blob SHA** in
+SHA-1 and SHA-256 over both raw and normalised content. **≈90 combinations per
+row. Not one matches, on any of the three rows.**
+
+⇒ ***!!! **The byte counts in those rows reproduce EXACTLY, which proves the
+rows were measured against the same files that are served today — so this is
+not drift, and not a stale row. **The fingerprint column of this KB is
+unreproducible by any method tested, and it is the column the KB uses to assert
+licence identity.** Meanwhile legal's column reproduces perfectly once the
+algorithm is named. **Two KBs in one fleet, two mutually incompatible
+fingerprint columns, and one of them carries no recoverable meaning.*** !!!***
+
+📌 **The ruling, applied from this pass onward:** the legacy fingerprints in
+this KB's files are **UNVERIFIED** and must not be compared against each other,
+against legal's, or against a candidate file — a fingerprint whose recipe is
+unknown cannot establish identity or difference. **Every fingerprint this pass
+writes names its recipe in the same sentence**
+(`tr -d '[:space:]' | sha256sum | cut -c1-12`), which is the fleet recipe
+recovered above, so this KB's new rows are comparable with the other eleven
+KBs even though its old ones are not. 🔵 **Stated as a limit, not an
+accusation: an unrecorded method is not necessarily a wrong one. It is simply
+not evidence, and 90 attempts is enough to stop guessing.**
+
+⇒ ***!!! **A 12-hex fingerprint published without its algorithm is not a
+fingerprint, it is a string. Two reasonable recipes over the same normalisation
+give different values, so **every cross-KB licence comparison in this fleet was
+silently unsound** until the algorithm was pinned. **Every fingerprint in this
+pass is `tr -d '[:space:]' | sha256sum | cut -c1-12`, named in full wherever it
+appears**, and the whole census was recomputed to it.*** !!!***
+
+🟢 **Two further results fall out, both good:**
+1. **legal's AGPL finding is CONFIRMED from a third owner and a different
+   industry.** `katzenpost/hpqc` `LICENSE` is **34,520 B / 5,535 w / 661 l /
+   `510e20da7765`** and `cmp` against `nextcloud/server` `COPYING` is
+   **byte-identical**. The `http`-variant anchor replicates.
+2. **The recipe demonstrably does what it is for.** `0-to-1-Labs/post-quantum-toolkit`
+   has **11,358 B / 202 lines** against the anchor's **11,357 B / 201 lines** —
+   one trailing newline — and **both fingerprint to `ddacef491153`.** Whitespace
+   deletion correctly collapses an irrelevant difference.
+
+### T216 — 🥇🥇🥇 The triangle closes: bytes, words AND lines can ALL match while the content differs
+
+legal's pass 31 left two sides of this measured — bytes equal with words
+differing (`anubis` vs `hanko`), bytes differing with words equal (`loki` vs
+`nextcloud`) — and concluded neither statistic suffices alone. **The third side
+is now measured, and it closes the question.**
+
+| File | Bytes | Words | Lines | `sha256`-nospace |
+|---|---|---|---|---|
+| `IBM/CBOM` `LICENSE` (Apache-2.0 anchor) | 11,357 | 1,581 | 201 | `ddacef491153` |
+| `cdxgen/cdxgen` `LICENSE` | **11,357** | **1,581** | **201** | **`a049d520f910`** |
+
+**Every length statistic identical. Content different.** `diff -U0` returns
+exactly **two changed line-pairs**, and both are in the Apache appendix:
+
+```
+-      boilerplate notice, with the fields enclosed by brackets "[]"
++      boilerplate notice, with the fields enclosed by brackets "{}"
+-   Copyright [yyyy] [name of copyright owner]
++   Copyright {yyyy} {name of copyright owner}
+```
+
+Four single-byte substitutions — `[`→`{`, `]`→`}`, twice each — so byte, word
+and line counts are all preserved exactly.
+
+⇒ ***!!! **No combination of length statistics can establish licence identity —
+not bytes, not words, not lines, not all three together. **Only a content hash
+can, and here the content hash correctly reports a difference that is legally
+inert**, because it sits in the appendix that Apache-2.0 *instructs* you to
+edit. **So the content hash alone cannot establish licence DIFFERENCE either.**
+Both directions fail, and the resolution is T164's: **hash the GRANT BODY, with
+the appendix excluded, and report length statistics as corroboration
+only.*** !!!*** 📌 **Measured Apache-2.0 anchors for the fleet, same recipe:
+canonical `ddacef491153` (11,357 B / 1,581 w / 201 l, reproduced from **three
+independent owners** — `IBM/CBOM`, `CycloneDX/cyclonedx-python-lib`,
+`0-to-1-Labs/post-quantum-toolkit`); `{}`-appendix variant `a049d520f910`;
+`openssl/openssl` **10,175 B with the appendix REMOVED** — `grep -c 'APPENDIX:
+How to apply'` returns **0** against a control of **1** on the canonical file,
+confirming T164's premise under control.
+
+### Control group — the four mandated regional searches, labelled as such for the FIFTH consecutive pass
+
+`AI financial {region} 2026 adoption regulation players`, run once per region
+as the brief prescribes, returned **the same cross-regional survey set in all
+four and nothing from this plane**: CCAF/Cambridge April 2026 (**81%** adopting
+at some level, fintechs **47%** vs incumbents **30%** advanced, **19%** vs
+**6%** transforming, 628 institutions across 151 jurisdictions, value hard to
+measure for **55%** industry / **63%** regulators / **76%** of large FIs),
+Deloitte March 2026 (**84%** have not redesigned work around AI), Money20/20
+APAC (**61.2%** have adopted AI or ML), Finnovista Mexico (**77%** in 2026, up
+from **60%**; Colombia **66%** in 2025), and the **Evident AI Index LATAM** over
+20 banks from July 2026.
+
+**T161 is confirmed a fifth time: the regional pass is rescued by naming the
+INSTRUMENT, not the industry.** Every regional finding in T200–T204 came from
+instrument-named queries — EO 14412, FINMA 05/2026, MAS P019-2026, BCB
++ ICP-Brasil. The industry-named queries produced **none**. **Do not recycle
+these percentages as findings.**
+
+### ⚠️ Method note for this pass
+
+Channels used, with their measured defects: **metadata**
+(`search/repositories`) — 4 of 20 slugs 422'd and **all four were redirects,
+not false negatives** (T209); **existence** (`git ls-remote <url> HEAD`) — both
+negative controls returned **0 refs** against 1 for live slugs, so the channel
+is admissible **in this session**, per T198's rule; **licence**
+(`raw.githubusercontent.com` byte read) — authoritative, and **18 paths plus a
+same-repo control file** were required to establish one true absence (T208);
+**web UI** (`curl -sI` on github.com) — **not used**, inadmissible here per
+T198, and T214 now supplies the cause: the proxy intercepts TLS and
+allow-lists hosts. **Fingerprints are `tr -d '[:space:]' | sha256sum | cut -c1-12`**
+(T215). First-party compute measurement gated on a correctness assertion
+(T212, T213).
+
+### 🪦 Gaps of this pass, declared
+
+- **G28-1 — LATAM beyond Brazil: NOT MEASURED.** Chile, Mexico, Colombia,
+  Argentina. The regional query returned exclusively Brazilian material and a
+  Banxico-targeted query returned nothing. **Cheapest item open; one query per
+  country closes it.**
+- **G28-2 — `BaFin Supervisory Communication 11/2026`: NOT CONFIRMED.** One
+  secondary roundup; a targeted search returned nothing while returning FINMA
+  05/2026 cleanly. **Do not cite.**
+- **G28-3 — the HKMA/HKUST PQC toolkit has no located repository**, and the
+  HKMA readiness index of **2.3/10** is secondary.
+- **G28-4 — PRIMARY-SOURCE GAP, the FOURTH consecutive plane in this KB
+  (T196 recorded the third).** Not one regulatory claim in T200–T204 was read in an
+  official document. **Escalate as an environment request, cumulatively with
+  the prior passes' lists:** add `federalregister.gov`, `home.treasury.gov`,
+  `finma.ch`, `mas.gov.sg`, `hkma.gov.hk`, `bis.org`, `nist.gov`,
+  `csrc.nist.gov`, `bcb.gov.br`, `iti.gov.br`, `ecb.europa.eu` and
+  `bankofisrael.org.il`. T214 explains why `curl` cannot substitute: the
+  proxy allow-lists hosts, so an unlisted primary source returns 403 and **403
+  is not absence**.
+- **G28-5 — the Brazilian deployment claim stays SECONDARY and cannot be
+  verified from here** (T214). It is the plane's sharpest finding and its
+  weakest sourcing simultaneously.
+- **G28-6 — Middle East and Africa: not measured. FIFTH consecutive pass**
+  (pass 27 recorded the fourth for Africa and the Gulf).
+  Israel appears only via one unconfirmed secondary mention (T202).
+- **G28-7 — the inspection-layer question is unasked** (T214): nobody has
+  measured any institution's internal TLS-terminating layer, only its edge.

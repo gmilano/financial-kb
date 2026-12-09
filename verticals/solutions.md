@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Vertical Platforms — Financial Services
@@ -1942,3 +1942,56 @@ between them is a configuration artefact, not a product. A studio that builds
 one OCC-2026-54 evidence pack on MIT/Apache components builds it once and sells
 it to every national bank in the examination cycle — and the same shape, with
 different cells, serves MAS from October 2027.
+
+## Pass 28 (2026-12-09) — the post-quantum plane: the standard is settled, the platform does not exist, and the regulators' "toolkits" are PDFs
+
+**The vertical question for this plane** is not "which platform do we
+customise" but "what does a bank already run that the new duty can be hung
+on". Three answers, measured.
+
+| Platform / standard | Repo or source | Licence | What it is, and why it is the hook |
+|---|---|---|---|
+| **CycloneDX** | https://github.com/CycloneDX/specification | **Apache-2.0** 11,341 B `d441ae35eb47` (593★) | **The CBOM is a CycloneDX document type.** The inventory *format* the supervisors are implicitly asking for is already standardised and permissive — unusually early in a duty's life. Build to it and the artefact outlives the engagement |
+| **SonarQube** (as host) | https://github.com/cbomkit/sonar-cryptography | plugin **Apache-2.0** 11,365 B `b42beaedf240` (110★) | **The discovery layer plugs into a scanner the bank already runs in CI.** No new platform to procure, no new seat licences, no new agent on a server — the single biggest reason this path gets approved |
+| **OpenSSL / Bouncy Castle** (as estate) | https://github.com/openssl/openssl · https://github.com/bcgit/bc-java | **Apache-2.0** 10,175 B `26a80964959b` (31,674★) · **MIT** 1,171 B `b1fb4a1fbe85` (2,721★) | The two libraries that actually sit under a bank's TLS and its JVM core-banking and payment stack. **The migration is a version-and-configuration programme in these two, for most institutions** |
+
+🔴 **The hard version-gate nobody puts in a proposal.** ML-KEM hybrid groups
+arrived in **OpenSSL 3.5**. Measured in this very session: the local toolchain
+is **OpenSSL 3.0.13**, which **cannot negotiate PQC at all** — not
+misconfigured, incapable. ⇒ **Before any PQC roadmap, the real first
+deliverable is an inventory of OpenSSL (and JDK, and Bouncy Castle) versions
+across the estate**, because every box below 3.5 is a scheduling dependency,
+and long-lived appliances, POS terminals and ATMs are exactly where old
+versions live. **This is the most defensible first invoice on the plane.**
+
+### What does NOT exist, measured
+
+- **No vertical PQC platform for financial services.** Nothing ships a FINMA
+  05/2026 roadmap template, a MAS P019-2026 plan structure, or a Treasury
+  vendor-readiness questionnaire. The 49 repos under `post-quantum banking` top
+  out at 22★ and include two personal homepages (`intel/trends.md` **T205**).
+- **The regulators' toolkits are documents, not systems.** The **HKMA/HKUST PQC
+  Toolkit** (2 Nov 2026) links **no repository** — a targeted search surfaced
+  only unrelated projects. MAS points firms at **CSA's Quantum-Safe Migration
+  Handbook**, a handbook. **Where other planes give a studio a checklist to
+  encode, this one gives a PDF to read** (G28-3).
+- **The two GitHub projects calling themselves PQC toolkits are five days old**:
+  `0-to-1-Labs/post-quantum-toolkit` (0★, created 2026-12-04) and
+  `HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit` (1★, created
+  2026-12-04). Both Apache-2.0. **Existing, not usable.**
+
+### The honest gap in this file, for this plane
+
+**The engagement is not a platform build.** It is: version inventory →
+cryptographic inventory in CycloneDX → roadmap document → vendor attestations.
+**Three of those four are documents**, which is exactly what T200 found the
+regulators made binding. A studio that resents writing documents will
+mis-price this plane; one that treats the CBOM as a **data product with a diff**
+(`sbom-tools`, MIT) sells it twice — once as the 2027 filing, and again every
+quarter as evidence of progress.
+
+🟢 **And the reusable asset is unusually portable.** FINMA wants a roadmap by
+mid-2027, MAS wants a plan by 30 Jun 2027, Treasury wants vendor posture. **The
+same CycloneDX inventory feeds all three** with different wrappers — the same
+economics as pass 27's OCC/MAS evidence pack, but with a standardised payload
+instead of a hand-rolled one.

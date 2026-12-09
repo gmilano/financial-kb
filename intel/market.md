@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1468,6 +1468,64 @@ guidance excludes them. Sell the answer to the examiner's question.
 refused at the network layer this session, and commentators disagree even on
 Bulletin 2026-54's title — one family of coverage calls it a framework for
 "super intelligence". **Read the bulletin before quoting it.**
+
+
+#### Pass 28 (2026-12-09) — the post-quantum migration duty: the only region that declined to put a date on its banks, and the exposure moves to the vendor
+
+**The instrument binds the government, not the bank.** **Executive Order
+14412**, reported title *Securing the Nation Against Advanced Cryptographic
+Attacks*, signed **22 Jun 2026**, carries deadlines of **31 Dec 2030** for key
+establishment and **31 Dec 2031** for digital signatures — **for federal
+systems.** For critical infrastructure, finance included, it directs **Sector
+Risk Management Agencies to work with owners and operators on migration plans**
+and **sets no deadline for them.**
+
+**The financial-sector vehicle, and what it is not.** The **US Treasury
+Quantum-Readiness Task Force**, announced **24 Aug 2026**, is a public-private
+body spanning government, financial institutions, financial market
+infrastructures and technology providers, with three workstreams: **Sector
+Alignment & PQC Transition**, **Third-Party & Vendor Readiness**, and **Digital
+Assets and Emerging Technology Risk**. Its stated focus includes critical
+dependencies, **cryptographic agility**, interoperability and operational
+resilience. It is reported to build on the **G7 Cyber Expert Group roadmap**
+(January 2026: planning 2025–2027, risk assessment through 2029, execution by
+**2034**) rather than to create requirements — and to have **no disclosed
+budget, timeline, or binding mandate for any participating institution.**
+
+🔴 **This inverts pass 27's regional shape.** On the shutdown-and-audit plane
+North America supplied the world's only published containment checklist (OCC
+2026-54) and the other regions trailed. **Here it is the only region of four
+with no dated obligation on banks at all**, while a single small EMEA
+jurisdiction holds the earliest date on Earth. **Second plane in three passes
+to contradict "NA leads on prudential technology rules" — the fleet should drop
+it as a prior** (`intel/trends.md` T200).
+
+🔵 **The one piece of leverage the absence of a rule creates.** Because nothing
+binds the bank directly, **there is no compliance date to wait for** — so the
+trigger is commercial rather than regulatory: **vendor contracts and renewals.**
+Treasury's own framing is that a bank can finish its own migration and remain
+exposed through third parties, which is why workstream two exists.
+
+🪦 **Canada and Mexico were not reached on this plane.** Neither OSFI nor
+Banxico was located with a post-quantum instrument, and the LATAM leg returned
+exclusively Brazilian material. **Declared, not inferred** (G28-1).
+
+**Opportunity, placed.** The sellable artefact here is a **third-party
+cryptographic posture assessment**, and it is sellable *precisely because* the
+bank is unregulated on this point: the buyer is procurement and vendor risk, not
+compliance, so the budget is already open and there is no filing date to slip.
+Two deliverables the client cannot buy off a shelf: **(a)** a **CycloneDX CBOM
+of the vendor estate** — which cryptographic primitives each supplier's product
+actually uses, assembled with `cbomkit/cbomkit` (Apache-2.0) and
+`cbomkit/sonar-cryptography` (Apache-2.0) rather than from questionnaires the
+vendor fills in itself; and **(b)** an **OpenSSL/JDK version census**, because
+ML-KEM hybrid groups require **OpenSSL 3.5** and every box below it is a
+scheduling dependency, not a configuration change — measured in this session,
+the local toolchain at **3.0.13 cannot negotiate PQC at all.** Pattern 107 and
+Pattern 110. **The inspection-layer question (T214) is the differentiator no
+competitor is asking: a bank with hybrid ML-KEM at the CDN edge and a classical
+TLS-terminating proxy behind it has moved its harvest-now-decrypt-later
+exposure inside its own perimeter, where no external scan can see it.**
 
 
 ### EMEA
@@ -3057,6 +3115,66 @@ treatment of agentic AI containment), **Africa** and **the Gulf** — fourth
 consecutive pass for the latter two. Declared, not inferred.
 
 
+#### Pass 28 (2026-12-09) — the post-quantum migration duty: the earliest date in the world is Swiss, and the EU's own instrument names no algorithm
+
+**FINMA Guidance 05/2026 — the earliest hard date located on this plane
+anywhere.** Published **9 Jul 2026** as a supervisory communication rather than
+a new circular. Central expectation: supervised institutions should have a
+**post-quantum cryptography roadmap in place by mid-2027 at the latest.** It
+rests on a survey of **60** licensed banks, insurers, managers of collective
+assets and financial market infrastructures, run **Nov 2025 – Jan 2026**.
+⚠️ **Sources disagree on whether mid-2027 is binding or advisory; they agree on
+what it is not — FINMA is reported to prescribe no end date for completing the
+migration.** So **the dated obligation is a document, and the cryptography has
+no deadline at all.**
+
+**The EU layer, and the gap in it.**
+- **DORA** requires *"state-of-the-art"* cryptography and **names no algorithm
+  and no date.** This is the pass-23 shape: an open-textured standard a
+  supervisor can later read as having always required ML-KEM. **A bank can
+  neither demonstrate compliance with it nor be found clearly outside it** —
+  which is precisely why a dated, documented roadmap is worth having regardless
+  of jurisdiction.
+- **ECB** is reported to have written to supervised euro-area banks that PQC
+  adoption **"must start now"**. **No date located.**
+
+🔴 **`BaFin Supervisory Communication 11/2026` is NOT CONFIRMED and must not be
+cited.** It appears in a single secondary roundup, with a stated validity to
+**31 Dec 2028** and a framing of preparation as a governance matter requiring
+senior-management commitment. A targeted search returned **nothing** for it —
+**while returning FINMA 05/2026 cleanly in the same query**, which is what makes
+the absence meaningful rather than a search artefact (G28-2).
+
+🔵 **Possible first mover, unconfirmed: the Bank of Israel** is reported to have
+required banks and licensed payment service providers to submit **quantum
+transition preparedness plans by early 2026** — *earlier than FINMA*. **One
+secondary source only.** If confirmed it reorders this plane's chronology, and
+it is the cheapest high-value check available (G28-6).
+
+🪦 **The UK was reached only indirectly**: the Bank of England's July 2026
+Financial Stability Report is reported to expect firms to seek assurance on how
+**material third parties** are preparing — the same vendor framing as the US
+Treasury, arrived at from the financial-stability side. **NCSC's published
+2028/2031/2035 milestones were not confirmed against a primary source.**
+
+**Opportunity, placed.** This is the only region where **a dated artefact is
+owed to a named supervisor on a published timetable**, and the artefact is a
+document — so the engagement is scoped, finite and defensible: **a FINMA-shaped
+PQC roadmap delivered before mid-2027.** The economics are better than they
+look because **the payload is standardised and the wrapper is not**: the same
+**CycloneDX CBOM** satisfies FINMA's roadmap, MAS's 30 Jun 2027 filing and the
+US Treasury's vendor-posture question with different cover documents — the same
+reuse pass 27 found for the OCC/MAS evidence pack, but with a **standards-body
+format (`CycloneDX/specification`, Apache-2.0) instead of a hand-rolled
+schema.** Build it with `cdxgen` (Apache-2.0) plus `cbomkit` and
+`sonar-cryptography` (both Apache-2.0), diff it quarterly with
+`sbom-tool/sbom-tools` (MIT) so the roadmap carries **evidence of progress**
+rather than a one-off snapshot. Pattern 108 and Pattern 111. 🔵 **And DORA's
+silence is the upsell, not an obstacle:** a client who has a documented
+state-of-the-art position on cryptography has one for an instrument that will
+never tell them what it wanted.
+
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -4603,6 +4721,60 @@ attached: discovery in Q1-2027 is already late for a bank that must also run
 procurement, so the sales conversation is H1-2027.** Pattern 104 is this
 engagement; the asset to have ready before the conversation is Pattern 101's
 measured kill-switch latency.
+
+
+#### Pass 28 (2026-12-09) — the post-quantum migration duty: the only plan filed WITH a supervisor, attached to the softest instrument on the plane
+
+**MAS Consultation Paper P019-2026 — the most specific date on this plane.**
+Published **6 Nov 2026**, comments closed **23 Nov 2026**, proposing a Circular
+with supervisory expectations and indicative milestones. Under the proposal,
+**Critical Information Infrastructure Owners, Domestic Systemically Important
+Banks and NETS submit their migration plans to MAS by 30 Jun 2027.** It builds
+on an earlier advisory of **Feb 2024** and points firms at **CSA's Quantum-Safe
+Migration Handbook** for the technical work. ⚠️ **Reported as not legally
+binding** — so **APAC produced the plane's most precise, most clearly
+addressed obligation and hung it on its softest instrument.**
+
+**HKMA — a toolkit, an index, and a number worth quoting.**
+- With **HKUST**, launched a **PQC Toolkit on 2 Nov 2026** for banks'
+  transition planning, aimed at building **cryptographic agility**.
+- The sector is reported to have scored **2.3 out of 10** on the HKMA's own
+  **readiness index** — the only quantified regional readiness figure located
+  on this plane, in any region.
+- In a December statement the HKMA said banks' current cryptographic measures
+  **remain secure and effective** while urging acceleration to PQC. 🔵 **That
+  pairing is the regional selling posture in one sentence: no incident, no
+  panic, and a 2.3/10.**
+
+🔴 **The HKMA/HKUST toolkit is NOT open source, and that is measured rather
+than assumed.** The HKUST announcement describes a transition-planning resource
+and **links no repository**; a targeted GitHub search surfaced only unrelated
+projects. MAS's referenced CSA artefact is likewise **a handbook**. ⇒ **Where
+other planes hand a studio a checklist to encode, this one hands over a PDF to
+read** (G28-3).
+
+🪦 **Japan, Korea, Australia and India were not reached on this plane.** No
+FSA, FSC, APRA or RBI post-quantum instrument was located. **Declared, not
+inferred** — and notable because APRA and the Korean FSC appear on adjacent
+planes in this file, so their absence here is unmeasured rather than evidenced.
+
+**Opportunity, placed.** This is the one region where the deliverable has a
+**named recipient, a named filer and a date**: a migration plan, from a CIIO,
+D-SIB or NETS, to MAS, by **30 Jun 2027**. That makes it the cleanest
+fixed-scope engagement on the plane — **and the HKMA's 2.3/10 makes Hong Kong
+the easiest room to sell it in**, because the regulator has already published
+the gap on the client's behalf. Two notes that change the pitch: **(a)** the
+instrument being non-binding means **nobody will be penalised for a thin plan,
+so differentiation is quality, not compliance** — a plan with a real CycloneDX
+CBOM behind it beats a plan that is a slide deck, and only one of the two
+survives the second year; **(b)** the regional estate is **where the byte cost
+bites hardest** — this session measured hybrid X25519MLKEM768 adding **2,272
+bytes (×36.5)** to the key-exchange handshake against at most **×1.44** CPU
+(server side **×0.58**, cheaper than the classical curve), and APAC's dense
+POS, ATM, QR-payment and embedded-terminal estates are exactly the fixed-buffer
+devices that break on handshake size rather than on compute. **Lead the
+technical conversation with bytes; it is both correct and nobody else is doing
+it.** Pattern 109 and Pattern 112.
 
 
 ### LATAM
@@ -6199,6 +6371,83 @@ expectations in the region are met by the licence, not by a vendor's regional
 cloud.**
 
 
+#### Pass 28 (2026-12-09) — the post-quantum migration duty: the region with no rule has the most deployment, and it falsifies this KB's own pass-20 law
+
+**The rule does not exist, and the standing rule points the other way.** No
+post-quantum instrument was located for any LATAM jurisdiction. The **BCB
+security manual (reported version 6.00)** *requires* **RSA-based digital
+signatures** and **RSA-plus-elliptic-curve connections**, and **does not mention
+post-quantum cryptography at all.** A BCB regulation official is quoted in
+March 2026 saying the subject is **emergent and under study** —
+*"É um assunto emergente, o Banco Central está estudando"* — and in dialogue
+with other regulators. The BCB also took part in a 2022 study on post-quantum
+algorithms for **Pix**, with Brazil Quantum, Microsoft and Fenasbac.
+
+**And the deployment happened anyway.** A survey dated **1 Dec 2026** reports:
+- **Itaú, Banco do Brasil, Bradesco and Caixa** already negotiating **hybrid
+  post-quantum key exchange** on the endpoints tested;
+- the **BCB's own website** likewise supporting hybrid key exchange;
+- **certificates remaining classical** on the same measurement — **key exchange
+  moved, signatures did not.**
+
+Alongside: **ICP-Brasil**, the national certificate-authority framework, is
+reported to have **added post-quantum algorithms to its standards in January**;
+**Febraban** reports **71%** of Brazilian banks judging quantum computing
+relevant in the short or medium term; and a floated proposal would require a
+**Pix migration plan**, with pilots by **end-2027** and critical functions moved
+in **2028–2030**.
+
+⇒ ***!!! **This falsifies this KB's pass-20 law in the region where the fleet
+least expects it.** Pass 20 concluded that **the form of the rule, not its
+existence, decides whether code gets written.** Here there is **no rule, and a
+standing rule mandating RSA**, and yet this is the region with the most measured
+post-quantum cryptography in production. **The cause is not regulation and not
+procurement: hybrid key exchange arrived as a DEFAULT in the TLS libraries and
+CDNs these banks already run, so it deployed without anyone deciding to deploy
+it.** ⇒ **Pass 20's law describes code that someone must choose to write. It
+does not describe code that arrives switched on, and a growing share of
+security posture now arrives that way.*** !!!***
+
+🔵 **Which inverts the usual LATAM conclusion in this file.** The regional
+weakness on most planes is the **code layer**; here the code is *ahead* of three
+other regions. **The gap is EVIDENCE.** Four systemically important Brazilian
+banks are already hybrid on key exchange and **cannot demonstrate it**, because
+the duty that would have made them inventory it does not exist — and the thing
+they are *not* ahead on, **signatures (ML-DSA)**, is invisible to them for the
+same reason.
+
+🔴 **Chile, Mexico, Colombia and Argentina: NOT MEASURED.** The mandated LATAM
+search returned **exclusively Brazilian material**, and a Banxico-targeted query
+in Spanish and Portuguese returned nothing on the Mexican side. **This is an
+informed gap, not an absence** — and it is the cheapest item this pass leaves
+open: one query per country closes it (G28-1).
+
+🔴 **And the Brazilian deployment claim cannot be verified from this
+environment** — proven, not assumed: every TLS session from this session
+terminates at an interception proxy whose CA is literally named
+*"CCR agent-proxy interception CA"*, and most hosts are refused with **403**.
+**The plane's sharpest finding has its weakest sourcing, and both facts are
+published together** (T214, G28-5).
+
+**Opportunity, placed.** **Sell the inventory, not the migration** — this is the
+only region where that is the correct order, and it is the opposite of the pitch
+everywhere else. A Brazilian tier-1 bank's first engagement is not "move to
+ML-KEM"; it is **"prove what you already have, and find what you have
+missed"**: a **CycloneDX CBOM** that distinguishes **key exchange (done, by
+default, invisibly) from signatures and certificates (not done, and the harder
+half)**. Two concrete hooks: **(a)** ICP-Brasil having added PQC algorithms
+means the **certificate path has a national standard to build against** while
+the prudential rule is still absent — **a studio can be standards-compliant
+before it is regulated**, which is a rare and saleable position; **(b)** the
+floated **Pix migration plan** (pilots end-2027, critical functions 2028–2030)
+is the instrument to watch, because **Pix is the one system where a Brazilian
+cryptographic requirement becomes mandatory for every participant at once** —
+and Pix participant integration is work this studio already understands.
+⚠️ **Both the Pix proposal dates and the 2026-05 deployment survey are
+commercial-blog grade. Quote them as signals, never as commitments.** Pattern
+110 and Pattern 112.
+
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -7506,6 +7755,120 @@ is complete; **the mapping between them is a configuration artefact, not a
 product.** Build one evidence pack on MIT/Apache components and the same shape,
 with different cells, serves the OCC now, MAS from October 2027, and an EU
 deployer through December 2027.
+
+
+#### Pass 28 (2026-12-09) — the post-quantum migration duty: the cross-region law, the measured cost, and the supply chain under all four regions
+
+##### The cross-region law of this plane
+
+**Three of four regions made a DOCUMENT binding. None made being quantum-safe
+binding.**
+
+| Region | Instrument | Dated obligation | Binding? |
+|---|---|---|---|
+| North America | EO 14412 (22 Jun 2026) + Treasury QRTF (24 Aug 2026) | **none for banks** (2030/2031 are federal-system dates) | — |
+| EMEA | FINMA Guidance 05/2026 (9 Jul 2026) | **PQC roadmap by mid-2027**, no migration end-date | disputed |
+| APAC | MAS CP P019-2026 (6 Nov 2026) | **migration plans filed with MAS by 30 Jun 2027** | **reported non-binding** |
+| LATAM | none located; BCB manual v6.00 still requires RSA | — | — |
+
+**Over all four: the G7 Cyber Expert Group roadmap** (January 2026) — planning
+2025–2027, risk assessment through 2029, **execution by 2034**, with critical
+systems variously reported at 2030–2032. ⇒ **The work that is actually dated,
+everywhere, is discovery and documentation, and it is due inside eighteen
+months. The cryptography has no deadline in any of the four.**
+
+🔴 **The regional asymmetry runs opposite to this KB's standing prior.** North
+America — the region that supplied the only examiner checklist on pass 27's
+plane — is **the only one here with no date on its banks**, and the earliest
+date on Earth belongs to **Switzerland**. **Second plane in three passes to
+contradict "NA leads on prudential technology rules."**
+
+🥇 **And the deepest cross-region finding is that the duty's deadline is not set
+by any regulator.** The exposure this plane addresses is **retroactive**:
+traffic captured today is decrypted when a capable machine exists, so **the
+compliance date and the risk date are different dates**, and no instrument in
+any region closes the gap between them. **For long-lived financial
+confidentiality — mortgage files, KYC dossiers, custody instructions, 30-year
+records — the migration is already late everywhere, including in the region
+with the earliest date.**
+
+##### The measured cost of post-quantum, first-party
+
+Run in this session (Go 1.24.7 `crypto/mlkem` / `crypto/ecdh`, Xeon @2.30GHz,
+20,000 iterations, behind a correctness gate asserting
+`Decapsulate(ciphertext) == sharedKey`):
+
+| | client share | server share | total |
+|---|---|---|---|
+| X25519 only | 32 B | 32 B | **64 B** |
+| **hybrid X25519MLKEM768** | **1,216 B** | **1,120 B** | **2,336 B — ×36.5** |
+
+**CPU: client ×1.44. Server ×0.58 — the post-quantum half is cheaper than the
+classical curve it sits beside.** ⇒ ***!!! **Every vendor framing of PQC as a
+compute problem is backwards. The constraint is byte-shaped: QUIC's 3×
+amplification limit, POS/ATM and embedded stacks with fixed buffers,
+smartcards, and middleboxes with handshake-size assumptions.*** !!!*** The byte
+figures are **FIPS 203 parameter sizes** and are implementation-independent; the
+µs figures are one machine and the X25519 baseline may be pessimistic.
+
+##### The supply chain under all four regions, and the part of it that is retired
+
+**There is no financial-specific code on this plane** — `post-quantum banking`
+returns **49** repos whose top eight sit at **22/9/3/2/2/2/2/2★** and include
+**two personal homepages**. The real supply is general-purpose and splits in
+two: **algorithms** (`openssl/openssl` Apache-2.0 31,674★; `liboqs` MIT 3,223★;
+`oqs-provider` MIT 530★; `bcgit/bc-java` MIT 2,721★ — **the JVM path, which is
+how ML-KEM reaches core banking and payment switches**; `aws/aws-lc`,
+`cloudflare/circl`, `randombit/botan`, `rustls/rustls`) and **inventory**
+(`cdxgen/cdxgen` 1,151★; `cbomkit/cbomkit` 192★; `cbomkit/sonar-cryptography`
+110★; `CycloneDX/specification` 593★; `sbom-tool/sbom-tools` MIT 276★).
+
+🔴 **And the upstream of the algorithm layer is retired and unlicensed.**
+`PQClean/PQClean` — **954★, archived, last push 2026-08-04, SPDX NONE** — carries
+a **Retirement Notice** and has **no top-level licence file at any of 18 probed
+paths** (with a same-repo `README.md` control at 200, so the absence is
+measured). Successors under `pq-code-package`: **mlkem-native** (282★),
+**mldsa-native** (147★), **slhdsa-c** (17★) — all three **multi-grant
+permissive and all three badged NOASSERTION**. ⇒ **A bank told to migrate links
+liboqs; liboqs's cores came from PQClean; PQClean has no top-level grant and was
+retired four months ago. The permissive badge at the top of this stack does not
+reach the bottom of it.** Cite the successors.
+
+##### Global numbers added this pass
+
+- **Vocabulary**: `cbom` **749** repos (**clean — 7 of top 8 genuine**),
+  `pqc migration` 411, `cryptographic inventory` 199, `crypto agility` 182,
+  `pqc inventory` 126, `harvest now decrypt later` 82, `cryptographic bill of
+  materials` 67, `post-quantum banking` **49 (worthless)**,
+  `quantum safe banking` 18, `post-quantum finance` 16. ⇒ **The token naming
+  the ARTEFACT is clean; the token naming the INDUSTRY is noise.**
+- **Readiness**: the HKMA's index at **2.3 / 10** is the only quantified
+  regional readiness figure located, in any region.
+- **Sentiment**: Febraban **71%** of Brazilian banks judge quantum relevant
+  short/medium-term; FINMA's guidance rests on a survey of **60** institutions.
+
+##### Sizing — refuse a single number, for the fifth consecutive pass
+
+No credible market size for financial-sector PQC was obtained. The one figure
+surfaced came from a **vendor market-outlook page** with no methodology, on a
+plane where **49 repositories and two personal homepages constitute the
+industry's open-source footprint**. ⇒ **Decline to size it.** What *can* be
+stated to a client: **three regions owe a document inside eighteen months, no
+region requires working post-quantum cryptography by any date, no
+financial-specific open source exists, and the measured cost of the change is
+2,272 handshake bytes rather than CPU.**
+
+##### Opportunities by region — pointer
+
+Region-placed opportunities for this plane sit in their own sections above:
+**North America** — third-party cryptographic posture assessment, because no
+rule binds the bank and procurement is the trigger (Patterns 107, 110). **EMEA**
+— the FINMA-shaped roadmap before mid-2027, with DORA's silence as the upsell
+(Patterns 108, 111). **APAC** — the MAS 30 Jun 2027 filing, sold into a sector
+the HKMA has already scored at 2.3/10, and led technically on bytes (Patterns
+109, 112). **LATAM** — sell the inventory, not the migration, because the key
+exchange already shipped by default and cannot be demonstrated (Patterns 110,
+112).
 
 
 ## Regional asymmetry — the summary

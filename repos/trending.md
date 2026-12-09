@@ -1,13 +1,164 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-09 (pass 28)
+
+**Plane: the post-quantum migration duty** (`intel/trends.md` **§28**). This
+entry is the **metrology and supply** half; the duty, the regional asymmetry and
+the empty agent layer are in `agents/trending.md`.
+
+**🥇🥇🥇 The fleet's licence fingerprints were not comparable, and now the
+recipe is pinned.** legal's pass 31 published 12-hex fingerprints describing the
+recipe only as *"trd"*, **naming no hash algorithm**. Eight recipes were run
+against its published anchor for `nextcloud/server` `COPYING`:
+
+| Recipe | First 12 hex |
+|---|---|
+| `md5(raw)` | `73f1eb20517c` |
+| `md5(tr -d '[:space:]')` | `343aad1535b3` |
+| `sha256(raw)` | `57c8ff33c9c0` |
+| **`sha256(tr -d '[:space:]')`** | **`510e20da7765`** ← **legal's anchor** |
+| `sha1(tr -d '[:space:]')` | `a4db3d86fd75` |
+
+**The fleet recipe is SHA-256, not MD5**, confirmed independently on the second
+anchor (`grafana/loki` → **`a3693c3e84ec`**, exact). **Every fingerprint in this
+pass is `tr -d '[:space:]' | sha256sum | cut -c1-12` and names that recipe
+inline.**
+
+**🔴🔴🔴 And this KB's OWN fingerprint column reproduces under no method
+tested.** Three rows carried in `repos/foundations.md` since pass 27, re-measured
+today: `temporalio/temporal` (**1,152 B — byte count exact**, published
+`fb7a4a1f6902`), `mlflow/mlflow` (**11,382 B — exact**, `1c775ee0b9c9`),
+`microsoft/presidio` (**1,084 B — exact**, `b8b8a41f943e`). **11 normalisations
+× 7 digests, plus the git blob SHA in two algorithms over raw and normalised
+content ≈ 90 combinations per row. Not one matches, on any row.** The byte
+counts reproducing exactly proves these are **not stale rows** — the files are
+the same. ⇒ **The legacy fingerprints in this KB are UNVERIFIED and must not be
+compared with each other, with legal's, or with a candidate file.** (T215)
+
+**🥇🥇🥇 The triangle closes: bytes, words AND lines can all match while content
+differs.** legal measured two sides; here is the third.
+
+| File | Bytes | Words | Lines | `sha256`-nospace |
+|---|---|---|---|---|
+| `IBM/CBOM` `LICENSE` (Apache-2.0 anchor) | 11,357 | 1,581 | 201 | `ddacef491153` |
+| `cdxgen/cdxgen` `LICENSE` | **11,357** | **1,581** | **201** | **`a049d520f910`** |
+
+`diff -U0` returns exactly two changed line-pairs, both in the Apache
+appendix — `"[]"`→`"{}"` and `Copyright [yyyy] [name of copyright owner]`→
+`{yyyy} {name of copyright owner}`. **Four single-byte substitutions, so every
+length statistic is preserved.** ⇒ **No combination of length statistics
+establishes licence identity — and the content hash flags a difference that is
+legally inert, because it sits in the appendix Apache-2.0 instructs you to
+edit. Hash the GRANT BODY; report lengths as corroboration only.** (T216)
+
+**🥇🥇🥇 INSTRUMENT: a `search/repositories` 422 plus a resolving `ls-remote` is
+an OWNERSHIP TRANSFER, not a false negative.** Four slugs 422'd this pass while
+git resolved them. Pass 27 would have called that the T190 metadata false
+negative. **All four were redirects:**
+
+| Owner path | `ls-remote` HEAD | refs | `search` |
+|---|---|---|---|
+| `IBM/cbomkit` · `PQCA/cbomkit` | `26ed20907e11` | 416 | **422** |
+| **`cbomkit/cbomkit`** | `26ed20907e11` | 416 | **200 — 192★ Apache-2.0** |
+| `IBM/sonar-cryptography` · `PQCA/sonar-cryptography` | `904e0593c83a` | 617 | **422** |
+| **`cbomkit/sonar-cryptography`** | `904e0593c83a` | 617 | **200 — 110★ Apache-2.0** |
+
+**Same HEAD + same ref count across owner paths ⇒ redirect, rewrite the slug.
+No canonical match ⇒ genuine false negative, keep the row.** The two readings
+have opposite consequences, and **pass 27's reported 9% false-negative rate must
+be re-read.** I asserted the false-negative reading first and was wrong. (T209)
+
+**🥇🥇🥇 FIRST-PARTY MEASUREMENT, EXECUTED — the cost of PQC is BYTES, not CPU.**
+Go 1.24.7 `crypto/mlkem` vs `crypto/ecdh`, Xeon @2.30GHz, 20,000 iterations,
+behind a correctness gate asserting `Decapsulate(ct) == sharedKey`:
+
+| | client share | server share | total |
+|---|---|---|---|
+| X25519 only | 32 B | 32 B | **64 B** |
+| **hybrid X25519MLKEM768** | **1,216 B** | **1,120 B** | **2,336 B — ×36.5** |
+
+CPU: ML-KEM-768 keygen **46.73 µs**, encapsulate **42.79 µs**, decapsulate
+**58.75 µs**; X25519 keygen **38.24 µs**, ECDH **35.13 µs**. **Client ×1.44.
+Server ×0.58 — the post-quantum half is CHEAPER than the classical curve beside
+it.** ⇒ **Vendor framing of PQC as a compute problem is backwards; the binding
+constraints are byte-shaped** (QUIC amplification limits, POS/ATM fixed buffers,
+smartcards, middlebox handshake assumptions). The byte figures are FIPS 203
+parameters and carry no machine caveat; the µs figures are one machine. (T212)
+
+**🔴 And the instrument trap I walked into first.** I assumed Go's
+`Encapsulate()` returns `(ciphertext, sharedKey)`; **it returns
+`(sharedKey, ciphertext)`.** So my first run printed the wire sizes **inverted**
+(overhead wrong by a factor of two, in the one number on this plane that is
+exact) and timed **ML-KEM decapsulation at 0.02 µs/op** — which was the cost of
+a length check on a discarded error. **A benchmark with no correctness gate
+times the error path, and a performance number that flatters what you are
+measuring is evidence about your harness first.** (T213)
+
+**🥇🥇 Licence evidence gains an eighth tier: NOASSERTION because the grant is a
+DISJUNCTION.** `pq-code-package/mlkem-native` (282★, NOASSERTION, **16,119 B**)
+licenses its library code *"under your choice of the **Apache-2.0 license OR the
+ISC license OR the MIT license**"*. **Strictly more permissive than MIT, badged
+"cannot determine".** ⇒ **On this plane, NOASSERTION + a LICENSE over ~12 kB
+means "read it, it is a multi-grant document", not "risk" — and a scanner that
+drops NOASSERTION rows drops the best-licensed code here.** (T207)
+
+**🥇🥇 The classifier penalises disclosure.** Three files, one owner,
+**byte-identical 1,023 B / 162-word grant body**, three prefixes:
+`liboqs-python` 13 B → **MIT**; `oqs-provider` 82 B → **MIT**; `liboqs` **238 B
+→ NOASSERTION**. The 156 bytes that cost liboqs its badge are the sentence
+warning that *"liboqs includes some third party libraries or modules that are
+licensed differently"*. **The honest file is the downgraded one.** This also
+narrows legal's threshold: **82 B of prefix is now a measured negative** where
+legal's 109 B was positive. (T206)
+
+**🔴 The upstream of the mandated migration is RETIRED and unlicensed.**
+`PQClean/PQClean` — **954★, archived, last push 2026-08-04, SPDX NONE** — carries
+a **Retirement Notice** and has **no top-level licence file at any of 18 probed
+paths**, with `README.md` at 200 as the same-repo control, so the absence is
+*measured*. Successors: `mlkem-native` (282★), `mldsa-native` (147★),
+`slhdsa-c` (17★). **PQClean names liboqs as a successor while liboqs's cores
+came from PQClean — a circular handoff in which neither is a licence authority
+for the other.** (T208)
+
+**🥇 Counter-result: the plane's anchor token is NOT colonised — a first for
+this KB.** `cbom` returns **749** repos and **7 of the top 8 are genuine
+CBOM/SBOM tooling** (`cdxgen` 1,151★, `CycloneDX/specification` 593★,
+`sbom-tools` 276★, `cbomkit` 192★, `IBM/CBOM` 125★,
+`cyclonedx-python-lib` 122★, `sonar-cryptography` 110★). ⇒ **gaming concluded
+acronyms are decoys and full terms of art are clean; legal concluded the exact
+opposite; here a four-letter acronym is the cleanest token on the plane and the
+full industry phrase is the dirtiest. Three industries, three incompatible
+results — there is no law of vocabulary, only one per plane.** The narrower
+generalisation does hold in all three: **the token naming the ARTEFACT is clean;
+the token naming the INDUSTRY is noise.** (T211)
+
+**🔴🔴 PROVEN: no third party's crypto posture is measurable from this
+environment.** Local OpenSSL is **3.0.13** (ML-KEM needs 3.5); the on-disk CA is
+`CN = CCR agent-proxy interception CA (production) 2026-08, O = Anthropic`;
+**`github.com`'s certificate measured through the proxy is issued by that same
+interception CA**; `cloudflare.com` and `www.google.com` return **403 — no rule
+or network setting allows this host**. **Every TLS session here terminates at
+the proxy, so a PQC probe would measure the instrument.** ⇒ **And this is the
+plane's central engineering problem instantiated: a TLS-terminating middlebox
+breaks end-to-end PQC by construction. A bank with hybrid ML-KEM at its CDN edge
+and a classical inspection proxy behind it has moved its
+harvest-now-decrypt-later exposure inside its own perimeter — invisible to
+exactly the external scan that produced the Brazilian evidence. Nobody has
+measured anyone's inspection layer.** (T214)
+
+**🪦 Gaps:** the Brazilian deployment claim stays secondary and unverifiable
+from here; `oqs-demos` (189★) has no licence file over 6 paths with a README
+control at 200; the two GitHub "PQC toolkits" are **five days old** (0★ and 1★,
+created 2026-12-04) and are recorded as existing, not usable.
 
 ## 2026-12-08 (pass 27)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Composition Patterns — Financial Services
@@ -5425,3 +5425,259 @@ We are proposing the controls on engineering grounds and on the OCC's published
 list, so that when a requirement arrives the evidence already exists."* **That
 sentence is more persuasive than a manufactured deadline and it survives the
 client checking it.**
+
+---
+
+## Pattern 107 — The cryptographic discovery orchestrator: the one agent-shaped job on the post-quantum plane (Global)
+
+**Why this pattern exists.** The post-quantum duty splits into two jobs and only
+one of them is agent-shaped. **Replacing algorithms** is deterministic library
+work — `oqs-provider` under OpenSSL, Bouncy Castle on the JVM — and a
+probabilistic component there adds only risk. **Finding the cryptography** is a
+search-and-classification problem over a bank's whole estate: source,
+configuration, TLS endpoints, certificate inventories, HSM policies, vendor
+attestations, and COBOL nobody has compiled in a decade. **The open supply for
+the second job is deterministic-only and nothing orchestrates it**
+(`agents/top.md`, pass 28).
+
+**Build — four permissive components, all verified in pass 28**
+(fingerprints `tr -d '[:space:]' | sha256sum | cut -c1-12`):
+
+- **Eyes on code:** `cbomkit/sonar-cryptography` (**Apache-2.0** 11,365 B
+  `b42beaedf240`, 110★) — a SonarQube plugin that detects cryptographic usage.
+  **Choose it over a bespoke scanner for a political reason, not a technical
+  one: it runs inside a scanner the bank already has in CI**, so there is no new
+  platform to procure and no new agent on a server.
+- **Reach beyond one language:** `cdxgen/cdxgen` (**Apache-2.0** 11,357 B
+  `a049d520f910`, 1,151★) for broad BOM generation across ecosystems.
+- **Output format:** `cbomkit/cbomkit` (**Apache-2.0** 11,365 B
+  `b42beaedf240`, 192★) assembling findings into a **CycloneDX Cryptography
+  Bill of Materials** — the format is a standards-body document type
+  (`CycloneDX/specification`, Apache-2.0), so the artefact outlives the
+  engagement.
+- **Evidence of progress:** `sbom-tool/sbom-tools` (**MIT** 1,067 B
+  `9765b95d7725`, 276★) for semantic BOM **diff** and scoring.
+
+**The orchestration layer is what Globant builds**, and it is three specific
+jobs, none of which any of the above does: **(1)** fan the scanners across a
+heterogeneous estate and normalise their outputs into one CBOM; **(2)**
+**reconcile their disagreements** — a config file claiming TLS 1.2 with
+RSA-only ciphers against a source scan finding an ML-KEM-capable library is two
+true facts and one unanswered question, and this is where an LLM genuinely
+earns its place; **(3)** draft the roadmap document the supervisor asked for,
+with every assertion carrying a pointer back into the CBOM.
+
+⚠️ **Two hard constraints to design in from day one.**
+- **Never let the agent touch cryptographic code paths.** It inventories and
+  drafts; humans change ciphers. Write that boundary into the statement of work,
+  because a client will ask for the migration to be automated and the answer is
+  no.
+- **Slug hygiene:** `cbomkit/*` is the **canonical** owner. `IBM/cbomkit` and
+  `PQCA/cbomkit` are **stale redirects that still resolve in git and 422 in the
+  API** (T209), and **`IBM/CBOM` is a different, 15-months-stale repository**
+  (T210). Pin the canonical slug and the commit.
+
+---
+
+## Pattern 108 — The FINMA-shaped roadmap, built so the payload outlives the wrapper (EMEA)
+
+**The dated obligation is a document, and that is the opportunity, not a
+complaint.** FINMA Guidance 05/2026 (9 Jul 2026) expects a **PQC roadmap in
+place by mid-2027** and is reported to prescribe **no end-date for the migration
+itself**. DORA, meanwhile, requires **"state-of-the-art" cryptography and names
+no algorithm and no date** — so a documented position is the only way a bank can
+be demonstrably reasonable about an instrument that will never say what it
+wanted.
+
+**The build order matters, because it is the reverse of how clients ask for it.**
+Clients ask for the roadmap. **Build the inventory first and generate the
+roadmap from it**, or the document becomes a one-off deliverable with no second
+year.
+
+1. **Version census first** (Pattern 110). Without it the roadmap's dates are
+   fiction, because ML-KEM hybrid groups require **OpenSSL 3.5** and every box
+   below it is a scheduling dependency rather than a configuration change.
+2. **CBOM second** — Pattern 107's orchestrator, emitting CycloneDX.
+3. **Roadmap third**, generated from the CBOM, with each milestone traceable to
+   the inventory entries it closes.
+4. **Diff quarterly** with `sbom-tool/sbom-tools` (MIT), so the roadmap ships
+   with movement rather than a snapshot.
+
+**The reuse is the commercial case, and it is measured rather than asserted.**
+The **same CycloneDX CBOM** satisfies **FINMA's mid-2027 roadmap**, **MAS's
+30 Jun 2027 filing** (Pattern 109) and the **US Treasury's vendor-posture
+question** (Pattern 110) with **different cover documents only**. This is
+pass 27's OCC/MAS evidence-pack economics repeated — **but with a standards-body
+payload instead of a hand-rolled schema**, which is strictly better: the client
+can change consultancies without losing the artefact, and will pay more for
+that, not less.
+
+🔴 **Do not cite `BaFin Supervisory Communication 11/2026` in a German
+proposal.** It appears in one secondary roundup and a targeted search returned
+nothing for it, **while returning FINMA 05/2026 cleanly in the same query**
+(G28-2). **Cite FINMA, the ECB's "must start now" letter and DORA Article-level
+cryptography language; leave BaFin out until someone reads the primary.**
+
+---
+
+## Pattern 109 — The MAS 30 June 2027 filing, and why a non-binding instrument raises the quality bar instead of lowering it (APAC)
+
+**This is the cleanest fixed-scope engagement on the plane** because every
+variable is named: **MAS CP P019-2026** (6 Nov 2026) proposes that **CIIOs,
+D-SIBs and NETS submit migration plans to MAS by 30 Jun 2027.** Named filer,
+named recipient, named date.
+
+**And the instrument being non-binding changes the pitch in a way most
+competitors will get backwards.** Nobody will be penalised for a thin plan ⇒
+**compliance is not the differentiator, quality is.** A plan with a real
+CycloneDX CBOM behind it and a plan that is a slide deck both satisfy the
+filing; **only one of them is still useful in the second year**, when the
+supervisor asks what moved. Sell the second year at the first meeting.
+
+**Build.** Pattern 107's orchestrator producing the CBOM; the MAS plan as a
+wrapper over it; **CSA's Quantum-Safe Migration Handbook** as the stated
+technical reference, because MAS points firms at it and citing the regulator's
+own reference costs nothing and buys credibility.
+
+**The Hong Kong variant is the same artefact in an easier room.** The
+HKMA/HKUST **PQC Toolkit** (2 Nov 2026) exists, **links no repository** (it is a
+planning document — G28-3), and the sector scored **2.3 / 10** on the HKMA's own
+readiness index while the HKMA simultaneously said current cryptography
+**"remains secure and effective."** ⇒ **The regulator has published the client's
+gap on the client's behalf, with no incident attached.** That is the rarest
+selling condition on any plane in this KB: urgency without blame.
+
+⚠️ **Lead the technical conversation with bytes, not compute** — see Pattern 112.
+APAC's POS, ATM, QR-payment and embedded-terminal density is exactly where a
+2,272-byte handshake increase breaks things, and it is the question the client's
+engineers will actually have.
+
+---
+
+## Pattern 110 — The version census and the vendor CBOM: the first invoice, and the only one that needs no regulation (North America, LATAM)
+
+**This pattern exists because of one measurement.** ML-KEM hybrid groups arrived
+in **OpenSSL 3.5**. Measured in this session: the local toolchain is **OpenSSL
+3.0.13 and cannot negotiate post-quantum key exchange at all** — not
+misconfigured, **incapable**. ⇒ **Before any roadmap, the deliverable is an
+inventory of OpenSSL, JDK and Bouncy Castle versions across the estate**,
+because long-lived appliances, POS terminals, ATMs and vendor black boxes are
+exactly where old versions live, and each one is a scheduling dependency.
+**This is the most defensible first invoice on the plane and it requires no
+instrument to justify.**
+
+**Why it sells in North America specifically.** EO 14412 binds **federal
+systems** (31 Dec 2030 key establishment, 31 Dec 2031 signatures) and
+**sets no deadline for banks**; the **Treasury Quantum-Readiness Task Force**
+(24 Aug 2026) is organised around exactly this question, with **Third-Party &
+Vendor Readiness** as one of its three workstreams, and is reported to carry
+**no budget, timeline or binding mandate.** ⇒ **The buyer is procurement and
+vendor risk, not compliance** — budget that is already open, with no filing date
+to slip.
+
+**Build.**
+- **Vendor-facing CBOM, not a questionnaire.** `cbomkit/cbomkit` +
+  `cbomkit/sonar-cryptography` (both Apache-2.0) over whatever source,
+  containers and SBOMs the supplier will hand over. **A CBOM the studio
+  generates beats an attestation the vendor writes about itself**, and that
+  distinction is the whole product.
+- **Version census** across the estate, correlated into the same CycloneDX
+  document so the roadmap and the vendor file share one payload.
+
+**The LATAM variant inverts the pitch, and this is the only region where it
+inverts.** Brazilian tier-1 banks are reported to **already negotiate hybrid
+post-quantum key exchange** (Itaú, Banco do Brasil, Bradesco, Caixa) **with
+certificates still classical** — deployed by library and CDN default, with **no
+rule requiring it** and therefore **no inventory proving it.** ⇒ **Open with
+"prove what you already have, and find the half you have missed."** The missed
+half is **signatures (ML-DSA)**, and it is invisible to the client for exactly
+the same reason the key-exchange win is.
+
+⚠️ **Sourcing discipline for both variants.** The Brazilian deployment claim is
+**secondary and cannot be verified from this environment** (T214, G28-5), and
+the Pix migration-plan dates (pilots end-2027, critical functions 2028–2030) are
+**commercial-blog grade**. **Present them as signals; never put them in a
+contract.**
+
+---
+
+## Pattern 111 — The CBOM diff as the retained service: turning a 2027 filing into a quarterly product (EMEA, Global)
+
+**The problem with every artefact on this plane** is that three regions asked
+for a document due once, in 2027, and a document due once is a one-off invoice.
+**The fix is to make the inventory a data product with a diff**, so the same
+engagement produces evidence of progress every quarter against a roadmap that
+has no end-date (FINMA prescribes none).
+
+**Build.**
+
+1. **Baseline CBOM** in CycloneDX (Pattern 107), committed to the client's own
+   repository — **their artefact, not the studio's**, which is what makes the
+   retainer defensible rather than captive.
+2. **`sbom-tool/sbom-tools`** (**MIT** 1,067 B `9765b95d7725`, 276★) for
+   **semantic diff and quality scoring** between quarters.
+3. **Three standing metrics**, reported to the board, each a count over the
+   CBOM: endpoints on a PQC-capable library version; endpoints **negotiating**
+   hybrid key exchange; **certificates and signing paths still classical** —
+   which, on current evidence, is approximately all of them everywhere.
+4. **Gate it in CI** with `sonar-cryptography`, so a new RSA-only dependency
+   fails a build rather than appearing in next quarter's diff.
+
+**Why step 3's third metric is the one to lead with.** Every measurement located
+in pass 28 shows the same split: **key exchange has moved and signatures have
+not.** A board that has been told "we are post-quantum ready" because its CDN
+negotiates X25519MLKEM768 is **half right in a way nobody has quantified for
+them.** Quantifying it is this pattern's pitch, and it needs no regulation.
+
+---
+
+## Pattern 112 — The byte-budget acceptance test, because the cost of post-quantum is bytes and not CPU (APAC, LATAM)
+
+**This pattern is built on a first-party measurement rather than vendor
+material.** Measured in this session with Go 1.24.7 `crypto/mlkem` and
+`crypto/ecdh` on a Xeon @2.30GHz, 20,000 iterations per operation, behind a
+correctness gate asserting `Decapsulate(ciphertext) == sharedKey`:
+
+| | client share | server share | total |
+|---|---|---|---|
+| X25519 only | 32 B | 32 B | **64 B** |
+| **hybrid X25519MLKEM768** | **1,216 B** | **1,120 B** | **2,336 B — ×36.5** |
+
+**CPU: client ×1.44; server ×0.58 — the post-quantum half costs less than the
+classical curve it sits beside.** ⇒ **PQC is not a compute problem. It is a
+2,272-byte problem**, and the byte figures are **FIPS 203 parameter sizes**, so
+they hold on every implementation.
+
+**The acceptance test, and it is cheap enough to run in a week.** For each
+constrained device class in the estate — **POS terminals, ATMs, QR-payment
+readers, HSM clients, smartcard middleware, embedded branch kit** — assert:
+
+1. the TLS handshake completes at all with a **2,336-byte** key-exchange
+   exchange;
+2. no **fixed receive buffer** is exceeded (this is where old terminals fail,
+   and they fail by truncation, not by timeout);
+3. **QUIC paths respect the 3× amplification limit** with the larger server
+   share;
+4. handshake **latency under the client's worst real network**, not a lab one —
+   because 2.3 kB is one extra round trip on a bad link and zero on a good one,
+   and the difference decides whether the migration is invisible or a customer
+   complaint.
+
+**Build.** `openssl/openssl` **3.5+** (Apache-2.0) or `oqs-provider` (MIT) over
+`liboqs` (MIT) for the server side; `bcgit/bc-java` (MIT) for JVM clients, which
+is how most payment-terminal stacks will actually get there;
+`rustls/rustls` where a memory-safe edge is already in place.
+
+🔴 **And the finding that makes this pattern more than a performance test.**
+Proven in pass 28 (T214): **a TLS-terminating middlebox breaks end-to-end
+post-quantum protection by construction.** This session's own container is an
+instance — every outbound TLS session terminates at an interception proxy whose
+CA is named *"CCR agent-proxy interception CA"*. ⇒ **A bank with hybrid ML-KEM
+at its CDN edge and a classical inspection proxy behind it has moved its
+harvest-now-decrypt-later exposure inside its own perimeter, where the external
+scans that produced every published "bank X is hybrid" claim cannot see it.**
+**Add step 5: inventory every TLS-terminating hop — inspection proxies, WAFs,
+load balancers, service meshes, API gateways — and record its key-exchange
+capability.** Nobody has measured any institution's inspection layer, in any
+region. **It is the highest-value unasked question on this plane and the client
+owns the only vantage point from which it can be answered.**

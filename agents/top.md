@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2689,3 +2689,66 @@ pass that had trusted it would have marked all 32 repositories on this plane
 unreachable.** **README term censuses were run on the downloaded text,
 not on search snippets** — that is how the kill-switch asymmetry in
 `agents/trending.md` was measured rather than asserted.
+
+## Pass 28 (2026-12-09) — the post-quantum plane has NO agent layer, and the honest version of that is the finding
+
+**Stated plainly, because padding this table would be the worse outcome: this
+pass adds ZERO agents.** The post-quantum migration duty (`intel/trends.md`
+**§28**) has no AI-agent supply, permissive or otherwise, and the searches that
+establish that are recorded below rather than summarised away.
+
+**What was searched, and what came back:**
+
+| Query | Repos | What the top results actually are |
+|---|---|---|
+| `post-quantum banking` | 49 | Top eight at **22/9/3/2/2/2/2/2★** — an "AGI-powered ecosystem", an ISO 20022 layer on BNB Chain, a student scanner, and **two personal homepages** |
+| `post-quantum finance` | 16 | Nothing on the plane |
+| `quantum safe banking` | 18 | Nothing on the plane |
+| `pqc migration` | 411 | Libraries and migration scripts — **no agents** |
+| `cryptographic inventory` | 199 | Scanners and BOM tooling — **no agents** |
+| `crypto agility` | 182 | Libraries and architecture notes — **no agents** |
+
+**There is no `TradingAgents` of cryptographic migration.** The eleven
+permissive agents this file carries from earlier passes remain the curated set;
+nothing on this plane joins them.
+
+### Why the agent layer is empty, and where an agent would actually earn its place
+
+The duty decomposes into two jobs, and **only one of them is agent-shaped**:
+
+1. **Replace the algorithms** — deterministic, library work. `oqs-provider`
+   under OpenSSL, Bouncy Castle for the JVM estate. **An agent adds nothing
+   here and would add risk.** Cryptographic code is the last place to put a
+   probabilistic component.
+2. **Find the cryptography** — *this* is the hard part, and it is a search and
+   classification problem over a bank's whole estate: source, configuration,
+   certificates, HSM policies, vendor attestations, and COBOL nobody has
+   compiled in a decade. **It is agent-shaped and the open supply is
+   deterministic-only.**
+
+**The permissive components job 2 would wrap, all verified this pass**
+(fingerprints are `tr -d '[:space:]' | sha256sum | cut -c1-12`):
+
+| Component | Repo | Licence | ★ | Role in a discovery agent |
+|---|---|---|---|---|
+| `sonar-cryptography` | https://github.com/cbomkit/sonar-cryptography | **Apache-2.0** 11,365 B `b42beaedf240` | 110 | Detects crypto usage in source via a scanner banks already run in CI — **the agent's eyes on code** |
+| `cbomkit` | https://github.com/cbomkit/cbomkit | **Apache-2.0** 11,365 B `b42beaedf240` | 192 | Assembles findings into a **Cryptography Bill of Materials** — the agent's output format |
+| `cdxgen` | https://github.com/cdxgen/cdxgen | **Apache-2.0** 11,357 B `a049d520f910` | 1,151 | Broad BOM generation across ecosystems — **the agent's reach beyond one language** |
+| `sbom-tools` | https://github.com/sbom-tool/sbom-tools | **MIT** 1,067 B `9765b95d7725` | 276 | Semantic BOM **diff** and scoring — turns two inventories into *evidence of progress* against a mid-2027 roadmap |
+
+⇒ **The gap is specific and narrow: nothing orchestrates these across a
+heterogeneous estate, reconciles their disagreements, or drafts the roadmap
+artefact the supervisor asked for.** That orchestration is Pattern 107 in
+`compose/patterns.md`. **A studio builds it; it cannot fork it.**
+
+🔵 **One adjacent signal, recorded not endorsed.** A 2026 preprint describes
+*LLM-assisted static analysis with quantum-aware risk scoring* for PQC
+migration — i.e. the agent-shaped half of the duty is being written about in
+the literature while the code remains deterministic. **Secondary, unverified,
+and no repository located.**
+
+🔴 **Do not read the empty table as "no opportunity".** It is the same shape
+legal's pass 31 found on the whistleblowing plane and pass 27 found on
+agent governance: **the duty is real and dated, the permissive supply underneath
+is complete, and the integration between them is the deliverable.** The
+difference on this plane is that the integration is *discovery*, not controls.

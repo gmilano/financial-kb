@@ -1,13 +1,86 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-09 (pass 28)
+
+**Plane: the post-quantum migration duty** — *migrate off RSA and elliptic
+curve, and prove you have a plan.* Instruments: **EO 14412** (22 Jun 2026),
+**US Treasury Quantum-Readiness Task Force** (24 Aug 2026), **FINMA Guidance
+05/2026** (9 Jul 2026), **MAS Consultation Paper P019-2026** (6 Nov 2026),
+**HKMA/HKUST PQC Toolkit** (2 Nov 2026), **G7 Cyber Expert Group roadmap**
+(Jan 2026). Reasoning in `intel/trends.md` **§28 / T199–T216**.
+
+**🔴 This pass adds ZERO agents, and says so rather than padding.** Six queries
+run — `post-quantum banking` (**49** repos), `post-quantum finance` (16),
+`quantum safe banking` (18), `pqc migration` (411), `cryptographic inventory`
+(199), `crypto agility` (182). **No agent, permissive or otherwise, on any of
+them.** The top eight for the plane's own industry token sit at
+**22/9/3/2/2/2/2/2★** and include **two personal homepages** and one
+"AGI-powered ecosystem". Detail in `agents/top.md`.
+
+**The structural finding — three of four regions made a DOCUMENT binding, and
+none made being quantum-safe binding:**
+
+| Region | Dated obligation | Due |
+|---|---|---|
+| **North America** | **none for banks** — EO 14412's 2030/2031 dates bind *federal systems*; the Treasury Task Force is reported to have no budget, timeline or binding mandate | — |
+| **EMEA** | FINMA: a **PQC roadmap**, with **no migration end-date prescribed** | **mid-2027** |
+| **APAC** | MAS: **migration plans filed with the supervisor** by CIIOs, D-SIBs, NETS — on a **non-binding** instrument | **30 Jun 2027** |
+| **LATAM** | **no instrument located** — and the standing BCB manual (v6.00) still *requires* RSA | — |
+
+⇒ **The 2027 deliverable is an inventory and a roadmap, not new cryptography.**
+
+**🥇🥇🥇 And LATAM inverts this KB's own pass-20 law.** Pass 20 concluded the
+*form* of the rule decides whether code gets written. Here the region with **no
+rule, and a standing rule mandating RSA**, has the most measured deployment:
+**Itaú, Banco do Brasil, Bradesco and Caixa** reported negotiating hybrid
+post-quantum key exchange, **ICP-Brasil** adding PQC algorithms in January, and
+**Febraban** at **71%** judging quantum relevant near-term — while
+**certificates stay classical**. **The cause is not regulation: hybrid key
+exchange arrived as a library and CDN default, so it shipped without a
+decision.** Pass 20's law describes code someone must choose to write; it does
+not describe code that arrives switched on. (T203)
+
+**🔴 North America is the region that declined to set a date.** That is the
+opposite of pass 27, where the OCC supplied the world's only containment
+checklist. **Second plane in three passes to contradict "NA leads on prudential
+technology rules" — drop it as a prior.** (T200)
+
+**🔵 Where an agent would actually earn its place, and the open supply is
+deterministic-only:** the duty splits into *replace the algorithms*
+(library work — an agent adds only risk) and *find the cryptography* across
+source, config, certificates, HSM policy, vendor attestations and uncompiled
+COBOL. **The second is a search-and-classification problem over a whole estate,
+and nothing orchestrates it.** The permissive pieces exist separately —
+`cbomkit/sonar-cryptography`, `cbomkit/cbomkit`, `cdxgen/cdxgen`,
+`sbom-tool/sbom-tools` — and the orchestration is Pattern 107.
+
+**🔴 The regulators' "toolkits" are PDFs.** The HKMA/HKUST toolkit links no
+repository; MAS points firms at CSA's *Quantum-Safe Migration Handbook*. The
+Hong Kong sector scored **2.3 / 10** on the HKMA's own readiness index. **Where
+other planes hand a studio a checklist to encode, this one hands over a
+document to read.** (T204)
+
+**⚠️ Control group, FIFTH consecutive pass.** The four mandated
+`AI financial {region} 2026 adoption regulation players` searches returned the
+same cross-regional survey set in all four and **nothing from this plane** —
+CCAF 81%, fintechs 47% vs incumbents 30%, Deloitte 84%, Money20/20 APAC 61.2%,
+Finnovista Mexico 77%, Evident LATAM index. **Every regional finding above came
+from naming the INSTRUMENT.** Do not recycle those percentages as findings.
+
+**🪦 Declared gaps:** LATAM outside Brazil unmeasured (Chile, Mexico, Colombia,
+Argentina — cheapest item open); `BaFin 11/2026` **not confirmed, do not cite**;
+no repository for the HKMA toolkit; Middle East and Africa unmeasured, fifth
+consecutive pass; and **every regulatory claim here is secondary-grade, fourth
+consecutive plane.**
 
 ## 2026-12-08 (pass 27)
 

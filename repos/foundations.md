@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Foundational Repositories — Financial Services
@@ -2833,3 +2833,84 @@ verdict, and **T188/T189** record the correction.
   retention policy that matches a bank's records schedule. Presidio reduces the
   exposure; it does not answer how long a hash-chained ledger must be kept, or
   by whom.
+
+## Pass 28 (2026-12-09) — the post-quantum migration stack, and the licence chain that does not reach the bottom
+
+**Why these repos.** FINMA 05/2026 wants a PQC roadmap by mid-2027, MAS
+P019-2026 wants migration plans filed by 30 Jun 2027, and the US Treasury's
+Quantum-Readiness Task Force is organised around vendor exposure. All three ask
+for the same two artefacts: **an inventory of what cryptography a bank runs**,
+and **a path to ML-KEM / ML-DSA**. The repos below are the entire permissive
+supply for both, and **none of them is financial** — see `intel/trends.md`
+**T205**: the industry token `post-quantum banking` returns 49 repositories
+whose best result is an "AGI-powered ecosystem" at 22 stars.
+
+⚠️ **Fingerprint recipe, named because the fleet's was not (T215):** every
+`fingerprint` below is **`tr -d '[:space:]' | sha256sum | cut -c1-12`**, which
+is the recipe recovered from legal's published anchors. **The fingerprints in
+this file's older rows reproduce under no method tested (≈90 combinations over
+three rows) and are UNVERIFIED — do not compare them with these.**
+
+### The algorithm layer — what actually implements ML-KEM and ML-DSA
+
+| Repo | Licence (bytes, `sha256`-nospace-12) | ★ | Last push | What it is |
+|---|---|---|---|---|
+| https://github.com/openssl/openssl | **Apache-2.0** 10,175 B `26a80964959b` | 31,674 | 2026-12-09 | The default TLS stack of the industry. ML-KEM hybrid groups arrived in **3.5**; anything on 3.0.x cannot negotiate PQC at all, which is the single most common blocker in an estate. **Appendix removed from its Apache text — see T216** |
+| https://github.com/open-quantum-safe/liboqs | **MIT** 1,324 B `3a71f8e0c8eb` — badge **NOASSERTION** | 3,223 | 2026-12-09 | The broad-coverage PQC library and the one every integration reaches for. **Its own LICENSE warns that vendored subfolders are licensed differently** — that warning is why the badge is NOASSERTION (T206) |
+| https://github.com/open-quantum-safe/oqs-provider | **MIT** 1,169 B `a8d7ee681d98` | 530 | 2026-12-08 | OpenSSL 3 provider exposing liboqs algorithms. **The lowest-friction way to put PQC under software that already speaks OpenSSL** without changing the application |
+| https://github.com/pq-code-package/mlkem-native | **Apache-2.0 OR ISC OR MIT** 16,119 B `90b1ee155bef` — badge **NOASSERTION** | 282 | 2026-12-07 | ML-KEM (FIPS 203). **The named successor to PQClean** and a *disjunctive* grant — strictly more permissive than MIT (T207) |
+| https://github.com/pq-code-package/mldsa-native | **Apache-2.0 OR ISC OR MIT** 16,152 B `2b147145565d` — badge **NOASSERTION** | 147 | 2026-12-07 | ML-DSA (FIPS 204). The signature half, and the half **nobody has deployed** — Brazil's banks moved key exchange and left certificates classical (T203) |
+| https://github.com/pq-code-package/slhdsa-c | multi-grant 13,441 B `f988aafd44a4` — badge **NOASSERTION** | 17 | 2026-12-06 | SLH-DSA (FIPS 205), the hash-based signature fallback. 17 stars: **the conservative option is also the least-exercised code** |
+| https://github.com/aws/aws-lc | composite 20,338 B `3d58c5762824` — badge **NOASSERTION** | 893 | 2026-12-09 | AWS's BoringSSL fork with ML-KEM, FIPS-validated branches. The 20 kB LICENSE is a **concatenation** (BoringSSL + OpenSSL + ISC heritage): read it before vendoring |
+| https://github.com/aws/aws-lc-rs | **ISC AND (Apache-2.0 OR ISC)** 11,085 B `484140d23c12` | 698 | 2026-12-08 | Rust bindings. Note the **conjunction**: you satisfy ISC *and* one of the pair — the only AND-grant in this census |
+| https://github.com/bcgit/bc-java | **MIT** 1,171 B `b1fb4a1fbe85` | 2,721 | 2026-12-06 | Bouncy Castle. **The realistic PQC path for a bank's JVM estate** — core banking, payment switches and HSM clients are Java, and this is where ML-KEM reaches them |
+| https://github.com/cloudflare/circl | **BSD-3-Clause** 3,028 B `bbb963263f1e` — badge **NOASSERTION** | 1,771 | 2026-11-20 | Cloudflare's Go crypto library; hybrid KEX primitives, production-exercised at CDN scale |
+| https://github.com/randombit/botan | **BSD-2-Clause** 1,311 B `5d394e03f302` | 3,368 | 2026-12-09 | C++ library with PQC support and a long audit history. ⚠️ **Its licence file is `license.txt`, lower-case** — a case-blind probe reports it absent |
+| https://github.com/rustls/rustls | **Apache-2.0 / MIT / ISC** 286 B `4830bf4ef525` — badge **NOASSERTION** | 7,971 | 2026-12-08 | Memory-safe TLS with X25519MLKEM768. **The 286-byte LICENSE is a POINTER, not an absence** — T189's rule at a third of the size it was measured on |
+
+🔴 **The upstream of this entire layer is retired.** `PQClean/PQClean` — **954★,
+archived, last push 2026-08-04, SPDX NONE** — carries a **Retirement Notice**
+and **has no top-level licence file at any of 18 probed paths**, with
+`README.md` returning 200 in the same repo as the control. Its grants live per
+scheme directory. **Cite the `pq-code-package` successors above, never
+PQClean.** Full chain in **T208**.
+
+🔴 **And one copyleft trap on this plane:** `katzenpost/hpqc` (29★, hybrid PQC
+in Go) is **AGPL-3.0, 34,520 B `510e20da7765`, byte-identical to
+`nextcloud/server`'s `COPYING`** — verbatim AGPL, verified by `cmp`. It will
+not go into proprietary bank code. It is listed so a later pass does not
+rediscover it as a permissive option.
+
+### The inventory layer — the artefact the regulators actually made due
+
+| Repo | Licence (bytes, `sha256`-nospace-12) | ★ | Last push | What it is |
+|---|---|---|---|---|
+| https://github.com/cdxgen/cdxgen | **Apache-2.0** 11,357 B `a049d520f910` | 1,151 | 2026-12-07 | The most-used CycloneDX BOM generator, and the practical entry point to a CBOM. ⚠️ Its Apache text has the **appendix brackets changed `[]`→`{}`** — identical bytes, words *and* lines to canonical, different content (**T216**) |
+| https://github.com/cbomkit/cbomkit | **Apache-2.0** 11,365 B `b42beaedf240` | 192 | 2026-12-08 | **The toolset that produces a Cryptography Bill of Materials.** This is the closest thing on the plane to the regulator-facing deliverable. ⚠️ **Slug moved twice: `IBM/` → `PQCA/` → `cbomkit/`; the stale paths still resolve in git and 422 in the API (T209)** |
+| https://github.com/cbomkit/sonar-cryptography | **Apache-2.0** 11,365 B `b42beaedf240` | 110 | 2026-12-08 | SonarQube plugin that **detects cryptographic usage in source**. The discovery half of the inventory, and it plugs into a scanner banks already run in CI |
+| https://github.com/CycloneDX/specification | **Apache-2.0** 11,341 B `d441ae35eb47` | 593 | 2026-12-07 | The CBOM/SBOM standard itself. **The CBOM is a CycloneDX document type** — so the inventory format is settled, which is unusual this early in a duty |
+| https://github.com/CycloneDX/cyclonedx-python-lib | **Apache-2.0** 11,357 B `ddacef491153` | 122 | current | Models and serialisation for building CycloneDX documents programmatically. **Canonical Apache-2.0 anchor, reproduced from three owners (T216)** |
+| https://github.com/sbom-tool/sbom-tools | **MIT** 1,067 B `9765b95d7725` | 276 | current | Semantic SBOM/CBOM **diff** and quality scoring. The piece that turns one inventory into *evidence of progress* against a mid-2027 roadmap |
+
+🔴 **`IBM/CBOM` (125★, Apache-2.0 11,357 B `ddacef491153`) is a DIFFERENT repo
+from `IBM/cbomkit`, not an old path for it** — HEAD `09fbe5781bfa`, 27 refs,
+**last push 2025-09-17, stale by fifteen months.** The two are a near-homonym
+pair and a roundup saying "IBM's CBOM tooling" does not distinguish them (T210).
+
+### What is NOT in scope on this plane, recorded so a later pass does not re-derive it
+
+- **No financial-specific repo exists.** 49 results for `post-quantum banking`,
+  top eight measured at 22/9/3/2/2/2/2/2 stars, two of them personal
+  homepages (T205).
+- **The regulators' own "toolkits" are documents.** The HKMA/HKUST PQC Toolkit
+  (2 Nov 2026) links no repository; CSA's Quantum-Safe Migration Handbook, which
+  MAS points firms at, is a handbook (T204, G28-3).
+- **Two GitHub "PQC toolkits" surfaced by search are five days old**:
+  `0-to-1-Labs/post-quantum-toolkit` (**0★**, Apache-2.0 11,358 B
+  `ddacef491153`, created 2026-12-04) and
+  `HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit` (**1★**, Apache-2.0
+  10,334 B `878f2b8ba99d`, created 2026-12-04). **Recorded as existing, not as
+  usable.**
+- **`open-quantum-safe/oqs-demos`** (189★, 2026-11-17) has **no licence file**
+  over 6 paths with a README control of 200 — useful as reference
+  configurations, not as code to ship.
