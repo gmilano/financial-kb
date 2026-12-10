@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2752,3 +2752,74 @@ legal's pass 31 found on the whistleblowing plane and pass 27 found on
 agent governance: **the duty is real and dated, the permissive supply underneath
 is complete, and the integration between them is the deliverable.** The
 difference on this plane is that the integration is *discovery*, not controls.
+
+## Pass 29 (2026-12-10) — the settlement-acceleration plane: the duty is a clock, and the only agent anyone built points at the wrong lifecycle event
+
+**Plane: securities settlement acceleration (T+2 → T+1 → T+0).** Nominated by
+pass 28 as *"the best regional spread left on the board"* and re-verified virgin
+before opening — with one correction to the verification method itself, recorded
+as **T217**, because the census that declared it virgin was very nearly wrong.
+
+### What this plane asks for, and why it is agent-shaped on paper
+
+Compressing the settlement cycle does not change what a trade *is*. It removes
+the slack in which humans fixed the trade's **reference data** — the allocation,
+the confirmation, the affirmation, and the standing settlement instruction that
+says which account at which custodian receives the securities. Every regime on
+this plane therefore regulates **a deadline on a message**, not the cycle.
+That is an exception-handling job against a clock: the shape work is usually
+delegated to an agent.
+
+**Nobody has built it.** The measured agent layer on this plane is empty, and
+the five agents that exist nearby all answer a *different* question.
+
+### The agent layer, measured — and honestly labelled as adjacent
+
+**None of these is a securities-settlement agent.** Four reconcile **payments**;
+one handles **corporate actions**, which is a different lifecycle event on the
+same security. They are listed because they are the closest real, licensed,
+running code to the duty, and because a studio engagement would start by
+re-pointing one of them rather than starting from nothing.
+
+| Agent | Repo | License | Stars | Push | What it actually does | Distance from this plane |
+|---|---|---|---|---|---|---|
+| corporate-actions-agent | [vitorluzz/corporate-actions-agent](https://github.com/vitorluzz/corporate-actions-agent) | MIT (verbatim, `244c9ed9d8b2`) | 9 | 2026-07-22 | Code-first agent that extracts, classifies and validates corporate events; README and code comments in Portuguese | **Closest.** Same security, adjacent lifecycle event. Brazilian-authored — see LATAM in `intel/market.md` |
+| payment-reconciliation-agent | [adithyaathreya2264/payment-reconciliation-agent](https://github.com/adithyaathreya2264/payment-reconciliation-agent) | Apache-2.0 | 7 | 2026-08-29 | AI-assisted reconciliation for Indian payment rails (UPI / NEFT / PG) | Payments, not securities. Useful as an exception-triage skeleton |
+| madar-investment-operations-platform | [ildrm/madar-investment-operations-platform](https://github.com/ildrm/madar-investment-operations-platform) | MIT | 4 | 2026-08-25 | Multi-tenant investment management and portfolio accounting | Holds positions; does not instruct settlement |
+| recon-agent | [ZAINSIT/recon-agent](https://github.com/ZAINSIT/recon-agent) | MIT (verbatim, `244c9ed9d8b2`) | 1 | 2026-10-21 | Matches bank settlements to orders: exact then fuzzy | Cash matching. The matching core is reusable |
+| reconiq | [Shaurya55555/reconiq](https://github.com/Shaurya55555/reconiq) | MIT | 1 | 2026-10-07 | AI-assisted financial reconciliation, built for a Razorpay hackathon | Hackathon-grade. Recorded as existing, not as usable |
+
+**Five rows, all real, all verified this pass. None of them is the artefact the
+plane needs.** That is the finding, and it is not padding — the brief's floor of
+five agents is met only by counting adjacent code, and saying so is the point.
+
+### What is missing, stated as searches run rather than as silence
+
+| Query (GitHub, quoted phrase, `in:name,description`) | Repos | Reading |
+|---|---|---|
+| `"trade affirmation"` | **0** | The term the US rule is written around has **no repository on Earth** |
+| `"settlement discipline"` | **0** | The EU regime's own legal name: nothing |
+| `"central securities depository"` | **0** | The institution at the centre of the plane |
+| `settlement fail prediction machine learning` | **0** | The plane's highest-value predictive problem, unattempted in the open |
+| `"buy-in regime"` | **0** | The CSDR enforcement backstop |
+| `"securities settlement"` | 18 | Ceiling **1★**. Mostly student and portfolio work |
+| `"settlement instruction"` | 17 | Ceiling **1★** |
+| `"T+1 settlement"` | 27 | Ceiling **19★**, and that repo is an Indian paper-trading simulator |
+
+⚠️ **Every number above is a QUOTED phrase count. The unquoted counts are
+inflated by up to a factor of infinity and would have told a different story —
+`"trade affirmation"` unquoted returns 15.** The method and the named cause are
+in `repos/trending.md` (**T218**); do not re-run this census without the quotes.
+
+### The one platform that exists
+
+| Platform | Repo | License | Stars | Push | Note |
+|---|---|---|---|---|---|
+| Eclipse Tradista | [eclipse-tradista/tradista](https://github.com/eclipse-tradista/tradista) | Apache-2.0 (verbatim, `ddacef491153`) | 24 | 2026-12-06 | Cross-asset capital-markets platform with a post-trade module, actively pushed, under Eclipse Foundation governance |
+
+🔴 **Do not read the empty agent table as "no opportunity".** This is the same
+shape pass 28 found on post-quantum and pass 27 found on agent governance: the
+duty is real, dated and in some regions **already in force**, the primitives
+underneath are permissive and excellent, and the integration between them is the
+deliverable. What is specific to this plane is that the deliverable is a
+**clock with an escalation path**, and the clock is the part nobody published.

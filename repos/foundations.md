@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Foundational Repositories — Financial Services
@@ -2914,3 +2914,133 @@ pair and a roundup saying "IBM's CBOM tooling" does not distinguish them (T210).
 - **`open-quantum-safe/oqs-demos`** (189★, 2026-11-17) has **no licence file**
   over 6 paths with a README control of 200 — useful as reference
   configurations, not as code to ship.
+
+## Pass 29 (2026-12-10) — the settlement foundations: excellent, permissive in substance, and six of the best report no licence at all
+
+**Plane: securities settlement acceleration.** The layer under the (absent)
+agents is the strongest this KB has measured on any plane. The problem is not
+quality or availability — it is that **the metadata filter Globant uses to find
+permissive code is blind here**, and the reason is measurable.
+
+### The messaging layer — where a settlement instruction actually lives
+
+A settlement instruction is an ISO 15022 `MT54x` or an ISO 20022 `sese.*`
+message. Both message families have a mature, permissive, actively maintained
+Java implementation from the same publisher.
+
+| Repo | License | Stars | Push | Licence file, measured first-party | Verdict |
+|---|---|---|---|---|---|
+| [prowide/prowide-core](https://github.com/prowide/prowide-core) | Apache-2.0 | 296 | 2026-12-03 | `LICENSE.txt` **11,358 B / 1,581 w / 202 l / `ddacef491153`** | **Verbatim Apache-2.0.** SWIFT MT (FIN) — this is the ISO 15022 layer |
+| [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | 240 | 2026-11-27 | `LICENSE.txt` **11,357 B / 1,581 w / 201 l / `ddacef491153`** | **Verbatim Apache-2.0.** Full ISO 20022 business model and parser |
+| [svapnil/iso20022.js](https://github.com/svapnil/iso20022.js) | MIT | 395 | 2026-09-30 | `LICENSE` **1,073 B**, invariant **`244c9ed9d8b2`** | **Verbatim MIT.** TypeScript; payment-initiation oriented, not securities |
+| [moov-io/iso20022](https://github.com/moov-io/iso20022) | Apache-2.0 | 78 | **2023-01-12** | not re-measured this pass | **Dormant ~4 years.** Recorded, not recommended |
+
+🥇 **The two Prowide bodies differ by exactly one byte, and that single byte
+closes an ambiguity this fleet has carried for passes.** `prowide-core` is
+11,358 B over 202 lines; `prowide-iso20022` is 11,357 B over 201 lines; the
+whitespace-collapsed fingerprint is **identical** (`ddacef491153`). Stripping
+one leading newline from the first makes it **byte-identical** to the second —
+proven constructively, not inferred. **The fleet's "Apache-2.0 = 11,357–11,358 B"
+is not two variants. It is one file plus or minus a leading newline.** Full
+derivation in `intel/trends.md` **T220**.
+
+### The domain-model layer — and the licence that is not a software licence
+
+| Repo | GitHub says | Actually carries | Stars | Push | Measured |
+|---|---|---|---|---|---|
+| [finos/common-domain-model](https://github.com/finos/common-domain-model) | `NOASSERTION` | **Community Specification License 1.0** | 304 | 2026-12-09 | `LICENSE.md` 16,142 B / 2,295 w / 98 l / `6752157dc9c2` |
+| [finos/FDC3](https://github.com/finos/FDC3) | `NOASSERTION` | **Community Specification License 1.0** | 276 | 2026-12-09 | `LICENSE.md` 16,129 B / 2,293 w / 99 l / `05d44d90e9fa` |
+
+🔴🔴 **The CDM is the ISDA / ISLA / ICMA post-trade domain model, and its licence
+says in its own purpose clause: *"It is not intended for source code."*** The
+project's README nevertheless states that *"underlying code assets are released
+under the Community Specification License 1.0"* — while the same README's
+`## License` section says only that *"Specifications in the repository are
+subject to"* it. **Three consequences a studio must handle, none of them
+blocking, all of them checkable:**
+
+1. **The patent grant is opt-in, not automatic.** §2.1.3 extends it *only* to
+   licensees who have performed one of three affirmative acts: ship the licence
+   in the source root, ship it in the documentation, or open a pull request to
+   the specification's notices file. **Apache-2.0 §3 grants patents on receipt;
+   this does not.** A client that implements the CDM and performs none of the
+   three acts has **no patent licence**. That is one line on a build checklist
+   and nobody is selling it.
+2. **Attribution is required for derivative works of the model, and explicitly
+   *not* required for implementations** (§1.2). Forking the model files and
+   building against them are different obligations.
+3. **Your licence depends on which version you pin.** `NOTICE.md` records that
+   versions **before 4.0.0** are under the **ISDA CDM™ License**, not this one.
+   See **T221** — this is the eleventh licence mode in the fleet's catalogue.
+
+### The execution and risk layer — four repos, four bespoke licences, zero SPDX
+
+| Repo | GitHub says | Actually carries | Stars | Push | Measured | Substance |
+|---|---|---|---|---|---|---|
+| [quickfix/quickfix](https://github.com/quickfix/quickfix) | `NOASSERTION` | QuickFIX Software License 1.0 | 2,020 | 2026-05-20 | 2,073 B / 282 w / 45 l / `4939dfb02c28`; holder `Oren Miller`, 2001-2020 | **BSD-4-Clause-like.** §3 advertising clause |
+| [quickfix-j/quickfixj](https://github.com/quickfix-j/quickfixj) | `NOASSERTION` | same licence, different holder | 1,164 | 2026-12-07 | 2,096 B / 284 w / 45 l / `a1471b7909fb`; holder `quickfixengine.org`, 2001-2005 | Same obligations |
+| [quickfixgo/quickfix](https://github.com/quickfixgo/quickfix) | `NOASSERTION` | same licence, CRLF throughout | 905 | 2026-12-08 | 2,144 B / 284 w / 46 l / `b32976f19e80`; holder `quickfixengine.org`, **`2001-`** (no end year) | Same obligations |
+| [OpenSourceRisk/Engine](https://github.com/OpenSourceRisk/Engine) | `NOASSERTION` | bespoke, BSD-3-Clause in substance | 844 | 2026-12-02 | **`license.txt`** 1,628 B / 241 w / 30 l / `32ac27b80a11`; holders Quaternion Risk Management Ltd (2016-2020) and Acadia Inc (2021) | **BSD-3-Clause clauses, paraphrased text** |
+
+🥇🥇 **Six of this plane's eight highest-starred repositories report
+`NOASSERTION`, and not one of them is unlicensed.** Every one carries a real,
+permissive, redistributable grant — written in prose SPDX cannot match. **A
+licence screen that filters on `license.spdx_id ∈ {MIT, Apache-2.0, BSD-*}`
+rejects the entire execution layer of the securities market.** Details and the
+family comparison are in **T223**.
+
+🔴 **Two obligations Apache-2.0 and MIT do not impose, which a client deliverable
+must carry:**
+- **QuickFIX §3** requires that **end-user documentation** include the
+  acknowledgment *"This product includes software developed by
+  quickfixengine.org"* (or that it appear in the software itself). This is the
+  BSD advertising clause. It is a deliverable-level obligation, not a
+  source-level one, and it is routinely missed.
+- **QuickFIX §4/§5** forbid using the QuickFIX name to endorse a derived product
+  and forbid naming a derived product "QuickFIX", absent written permission —
+  which the clause says to request from `ask@quickfixengine.org`. ⚠️ **On the
+  C++ engine the recorded rights holder is a named individual (`Oren Miller`),
+  not the address the clause routes you to.** Flagged as a due-diligence item,
+  not as an obstacle.
+
+### The workflow layer — a six-repo family, split licences, and the name that is not a repo
+
+A secondary roundup named "FINOS Fluxnova" as a post-trade orchestration
+platform. **There is no repository at `finos/fluxnova`** (see **T225**). There
+is a family, and its licence is split by component:
+
+| Repo | License | Stars | Push | Role |
+|---|---|---|---|---|
+| [finos/fluxnova-bpm-platform](https://github.com/finos/fluxnova-bpm-platform) | Apache-2.0 | 119 | 2026-12-09 | BPMN/DMN engine — the workflow core |
+| [finos/fluxnova-modeler](https://github.com/finos/fluxnova-modeler) | **MIT, verbatim (`244c9ed9d8b2`)** | 32 | 2026-12-09 | BPMN/DMN/Forms modelling UI |
+| [finos/fluxnova-control-center](https://github.com/finos/fluxnova-control-center) | Apache-2.0 | 15 | 2026-12-09 | Operations and monitoring |
+| [finos/fluxnova-docs-manual](https://github.com/finos/fluxnova-docs-manual) | `NOASSERTION` | 13 | 2026-12-09 | Documentation sources |
+| [finos/fluxnova-examples](https://github.com/finos/fluxnova-examples) | Apache-2.0 | 8 | 2026-12-09 | Reference workflows |
+| [finos/fluxnova-plugins](https://github.com/finos/fluxnova-plugins) | Apache-2.0 | 3 | 2026-12-09 | Extensions |
+
+🔵 **`fluxnova-modeler`'s licence file carries two copyright lines —
+`Camunda Services GmbH` 2015-2025 and `FINOS` 2025-present — and it is a
+verbatim MIT.** It is also the single repository that broke the fleet's MIT
+equality probe and led to the probe's replacement; see **T219**. The family was
+created in **October–November 2025**, which makes it the newest serious workflow
+substrate available to this plane.
+
+### Nine repos, measured, that are purpose-built for settlement — and the ceiling
+
+| Repo | License | Stars | Created | Push |
+|---|---|---|---|---|
+| [Mirzabaig313/PaperTrade-India](https://github.com/Mirzabaig313/PaperTrade-India) | MIT, verbatim | 19 | 2026-07-01 | 2026-12-05 |
+| [Dpk376/PostTradeClearingPlatform](https://github.com/Dpk376/PostTradeClearingPlatform) | MIT, verbatim | 5 | 2026-04-01 | 2026-06-25 |
+| [Nishit-Fin/equity-settlement-recon](https://github.com/Nishit-Fin/equity-settlement-recon) | MIT, verbatim | 1 | 2026-12-01 | 2026-12-01 |
+| [paras1234-eng/ssi-validation-engine](https://github.com/paras1234-eng/ssi-validation-engine) | MIT, verbatim | 1 | 2025-06-30 | 2025-06-30 |
+| [iaamirx/settlement-process-mining](https://github.com/iaamirx/settlement-process-mining) | **none** | 1 | 2026-09-27 | 2026-09-27 |
+| [noxinsun-source/settle-recon](https://github.com/noxinsun-source/settle-recon) | MIT, verbatim | 0 | 2026-09-27 | 2026-09-27 |
+| [shushengfuqin/settlementInstruction](https://github.com/shushengfuqin/settlementInstruction) | MIT, verbatim | 0 | 2026-02-15 | 2026-02-15 |
+| [jontymayhew/quantum-settlement-optimisation](https://github.com/jontymayhew/quantum-settlement-optimisation) | MIT, verbatim | 0 | 2026-09-24 | 2026-09-24 |
+| [hyperledger-labs/xcsi](https://github.com/hyperledger-labs/xcsi) | Apache-2.0 | 0 | 2020-07-07 | **2022-04-13** |
+
+**Nine rows. Ceiling 19★, and that one is a paper-trading simulator.** Eight of
+nine were created in 2025 or 2026; `xcsi` is the only institutionally-hosted one
+and it has been dead for nearly four years. ⚠️ **Every MIT above was confirmed
+verbatim by the holder-invariant fingerprint `244c9ed9d8b2`, 10 of 10, with four
+negative controls** — not by trusting `license.spdx_id`.

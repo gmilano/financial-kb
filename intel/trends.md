@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Financial Services AI — Current Trends
@@ -5412,3 +5412,325 @@ allow-lists hosts. **Fingerprints are `tr -d '[:space:]' | sha256sum | cut -c1-1
   Israel appears only via one unconfirmed secondary mention (T202).
 - **G28-7 — the inspection-layer question is unasked** (T214): nobody has
   measured any institution's internal TLS-terminating layer, only its edge.
+
+## 29. The securities settlement acceleration plane (pass 29, 2026-12-10)
+
+**Plane: T+2 → T+1 → T+0.** Nominated by pass 28 as the best regional spread
+left on the board, and it delivered: **four regions in four genuinely different
+states, two of them already inside a live obligation.** Nine findings
+(`T217`–`T227`), of which **four are corrections to measurement rules this fleet
+was actively using**, and three of those four were producing wrong answers
+silently.
+
+### T217 — 🥇🥇🥇 The virginity census is inflated by orders of magnitude on short acronyms, and this plane nearly died unopened
+
+`grep -ric` is substring matching. Over this KB's 32,148 lines, **`SSI` returns
+1,554 hits; the word-boundary count is 0** — the entire 1,554 are `permissive`
+(530), `accessibility` (109), `session` (86), `permission` (49), `submission`
+(45), `commission` (44), `missing` (42). `CSD`: 2 → **0** (matched `CSDR`).
+⇒ ***A core term of the plane reported 1,554 hits against a true count of zero.
+That reads as saturation coverage and would have closed the plane unopened.***
+📌 **`grep -ricw` for every term of ≤4 characters, in all twelve KBs. Long
+phrases are unaffected, which is why this survived twenty-nine passes.** Full
+table in `repos/trending.md`.
+
+### T218 — 🥇🥇🥇 Unquoted GitHub phrase search inflates up to infinitely, and the universal noise floor gains a second named corpus
+
+`"trade affirmation"` **15 → 0**. `"settlement discipline"` **2 → 0**.
+`"securities settlement"` **188 → 18** (10.4×). `post-trade` 1,339 → 296.
+⇒ ***The two terms the US and EU rules are written around BOTH collapse to zero
+when quoted; unquoted, they look like existing supply.*** The cause: GitHub
+matches unquoted words independently, so any long text dump in a `description`
+matches nearly anything. **Seven of the top eight for unquoted
+`securities settlement` are the Bee Movie script** (`danderfer/Comp_Sci_Sem_2`
+235★, `MarkipTheMudkip/in-class-project-2` 98★, `S4ltster/Beemovie` 53★,
+`landonasato/Function` 40★, `HimangshuCyber/Math-Quiz` 34★). ⇒ ***CONFIRMS
+`legal`'s `T177` — the noise floor is a property of the corpus, not the
+vocabulary — reproduced in a different industry with an entirely different
+corpus, and extends the fleet's named blacklist from one family to two.***
+
+### T219 — 🥇🥇🥇 The MIT equality probe has four failure modes; it is retired and replaced by one holder-invariant fingerprint
+
+Seven of nine MIT repos landed on exactly 1057. The two deviators are **both
+verbatim MIT**, and the deviations decompose exactly:
+`finos/fluxnova-modeler` **+48 = 10** (old SPDX title, confirming `legal`
+`3032-R1` to the byte) **+ 33** (a **second** copyright line) **+ 5** (a year
+**range** rather than a single year); `noxinsun-source/settle-recon` **+1** (a
+trailing blank line). **Two new failure modes, each a systematic bias:**
+multiple copyright lines biases against **forks and stewardship transfers** —
+the exact case where provenance matters most — and year ranges bias against
+**long-lived projects**. With `legal`'s two (non-ASCII holders ⇒ LATAM and
+Iberia; `Inc.`/`Ltd.` ⇒ incorporated entities), **the fleet now has four
+measured biases in one probe.**
+
+📌 **REPLACEMENT: normalise the title, delete every `^Copyright…$` line, strip
+all whitespace, SHA-256, first 12 → verbatim MIT = `244c9ed9d8b2` (869 chars).**
+**10/10 confirmed on this plane**, both deviators included; **four negative
+controls correctly rejected** (Apache `ddacef491153`; ORE bespoke
+`b5563ee2f9cf`; QuickFIX bespoke `742bbcb5325b`; Community Spec
+`6752157dc9c2`). ⇒ ***One value, no arithmetic, immune to all four failure modes
+and all four biases simultaneously.***
+
+### T220 — 🥇🥇 The Apache-2.0 byte range is one file plus a leading newline, proven by reconstruction
+
+`prowide-core` 11,358 B / 202 l and `prowide-iso20022` 11,357 B / 201 l share
+the fingerprint `ddacef491153`; stripping the leading `\n` from the first makes
+it **byte-identical** to the second, asserted byte-for-byte. ⇒ ***"Apache-2.0 =
+11,357–11,358 B" is not two variants. A ±1 delta is whitespace until proven
+otherwise, and the collapsed fingerprint is the arbiter.*** Reproduced twice in
+this pass (`settle-recon` +1). 🔵 Refines `legal` `3032-R4`: delta + `diff` still
+LOCALISES a change; delta alone at ±1 manufactures a variant that does not exist.
+
+### T221 — 🔴🔴 ELEVENTH LICENCE MODE: version-dependent
+
+The fleet's catalogue held ten modes (absent · mislabelled · restrictive ·
+falsified · elided · by-reference · deferred to the tree · contradicted ·
+referred to a missing file · paraphrased). **New: the licence depends on which
+version you pin.** `finos/common-domain-model`'s `NOTICE.md` records that
+versions **before 4.0.0** are under the **ISDA CDM™ License** and 4.0.0+ under
+the **Community Specification License 1.0**. ⇒ ***A repository can be correctly
+and completely licensed and still give two different answers depending on the
+tag — and a dependency pin is exactly where nobody looks for a licence change.***
+
+### T222 — 🔴🔴 A specification licence used as a repository licence, whose own purpose clause disclaims source code, with an OPT-IN patent grant
+
+`finos/common-domain-model` and `finos/FDC3` both carry **Community
+Specification License 1.0**, whose purpose clause reads *"It is not intended for
+source code."* The CDM README nevertheless states *"underlying code assets are
+released under"* it, while its own `## License` section says only
+*"Specifications in the repository are subject to"* it — **the README is
+internally inconsistent about whether code is covered.** Three operative
+consequences:
+
+1. **§2.1.3: the patent grant extends only to licensees who perform an
+   affirmative act** — ship the licence in the source root, ship it in the
+   documentation, or open a PR to the notices file. **Apache-2.0 §3 grants on
+   receipt; this does not.** An implementer who does none of the three has **no
+   patent licence**.
+2. **§1.2: attribution required for derivative works of the model, explicitly
+   NOT required for implementations.**
+3. **§2.1.4: defensive termination.**
+
+⚠️ **SELF-CORRECTION, recorded because the first reading was wrong.** My first
+probe found `Notices.md` → **404** and I took the acceptance route to be broken.
+**It is not.** `NOTICE.md` exists (2,731 B), cites §2.1.3.3, and carries a
+blank fill-in template for licensee name, authorized individual and
+specification version. **The route works; the licence's own citation does not
+resolve** — the licence says `Notices.md`, the register's prose says `Notice.md`,
+and the file is `NOTICE.md`. **Three spellings of one file.** ⇒ ***This is
+`legal`'s "referred to a missing file" mode reproduced in a NEW POSITION — inside
+the acceptance mechanism of a patent grant rather than in a licence pointer — so
+it strengthens that mode rather than adding one. The lesson is mine: a 404 on one
+spelling is not an absence, and I published that error to myself before catching
+it.***
+
+### T223 — 🔴🔴 Six of the plane's eight highest-starred repos report `NOASSERTION`, and all six are permissively licensed
+
+`quickfix/quickfix` 2,020★, `quickfix-j/quickfixj` 1,164★,
+`quickfixgo/quickfix` 905★, `OpenSourceRisk/Engine` 844★,
+`finos/common-domain-model` 304★, `finos/FDC3` 276★. Every one carries a real
+redistributable grant in prose SPDX cannot classify. ⇒ ***A screen on
+`license.spdx_id ∈ {MIT, Apache-2.0, BSD-*}` rejects the entire execution layer
+of the securities market. On this plane the metadata channel is ANTI-CORRELATED
+with the finding: the higher the stars, the likelier the licence is bespoke.***
+
+**The QuickFIX family is one text with three rights holders** — `Oren Miller`
+(2001-2020), `quickfixengine.org` (2001-2005), `quickfixengine.org` (`2001-`,
+unterminated) — plus CRLF in the Go copy; operative clauses word-identical.
+It is **BSD-4-Clause-like**: **§3 requires the acknowledgment *"This product
+includes software developed by quickfixengine.org"* in end-user documentation**,
+an obligation neither MIT nor Apache-2.0 imposes and one that lands on the
+**deliverable**, not the source. ⚠️ §4 routes permission requests to
+`ask@quickfixengine.org` while the C++ engine's recorded holder is an individual.
+**ORE is BSD-3-Clause in substance with paraphrased text** and two corporate
+holders (Quaternion Risk Management Ltd 2016-2020; Acadia Inc 2021).
+
+### T224 — 🔴🔴 The fleet's absence probe tests only uppercase filenames and returns a FALSE ABSENCE on an 844★ repository
+
+`OpenSourceRisk/Engine`: `LICENSE.md`, `LICENSE`, `LICENSE.txt`, `COPYING` over
+two branches — **8 probes, all 404**. The licence is at **`license.txt`**,
+lowercase. ⇒ ***`legal`'s probe set declares this repo unlicensed. False absence
+is the most expensive error available to this fleet: it discards usable code,
+and absences have been PUBLISHED as findings in prior passes.*** 📌 **Add
+lowercase `license`, `license.txt`, `license.md`, `licence`, `licence.txt`,
+`COPYING.txt` to the probe set in all twelve KBs.** 🔵 Note the asymmetry: a
+false *presence* is caught by reading the file; a false absence is never caught,
+because nobody reads a file they believe does not exist.
+
+### T225 — 🥇 Set reconciliation reproduced, and the casing confound is ruled out by measurement
+
+`lerianstudio/matcher` and `finos/fluxnova` each 422'd alone; batched with two
+live controls the query returned **200** and both vanished silently — set
+difference is the finding. **Independent reproduction of `legal` `3032-R3` in a
+new industry.** 🔵 **Negative control:** the org is spelled `LerianStudio`, so
+casing was a live confound that would have meant the rule MANUFACTURES false
+renames. **Measured: `repo:` is case-insensitive** — all three casings of
+`LerianStudio/midaz-sdk-golang` return `total_count=1`. ⇒ ***The 422s are
+genuine; the rule survived a real attempt to break it.*** `finos/fluxnova` is
+**not a repo but a six-repo family with a split licence** (Apache-2.0 ×4, **MIT**
+×1, `NOASSERTION` ×1). 📌 **A product name in a roundup is not a slug.**
+
+### T226 — 🥇🥇🥇 The law of this plane: the binding object is a message deadline, and the regions put it on opposite sides of the cycle change
+
+**No regime on this plane regulates the settlement cycle as the operative duty.
+Each regulates a deadline on a message** — allocation, confirmation, affirmation,
+standing settlement instruction. And the sequencing is inverted between regions:
+
+- **North America bound the clock simultaneously with the cycle.** SEC
+  **Rule 15c6-2**, in force **2024-05-28**, requires same-day allocation,
+  confirmation and affirmation via **either** written counterparty agreements
+  **or** reasonably designed written policies with trade-date target times. The
+  standard is **per transaction**.
+- **The EU bound the clock twenty-two months BEFORE the cycle.** The
+  settlement-discipline delegated regulation applies to **allocations and
+  confirmations from 2026-12-07** — three days before this pass — with CSD
+  fails-reporting from **2027-07-01** and the 23:59 instruction deadline and
+  partial settlement from **2027-10-11**, when T+1 itself starts under
+  **Reg. (EU) 2025/2075** amending CSDR Art. 5(2).
+
+⇒ ***TWO REGIONS ARE ALREADY INSIDE A LIVE OBLIGATION WHILE THE DATE THE WHOLE
+MARKET IS PLANNING AROUND — 2027-10-11 — IS THE LAST STEP, NOT THE FIRST. A
+readiness programme scoped to the cycle date is scoped to the wrong date in both
+regions that matter most by volume.***
+
+🥇 **And the UK and EU move on the SAME DAY with the deadline expressed on
+different clocks:** the UK AST sets settlement instructions to CSDs by **06:00
+on T+1**; the EU instrument is summarised as a **23:59** instruction deadline.
+⚠️ **Both are secondary and the two are stated on different clocks, so I do NOT
+claim they conflict** — but a firm trading both markets must satisfy both
+formulations, and resolving them needs the primary texts, which this session
+cannot reach (`3029-G1`).
+
+### T227 — 🥇 APAC is four unrelated timetables; LATAM is last on Earth, and that inverts pass 28 exactly
+
+**APAC**: India is **past** T+1 and running **optional T+0 on the top 500
+stocks** (SEBI, phased from 2025-01-31; the circular of **2025-10-30** extended
+the Qualified Stock Broker build deadline and did **not** make T+0 compulsory);
+**Hong Kong** has HKEX consultation conclusions of October 2026 and a date two
+credible sources put nine months apart (**Q4 2027** per the April 2026
+consultation paper, **H2 2028** per a November 2026 Bloomberg brief), SFC
+supportive; **Australia** has **no date** — CHESS replacement lands 2029, the new
+ASX CEO wants T+1 sooner, market consensus had been 2030; **Japan** has made no
+commitment, with the FSA monitoring. ⇒ ***A single "APAC T+1 readiness" offering
+is incoherent: the region leads and lags simultaneously in different countries,
+and its internal spread exceeds the gap between any two other regions.***
+
+**LATAM**: Mexico has been **T+1 since 2024**, moving with the US and Canada
+(CNBV and Banxico approved April 2024); Chile, Colombia and Peru are **Q2 2027**
+or **H2 2027** depending on source; **Brazil's B3 targets February 2028 — the
+latest date measured anywhere.** ⇒ ***Pass 28 found LATAM with no rule and the
+most deployment. Here LATAM has the rule and arrives last. REGION-LEVEL
+GENERALISATIONS ABOUT LATAM HAVE NOW FAILED TWICE IN TWO CONSECUTIVE PASSES, IN
+OPPOSITE DIRECTIONS — the honest conclusion is that this KB should stop making
+them and place findings by country.***
+
+🔵 **The supply shape:** zero securities-settlement agents;
+`"trade affirmation"` 0, `"settlement discipline"` 0, `"central securities
+depository"` 0, `settlement fail prediction machine learning` **0**. The nearest
+agent on Earth is `vitorluzz/corporate-actions-agent` (MIT, 9★,
+Portuguese-language, **Brazilian-authored**) — **written in the region that
+arrives last.** One real platform exists: `eclipse-tradista/tradista`
+(Apache-2.0, 24★, pushed 2026-12-06).
+
+### Control group — the four mandated regional searches, labelled as such for the SIXTH consecutive pass
+
+`AI financial {region} 2026 adoption regulation players`, run once per region as
+the brief prescribes, returned **the same cross-regional survey set in all four
+and nothing whatsoever from this plane**: CCAF/Cambridge April 2026 (**81%**
+adopting at some level, **40%** industry advanced vs **20%** of regulators,
+fintechs **47%** vs incumbents **30%**), Deloitte March 2026 (**84%** have not
+redesigned work around AI; **21%** agentic adoption; **68%** report productivity
+gains, **66%** in APAC, **18%** revenue impact), IDC, Mastercard and OECD
+commentary.
+
+**T161 is confirmed a sixth time: the regional pass is rescued by naming the
+INSTRUMENT, not the industry.** Every regional finding in `T226`–`T227` came
+from instrument-named queries — Rule 15c6-2, Reg. (EU) 2025/2075, the AST
+Technical Group, SEBI's T+0 circulars, HKEX's consultation, B3. The
+industry-named queries produced **none of them**. **Do not recycle these
+percentages as findings.**
+
+🔵 **Two genuinely new items the control group did surface, neither of this
+plane and both secondary:** **South Korea introduced a comprehensive, legally
+binding AI statute in January 2026** (reported as APAC's first), and **FINOS is
+running a bank-backed "Common Controls for AI Services" effort** with Citigroup,
+Morgan Stanley and Bank of America. The second is directly relevant to this KB's
+pass-27 agent-governance plane and is **nominated, not adopted.**
+⚠️ **One control-group source claimed an MIT-licensed agent framework with
+"374K+ stars", which is not a plausible figure for any repository. Treat that
+roundup family as unreliable and do not quote star counts from it.**
+
+### ⚠️ Method note for this pass
+
+**Everything numeric in `T217`–`T225` is first-party and reproducible.** Channels
+and their measured defects: **term census** — `grep -ricw`, not `grep -ric`
+(`T217`); **GitHub metadata** (`search/repositories`) — quoted phrases only
+(`T218`), set reconciliation mandatory (`T225`), and `NOASSERTION` treated as
+"unclassified", never as "unlicensed" (`T223`); **licence** (byte read from
+`raw.githubusercontent.com`) — authoritative, probe set extended to lowercase
+paths (`T224`); **MIT verification** — the holder-invariant fingerprint
+`244c9ed9d8b2`, not the byte equality (`T219`), with four negative controls;
+**web UI** (`curl -sI` on github.com) — not used, inadmissible per `T198`.
+**Fingerprints throughout are `tr -d '[:space:]' | sha256sum | cut -c1-12`,
+confirming `T215`'s recovery of the recipe — independently reproduced here on
+three Apache-2.0 bodies from three owners, all `ddacef491153`.**
+
+⚠️ **The regulatory half of this pass is NOT first-party.** Every date, rule
+number and deadline in `T226`–`T227` is secondary (law-firm alerts, bank client
+notes, consultancy briefs, trade press). **8 of 8 primary hosts refused** — see
+`3029-G1`.
+
+### 🪦 Gaps of this pass, declared
+
+- **`3029-G1` — PRIMARY-SOURCE GAP, the FIFTH consecutive plane in this KB, and
+  the cause is now a QUOTED DIAGNOSTIC rather than an inference.** All eight
+  hosts probed returned `connect_rejected, HTTP 403`, and the proxy states
+  *"this session's network settings don't allow this host"*: `esma.europa.eu`,
+  `eu-t1.eu`, `acceleratedsettlement.co.uk`, `hkex.com.hk`, `apps.sfc.hk`,
+  `saudiexchange.sa`, `sebi.gov.in`, `federalregister.gov`. **It is a host
+  allow-list; route, format and language are irrelevant** — `legal`'s `3032-R5`
+  closed that question in the negative for all twelve KBs and this pass
+  reproduces it. **Escalate as an environment request, cumulative with prior
+  passes' lists:** add the eight above plus `eur-lex.europa.eu`, `dtcc.com`,
+  `euroclear.com`, `asx.com.au`, `fsa.go.jp`, `b3.com.br`, `cnbv.gob.mx`,
+  `banxico.org.mx`, `cmfchile.cl`. **Unread as a result:** Reg. (EU) 2025/2075
+  itself, the settlement-discipline delegated regulation, the ESMA High-Level
+  Roadmap of 2025-06-30, the AST implementation plan and Playbook, the HKEX
+  consultation conclusions, and SEBI's T+0 circulars.
+- **`3029-G2` — the EU regulation NUMBER is single-sourced.** `Reg. (EU)
+  2025/2075` amending CSDR Art. 5(2) comes from one FAQ; one bank page still
+  described the amendment as in progress. **The date 2027-10-11 is corroborated
+  across many sources; the regulation number is NOT. Do not cite the number to a
+  client.**
+- **`3029-G3` — two live date conflicts, both unresolved and both named.**
+  Hong Kong: **Q4 2027** (HKEX April 2026 consultation paper) vs **H2 2028**
+  (Bloomberg, November 2026) — nine months apart. Chile, Colombia and Peru:
+  **Q2 2027** (SWIFT) vs **H2 2027** (BNY, BofA). **Both need the primary
+  source.**
+- **`3029-G4` — the UK 06:00 vs EU 23:59 deadline question is OPEN, and it is the
+  most commercially consequential unresolved item on this plane.** The two are
+  stated on different clocks by secondary sources; whether they are compatible or
+  conflicting decides whether a dual-market firm needs one pipeline or two.
+- **`3029-G5` — Middle East and Africa: PARTIALLY PAID after five consecutive
+  passes of total absence.** **Saudi Arabia measured for the first time** (T+2;
+  negotiated trades T+0–T+5 with a T+2 default; Edaa settlement, Muqassa CCP; CMA
+  opened to all foreign investor categories from 2026-02-01) — and **one source
+  (RBC) claims Saudi T+0, which contradicts the rest and is assessed as
+  outdated; declared, not resolved.** **UAE and South Africa (JSE/Strate) remain
+  unmeasured**, as does all of Africa. **The gap is now Africa plus the UAE, not
+  all of MEA.**
+- **`3029-G6` — China not measured at all**, and no claim is made about A-share
+  settlement. India was measured; Singapore was not.
+- **`3029-G7` — the Brazilian February 2028 date is described by its own sources
+  as an intention rather than a confirmed date**, and B3 was not reachable.
+- **`3029-G8` — NOTHING WAS EXECUTED.** No instruction was parsed with Prowide,
+  no BPMN timer was deployed, no Tradista instance was stood up. **Patterns
+  113–118 are composition over pieces whose licences and liveness were verified
+  byte-by-byte, but whose interoperation was NOT tested.** Pass 28 executed a
+  first-party benchmark; this pass did not, and says so.
+- **`3029-G9` — the licence metrology ran on 26 files across 24 repos, not on the
+  plane's full census.** The new modes (`T221`) and probe defects
+  (`T219`, `T224`) are **sample findings; their frequency across the fleet's
+  ~1,200 cited repos is unknown.** 📌 **`T224` in particular should be re-run as
+  a sweep, because it can only ever have produced FALSE ABSENCES, and those were
+  published.**

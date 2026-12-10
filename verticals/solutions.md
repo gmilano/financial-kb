@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Vertical Platforms — Financial Services
@@ -1995,3 +1995,85 @@ mid-2027, MAS wants a plan by 30 Jun 2027, Treasury wants vendor posture. **The
 same CycloneDX inventory feeds all three** with different wrappers — the same
 economics as pass 27's OCC/MAS evidence pack, but with a standardised payload
 instead of a hand-rolled one.
+
+## Pass 29 (2026-12-10) — the settlement vertical: one real platform, and the "platform" everyone actually runs is a vendor network you cannot self-host
+
+**Plane: securities settlement acceleration.** The Odoo-for-ERP question on this
+plane — *what working system do we start from and put an agentic layer on?* —
+has an unusually clean answer in two halves, and the halves point in opposite
+directions.
+
+### Half one: there is exactly one self-hostable, permissive, living platform
+
+| Platform | Repo | License | Stars | Push | Stack | Use case |
+|---|---|---|---|---|---|---|
+| Eclipse Tradista | [eclipse-tradista/tradista](https://github.com/eclipse-tradista/tradista) | Apache-2.0 (verbatim, `ddacef491153`) | 24 | 2026-12-06 | Java, Jakarta EE | Cross-asset capital-markets platform: trading, risk, **post-trade**. Eclipse Foundation governance, so the IP provenance is clean and the project outlives its founders |
+| Tradista demo | [oasuncion/tradista-demo](https://github.com/oasuncion/tradista-demo) | Apache-2.0 | 8 | 2026-12-06 | Docker | Pre-configured environment — the cheapest way to evaluate the above |
+| FluxNova BPM | [finos/fluxnova-bpm-platform](https://github.com/finos/fluxnova-bpm-platform) | Apache-2.0 | 119 | 2026-12-09 | Java, BPMN/DMN | Not settlement-specific, but it is the **workflow engine with escalation and timers** that this plane's duty actually needs. FINOS-governed, created 2025-11-13 |
+
+🟢 **Tradista is the real answer to "what do we fork".** 24★ is small, but it is
+Apache-2.0, actively pushed four days before this pass, under a foundation, and
+it already models post-trade. Everything else measured on this plane at platform
+scale is either proprietary or a 0★ portfolio project.
+
+### Half two: the thing a bank calls "the settlement platform" is not software it can hold
+
+**Settlement happens at a CSD, and a CSD is not forkable.** Census result that
+makes this concrete: `"central securities depository" in:name,description`
+returns **0 repositories**. Not few — zero. The institutions in the critical
+path are:
+
+| Layer | Who | Can Globant self-host it? | What is open |
+|---|---|---|---|
+| CSD / settlement finality | DTCC (US), Euroclear, Clearstream, CREST (UK), Edaa (Saudi), B3 (Brazil), Indeval (Mexico) | **No** | Nothing. Zero repos name the institution class |
+| CCP / clearing | NSCC, Muqassa (Saudi), and national equivalents | **No** | Nothing |
+| Network / messaging | SWIFT (MT and MX) | **No** — but the *grammar* is open | **Prowide, Apache-2.0** — full MT and ISO 20022 model and parser |
+| Matching / confirmation | Vendor platforms (CTM-class services) | **No** | Nothing permissive measured |
+| **The firm's own instruction pipeline** | the client | **Yes** | **This is the whole opportunity** |
+
+⇒ ***The vertical "platform" on this plane is the client's own side of the wire,
+and it is the only part that is both unregulated as to implementation and
+mandatory as to outcome.*** The regimes do not tell a firm what software to run.
+They tell it that an allocation, a confirmation and an affirmation must be
+**done by a time**. Everything on the client's side of that boundary is a
+greenfield build on permissive foundations — and everything past it is somebody
+else's network.
+
+### What "customise with AI on top" means here, concretely
+
+The agentic layer that fits is **not** a settlement engine. It is an
+**exception-triage loop with a clock**, sitting on three permissive pieces that
+all exist today:
+
+1. **Prowide** (Apache-2.0) to parse and construct the MT54x / `sese.*`
+   instruction and to validate it structurally before it is sent.
+2. **FluxNova BPM** (Apache-2.0) for the deadline itself — BPMN timer events are
+   the native expression of *"affirm by 21:00 on trade date or escalate"*.
+3. **An LLM agent** for the only genuinely judgemental step: reading a mismatched
+   allocation or a stale standing settlement instruction and proposing the fix,
+   with a human approving it.
+
+Recipes with the wiring are **Patterns 113–118** in `compose/patterns.md`.
+
+⚠️ **The honest limitation, stated because it bounds every sale on this plane:**
+a firm can build all three and still fail, because **settlement failure is
+frequently the counterparty's fault, and no amount of first-party software
+reaches the counterparty's reference data.** That is the same structural ceiling
+pass 25 measured on the crypto travel rule — *the unit of compliance is a
+counterparty, not a file* — and this plane reproduces it independently. Sell the
+firm's own readiness, never a fail-rate guarantee.
+
+### Regulator and industry "toolkits" on this plane, assessed
+
+Following pass 28's finding that regulators' toolkits are PDFs: **the UK is the
+exception, partially.** The Accelerated Settlement Taskforce Technical Group has
+published a **Code of Conduct**, an **implementation plan** (reported
+2026-10-16), a **T+1 Implementation Toolkit** containing a scorecard and a
+readiness checklist, and committed to a **transition-weekend Playbook** covering
+a "happy day" scenario plus exceptions including heightened volatility and
+cyber-attack. ⚠️ **All of this is secondary-sourced: `acceleratedsettlement.co.uk`
+returned HTTP 403 from this session (see `3029-G1`), so the documents were not
+read and the Playbook's publication could not be confirmed.** It is still the
+richest published readiness artefact on the plane in any region, and it is free —
+**a Globant readiness assessment should be scored against the UK scorecard even
+for a non-UK client**, because no other region published one.

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Composition Patterns — Financial Services
@@ -5681,3 +5681,211 @@ load balancers, service meshes, API gateways — and record its key-exchange
 capability.** Nobody has measured any institution's inspection layer, in any
 region. **It is the highest-value unasked question on this plane and the client
 owns the only vantage point from which it can be answered.**
+
+## Pattern 113 — The affirmation clock: a BPMN timer over an ISO 15022 instruction, which is the artefact this plane does not have (North America, EMEA)
+
+**Problem.** The duty on this plane is *"allocate, confirm and affirm by a time
+on trade date"* — SEC Rule 15c6-2 in North America since 2024-05-28, the EU
+settlement-discipline rules on allocations and confirmations since 2026-12-07.
+**Measured: `"trade affirmation"` returns 0 repositories worldwide.** No open
+source expresses the deadline.
+
+**Wiring — three pieces, all Apache-2.0, all verified verbatim this pass.**
+
+1. **[`prowide/prowide-core`](https://github.com/prowide/prowide-core)**
+   (Apache-2.0, `ddacef491153`, 296★) parses and constructs the **MT54x**
+   settlement instruction and the MT51x confirmation. Use
+   **[`prowide/prowide-iso20022`](https://github.com/prowide/prowide-iso20022)**
+   (Apache-2.0, same fingerprint, 240★) for the `sese.*` equivalents where the
+   counterparty is on ISO 20022.
+2. **[`finos/fluxnova-bpm-platform`](https://github.com/finos/fluxnova-bpm-platform)**
+   (Apache-2.0, 119★, pushed 2026-12-09) holds the clock. A BPMN **boundary
+   timer event** on the "awaiting affirmation" task *is* the regulation,
+   expressed executably: fire at the cut-off, route to the exception path.
+3. **[`finos/fluxnova-modeler`](https://github.com/finos/fluxnova-modeler)**
+   (**MIT**, verbatim `244c9ed9d8b2`, 32★) so the operations team edits the
+   cut-off time without a deployment. **This matters commercially: cut-offs
+   differ per counterparty and per market, and a hard-coded time is a change
+   request every time a broker moves its deadline.**
+
+**Build the timer against the stricter of the two standards, not the local one.**
+Rule 15c6-2 is a **per-transaction** obligation — a reported SEC staff position
+is that a 90% same-day affirmation rate does not satisfy it. **Design for 100%
+with an escalation path, not for a rate.**
+
+⚠️ **Do not let the agent affirm.** Affirmation is an assertion that the trade's
+economics are agreed. Put the LLM on *proposing* the fix to a mismatch and a
+human on accepting it — the same boundary `legal` pass 32 found the world's only
+conflicts agent drawing deliberately.
+
+---
+
+## Pattern 114 — The SSI hygiene sweep: the cheapest first engagement on this plane, and it needs no regulation to justify (Global)
+
+**Problem.** Most settlement fails trace to a wrong or stale **standing
+settlement instruction** — which account at which custodian. Compressing the
+cycle removes the slack in which someone fixed it by phone. **Measured: `SSI`
+returns 1,554 substring hits across this KB and **zero** at word boundary
+(`T217`); `"settlement instruction"` returns 17 repos, ceiling 1★.** There is no
+product.
+
+**Wiring.**
+
+1. **Extract** every SSI the firm holds, per counterparty, per market, per
+   security type.
+2. **Validate structurally** with **Prowide** — a `:95P:` BIC that is not a
+   valid BIC, a missing place of settlement, a safekeeping account that does not
+   match the depository. This is pure parsing and it is free.
+3. **Validate semantically** with the LLM against the counterparty's own
+   published custody details and the client's contract set. This is the step
+   that cannot be done with a schema.
+4. **Reconcile against outcomes** — join to historical fails. An SSI that
+   precedes a cluster of fails is wrong regardless of whether it parses.
+5. **Rank by exposure**, not by count: one wrong SSI on a high-volume
+   counterparty outweighs fifty dormant ones.
+
+🥇 **Why this is the right opening move: it is justified by cost, not by
+compliance, so it sells in all four regions on the same day — including the
+twelve APAC and LATAM markets with no date at all.** A fail costs funding,
+interest claims and buy-in risk today, under T+2, in every market.
+
+---
+
+## Pattern 115 — The jurisdiction clock table, published as the artefact three planes have now asked for (Global)
+
+**Problem.** `gaming` cycle 44 asked for a jurisdiction-aware clock, cycle 45
+for a per-jurisdiction threshold table, `legal` pass 32 for a per-jurisdiction
+sweep domain — and now this plane needs a per-market **cut-off and cycle**
+table. **Four independent planes across three industries converge on the same
+absent primitive, and it does not exist in the open in any of the twelve KBs.**
+
+**Seed it with the rows this pass measured. One row per market; the parameter,
+not the prose, is the deliverable.**
+
+| Market | Cycle today | Cycle date | Instruction/affirmation deadline | Source quality |
+|---|---|---|---|---|
+| US | T+1 | live 2024-05-28 | same-day allocation/confirmation/affirmation, **per transaction** | secondary, strong |
+| Canada | T+1 | live May 2024 | aligned with US | secondary |
+| Mexico | T+1 | live May 2024 | not located | secondary |
+| EU | T+2 | **2027-10-11** | allocations/confirmations duty **live 2026-12-07**; 23:59 instruction deadline from 2027-10-11 | secondary; reg. number single-sourced (`3029-G2`) |
+| UK | T+2 | **2027-10-11** | instructions to CSDs by **06:00 on T+1** | secondary |
+| Switzerland | T+2 | 2027-10-11 (voluntary, SIX) | not located | secondary |
+| Saudi Arabia | **T+2** (negotiated T+0–T+5, default T+2) | none announced | not located | secondary; one source conflicts (`3029-G5`) |
+| India | **T+1 + optional T+0 (top 500)** | T+0 phased from 2025-01-31 | not located | secondary |
+| Hong Kong | T+2 | **Q4 2027 or H2 2028 — DISPUTED** | not located | secondary, conflicting (`3029-G3`) |
+| Australia | T+2 | **none set** (CHESS replacement 2029) | n/a | secondary |
+| Japan | T+2 | **none** | n/a | secondary |
+| Chile / Colombia / Peru | T+2 | **Q2 2027 or H2 2027 — DISPUTED** | not located | secondary, conflicting (`3029-G3`) |
+| Brazil | T+2 | **Feb 2028 (intention)** | not located | secondary (`3029-G7`) |
+
+**Thirteen rows, every one measured this pass, every source-quality column
+filled honestly.** 📌 **Ship it as data — YAML or a table — with a
+`source_quality` field per row, so the eight "not located" cells are visible to
+whoever uses it rather than silently defaulting.** The empty cells are the
+product roadmap.
+
+---
+
+## Pattern 116 — The CDM adoption with its patent grant actually accepted, which is a one-line step nobody is selling (EMEA, Global)
+
+**Problem.** A client adopting the **FINOS Common Domain Model** for post-trade
+lifecycle events gets a real, royalty-free patent grant — **but only if it
+performs one of three affirmative acts** (§2.1.3). Apache-2.0 grants patents on
+receipt; the Community Specification License 1.0 does not. **An implementer who
+does nothing has no patent licence.**
+
+**Wiring — four steps, the first three are paperwork and the fourth is code.**
+
+1. **Pin the version deliberately and record why.** `NOTICE.md` states that CDM
+   **before 4.0.0** is under the **ISDA CDM™ License**, not the Community
+   Specification License. **Pinning a pre-4.0.0 tag changes which licence
+   governs** (`T221`). Pin **≥ 4.0.0** unless there is a reason not to.
+2. **Accept the licence, by the route that leaves a public record:** open a pull
+   request to the repository's acceptance register adding licensee name,
+   authorized individual with system identifier, and specification version.
+   ⚠️ **The licence text cites `Notices.md`; the file in the repository is
+   `NOTICE.md` and its own prose calls it `Notice.md` — three spellings
+   (`T222`). Use the file that exists.** Consider adding *"or later"* after the
+   version, which the register explicitly permits.
+3. **Also ship the licence in the source root**, which is independently
+   sufficient under §2.1.3.1 and costs nothing. **Belt and braces, because the
+   PR route depends on a maintainer merging.**
+4. **Know which obligation you are under.** §1.2 requires attribution to the
+   Working Group for **derivative works of the model** and **explicitly does not
+   require it for implementations.** Generating code from the CDM is an
+   implementation; forking and editing the model files is a derivative work.
+
+🥇 **Sell this as a deliverable line item.** It is twenty minutes of work, it is
+checkable, it is the difference between having and not having a patent licence on
+the domain model that ISDA, ISLA and ICMA sponsor — and no consultancy is
+putting it on a statement of work.
+
+---
+
+## Pattern 117 — Shipping on the bespoke-licence execution layer without tripping the advertising clause (Global)
+
+**Problem.** The securities execution layer is excellent, permissive and
+**unreadable by SPDX**: six of this plane's eight highest-starred repos report
+`NOASSERTION` (`T223`). Two of them impose obligations MIT and Apache-2.0 do
+not, and those obligations land on the **client deliverable**, not the source.
+
+**The compliance steps, by component.**
+
+| Component | Licence in substance | What you must actually do |
+|---|---|---|
+| [`quickfix/quickfix`](https://github.com/quickfix/quickfix), [`quickfix-j/quickfixj`](https://github.com/quickfix-j/quickfixj), [`quickfixgo/quickfix`](https://github.com/quickfixgo/quickfix) | QuickFIX Software License 1.0, **BSD-4-Clause-like** | **§3: put *"This product includes software developed by quickfixengine.org (http://www.quickfixengine.org/)"* in the END-USER DOCUMENTATION** (or in the software itself where third-party acknowledgments normally appear). **§4/§5: do not use the QuickFIX name to endorse the deliverable and do not name it "QuickFIX".** Record which engine you shipped — the three copies have **three different rights holders** |
+| [`OpenSourceRisk/Engine`](https://github.com/OpenSourceRisk/Engine) | bespoke, **BSD-3-Clause in substance** | Retain the notice in source, reproduce it in binary documentation, **do not use the holders' names or "Open Source Risk Group" to endorse the deliverable.** No advertising clause |
+| [`finos/common-domain-model`](https://github.com/finos/common-domain-model), [`finos/FDC3`](https://github.com/finos/FDC3) | Community Specification License 1.0 | Pattern 116 |
+| Prowide, Tradista, FluxNova BPM | **Apache-2.0, verbatim** | `NOTICE` propagation only. Nothing unusual |
+
+📌 **Put the attribution block in the deliverable's documentation template at
+project start, not at handover.** The BSD advertising clause is the single most
+commonly violated open-source obligation in financial software, and it is
+violated by omission in a document, not by anything in the code.
+
+🔵 **And set the licence screen correctly for this plane:** `NOASSERTION` means
+*"GitHub could not classify it"*, **never** *"unlicensed"*. Read the file. The
+probe must include **lowercase paths** — ORE's licence is at `license.txt` and
+eight uppercase probes returned 404 (`T224`).
+
+---
+
+## Pattern 118 — The fail-prediction model, which is the one genuinely unbuilt thing with a measured zero (APAC, LATAM)
+
+**Problem.** `settlement fail prediction machine learning` returns **zero
+repositories.** The plane's highest-value predictive question — *which of
+today's trades will fail, early enough to fix it* — has never been attempted in
+the open, while the EU is about to require **CSDs to report settlement-fails
+data from 2027-07-01** and the UK has published a readiness **scorecard**.
+
+**Wiring, and the order matters because step 1 is what makes the rest honest.**
+
+1. **Label the data first, from the firm's own settlement outcomes.** Fails are
+   recorded; this is a supervised problem with a free label. Do not start from
+   features.
+2. **Features that are available BEFORE the cut-off, and only those.** Anything
+   known only after the deadline leaks. Candidates: counterparty, market,
+   security type, SSI age and edit history (Pattern 114), allocation timestamp,
+   whether the confirmation matched first time, size versus the counterparty's
+   usual, and whether the security is on loan.
+3. **Score at the allocation step, not at end of day** — a prediction that
+   arrives after the cut-off has no action attached to it.
+4. **Route, do not decide.** The output is a work queue ranked by expected cost
+   of failure, consumed by Pattern 113's exception path.
+5. **Gate on a correctness assertion before reporting any metric**, per this
+   KB's `T213`: a model timed on the error path measures nothing.
+
+🥇 **Why APAC and LATAM.** India already runs **optional T+0 on its top 500
+stocks** — the only market on Earth where same-day settlement is live at scale,
+which means **the shortest fix window and therefore the highest value per
+correct prediction.** Brazil, arriving in **February 2028**, has the longest
+runway to build and validate the model before its cycle compresses. **These are
+the two markets where the economics are best, and both are outside the regions
+that normally get sold this work.**
+
+⚠️ **The ceiling, stated because it bounds the sale:** many fails originate in
+the **counterparty's** reference data, which no first-party model observes.
+Predict the firm's own contribution and say so — this reproduces pass 25's law
+that *the unit of compliance is a counterparty, not a file*. **Never quote a
+fail-rate guarantee.** 🪦 **And note `3029-G8`: nothing in Patterns 113–118 was
+executed this pass. The pieces are verified; their interoperation is not.**

@@ -1,13 +1,236 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-10 (pass 29)
+
+**Plane: securities settlement acceleration** (`intel/trends.md` **§29**). This
+entry is the **metrology, supply and channel-defect** half; the duty, the
+regional asymmetry and the empty agent layer are in `agents/trending.md`.
+**Four measurement rules the fleet has been using are corrected here, and three
+of the four were producing wrong answers silently.**
+
+### 🥇🥇🥇 `T217` — the fleet's virginity census is inflated by orders of magnitude on short acronyms, and this plane was one step from being wrongly declared occupied
+
+Every pass of this fleet decides whether a plane is virgin with a term census.
+The census is run with `grep -ric`, which is **substring** matching. Measured on
+this KB's own 32,148 lines:
+
+| Term | `grep -ric` (substring) | `grep -ricw` (word boundary) | Inflation |
+|---|---|---|---|
+| `SSI` | **1,554** | **0** | the entire count is false |
+| `CSD` | 2 | **0** | all false (matched `CSDR`) |
+| `fail` | 197 | 23 | 8.6× |
+| `matching` | 55 | 55 | clean |
+| `allocation` | 21 | 20 | 1.05× |
+
+**`SSI` — standing settlement instruction, a core term of this plane — returned
+1,554 hits and the true count is zero.** Enumerated, the 1,554 are
+`permissive` (530), `accessibility` (109), `session` (86), `permission` (49),
+`submission` (45), `commission` (44), `missing` (42) and similar. ⇒ ***A census
+that reports 1,554 hits on a plane's core term reads as "thoroughly covered" and
+would have closed this plane unopened. The defect is invisible because the number
+looks authoritative and the word looks specific.*** 📌 **Fix, one flag:
+`grep -ricw` for any term of four characters or fewer, always, in all twelve
+KBs. Long multi-word phrases are unaffected — which is why this went unnoticed
+for twenty-nine passes.**
+
+### 🥇🥇🥇 `T218` — GitHub's unquoted multi-word search inflates by up to a factor of infinity, and the universal noise floor has a second named corpus
+
+GitHub tokenises an unquoted multi-word query and matches the words
+**independently and anywhere**. Any sufficiently long text dump in a
+`description` therefore matches almost any query. Measured, same day, same
+qualifier:
+
+| Query (`in:name,description`) | Unquoted | `"Quoted"` | Inflation |
+|---|---|---|---|
+| `trade affirmation` | 15 | **0** | **infinite — every hit false** |
+| `settlement discipline` | 2 | **0** | **infinite** |
+| `securities settlement` | 188 | 18 | **10.4×** |
+| `post-trade` | 1,339 | 296 | 4.5× |
+| `settlement fail` | 101 | 25 | 4.0× |
+| `settlement cycle` | 43 | 9 | 4.8× |
+| `T+1 settlement` | 51 | 27 | 1.9× |
+| `central securities depository` | 0 | **0** | consistent true zero |
+
+⇒ ***The two most consequential terms on this plane both collapse to ZERO when
+quoted. An unquoted census would have recorded "15 affirmation repos" and "2
+settlement-discipline repos" as existing supply. They do not exist.***
+
+🥇🥇 **And the culprit is nameable.** The top 8 by stars for unquoted
+`securities settlement` contained **seven repositories whose descriptions are the
+Bee Movie script**: `danderfer/Comp_Sci_Sem_2` (235★),
+`MarkipTheMudkip/in-class-project-2` (98★), `S4ltster/Beemovie` (53★),
+`landonasato/Function` (40★), `HimangshuCyber/Math-Quiz` (34★), and others
+opening *"According to all known laws of aviation, there is no way a bee should
+be able to fly."* ⇒ ***This CONFIRMS `legal`'s pass-32 finding (`T177`) that the
+noise floor is a property of the CORPUS, not the vocabulary — reproduced in a
+different industry with a COMPLETELY DIFFERENT corpus — and it extends the
+fleet's named blacklist from one text-dump family to two.*** 📌 **Add the Bee
+Movie cluster to the blacklist alongside `chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020`
+and `Sfedfcv/redesigned-pancake`. Better still: quote the phrase and the whole
+class disappears without a blacklist at all.**
+
+### 🥇🥇🥇 `T219` — the MIT equality probe has four failure modes, all decomposed to the byte, and it is replaced by one holder-invariant fingerprint
+
+`legal` pass 32 left the rule *"rest = bytes(file) − bytes(holder) ∈ {1057, 1067}
+⇒ verbatim MIT"*, having already corrected two normalisation biases. Run on nine
+MIT repos of this plane: **seven landed on exactly 1057. Two deviated, and both
+are verbatim MIT.**
+
+**`finos/fluxnova-modeler`, deviation +48, decomposed CONSTRUCTIVELY:**
+
+| Step | Bytes | Delta |
+|---|---|---|
+| raw file | 1,126 | — |
+| `The MIT License (MIT)` → `MIT License` | 1,116 | **−10** (confirms `legal`'s title finding exactly) |
+| remove the **second** copyright line (`Copyright (c) 2025-present FINOS`) | 1,083 | **−33** |
+| year **range** `2015-2025` → single year `2024` | 1,078 | **−5** |
+| minus holder `Camunda Services GmbH` (21 B) | **1,057** | **exact** |
+
+10 + 33 + 5 = 48. **Two failure modes neither `gaming` nor `legal` had caught:**
+
+- **Multiple copyright lines.** The probe subtracts **one** holder. A verbatim
+  MIT with two rights holders cannot satisfy the equality. ⇒ ***And this is not
+  an edge case: two copyright lines is exactly what a FORK OR STEWARDSHIP
+  TRANSFER produces — precisely the case where licence provenance matters most.
+  THIRD SYSTEMATIC BIAS IN THE FLEET'S CATALOGUE, after `legal`'s bias against
+  non-ASCII holders (LATAM and Iberia) and against incorporated entities
+  (`Inc.`, `Ltd.`): this one is biased against TRANSFERRED STEWARDSHIP.***
+- **Year ranges.** `2015-2025` is 5 bytes wider than `2024`. Every verbatim MIT
+  with a year range deviates by exactly +5 — **a bias against long-lived
+  projects.**
+
+**`noxinsun-source/settle-recon`, deviation +1:** one trailing blank line. Body
+verbatim, confirmed by fingerprint.
+
+📌 **THE REPLACEMENT, AND IT RETIRES THE ARITHMETIC. Normalise the title, delete
+every `^Copyright…$` line, strip ALL whitespace, SHA-256, first 12 chars:**
+
+> **verbatim MIT ⇒ `244c9ed9d8b2` (869 characters).**
+
+**Applied: 10 of 10 MIT repos on this plane confirmed verbatim**, including both
+deviators. **Four negative controls correctly rejected:** Apache-2.0
+(`ddacef491153`, 8,641 chars), ORE's bespoke BSD (`b5563ee2f9cf`, 1,274),
+QuickFIX's bespoke licence (`742bbcb5325b`, 1,696), Community Specification
+License 1.0 (`6752157dc9c2`, 13,735). ⇒ ***One value, no arithmetic, and immune
+to all four failure modes AND all three biases at once, because holder, year
+format, copyright-line count, title variant and whitespace are all normalised
+away before hashing.***
+
+### 🥇🥇 `T220` — the Apache-2.0 "11,357–11,358 B" range is not two variants; it is one file plus a leading newline, proven by reconstruction
+
+The fleet has carried `Apache-2.0 = 11,357–11,358 B` as a two-valued anchor.
+Measured on two files from the same publisher:
+
+| Repo | Bytes | Lines | Whitespace-collapsed fingerprint | First byte |
+|---|---|---|---|---|
+| `prowide/prowide-core` | **11,358** | 202 | `ddacef491153` | `\n` |
+| `prowide/prowide-iso20022` | **11,357** | 201 | `ddacef491153` | `A` of `Apache License` |
+
+**The fingerprints are identical. Stripping the leading newline from the first
+makes it byte-identical to the second — asserted byte-for-byte, not inferred.**
+⇒ ***The range is an artefact of ONE whitespace character. A ±1 byte delta on
+any licence is whitespace until proven otherwise, and the collapsed fingerprint
+is the arbiter — the byte count alone manufactures a "two variants" story that
+does not exist.*** 🔵 **Reproduced a second time in the same pass by
+`settle-recon`'s +1 trailing newline.** 🔵 **This refines rather than overturns
+`legal`'s `3032-R4`: delta-plus-`diff` is still the only thing that LOCALISES a
+change — but delta alone, at ±1, is noise.**
+
+### 🔴🔴 `T223` — six of this plane's eight highest-starred repos report `NOASSERTION`, and every one of them is permissively licensed
+
+| Repo | Stars | GitHub | Actually carries | Measured |
+|---|---|---|---|---|
+| `quickfix/quickfix` | 2,020 | `NOASSERTION` | QuickFIX Software License 1.0 | 2,073 B / `4939dfb02c28` |
+| `quickfix-j/quickfixj` | 1,164 | `NOASSERTION` | same text, holder `quickfixengine.org` 2001-2005 | 2,096 B / `a1471b7909fb` |
+| `quickfixgo/quickfix` | 905 | `NOASSERTION` | same text, CRLF, holder year `2001-` unterminated | 2,144 B / `b32976f19e80` |
+| `OpenSourceRisk/Engine` | 844 | `NOASSERTION` | bespoke, BSD-3-Clause clauses paraphrased | 1,628 B / `32ac27b80a11` |
+| `finos/common-domain-model` | 304 | `NOASSERTION` | Community Specification License 1.0 | 16,142 B / `6752157dc9c2` |
+| `finos/FDC3` | 276 | `NOASSERTION` | Community Specification License 1.0 | 16,129 B / `05d44d90e9fa` |
+
+⇒ ***A screen on `license.spdx_id ∈ {MIT, Apache-2.0, BSD-*}` rejects the entire
+execution layer of the securities market. On this plane the metadata channel is
+not merely defective — it is anti-correlated with the finding: the higher the
+star count, the more likely the licence is bespoke and unreadable by SPDX.***
+
+🥇 **The three QuickFIX copies differ ONLY in rights holder and line endings.**
+Word-level diff of the operative clauses: identical. The divergence is
+`Oren Miller` (2001-2020) vs `quickfixengine.org` (2001-2005) vs
+`quickfixengine.org` (`2001-`, no end year), plus CRLF in the Go copy. **The
+collapsed fingerprint said "three different files"; the `diff` localised it to
+the copyright line.** That is `legal`'s division of labour between probes,
+reproduced in a new licence family. ⚠️ **Due-diligence item: §4 routes written
+permission to `ask@quickfixengine.org`, but the C++ engine's recorded rights
+holder is a named individual.**
+
+### 🔴🔴 `T224` — the fleet's licence-absence probe tests only uppercase filenames, and it would have declared an 844★ repo unlicensed
+
+`OpenSourceRisk/Engine`: `LICENSE.md`, `LICENSE`, `LICENSE.txt`, `COPYING` —
+**8 probes across two branches, all 404.** The licence is at **`license.txt`**,
+lowercase. ⇒ ***`legal`'s probe set (`LICENSE`/`LICENSE.md`/`LICENSE.txt`/`COPYING`)
+returns a FALSE ABSENCE on this repository, and false absence is the most
+expensive error this fleet can make — it discards usable code and it has been
+published as a finding before.*** 📌 **Add lowercase `license`, `license.txt`,
+`license.md`, `licence`, `licence.txt`, `COPYING.txt` to the probe set in all
+twelve KBs.**
+
+### 🥇 `T225` — set reconciliation reproduced, and the case-sensitivity confound is ruled out by measurement
+
+Two slugs named by secondary roundups 422'd individually:
+`lerianstudio/matcher` and `finos/fluxnova`. Per `legal`'s `3032-R3`, batched
+with two live controls the query returned **HTTP 200** and both **vanished
+silently** — set difference `{finos/fluxnova, lerianstudio/matcher}`.
+**Independent reproduction in a new industry.**
+
+🔵 **Negative control, because the obvious confound had to be excluded:** the
+org is spelled `LerianStudio`, so the 422 might have been a casing artefact —
+which would have meant the reconciliation rule MANUFACTURES false renames.
+**Measured: `repo:` is case-INSENSITIVE.** `LerianStudio/midaz-sdk-golang`,
+`lerianstudio/midaz-sdk-golang` and `LERIANSTUDIO/midaz-sdk-golang` all return
+`total_count=1`. ⇒ ***The 422s are genuine. The confound is dead and the rule is
+stronger for having survived it.***
+
+**What the two missing slugs actually are:** `lerianstudio/matcher` does not
+exist (the org's repos are mostly `NOASSERTION`; no `matcher`).
+`finos/fluxnova` is **not a repository but a six-repo family with a split
+licence** — `fluxnova-bpm-platform` Apache-2.0 119★, `fluxnova-modeler` **MIT**
+32★, `fluxnova-control-center` Apache-2.0 15★, `fluxnova-docs-manual`
+`NOASSERTION` 13★, `fluxnova-examples` Apache-2.0 8★, `fluxnova-plugins`
+Apache-2.0 3★. 📌 **A product name in a roundup is not a slug, and the licence
+of a "project" can differ per component.**
+
+### 🔵 Dated supply observation, with its confound declared
+
+Of the 20 settlement-plane repos measured, **five were created in the ten days
+before this pass** — `settleiq` (2026-12-03), `settlement-pof-engine`
+(2026-12-04), `T1-Settlement-Monitoring` (2026-12-05), `Trade-lifecycle-tracker`
+(**created and pushed 2026-12-10, the day of this pass**) — and
+`equity-settlement-recon` on 2026-12-01. The EU allocation duty applied from
+**2026-12-07**. ⚠️ **This is a dated coincidence, NOT a measured correlation: I
+did not establish GitHub's base rate of new repository creation for comparable
+terms, and all five are 0–1★ portfolio-grade projects.** The honest reading is
+that **attention** is arriving on schedule, not capability.
+
+### 🔴 Channel status for this pass
+
+**Metadata** (`search/repositories`) — usable, with set reconciliation mandatory
+and the `NOASSERTION` caveat of `T223`. **Licence** (`raw.githubusercontent.com`
+byte read) — authoritative, with the lowercase-path correction of `T224`.
+**Primary sources** — **8 of 8 hosts refused**: `acceleratedsettlement.co.uk`,
+`esma.europa.eu`, `eu-t1.eu`, `hkex.com.hk`, `apps.sfc.hk`, `saudiexchange.sa`,
+`sebi.gov.in`, `federalregister.gov`, all `connect_rejected, HTTP 403`. 🥇 **The
+proxy now names the cause in plain text — *"this session's network settings don't
+allow this host"* — which upgrades `legal`'s `3032-R5` and this KB's `T214` from
+inference to a quoted diagnostic. It is a host allow-list. The route, the format
+and the language are irrelevant.**
 
 ## 2026-12-09 (pass 28)
 

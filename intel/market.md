@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1528,6 +1528,66 @@ TLS-terminating proxy behind it has moved its harvest-now-decrypt-later
 exposure inside its own perimeter, where no external scan can see it.**
 
 
+
+#### Pass 29 (2026-12-10) — settlement acceleration: the region that is already finished, and the only one whose obligation is per-transaction
+
+**North America is done with the cycle and still inside the duty.** T+1 went
+live **2024-05-28** across the US, Canada and **Mexico** (approved by the CNBV
+and Banxico in April 2024). There is no future date to sell against — which is
+precisely why this region is mispriced on this plane.
+
+**What binds now is SEC Rule 15c6-2**, effective the same day as T+1. It
+requires that the **allocation, confirmation and affirmation** process complete
+by end of trade date, and it offers two routes: **written agreements** with the
+counterparties involved, **or** reasonably designed **written policies and
+procedures** setting target time frames on trade date. It reaches *"any broker
+or dealer engaging in the allocation, confirmation, or affirmation process"* for
+a trade subject to Rule 15c6-1(a); an executing broker with no role in the
+process has no obligation, and where a clearing broker takes responsibility the
+executing broker is covered only to the extent it participates.
+
+🥇🥇 **The commercially decisive detail: the standard is PER TRANSACTION.** A
+reported SEC staff position is that a **90% same-day affirmation rate does not
+satisfy the rule**, because it applies to each trade. ⇒ ***Any dashboard that
+reports an affirmation RATE is reporting the wrong statistic. The compliant
+artefact is a per-trade exception queue that empties, not a percentage that
+trends up.*** ⚠️ *The 90% point is a secondary summary of staff statements; the
+two-route structure and the per-transaction framing are from the adopting
+release.*
+
+**Investment advisers** are not themselves subject to 15c6-2, but must keep
+time-stamped records of allocations and affirmations under Advisers Act
+**Rule 204-2** — and in practice broker-dealer cut-off times govern them anyway.
+**That is a second, distinct buyer in the same region with a records obligation
+rather than a process obligation.**
+
+##### Opportunities — settlement acceleration · North America
+
+1. 🥇🥇 **Re-plumb affirmation reporting from a rate to a queue.** Most firms
+   built rate dashboards in 2024 because that is what the industry published.
+   The rule is per-transaction. **This is a short, cheap, high-credibility
+   engagement that starts from the client's existing data and ends with
+   Pattern 113's exception path.**
+2. 🥇 **The two-route audit.** A firm on the *policies* route needs written
+   procedures with **trade-date target times** that actually exist and are
+   followed; a firm on the *agreements* route needs the agreements in place with
+   every relevant counterparty. **Many firms assume they are on one route and
+   are documented on neither.** Deliverable: the route decision, written down,
+   with the gaps named.
+3. 🥇 **Sell the SSI hygiene sweep (Pattern 114) on cost, not compliance.**
+   There is no deadline left in this region, so the compliance lever is spent —
+   but fails still cost funding and interest claims under T+1, and the sweep
+   needs no regulation to justify.
+4. **The adviser records engagement** — Rule 204-2 time-stamped allocation and
+   affirmation records, a different buyer from the broker-dealer, usually with
+   no settlement programme at all.
+5. **Build the fail-prediction model here and deploy it elsewhere.** North
+   America has the longest T+1 outcome history on Earth — **the only place with
+   enough labelled fails to train Pattern 118** — and the markets that will pay
+   most for it are in APAC and LATAM.
+
+🔴 **What NOT to sell here:** a T+1 readiness programme. The region has none
+left. Anyone pitching one is two and a half years late, and the client knows it.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3175,6 +3235,86 @@ state-of-the-art position on cryptography has one for an instrument that will
 never tell them what it wanted.
 
 
+
+#### Pass 29 (2026-12-10) — settlement acceleration: the region that bound the clock twenty-two months before the cycle, and whose first deadline passed three days ago
+
+**EMEA is the plane's most valuable region, and the reason is sequencing.** The
+EU did not bind T+1 and the reference-data discipline together. **It bound the
+discipline first.**
+
+| Step | Applies from | What it covers |
+|---|---|---|
+| Settlement-discipline rules on **allocations and confirmations** | **2026-12-07** | **IN FORCE — three days before this pass** |
+| CSD reporting of **settlement-fails data** | 2027-07-01 | supervisory reporting |
+| **T+1 itself**, 23:59 instruction deadline, partial settlement | **2027-10-11** | the cycle change |
+
+The cycle change is a targeted amendment to **CSDR Article 5(2)**, reported as
+**Regulation (EU) 2025/2075**, moving most transferable securities traded on EU
+venues from T+2 to T+1 and exempting securities financing transactions
+documented as single transactions with two linked operations, plus margin
+lending. The transition is prepared by **ESMA's High-Level Roadmap to T+1** of
+**2025-06-30**. ⚠️ **`3029-G2`: the date 2027-10-11 is corroborated widely; the
+regulation NUMBER rests on a single FAQ and one bank page still described the
+amendment as in progress. Do not cite the number to a client.**
+
+🥇🥇 **The UK moves on the SAME DAY — 2027-10-11 — and is the only market on
+Earth that has published a readiness toolkit.** The **Accelerated Settlement
+Taskforce Technical Group** has issued a **Code of Conduct**, an implementation
+plan (reported **2026-10-16**), and a **T+1 Implementation Toolkit** with a
+**scorecard and readiness checklist**; it committed to a transition-weekend
+**Playbook** covering a "happy day" path plus exceptions including heightened
+volatility and cyber-attack. **Switzerland aligns voluntarily on the same date
+via SIX.**
+
+🥇 **And here is the sharpest open question on the plane.** The UK's requirement
+is described as **settlement instructions to CSDs by 06:00 on T+1**; the EU
+instrument is summarised as a **23:59** instruction deadline. **Two markets, the
+same transition date, two deadlines stated on different clocks.** ⚠️ **`3029-G4`:
+I do NOT claim these conflict — they are secondary and differently expressed.
+But a firm trading both must satisfy both formulations, and whether that needs
+one pipeline or two is undetermined and worth a client's money to resolve.**
+
+**Saudi Arabia, measured for the first time after five consecutive passes of MEA
+absence** (`3029-G5`): exchange-traded equities settle **T+2**; negotiated and
+OTC trades are set bilaterally within **T+0 to T+5** with **T+2 applied by
+default** where the parties specify nothing; **Edaa** is the depository and
+settlement agent and **Muqassa** the CCP; the **CMA opened the market to all
+categories of foreign investor from 2026-02-01**, retiring the Qualified Foreign
+Investor regime. **No T+1 move is announced.** ⚠️ One source (an RBC market
+profile) claims Saudi same-day settlement, contradicting everything else and
+assessed as outdated — declared, not resolved.
+
+##### Opportunities — settlement acceleration · EMEA
+
+1. 🥇🥇🥇 **Sell against 2026-12-07, not 2027-10-11.** The allocation and
+   confirmation duty **is already live** and every competitor is still writing
+   decks about October 2027. **A programme scoped to the cycle date is scoped to
+   the wrong date, and saying so in the first meeting is the differentiator.**
+   Deliverable: Pattern 113's affirmation clock, in production, now.
+2. 🥇🥇 **Resolve the 06:00-versus-23:59 question for a dual-market client and
+   sell the answer.** It is a short, bounded piece of regulatory engineering with
+   a direct architectural consequence — one instruction pipeline or two. **No
+   published source resolves it.**
+3. 🥇🥇 **Score every client against the UK scorecard, including non-UK
+   clients.** The AST toolkit is free and it is the only published readiness
+   artefact in any region. **Using a British instrument to assess a German or
+   Saudi firm is defensible precisely because no local equivalent exists** — and
+   it converts a free document into a billable baseline.
+4. 🥇 **Build the CSD fails-reporting feed ahead of 2027-07-01.** It is dated,
+   it is supervisory, and it is the one requirement on this plane whose consumer
+   is a regulator rather than a counterparty.
+5. **Saudi Arabia: the T+2 default is the opening.** Negotiated trades settle
+   **T+2 only because the parties said nothing**. A firm that does not know how
+   many of its Saudi trades are defaulting into T+2 has a reference-data gap and
+   a newly opened foreign-investor flow on top of it.
+6. **The CDM patent-acceptance step (Pattern 116)** lands hardest here, because
+   the model's sponsors — ISDA, ISLA, ICMA — are the associations whose EMEA
+   members are most likely to have adopted it already **without performing the
+   acceptance act.**
+
+🔵 **Why EMEA is the best region on this plane:** it is the only one with a live
+obligation, a future dated obligation, a published scorecard, and an unresolved
+technical question all at once.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -4777,6 +4917,83 @@ technical conversation with bytes; it is both correct and nobody else is doing
 it.** Pattern 109 and Pattern 112.
 
 
+
+#### Pass 29 (2026-12-10) — settlement acceleration: APAC is not a region on this plane, it is four unrelated timetables, and one of them is already past the finish line
+
+**The internal spread inside APAC on this plane is wider than the gap between
+any two other regions.** A single "APAC T+1 readiness" offering is incoherent.
+
+| Market | State | Next step | Date |
+|---|---|---|---|
+| **India** | **T+1, plus optional T+0 on the top 500 stocks** | widening the eligible list | **not fixed** |
+| **Hong Kong** | T+2 | T+1 | **Q4 2027 or H2 2028 — DISPUTED** |
+| **Australia** | T+2 | T+1 | **no date exists** |
+| **Japan** | T+2 | none | **no commitment** |
+
+🥇🥇 **India is the only market on Earth running same-day settlement at scale.**
+SEBI launched an optional **T+0** beta on 2024-03-28 over 25 stocks alongside
+T+1, and it was extended in phases to the **top 500 stocks by market
+capitalisation from 2025-01-31**, where it remains **optional** beside T+1. The
+most recent regulatory step located is the circular of **2025-10-30**, which
+**extended the build deadline for Qualified Stock Brokers and did NOT make
+same-day settlement compulsory for investors.** ⚠️ Secondary sources disagree on
+the phase dates (31 January 2025 versus December 2024) and several 2026
+explainers are SEO-grade with inconsistent cut-off times; **the optional status
+and the top-500 scope are consistent across sources, the dates are not.** Claims
+of 50 mid-cap additions in Q3 2026 **could not be confirmed in any regulatory
+document and are not carried here.**
+
+**Hong Kong has the region's only real roadmap and two credible dates nine
+months apart.** HKEX published **consultation conclusions in October 2026**
+backing T+2 → T+1 for the cash market, and the **SFC publicly welcomed** the
+proposal. The **April 2026 consultation paper proposed Q4 2027**; a **November
+2026 Bloomberg regulatory brief reports H2 2028**. The government has said the
+timetable will take full account of the practical needs of the industry,
+**particularly small and medium-sized brokers** — which is the kind of language
+that moves dates. ⚠️ `3029-G3`: unresolved.
+
+**Australia cannot give a date because its clearing system is mid-replacement.**
+The **CHESS** replacement is not due until **2029**; market consensus had been
+T+1 only afterwards, earliest **2030**. The incoming ASX chief executive
+(Anthony Attia) has said publicly he wants to accelerate and that T+1 **could be
+introduced before CHESS completes**, with consultation to follow. **No date is
+set.** ⇒ *The only market on this plane where the constraint is explicitly a
+platform migration rather than a policy choice.*
+
+**Japan has made no commitment.** The FSA is monitoring global T+1 developments,
+particularly in Hong Kong, Singapore and Australia. **Nothing was located on
+JSCC.** ⇒ *Japan is, once again on this KB, the region's evidence-led
+non-mover — consistent with pass 28's reading that Japan sells evidence, not
+deadlines.* **Singapore and China were not measured (`3029-G6`).**
+
+##### Opportunities — settlement acceleration · APAC
+
+1. 🥇🥇🥇 **Build the fail-prediction model in India (Pattern 118).** Optional
+   **T+0** means the shortest fix window in the world, which means **the highest
+   value per correct prediction anywhere.** It is also the one market where the
+   counterfactual is measurable: the same security settles T+0 and T+1 on the
+   same day, so a model's value can be demonstrated rather than asserted.
+2. 🥇🥇 **Sell Hong Kong the date-independent half.** With Q4 2027 and H2 2028
+   both live, no client can commit to a programme plan — **but SSI hygiene
+   (Pattern 114) and the affirmation clock (Pattern 113) are correct under either
+   date.** Lead with what does not depend on the answer. **And note the
+   government's explicit concern for small and medium brokers: that is a named,
+   under-served buyer segment with a regulator asking after it.**
+3. 🥇 **Australia: position for the CHESS-independent path.** The ASX chief has
+   said T+1 might come before the 2029 replacement completes. **A firm whose
+   readiness depends on CHESS has no plan; one whose instruction pipeline is its
+   own does.** That is Pattern 113 sold as decoupling, not as compliance.
+4. **Japan: do not sell a deadline.** Sell the fails cost case and the evidence
+   pack. This KB has measured twice that Japan buys demonstrable operational
+   evidence and does not buy dates.
+5. **The whole region is a candidate for the jurisdiction clock table
+   (Pattern 115)** — APAC alone supplies four rows with four different shapes,
+   which is why the table is worth publishing as an artefact rather than keeping
+   as prose.
+
+🔴 **What NOT to do:** price a regional programme. **Price per market.** Four
+timetables, four buyers, four different arguments — and in India the argument is
+not compliance at all, it is latency economics.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7871,6 +8088,177 @@ exchange already shipped by default and cannot be demonstrated (Patterns 110,
 112).
 
 
+
+#### Pass 29 (2026-12-10) — settlement acceleration: the region that arrives LAST on Earth, which inverts this KB's own previous pass exactly
+
+**Brazil's February 2028 target is the latest date measured in any region, on
+any market, on this plane.**
+
+| Market | State | Next step | Date |
+|---|---|---|---|
+| **Mexico** | **T+1 since May 2024** | done | — |
+| **Chile, Colombia, Peru** | T+2 | T+1 | **Q2 2027 or H2 2027 — DISPUTED** |
+| **Brazil** | T+2 | T+1 (**B3**) | **February 2028 (intention)** |
+
+**Mexico is not a laggard on this plane — it is in the leading group.** It moved
+with the US and Canada in **May 2024**, after the **CNBV** and **Banxico**
+approved the change to T+1 for equity securities in **April 2024**. ⇒ ***Mexico
+belongs in the North America cohort operationally and in LATAM geographically,
+and on this plane the operational grouping is the one that matters.*** This is
+the first plane in this KB where Mexico is measurably ahead of Brazil.
+
+**Chile, Colombia and Peru have confirmed a transition and the window is
+disputed:** SWIFT places all three in **Q2 2027**; BNY and BofA describe a move
+**rescheduled to the second half of 2027**. ⚠️ `3029-G3`: unresolved, and
+`cmfchile.cl` was unreachable (`3029-G1`).
+
+**Brazil's B3 has announced plans to introduce T+1 from February 2028**, and the
+sources describing it call it **an intention rather than a confirmed date**
+(`3029-G7`). **No Indeval- or B3-specific operational detail was obtainable.**
+
+🥇🥇🥇 **This inverts pass 28 exactly, and that is the most important thing this
+pass says about LATAM.** Pass 28 found that **the region with no rule had the
+most deployed post-quantum cryptography** — hybrid key exchange arrived as a
+library default, so it shipped without anyone deciding to. **Here the region has
+the rule and arrives last.** ⇒ ***Region-level generalisations about LATAM have
+now failed twice in two consecutive passes, in OPPOSITE directions. The
+conclusion is not "LATAM leads" or "LATAM lags" — it is that this KB should stop
+making region-level claims about LATAM and place findings by country.*** Mexico
+and Brazil sit at opposite ends of this plane and are routinely sold as one
+market.
+
+🥇 **And the one piece of agentic code on Earth nearest this plane was written
+here.** `vitorluzz/corporate-actions-agent` (MIT, verbatim `244c9ed9d8b2`, 9★,
+pushed 2026-07-22) is a code-first agent that extracts, classifies and validates
+corporate events, written in Portuguese. **It is the closest thing to a
+settlement-lifecycle agent anywhere, and it comes from the market with the
+latest deadline.** ⇒ *The capability and the urgency are inversely placed, which
+is an argument for building here and selling into EMEA.*
+
+##### Opportunities — settlement acceleration · LATAM
+
+1. 🥇🥇🥇 **Brazil's late date is an asset, not a weakness — sell the runway.**
+   February 2028 gives **the longest build-and-validate window on Earth** for
+   the fail-prediction model (Pattern 118), which needs labelled history before
+   it is worth anything. **Every other market is now too close to its date to
+   train a model properly.** This is the only region where the honest pitch is
+   "start now because you have time", and it is a far easier sale than a deadline.
+2. 🥇🥇 **Stop selling Mexico and Brazil as one engagement.** Mexico has been
+   live for two and a half years and needs the North America playbook —
+   per-transaction exception queues, SSI hygiene on cost (Patterns 113, 114).
+   Brazil needs a programme. **Pitching regional T+1 readiness into Mexico is
+   the same error as pitching it into the US.**
+3. 🥇 **Chile, Colombia and Peru: the disputed window is the opening.** Three
+   markets transitioning together within a twelve-month uncertainty band and no
+   published readiness artefact in any of them. **Score them against the UK AST
+   scorecard** — it is free, and nothing local exists.
+4. 🥇 **Fund the corporate-actions agent that already exists here.** It is MIT,
+   verbatim, actively authored, and it is the only adjacent agent on the plane.
+   **Extending a living 9★ Brazilian MIT project is cheaper and far better
+   positioned than starting a settlement agent from zero** — and it is a
+   contribution story in the region, not an extraction one.
+5. **Pattern 115's clock table has four LATAM rows and three of them are
+   disputed or provisional.** Publishing it with the uncertainty visible is
+   itself the regional product.
+
+🔴 **Do not claim LATAM is behind on this plane.** Mexico is in the leading
+group, and the one honest statement is that **the spread inside LATAM is from
+"live since 2024" to "2028, provisionally"** — which is nearly the full global
+range inside one region.
+
+#### Pass 29 (2026-12-10) — settlement acceleration: the cross-region law, the four measurement corrections, and the supply shape under all four regions
+
+##### The cross-region law of this plane
+
+**No regime on this plane makes the settlement cycle the operative duty. Every
+one of them regulates a deadline on a message** — the allocation, the
+confirmation, the affirmation, the standing settlement instruction. The cycle is
+the occasion; the message deadline is the obligation.
+
+**And the regions placed that deadline on opposite sides of the cycle change:**
+
+- **North America** bound the clock **simultaneously** with the cycle
+  (Rule 15c6-2, 2024-05-28), and made it **per transaction**.
+- **The EU** bound the clock **twenty-two months before** the cycle (allocations
+  and confirmations from **2026-12-07**; T+1 on **2027-10-11**).
+
+⇒ ***TWO REGIONS ARE ALREADY INSIDE A LIVE OBLIGATION, AND THE DATE THE ENTIRE
+MARKET IS PLANNING AROUND — 2027-10-11 — IS THE LAST STEP RATHER THAN THE FIRST.
+A readiness programme scoped to the cycle date is scoped to the wrong date in
+both of the regions that matter most by volume. That single sentence is the
+pass's commercial output.***
+
+##### The global shape of the supply, measured
+
+| Layer | Best available | Licence | Stars | Verdict |
+|---|---|---|---|---|
+| Instruction grammar (ISO 15022) | `prowide/prowide-core` | Apache-2.0, verbatim | 296 | **Production-grade** |
+| Instruction grammar (ISO 20022) | `prowide/prowide-iso20022` | Apache-2.0, verbatim | 240 | **Production-grade** |
+| Post-trade platform | `eclipse-tradista/tradista` | Apache-2.0, verbatim | 24 | **The only one; foundation-governed, live** |
+| Deadline / escalation | `finos/fluxnova-bpm-platform` | Apache-2.0 | 119 | **Fit for purpose, created 2025-11** |
+| Domain model | `finos/common-domain-model` | **Community Spec 1.0** | 304 | Usable, **patent grant is opt-in** |
+| Execution (FIX) | `quickfix` ×3 | **bespoke, BSD-4-like** | 2,020 / 1,164 / 905 | Usable, **advertising clause** |
+| Risk | `OpenSourceRisk/Engine` | **bespoke, BSD-3-like** | 844 | Usable, licence at `license.txt` |
+| **Settlement agent** | — | — | — | **DOES NOT EXIST** |
+| **Fail prediction** | — | — | — | **DOES NOT EXIST (measured 0)** |
+
+🥇 **The primitives are outstanding and the artefact is absent — the inverse of
+pass 28, where the standard was settled and the platform missing.** Here one real
+platform exists; what is missing is a **clock with an escalation path**.
+
+##### The measurement corrections, because they change what prior passes can be trusted to have found
+
+Four rules this fleet was actively using were wrong, and **three were failing
+silently** (full records `T217`–`T225` in `intel/trends.md`):
+
+1. **`grep -ric` census inflates short acronyms without limit** — `SSI` 1,554
+   against a true 0. **This plane was one step from being declared occupied and
+   closed unopened.**
+2. **Unquoted GitHub phrase search inflates up to infinitely** — `"trade
+   affirmation"` 15 → **0**, `"settlement discipline"` 2 → **0**.
+3. **The MIT byte-equality probe has four failure modes** and is replaced by one
+   holder-invariant fingerprint, **`244c9ed9d8b2`**, 10/10 with four negative
+   controls.
+4. **The licence-absence probe tests only uppercase filenames** and returns a
+   **false absence** on an 844★ repository. ⚠️ **False absences were published as
+   findings in earlier passes and should be re-swept (`3029-G9`).**
+
+🥇 **And one long-standing ambiguity closed:** "Apache-2.0 = 11,357–11,358 B" is
+**one file plus a leading newline**, proven by reconstruction.
+
+##### Global numbers added this pass
+
+- **`"central securities depository"` in repository names and descriptions:
+  0.** The institution at the centre of the plane.
+- **`settlement fail prediction machine learning`: 0.**
+- **Purpose-built settlement repos: 20 measured, ceiling 19★**, and that one is
+  a paper-trading simulator. **Five were created in the ten days before this
+  pass, one on the day of this pass.** ⚠️ Dated coincidence, not a measured
+  correlation — no base rate was established and all five are 0–1★.
+- **Six of the plane's eight highest-starred repos report `NOASSERTION`, and all
+  six are permissively licensed.**
+
+##### Sizing — refuse a single number, for the sixth consecutive pass
+
+**There is no independent market sizing for settlement-acceleration software**,
+and this pass did not find one. What exists is the readiness-consulting market
+(unpriced in any source located) and vendor platforms in matching, confirmation
+and reconciliation that publish no comparable figures. ⚠️ **Do not reuse this
+file's AI-in-finance aggregates to size this plane** — they measure a different
+thing, and per this KB's standing warning **its adoption percentages are not
+comparable with one another** (individuals versus organisations, vendor versus
+independent).
+
+##### Opportunities by region — pointer
+
+**North America** — re-plumb affirmation from a rate to a queue, because the rule
+is per-transaction (Patterns 113, 114). **EMEA** — sell against **2026-12-07**,
+already live, not October 2027, and resolve the 06:00-versus-23:59 question
+(Patterns 113, 115). **APAC** — build fail prediction in India where T+0 is live,
+and sell Hong Kong only the date-independent half (Patterns 114, 118).
+**LATAM** — sell Brazil the runway, split Mexico into the North America playbook,
+and fund the Brazilian corporate-actions agent that already exists
+(Patterns 114, 118).
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
