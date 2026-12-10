@@ -2077,3 +2077,97 @@ read and the Playbook's publication could not be confirmed.** It is still the
 richest published readiness artefact on the plane in any region, and it is free —
 **a Globant readiness assessment should be scored against the UK scorecard even
 for a non-UK client**, because no other region published one.
+
+## Pass 30 (2026-12-10) — the reversal vertical: there IS a permissive platform with critical mass, and it is a client of someone else's adjudicator
+
+**This is the first plane in this KB where the answer to "is there an Odoo
+here?" is YES, with a qualification that decides the engagement.** Twenty-nine
+passes have mostly found either nothing self-hostable or nothing permissive. On
+this plane there is a 46,467★ Apache-2.0 platform that models the dispute
+lifecycle end to end — and it only works where a payment scheme supplies the
+verdict.
+
+### The one platform, and it is real
+
+| Platform | Repo | Licence (measured) | ★ | Pushed | Self-hostable | What it covers on this plane |
+|---|---|---|---|---|---|---|
+| Hyperswitch | https://github.com/juspay/hyperswitch | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`) | 46,467 | 2026-12-10 | Yes | Payments orchestration with first-class **disputes** and **refunds** cores, evidence submission, connector webhooks, and a dispute state machine |
+
+**The dispute model, read from the source rather than the README:**
+
+- `DisputeStage` = `PreDispute`, `Dispute`, `PreArbitration`, `Arbitration`,
+  `DisputeReversal`
+- `DisputeStatus` = `DisputeOpened`, `DisputeExpired`, `DisputeAccepted`,
+  `DisputeCancelled`, `DisputeChallenged`, `DisputeWon`, `DisputeLost`
+- `connector_dispute_id` — the case identifier **the scheme** issued
+- `challenge_required_by` — documented in source as *"Evidence deadline of
+  dispute sent by connector"*
+
+🥇🥇🥇 **That is the qualification, and it is the commercial point of the whole
+pass.** `PreArbitration` and `Arbitration` are the card networks' escalation
+ladder; `DisputeWon`/`DisputeLost` presuppose a third party that rules. **The
+platform does not adjudicate — it tracks an adjudication happening elsewhere.**
+Point it at a push rail and every one of those states is undefined, because
+nobody issues a verdict on a credit transfer.
+
+### What "customise with AI on top" means here, concretely
+
+Hyperswitch is the base; the agentic layer is the judgement Pattern 17 already
+describes, now with a real platform under it instead of a 1★ repo:
+
+1. **Ingest** the scheme's dispute webhook into Hyperswitch (built in).
+2. **Agent drafts** the representment bundle against `EvidenceType`, citing the
+   specific message field each assertion rests on.
+3. **Clock is deterministic, not modelled** — read `challenge_required_by` from
+   the connector rather than computing it. **Pass 30's rule: never recompute a
+   deadline a scheme hands you.**
+4. **Human accepts or challenges.** `DisputeAccepted` is a business decision and
+   must not be an agent's.
+
+See **Patterns 120 and 121**.
+
+### Half two: on push rails the platform does not exist, and this is measured not assumed
+
+| Query (quoted) | Repos | Ceiling | State |
+|---|---|---|---|
+| `payment exception management` | 2 | 0★ | Both unlicensed |
+| `exceptions and investigations` | **0** | — | The ISO 20022 family name returns nothing |
+| `request for return of funds` | **0** | — | The US instant-rail remedy has no code |
+| `camt.056` | 6 | 13★ | Ceiling dead since 2022-07-25 |
+
+🔴 **The three repos that claim to be this platform are an unlicensed cluster
+three months old.** All describe themselves as payment reconciliation and
+exception-management platforms; all are 0★; none has a licence file:
+
+| Repo | ★ | Created/pushed | Licence |
+|---|---|---|---|
+| https://github.com/darshilpatel16/ExceptionZero | 0 | 2026-09-11 | None |
+| https://github.com/gaurvijain75/payrecon-ai | 0 | 2026-11-20 | None |
+| https://github.com/gowthamkilari/PayRecon | 0 | 2026-11-30 | None |
+
+📌 **Three self-described "AI-native" platforms for the same niche inside eleven
+weeks, none licensed, none starred.** This is the same shape `legal` pass 34
+found in licence resale, where ten of the top twelve results were one bootcamp
+exercise for a fictional company. **The pattern is now cross-industry: on a
+plane with a real duty and no adjudicator, the open layer fills with
+freshly-generated unlicensed scaffolding rather than with maintained code.**
+⚠️ **Do not cite any of the three to a client as an option.**
+
+### The thing a bank actually calls "the reversal platform"
+
+As on pass 29's plane, it is not software the institution can hold. The ACH
+return path runs through the **ACH operator**; the card dispute path runs
+through **Visa and Mastercard's own case systems**; the Pix return path runs
+through **DICT and the BCB's MED**; UPI's runs through **NPCI's UDIR**. Every
+one of these is a network service with a rulebook, not a deployable artefact.
+🟢 **So the honest vertical answer on this plane is: adopt Hyperswitch for the
+adjudicated half, and on the push half the deliverable is an integration and an
+evidence discipline, not a platform.** Anyone selling a self-hosted "payment
+recall platform" is selling the integration with extra steps.
+
+### Verdict for this plane
+
+**The "Odoo" of payment reversal EXISTS and it is `juspay/hyperswitch` — for
+card and PSP rails only.** For irrevocable credit transfers there is no
+platform, no permissive lifecycle, and the one project that names the standard
+family is noncommercially licensed. **Two engagements, not two configurations.**

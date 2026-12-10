@@ -5889,3 +5889,301 @@ Predict the firm's own contribution and say so — this reproduces pass 25's law
 that *the unit of compliance is a counterparty, not a file*. **Never quote a
 fail-rate guarantee.** 🪦 **And note `3029-G8`: nothing in Patterns 113–118 was
 executed this pass. The pieces are verified; their interoperation is not.**
+
+## Pattern 119 — The error-classification record and the 5-banking-day eligibility clock, over a library that already knows all 71 return codes (North America)
+
+**The problem.** A US institution that needs to undo an ACH credit has one
+narrow door: a reversal on **enumerated error grounds** — duplicate entry, wrong
+receiver, wrong amount, two wrong-date cases — reaching the RDFI within
+**5 banking days** of the erroneous entry's settlement date, with `Company ID`,
+`SEC Code` and `Amount` identical to the original and the description reading
+`REVERSAL`. **Fraud is not a ground.** Institutions attempt ineligible reversals,
+get `R11` or `R17` back, and burn the window.
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| ACH read/write/validate + all 71 return reason codes | https://github.com/moov-io/ach | Apache-2.0 (575★, pushed 2026-12-10) |
+| Reg E clock reference for the *unauthorised* branch | https://github.com/dleonard-data/reg-e-timing | MIT (1,071 B) |
+
+**How to wire it.**
+
+1. **Read the codes, do not retype them.** `moov-io/ach`'s `addenda99.go`
+   carries `R01`–`R47`, `R50`–`R53`, `R61`–`R77` and `R80`–`R85`. 🔵 **The file
+   is `addenda99.go`, not `returnCodes.go` — in the Nacha format a return *is*
+   an addenda record, and the three plausible filenames all 404.**
+2. **Classify before you originate a reversal.** A deterministic predicate over
+   the original entry: which enumerated error, which evidence, who asserted it,
+   timestamped. **Output a record, not a boolean.**
+3. **Clock from the settlement date of the erroneous entry**, not from discovery.
+   Five banking days, with a banking-day calendar the client owns.
+4. **Route fraud away from this path explicitly.** If the classifier finds no
+   enumerated error, it must say which remedy *does* apply — Reg E §1005.11 for
+   an unauthorised transfer, the card networks for a card payment, or none — and
+   **"none" must be an allowed, logged outcome.**
+5. **Model proposes, never decides.** An agent may draft the classification and
+   assemble evidence; a human asserts the error, because asserting an error you
+   cannot substantiate is itself a rules violation.
+
+**Acceptance test.** Feed a duplicate entry, a wrong-amount entry and an
+authorised-but-regretted payment. **Pass = the first two classify with grounds
+and a clock; the third returns "no reversal right" and names the alternative
+remedy.** ⚠️ **Unexecuted (`3030-G8`).**
+
+**What the client gets in week one:** a written determination, per payment type,
+of which of the four remedies applies — the question this pass found every US
+institution gets wrong because the four remedies have four different owners
+inside the bank and nobody owns the boundary.
+
+## Pattern 120 — The representment bundle on Hyperswitch, with the scheme's clock read and never recomputed (Global)
+
+**The problem.** The adjudicated half of the plane has a real platform, and
+teams still rebuild its clock badly.
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| Dispute and refund lifecycle, evidence submission, connector webhooks | https://github.com/juspay/hyperswitch | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`), 46,467★ |
+| Reason-code triage and evidence assembly reference | https://github.com/opensyndicate/dispute-agent | MIT (1,076 B) |
+
+**How to wire it.**
+
+1. **Ingest the scheme's dispute webhook into Hyperswitch.** Built in; do not
+   write a parallel case store.
+2. **Read `challenge_required_by` from the connector. Never compute it.** The
+   field is documented in source as *"Evidence deadline of dispute sent by
+   connector"* — ⚠️ **the scheme owns this clock, and a locally derived deadline
+   that disagrees with it loses the dispute while looking correct.**
+3. **Key every case on `connector_dispute_id`**, which is the scheme's
+   identifier, so that the platform's state and the adjudicator's state can be
+   reconciled at any time.
+4. **Agent drafts the bundle against `EvidenceType`**, and every assertion cites
+   the specific message field it rests on.
+5. **Respect the state machine as given**: `PreDispute → Dispute →
+   PreArbitration → Arbitration → DisputeReversal`, with `DisputeWon` /
+   `DisputeLost` terminal. 🔵 **`DisputeAccepted` is a commercial decision and
+   must not be an agent's.**
+
+**Acceptance test.** Replay a dispute webhook; assert the platform's
+`challenge_required_by` is byte-equal to the connector's value and that no code
+path derives it. ⚠️ **Unexecuted (`3030-G8`).**
+
+## Pattern 121 — Generate a `camt.056` and validate it against the XSD: the one recipe on this plane runnable on a laptop today (Global)
+
+**Why this one first.** `3030-G8` records that this fleet has shipped unexecuted
+recipes for seven consecutive passes. **This recipe needs no counterparty, no
+credential, no test network and no client data — two Apache-2.0 repositories and
+a laptop.**
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| camt.056 generation, XSD-valid, living | https://github.com/sebastienrousseau/camt-exceptions | Apache-2.0 badge, **text altered** (10,287 B) — see `T232` |
+| The full reversal message family as Go types | https://github.com/prog-nov/iso20022-messages-for-go | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`) |
+| ISO 8583 ↔ ISO 20022 bridge, for the card-to-push leg | https://github.com/SuricatoAviones/isobridge | Apache-2.0 (11,357 B; body 9,129 B / `59d8f0ba87ad`) |
+
+**How to wire it.**
+
+1. **Generate a `camt.056`** (FI-to-FI Payment Cancellation Request) with
+   `camt-exceptions` and validate it against the published XSD.
+2. **Round-trip it** through `prog-nov/iso20022-messages-for-go`'s types. ⚠️
+   **That library is Apache-2.0 and complete across `pacs.004`, `camt.029`,
+   `camt.056` and `camt.087` — and has not been pushed since 2022-07-25. Treat
+   it as a reference, not a dependency; vendor it or fork it deliberately.**
+3. **Then build the only thing neither repo has: the response.** A `camt.029`
+   Resolution of Investigation carrying a **refusal**, because on a push rail
+   refusal is the normal outcome and no project on this plane models it.
+4. **Record the licence state before you ship.** `camt-exceptions` reports
+   Apache-2.0 and its body differs from canonical by two edits (`T232`). 🟢
+   **Note it, and raise it upstream — `3030-G9` exists because this pass did
+   not.**
+
+**Acceptance test, and it is two commands.** Generate; validate against the XSD;
+assert exit 0. Then assert that the generated `camt.056` and the round-tripped
+Go struct agree field for field. **Pass = both.** ⚠️ **Unexecuted — and it is
+the cheapest item in this KB.**
+
+## Pattern 122 — The agent authorisation chain for a rail with no adjudicator (APAC)
+
+**The problem, and it is the newest on the plane.** India is reported to be
+opening UPI to AI-agent-initiated payments via NPCI's **Unified Agent Protocol**,
+while **UPI has no chargeback right for an agent-initiated payment**: a
+cardholder's right predates the agent and a scheme adjudicates it; UPI has
+nothing equivalent to inherit. ⚠️ **Secondary reporting only, one source stating
+NPCI declined to comment (`3030-G4`) — scope this as a design engagement until
+NPCI primary text is read.**
+
+**Why the usual artefact is the wrong one.** There is no dispute form to build,
+because there is no adjudicator to file it with. **The artefact that settles "my
+agent paid the wrong person" is the authorisation chain, produced at payment
+time.**
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| ISO 20022 `pacs` routing switch, APAC-shaped | https://github.com/amirizalrahmat0799/instant-transfer-switch | MIT (1,078 B, holder `Ahmad Amirizal Rahmat`) |
+| Dispute lifecycle to compare against, for the card leg | https://github.com/juspay/hyperswitch | Apache-2.0, 46,467★ |
+
+**How to wire it.**
+
+1. **A registry of authorised agents** — identity, scope, limits, and the
+   consent record that created the authority, each versioned and timestamped.
+2. **Bind every payment to a scope assertion at origination**, not at dispute
+   time. **A scope reconstructed after the fact is not evidence.**
+3. **Make the authority replayable.** Given a payment id, return the exact
+   consent, scope and agent version in force at that instant.
+4. **Write the refusal path.** With no adjudicator, the outcome is the
+   beneficiary's agreement or nothing — so the chain's job is to make the
+   institution's own liability decision defensible, not to win a case.
+5. **Use Hyperswitch's enums as the negative reference**: `DisputeWon` /
+   `DisputeLost` have no referent here. 🔵 **If a design uses them, it has
+   silently assumed an adjudicator that does not exist.**
+
+**Acceptance test.** For a payment chosen at random, reconstruct the
+authorisation in force without consulting any mutable store. ⚠️ **Unexecuted.**
+
+## Pattern 123 — The MED multi-layer trace and the 80-day contestation response (LATAM)
+
+**The problem.** Brazil's MED has been mandatory for all Pix participants since
+**2026-02-02**; the **receiver's** window to contest a return already executed
+rose **from 30 to 80 days on 2026-09-01** (IN BCB 766 of 2026-07-27, DICT
+Operational Manual v8.5), and funds may be recovered within up to **11 days** of
+a contestation. ⚠️ **All secondary (`3030-G1`).** **A longer window is not
+relief — it is 80 days of exposure a receiving institution now has to staff.**
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| Pix API integration including *Devolução* | https://github.com/mendesalexandre/pix-sicredi | MIT (1,082 B, holder `Alexandre Teixeira Mendes`) |
+| MED fraud case data for calibration | https://github.com/BrunoL28/dataset_fraudes_mecanismo_especial_de_devolucao_pix | **No licence file** — do not redistribute |
+
+**How to wire it.**
+
+1. **Start from the MIT integration, not from a stub.** `pix-sicredi` is the
+   only permissively-licensed Pix return code this pass measured, with a
+   verified canonical 1,057-byte MIT body. 🟢 **The engagement is to SPONSOR a
+   real maintainer, not to fork a 0★ repository** — `legal` pass 34's
+   adopt-versus-sponsor distinction applies exactly.
+2. **Build the layer trace**, following proceeds across receiving accounts (pass
+   20 recorded up to five layers under Res. BCB 493/2025). **No repository
+   anywhere implements this; it is the build.**
+3. **Staff the contestation clock at 80 days** with escalation at the 11-day
+   recovery leg. ⚠️ **Confirm both windows against BCB before contracting —
+   they are commentary-sourced here.**
+4. **Keep the victim's leg and the receiver's leg separate.** `T238` shows this
+   KB itself spent ten passes treating three different parties' windows as one
+   contradictory number. **Label every clock with whose it is.**
+5. ⚠️ **Treat the fraud dataset as unlicensed.** Calibrate against it locally;
+   do not ship it, and do not train a client-delivered model on it.
+
+**Acceptance test.** Given a contested return, produce the layer trace and the
+evidence pack within the window, with every clock attributed to a party.
+⚠️ **Unexecuted.**
+
+## Pattern 124 — The licence clarification artefact: turning a `NOASSERTION` badge into an adoption decision (EMEA, Global)
+
+**The problem.** A client's counsel refuses a dependency because GitHub reports
+`NOASSERTION`. The refusal is usually wrong, and occasionally it is the only
+thing standing between the client and an unusable licence. **Both directions
+appeared on this plane.**
+
+**The recipe, which is pure measurement and needs no counterparty.**
+
+1. **Probe the licence filename across 24 names and casings**, with
+   `README.md` as a positive control. 🔵 **Pass 29's `T224` showed an
+   uppercase-only probe returns a FALSE ABSENCE on a real repository; this pass
+   applied the fix and confirmed two genuine absences with the control at 200.**
+2. **Strip `CR`, then fingerprint.** Apache-2.0: cut at `APPENDIX: How to
+   apply`, `re.sub(rb'[ \t\n]+', b' ')`, `.strip()` → canonical body **9,129 B /
+   `59d8f0ba87ad`** (6/6 this pass). MIT: `bytes(no CR) − indent − bytes(HOLDER
+   NAME)` → **1,057** (4/4 this pass, residue 0).
+3. ⚠️ **If the appendix marker is absent, say so — do not let the recipe fall
+   through and hash the whole file.** That is the defect `T232` found in
+   `legal`'s otherwise-correct recipe, and it turns an identifiable licence into
+   an unknown one.
+4. **On a fingerprint miss, run a word-level diff before issuing any verdict.**
+   `camt-exceptions` differs from canonical Apache-2.0 by exactly two opcodes —
+   one inserted article in §1 and an inlined, filled-in appendix. **Length flags;
+   the fingerprint adjudicates; the diff explains. No single instrument is
+   sufficient.**
+5. **Write the one-page determination** naming the file, its bytes, the
+   fingerprint, the arithmetic and the conclusion.
+
+**Worked examples from this pass, both deliverable as-is.**
+
+| Repo | Badge | Determination |
+|---|---|---|
+| https://github.com/dvbern/iso20022 | `NOASSERTION` | **Substantively Apache-2.0.** Markdown-reformatted; body 9,180 B decomposes as 9,129 + 36 (`###`) − 16 (clause markers) + 22 (heading) + 9 (fences), residue 0. **Adoptable.** |
+| https://github.com/ChRotsides/reconcile | `NOASSERTION` | **PolyForm Noncommercial 1.0.0.** Commercial use by separate agreement only. **Not adoptable.** |
+
+🟢 **This is the cheapest credibility artefact in the EMEA region**: it unblocks
+a 16★ Swiss payments library an engagement would plausibly want, and it costs an
+afternoon.
+
+## Pattern 125 — The liability-allocation evidence trail, built before PSD3 applies (EMEA)
+
+**The problem.** PSD3 and the PSR reallocate who bears a fraud loss between
+payer, payee and PSPs. ⚠️ **They are not law**: Council first-reading texts are
+reported as adopted **2026-10-29**, with applicability reported around
+**Q2/Q3 2028**, and sources conflict on the timeline (`3030-G1`). **The evidence
+that will decide an allocation is generated at payment time — years before the
+rule applies.**
+
+**Why this is the rare case where early work is strictly cheaper.** A
+liability rule with a 2028 applicability date and a payment-time evidence
+requirement cannot be retrofitted: the payments it will judge are being made
+now.
+
+**What to compose.**
+
+| Role | Repo | Licence (measured) |
+|---|---|---|
+| ISO 20022 message layer, European centre of gravity | https://github.com/dvbern/iso20022 | **Apache-2.0 in substance** (`NOASSERTION` badge — Pattern 124) |
+| Verification-of-payee / routing substrate | https://github.com/juspay/hyperswitch | Apache-2.0, 46,467★ |
+
+**How to wire it.**
+
+1. **Sell it against the mechanism, never against a date.** 🔴 **A PSD3
+   readiness programme priced on a firm deadline is priced on a secondary
+   source.**
+2. **Capture, per payment: who initiated, what verification of payee returned,
+   what the payer was shown, and what they confirmed.** Those four facts are
+   what any allocation rule will reach for.
+3. **Justify it on fraud reduction today.** Verification of payee lowers the
+   number of recalls a client ever has to send — **a cost case that stands with
+   no regulation at all**, which is what makes it sellable in 2026.
+4. **Keep the trail rule-agnostic.** The allocation is still being drafted; a
+   trail shaped to a draft becomes a migration. **Store facts, not verdicts.**
+5. **State the recall reality to the client in writing.** Today a SEPA recall is
+   a **request to the beneficiary's PSP with no entitlement**
+   (`"sepa recall"` quoted = **0** repositories). ⚠️ **Clients routinely
+   describe their recall capability to customers as a guarantee.**
+
+**Acceptance test.** For any payment, produce the four facts above from
+immutable storage, with no derived liability conclusion anywhere in the record.
+⚠️ **Unexecuted.**
+
+### 🧭 What NOT to propose on this plane (measured in pass 30)
+
+- 🔴 **A "chargeback platform" for ACH, FedNow, SEPA credit transfer or Pix.**
+  There is no chargeback on a credit-push rail. The word belongs to the card
+  networks, and using it tells a payments operations lead the vendor does not
+  know the rails.
+- 🔴 **MED as a universal refund guarantee.** Pass 20 already found the popular
+  reading unsupported; this pass confirms it. It is a traceability mechanism
+  with windows and contestation rights **on both sides**.
+- 🔴 **Any of the three "AI-native payment exception management platforms"**
+  (`ExceptionZero`, `payrecon-ai`, `PayRecon`). All 0★, all unlicensed, all
+  pushed within eleven weeks. **That is not supply (`T237`).**
+- 🔴 **`ChRotsides/reconcile` as a starting point.** PolyForm Noncommercial —
+  it cannot be used commercially, and it is the only hit for the plane's
+  standard-family name, so it *will* be found by anyone searching (`T234`).
+- 🔴 **A locally computed dispute deadline where a scheme supplies one.** See
+  Pattern 120 step 2.
+- ⚠️ **Any US instant-rail claim at all** until `3030-G3` closes. This pass
+  located no source on FedNow or RTP returns.

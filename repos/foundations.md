@@ -3044,3 +3044,168 @@ nine were created in 2025 or 2026; `xcsi` is the only institutionally-hosted one
 and it has been dead for nearly four years. ⚠️ **Every MIT above was confirmed
 verbatim by the holder-invariant fingerprint `244c9ed9d8b2`, 10 of 10, with four
 negative controls** — not by trusting `license.spdx_id`.
+
+## Pass 30 (2026-12-10) — the reversal foundations: the return-code layer is complete, permissive and alive, and the layer above it is one abandoned Go library
+
+**The one-line version of this pass's supply picture:** everything needed to
+*express* a payment return exists under Apache-2.0 and was pushed today;
+everything needed to *run* one is either dead since 2022, noncommercially
+licensed, or absent. The gap on this plane is not vocabulary. It is lifecycle.
+
+### The return-code layer — complete, permissive, and pushed the day of this pass
+
+| Repo | Licence (measured) | ★ | Pushed | Lang | What it gives this plane |
+|---|---|---|---|---|---|
+| https://github.com/moov-io/ach | Apache-2.0 | 575 | 2026-12-10 | Go | **All 71 Nacha return reason codes** in `addenda99.go` — `R01`–`R47`, `R50`–`R53`, `R61`–`R77`, `R80`–`R85`. Includes **R11** and **R17**, the codes an RDFI uses to return an *improper reversal*. Reader, writer and validator for ACH files |
+| https://github.com/juspay/hyperswitch | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`) | 46,467 | 2026-12-10 | Rust | Dispute and refund cores (`core/disputes.rs`, `core/refunds.rs`, `api_models/src/disputes.rs`), evidence blocks, connector webhooks |
+
+⚠️ **Correction to this KB's own figure:** `moov-io/ach` is recorded at **572★
+on 2026-11-21** (line 74 of this file). Re-measured today: **575★, pushed
+2026-12-10.** The repo is not merely alive, it is active.
+
+🔵 **The probe that found the R-codes is worth copying.** `returnCodes.go`,
+`returnCode.go` and `return.go` all return **404**; the codes live in
+`addenda99.go`, because in the Nacha file format a return *is* an addenda
+record. **Guessing the filename from the concept fails here; the format decides
+the filename.** Positive control: `batch.go` and `file.go` both 200.
+
+### The message layer — one family, four message ids, and an abandoned ceiling
+
+| Repo | Licence (measured) | ★ | Pushed | Lang | Message coverage |
+|---|---|---|---|---|---|
+| https://github.com/prog-nov/iso20022-messages-for-go | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`) | 13 | **2022-07-25** | Go | `pacs.004`, `camt.029`, `camt.056`, `camt.087` — the whole reversal family. **The ceiling of this plane, and dead for over four years** |
+| https://github.com/prog-nov/iso20022-struct-go | Apache-2.0 (11,357 B; body 9,129 B / `59d8f0ba87ad`) | 8 | **2022-07-25** | Go | Go structs for `pain.001`, `pacs.002`, `pacs.004` and others |
+| https://github.com/prog-nov/addon-iso20022 | Apache-2.0 (11,357 B; body 9,129 B / `59d8f0ba87ad`) | 6 | **2022-07-25** | Go | Addon message elements for the above |
+| https://github.com/sebastienrousseau/camt-exceptions | Apache-2.0 badge, **text altered** (10,287 B) | 1 | 2026-12-09 | Python | **camt.056** generation, XSD-valid. The only *living* implementation of the Exceptions & Investigations family |
+| https://github.com/Beneficial-Strategies/Iso20022Library | MIT (1,066 B, holder `Jeff Ward`) | 12 | 2026-11-12 | C# | ISO 20022 payments messaging in C# |
+| https://github.com/Mbanq/iso20022 | Apache-2.0 (11,362 B; body 9,129 B / `59d8f0ba87ad`) | 6 | 2025-07-30 | Python | Generates **Fedwire and FedNow** payment messages |
+| https://github.com/SuricatoAviones/isobridge | Apache-2.0 (11,357 B; body 9,129 B / `59d8f0ba87ad`) | 1 | 2026-11-17 | Java | Converts between **ISO 8583 and ISO 20022** by declarative YAML — the card-to-push bridge, and the only repo that sits across both halves of this plane |
+| https://github.com/dvbern/iso20022 | **Apache-2.0 in substance**, `NOASSERTION` badge, Markdown-reformatted (body 9,180 B / `f354dd6275bb`) | 16 | 2026-08-19 | Java | Exports `pain` payment orders. Swiss origin |
+| https://github.com/socrates8300/k2payments | AGPL-3.0 (34,020 B; normative body 31,637 B / `f518e81b7974`) | 2 | 2026-08-12 | Rust | Payment message processing runtime on `mx20022`. **Copyleft — flag before any client build** |
+| https://github.com/amirizalrahmat0799/instant-transfer-switch | MIT (1,078 B, holder `Ahmad Amirizal Rahmat`) | 0 | 2026-10-20 | Java | DuitNow-style real-time interbank switch routing ISO 20022 `pacs` messages. APAC-shaped |
+
+**Ten real rows.** 🔴 **The ceiling of the reversal-message family is 13★ and it
+has not been touched since 2022-07-25.** The three `prog-nov` repos are the only
+projects that cover `pacs.004`, `camt.029`, `camt.056` and `camt.087` together,
+they are properly Apache-2.0, and they are abandoned. **Everything newer covers
+one message, not the family.**
+
+### 🥇🥇 Licence metrology — pass 29's fingerprints replicate on eight new files, and one of them has a false-positive mode
+
+**Both instruments were run, because `legal` pass 34 nominated its arithmetic
+model and pass 29 had already retired it in favour of a fingerprint. Pass 29's
+instrument stands; full reasoning in `intel/trends.md` `T230`.**
+
+**MIT — `T219`'s fingerprint, 4/4 verbatim.** Normalise the title, delete every
+`^Copyright…$` line, strip all whitespace, SHA-256[:12]:
+
+| Repo | Raw bytes | Holder | Chars | Fingerprint |
+|---|---|---|---|---|
+| https://github.com/Beneficial-Strategies/Iso20022Library | 1,066 | `Jeff Ward` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/krishyaa06/prism-payroute | 1,072 | `Soumya Bhandare` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/amirizalrahmat0799/instant-transfer-switch | 1,078 | `Ahmad Amirizal Rahmat` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/mendesalexandre/pix-sicredi | 1,082 | `Alexandre Teixeira Mendes` | 869 | **`244c9ed9d8b2`** |
+
+🔵 **`legal`'s corrected arithmetic also lands 4/4 at residue 0, so its
+correction — subtract the holder NAME, not the copyright LINE — is confirmed in
+a second industry. It stays retired anyway:** all four files here are
+single-holder ASCII with a single year, which is precisely the easy case pass 29
+showed the arithmetic survives.
+
+**Apache-2.0 — `ddacef491153` / 8,641 chars, whole file collapsed: 5 of 8
+canonical.** `prog-nov/iso20022-struct-go`, `prog-nov/addon-iso20022`,
+`prog-nov/iso20022-messages-for-go`, `SuricatoAviones/isobridge` and
+`juspay/hyperswitch`. 🔵 **`T220` confirmed without re-deriving it:
+`hyperswitch` and `iso20022-messages-for-go` are 11,358 B against the others'
+11,357 B and the fingerprints are identical — the leading newline, exactly as
+pass 29 proved.**
+
+### 🥇🥇🥇 The three Apache deviations, each isolated to one cause — and only two of them matter
+
+**(a) `Mbanq/iso20022` DEVIATES and is instructedly correct.** Collapsed 8,646
+chars / `3ce77ec6df41`, +5. The +5 is one word-level opcode **inside the
+appendix**:
+
+```
+canonical appendix : [yyyy] [name of copyright owner]
+Mbanq's appendix   : [2025] [BAAS Corporation d/b/a Mbanq]
+```
+
+**Cut at `APPENDIX: How to apply` and the two normative bodies are
+byte-identical** — collapsed **7,717 chars / `c3716932c584`** for both. ⇒ 🥇🥇🥇
+**The appendix is a form the licence tells the licensor to fill in, so a
+whole-file fingerprint reports every compliant publisher as a deviation.**
+🟢 **Division of labour, and it settles the two recipes this fleet now carries:
+cut at the appendix to adjudicate the GRANT (7,717 / `c3716932c584`, or
+9,129 B / `59d8f0ba87ad` under `legal`'s normalisation — same body, two
+recipes); use the whole file only to DETECT that something changed
+(8,641 / `ddacef491153`), then diff to learn whether the change was in the
+appendix (lawful) or the body (not).** See `T231`.
+
+**(b) `sebastienrousseau/camt-exceptions` DEVIATES in the BODY, and that is the
+one that matters.** Apache-2.0 badge, 10,287 B, collapsed 8,190 chars /
+`ea453aa19ac4`, **no `APPENDIX` header anywhere**. Exactly two opcodes against
+canonical: an inserted `the` inside **§1's definition of *Contribution***
+(*"submitted to the Licensor"* for *"submitted to Licensor"*), and the appendix
+boilerplate filled in with `Copyright 2026 Sebastien Rousseau` and inlined with
+the header deleted (+556 B). ⇒ 🔴 **The second opcode is Mbanq's lawful act; the
+first is not. §4 of Apache-2.0 requires the licence to be retained, and a body
+that does not match cannot be certified from the SPDX id** — which the API, the
+badge and the repo page all give as `Apache-2.0`. See `T232`.
+
+⚠️ **Defect found in `legal`'s `3034-R3` recipe: it cuts at `APPENDIX: How to
+apply`, and when the appendix is ABSENT a naive implementation falls through and
+hashes the whole file**, producing a number that is not comparable with the body
+anchor. 🟢 **Detect the missing marker and report it as a shape, not a length.**
+
+**(c) `dvbern/iso20022` DEVIATES because of its file extension.** `NOASSERTION`
+badge, `LICENSE.md`, 10,234 B, collapsed 8,614 chars / `57e1b013aa1d`. Under
+`legal`'s body normalisation it is 9,180 B and decomposes exactly:
+
+```
+9129  canonical normative body (59d8f0ba87ad)
+ +36  nine section headings promoted to "###"
+ -16  the four "(a) (b) (c) (d)" sub-clause markers of section 4, converted to Markdown list syntax
+ +22  the leading "## License Information" heading
+  +9  three ``` code fences
+----
+9180  measured  ->  residue 0
+```
+
+⇒ **Confirms pass 29's `T223` mode with a cause `T223` did not contain:** its
+six `NOASSERTION` cases were bespoke texts and specification licences, where the
+classifier declined because the text really was non-standard. **Here the text is
+canonical and the classifier declined because of Markdown chrome on a `.md`
+file.** 📌 **Add `LICENSE.md` plus a Markdown stripper to the fleet's licence
+reader — this is a 16★ European payments library that is adoptable and whose
+repo page says nothing.** See `T233`.
+
+### 🔴 The second PolyForm Noncommercial in this KB, on the only repo that names this plane's standard family
+
+`ChRotsides/reconcile` (0★, pushed 2026-11-07) reports `NOASSERTION`; its
+`LICENSE` (5,275 B, collapsed 4,445 chars / `0bc9d757dc7e`) is **PolyForm
+Noncommercial License 1.0.0** — research and noncommercial use only, commercial
+use by separate agreement with the author. A **712 B** author preamble carries a
+`Required Notice` clause and a third-party data carve-out naming
+`FinRCA-AI-Bench`; the licence text proper is 4,563 B / `6b2cfa8a776c`.
+
+**Not a new mode — pass 26's `T169` already found PolyForm on
+`ctoldigital/axuse` (819★, 4,666 B / `1745b3b09051`).** ⚠️ **And the two do not
+reconcile: 103 B unexplained after the preamble is removed, because `axuse`'s
+file was not re-fetched this pass (`3030-G12`). Declared, not explained away.**
+
+⇒ 🔴 **The commercial point: the one project in the world that names the ISO
+20022 message family built for this plane cannot be used by Globant or a
+client.** 📌 **Of the three `NOASSERTION` repos measured this pass, two hide a
+usable permissive grant and one hides a prohibition.** See `T234`.
+
+### What is NOT in scope on this plane, recorded so a later pass does not re-derive it
+
+- **Core ledgers and double-entry** (`formancehq/ledger`, `blnkfinance/blnk`,
+  `apache/fineract`) are already in this file and are *not* reversal
+  infrastructure: posting a compensating entry is bookkeeping, not a recall.
+- **Reconciliation engines** were searched and are a different plane:
+  `"open source reconciliation engine finance"` returns **1** repo (0★, MIT,
+  https://github.com/Naresh-Paturi-Community/openrecon).
+- **Fraud scoring** is well supplied and already covered by this KB; it predicts
+  the loss, it does not undo the payment.

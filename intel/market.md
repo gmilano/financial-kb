@@ -1588,6 +1588,51 @@ rather than a process obligation.**
 
 🔴 **What NOT to sell here:** a T+1 readiness programme. The region has none
 left. Anyone pitching one is two and a half years late, and the client knows it.
+#### Pass 30 (2026-12-10) — payment reversal: the only region where a reversal exists as a right, and it is a right to correct an ERROR, never to undo a fraud
+
+**The instrument.** The ACH network permits a true *reversal* — an originator-initiated
+undo — but only on **enumerated error grounds**: a duplicate entry, the wrong
+receiver, the wrong amount, and two wrong-date cases, plus a narrow PPD payroll
+case. The reversal must reach the receiving institution **within 5 banking days**
+of the erroneous entry's settlement date, the `Company ID`, `SEC Code` and
+`Amount` fields must be **identical** to the original, and the description must
+read `REVERSAL`. An improper reversal is returned by the RDFI as **`R11`** on a
+consumer account and **`R17`** on a non-consumer account.
+
+🔴🔴 **Fraud is not an enumerated ground.** A client who was deceived into
+originating a payment has no reversal right on this rail — which is why the US
+consumer remedy lives in a different instrument entirely (Regulation E
+§1005.11, already covered in this file for *unauthorised* transfers, and
+explicitly not reaching an authorised push payment).
+
+**The instant rails invert it further.** `"rtp request for return of funds"`
+returns **0** repositories, and this pass **could not locate any source** on
+FedNow's or RTP's return process. ⚠️ **Declared unverified (`3030-G3`): the
+widely-held position that both are irrevocable with only a request-for-return-of-funds
+remedy is general knowledge, not a finding of this pass.** It is also the
+cheapest open item on the plane.
+
+**Supply, quoted.** `"ach return"` **20**, `"nacha return code"` **4**,
+`"regulation E error resolution"` **1**, `"provisional credit"` **4**. The real
+asset is already in this KB: **`moov-io/ach` (Apache-2.0, 575★, pushed
+2026-12-10) carries all 71 Nacha return reason codes in `addenda99.go`,
+including `R11` and `R17`.** ⚠️ **This file records it at 572★ on 2026-11-21 —
+re-measured today at 575★.**
+
+##### Opportunities — payment reversal · North America
+
+| # | Play | Why it lands here specifically |
+|---|---|---|
+| 1 | 🥇 **The error-classification record.** Build the artefact that decides, at origination time, whether a payment qualifies as an enumerated error — and logs why. | The 5-banking-day window is short and the grounds are closed. **Institutions routinely attempt reversals that are not eligible and receive `R11`/`R17` back**, which costs the window. The deliverable is a decision record, not a workflow. |
+| 2 | 🥇 **The reversal eligibility clock over `moov-io/ach`.** Apache-2.0, 71 R-codes already modelled, pushed today — the clock and the eligibility test are the only missing pieces. | **The library is the one piece of this plane that is permissive, complete and alive.** Nobody has to write the codes; see Pattern 119. |
+| 3 | 🥇 **Sell the fraud/error boundary as a written position.** A one-page determination, per payment type, of which remedy applies: ACH reversal, Reg E, card chargeback, or none. | **It is the question every US institution gets wrong**, because the four remedies have different owners inside the bank and nobody owns the boundary. Needs no regulation to justify. |
+| 4 | **The instant-rail gap assessment**, scoped as a question rather than an answer until `3030-G3` closes. | There is no public code and this pass found no public rule. **Say that plainly; a client who has been told otherwise is being sold something.** |
+
+🔴 **What NOT to sell here:** a "chargeback platform" for ACH or FedNow. There
+is no chargeback on a credit-push rail in this region — the word belongs to the
+card networks, and using it in a proposal tells a US payments operations lead
+immediately that the vendor does not know the rails.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3315,6 +3360,45 @@ assessed as outdated — declared, not resolved.
 🔵 **Why EMEA is the best region on this plane:** it is the only one with a live
 obligation, a future dated obligation, a published scorecard, and an unresolved
 technical question all at once.
+#### Pass 30 (2026-12-10) — payment reversal: the only region where the answer is "not yet", and that is the sellable part
+
+**The instrument is in flight, and its state must be stated precisely.**
+PSD3 and the PSR reached **Council first-reading texts reported as adopted on
+2026-10-29**, and **they are not law**. Reported applicability is **Q2/Q3 2028**.
+What they carry that bears on this plane: **verification of payee** for credit
+transfers, **strengthened fraud refunds**, and an explicit **reallocation of
+liability between payer, payee and PSPs**. ⚠️ **Sources conflict on the
+timeline** — one places provisional political agreement in November 2025 with
+formal adoption still outstanding in August 2026 — **and none of these texts was
+read (`3030-G1`).**
+
+**Today's actual mechanism is a rulebook, not a statute.** A SEPA credit
+transfer is recalled under the European Payments Council's Recall procedure,
+which is a **request to the beneficiary's PSP with no entitlement attached**.
+`"sepa recall"` quoted returns **0** repositories; unquoted it reads 4.
+`"sepa credit transfer recall"` returns **0** quoted and **0** unquoted.
+
+**The one asset with a European centre of gravity is mislabelled.**
+`dvbern/iso20022` (16★, Swiss, pushed 2026-08-19) reports `NOASSERTION` and is
+**canonical Apache-2.0 reformatted as Markdown** — decomposed to residue 0 in
+`intel/trends.md` `T233`. ⇒ 🟢 **A European engagement can adopt it; the repo
+page is what stops them.** `socrates8300/k2payments` (2★, Rust, `mx20022`
+runtime) is **AGPL-3.0** — flag before any build.
+
+##### Opportunities — payment reversal · EMEA
+
+| # | Play | Why it lands here specifically |
+|---|---|---|
+| 1 | 🥇🥇 **Sell the liability-allocation evidence trail BEFORE PSD3 applies.** The PSR reallocates who bears a fraud loss; the evidence that decides the allocation is generated at payment time, years earlier. | **A 2028 applicability date with a 2026 evidence requirement is the one shape where early work is strictly cheaper than late work (Pattern 125).** Nothing to retrofit if the trail already exists. ⚠️ Sell it against the mechanism, never against a date this pass could not verify. |
+| 2 | 🥇 **The verification-of-payee integration, scoped as fraud prevention rather than compliance.** | It is the only PSD3 element with an unambiguous technical shape, and it reduces the number of recalls a client ever has to send. **Justifiable on cost today with no reference to the regulation.** |
+| 3 | 🥇 **The `dvbern/iso20022` licence clarification as a one-line engagement opener.** Establish in writing that a 16★ Swiss payments library carrying `NOASSERTION` is substantively Apache-2.0, with the fingerprint arithmetic attached. | **This is the cheapest credibility artefact in the region**: it unblocks an adoption decision a client's counsel has probably already refused, and it costs an afternoon. See `T233` and **Pattern 124**. |
+| 4 | **The Recall-versus-entitlement briefing.** A written statement that today's SEPA recall is a request, not a right, and what that means for a client's customer promises. | **Clients routinely describe their recall capability to customers as a guarantee.** The briefing is risk reduction, and it needs no new code. |
+
+🔴 **What NOT to sell here:** a PSD3 readiness programme priced against a hard
+date. **The texts are not law, the applicability is reported as 2028, and the
+sources disagree with each other.** Anyone quoting a firm PSD3 deadline today is
+quoting a secondary source — including this file, which says so.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -4994,6 +5078,58 @@ deadlines.* **Singapore and China were not measured (`3029-G6`).**
 🔴 **What NOT to do:** price a regional programme. **Price per market.** Four
 timetables, four buyers, four different arguments — and in India the argument is
 not compliance at all, it is latency economics.
+#### Pass 30 (2026-12-10) — payment reversal: the region with the strongest push-rail adjudicator on Earth, the weakest supply, and a deadline 13 days after this pass
+
+**India is the instrument.** NPCI operates **UDIR** (Unified Dispute and Issue
+Resolution) and makes member banks responsible for resolving UPI complaints
+against **chargeback eligibility criteria, limits and timelines**. Reported, and
+conflicting:
+
+- **2026-12-23** — applicable **P2M** disputes reroute from the beneficiary bank
+  to the **Payee PSP**, the bank that onboarded the merchant.
+- **2026-08-01** — beneficiary banks get **15 calendar days** to accept or
+  reject a Fraud or Wrong Credit chargeback.
+- **2024-07-25** — a uniform **45-calendar-day** chargeback window.
+- Chargebacks are now auto-accepted or declined according to the **TCC/RET**
+  filed in the subsequent settlement, replacing a deemed-acceptance behaviour
+  that was producing wrong outcomes.
+
+⚠️⚠️ **All secondary (`3030-G1`, `3030-G5`), and the 2026-12-23 item falls 13
+days after this pass — it is the single fact most likely to have changed by the
+next one.**
+
+🥇🥇🥇 **And the finding that makes this region the most interesting on the
+plane: India is reported to be opening the rail to AI agents while having no
+adjudicated backstop for them.** NPCI's **Unified Agent Protocol** would let
+agents initiate small UPI payments without per-transaction approval; **UPI has
+no chargeback right for an agent-initiated payment comparable to a cardholder's**,
+because the cardholder's right predates the agent and the scheme adjudicates it.
+⚠️ **One source states NPCI declined to comment (`3030-G4`). This must be
+confirmed before it reaches a proposal — and if it is right, it is the first
+rail on Earth where an agent moves money with no adjudicator behind it.**
+
+**Supply, quoted: `"upi chargeback"` 2, `"npci dispute"` 3, ceiling 1★.** The
+top results are **student data-analysis dashboards**, not dispute systems:
+https://github.com/Aakriti3183/UPI-Chargeback-Analysis (0★, no licence) and
+https://github.com/nimishchhabra2023/npci-chargeback-analysis (0★, no licence)
+analyse chargeback *data*; neither runs a lifecycle. The one APAC-shaped
+infrastructure repo is https://github.com/amirizalrahmat0799/instant-transfer-switch
+(**MIT**, 1,078 B, holder `Ahmad Amirizal Rahmat`, 0★, pushed 2026-10-20), a
+DuitNow-style switch routing ISO 20022 `pacs` messages.
+
+##### Opportunities — payment reversal · APAC
+
+| # | Play | Why it lands here specifically |
+|---|---|---|
+| 1 | 🥇🥇🥇 **The agent authorisation chain for UPI.** A registry of authorised agents, their scope, consent records and a replayable authorisation trail for a disputed agent-initiated payment. | **If `3030-G4` holds, this is the artefact that does not exist anywhere and the only one that can settle "my agent paid the wrong person."** The missing piece is the authorisation chain, not the dispute form. **Pattern 122.** ⚠️ Scope it as a design engagement until NPCI is confirmed. |
+| 2 | 🥇🥇 **The 2026-12-23 Payee-PSP reroute.** Merchant-acquiring banks inherit a dispute queue they have never owned. | **A dated obligation landing on a party with no existing process is the highest-converting engagement shape this KB has found across 30 passes.** Verify the date first. |
+| 3 | 🥇 **Build the dispute lifecycle India does not have, on top of what it does.** NPCI decides automatically on a deadline; the member bank still needs to assemble and file TCC/RET correctly and on time. | **The adjudicator exists and the integration layer is 2 repos at ceiling 1★.** This is the region where `T229` predicts code should appear and it has not yet. |
+| 4 | **Everything outside India is unmeasured and must be sold as discovery.** Japan, Singapore, Hong Kong, China, Korea and ASEAN were not reached (`3030-G6`). | Declared, not inferred. **Do not extrapolate India's maturity to the region — pass 29 found APAC to be four unrelated timetables on its own plane, and nothing here contradicts that.** |
+
+🔴 **What NOT to sell here:** an India UPI dispute programme built on the
+45-day window. **Three different timelines are in circulation and they conflict.**
+Confirm against NPCI's circular before pricing anything against a number.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8259,6 +8395,155 @@ and sell Hong Kong only the date-independent half (Patterns 114, 118).
 **LATAM** — sell Brazil the runway, split Mexico into the North America playbook,
 and fund the Brazilian corporate-actions agent that already exists
 (Patterns 114, 118).
+#### Pass 30 (2026-12-10) — payment reversal: the region whose central bank built the adjudicator itself, and where this KB's own declared contradiction is now resolved
+
+**Brazil is the instrument, and it is the strongest public push-rail reversal
+mechanism measured by this KB in 30 passes.** Pix's **MED** (Mecanismo Especial
+de Devolução) lets a fraud victim obtain a return through the central bank's own
+mechanism, and it also covers a receiving institution's operational errors such
+as a duplicated transaction. Reported state:
+
+- **Mandatory for all participants from 2026-02-02**, with a further phase
+  reported for **2026-10-26**.
+- The **receiver's** window to **contest** a return already executed through MED
+  rose **from 30 to 80 days effective 2026-09-01**, by **Instrução Normativa BCB
+  766 of 2026-07-27**, published in **version 8.5 of the DICT Operational
+  Manual**.
+- Funds may be **recovered within up to 11 days** of a contestation.
+- Recovery reaches **accounts beyond the one that first received the fraud**,
+  tracing proceeds across layers — pass 20 recorded up to five account layers
+  under Res. BCB 493/2025.
+- One source reports the central bank expecting **~40%** of fraudulent Pix
+  transactions to become recoverable. ⚠️ **Single source, uncorroborated.**
+
+🥇🥇 **This resolves the OPEN gap this file has carried since pass 20** (line
+8843: *"80 days vs 30→80 days vs a 10-day notice; 11 days vs 96 hours"*).
+**The figures were never in conflict — they belong to different parties.** The
+80 days is the *receiver's* contestation window; the 11 days is the *recovery*
+leg; the 10-day and 96-hour figures are the *victim's* notification and the
+*PSP's* response. See `intel/trends.md` **`T238`**. ⚠️ **Still secondary-source
+only: `bcb.gov.br` was not reachable (`3030-G1`), so IN BCB 766 and DICT manual
+v8.5 are cited from commentary and press, not read.**
+
+**Mexico is the opposite case and it is nearly unmeasured.** `"spei devolucion"`
+returns **0** repositories and no Mexican instrument was read (`3030-G6`).
+
+🥇🥇 **The Spanish and Portuguese census was run and it paid, exactly as passes
+22–25 require.** It surfaced a body of supply that no English query reaches —
+and its shape is as informative as its existence:
+
+- `contracargo` — **25** repositories (quoted and unquoted; a single token, so
+  immune to `T228` inflation). **Ceiling 0★. Not one has a licence file.** They
+  are Spanish-language merchant chargeback portals against regional acquirers:
+  https://github.com/Jazum98/contracargos (0★, "Contracargos BAC y NEONET").
+- `estorno pagamento` — **31** unquoted, **0 quoted**. The survivors are PSP
+  SDKs in which *estorno* is one method among many, not reversal systems:
+  https://github.com/mendesalexandre/pix-sicredi (**MIT**, 1,082 B, holder
+  `Alexandre Teixeira Mendes`, 0★, pushed 2026-11-17) integrates the Sicredi Pix
+  API including *Devolução*.
+- `devolucao pix` — **1** quoted, **8** unquoted, **every one at 0★**, including
+  https://github.com/salaverrygomesmonique-png/pix-med (0★, no licence, pushed
+  2026-12-06) and a **dataset** of MED fraud cases,
+  https://github.com/BrunoL28/dataset_fraudes_mecanismo_especial_de_devolucao_pix
+  (0★, no licence).
+
+⇒ 🔴 **LATAM has the world's most capable public push-rail adjudicator and an
+open layer whose ceiling is zero stars and whose licence coverage is zero.**
+That is the sharpest instance of `T229`'s unresolved leg anywhere on the plane.
+
+##### Opportunities — payment reversal · LATAM
+
+| # | Play | Why it lands here specifically |
+|---|---|---|
+| 1 | 🥇🥇🥇 **The MED contestation response, inside 80 days.** A receiving institution contesting a return must assemble evidence against a fixed window that just quadrupled. | **The window moved on 2026-09-01 and nobody's process moved with it.** A longer window is not relief — it is 80 days of exposure a bank now has to staff. **Zero open-source support: `"devolucao pix"` quoted is 1 repo at 0★.** |
+| 2 | 🥇🥇 **The multi-layer tracing artefact.** MED recovers from accounts beyond the first recipient; the trace across layers is the evidence. | **No repository anywhere implements it** — the only MED-related assets found are a dataset and a 0★ stub. Pass 20 established the five-layer shape; this pass confirms the code still does not exist. **Pattern 123.** |
+| 3 | 🥇 **Fund and licence the Brazilian Pix integration layer that already exists.** `mendesalexandre/pix-sicredi` is MIT with a verified 1,057-byte canonical body and already implements *Devolução*. | **It is the only permissively-licensed Pix return code measured on this plane.** Sponsoring a real maintainer beats forking a 0★ stub — and `legal` pass 34's distinction applies: the engagement here is **SPONSOR**, not ADOPT. |
+| 4 | 🥇 **The `contracargo` licence sweep as a door-opener.** 25 Spanish-language merchant chargeback portals, ceiling 0★, **zero licence files**. | **An institution running one of these in production has no licence to it.** Naming that is a free, concrete, verifiable finding — and it is invisible to any English-language assessment, which is exactly why it opens a door. |
+| 5 | **Mexico is a discovery engagement, not a delivery one.** `"spei devolucion"` = 0 and no instrument read. | Declared (`3030-G6`). **Do not price Mexico off Brazil's maturity**; on this plane they are not the same market. |
+
+🔴 **What NOT to sell here:** MED as a universal refund guarantee. Pass 20
+already warned that the popular reading of MED 2.0 as a universal refund **is
+not supported by the source**, and nothing this pass found changes that. It is a
+traceability mechanism with windows and contestation rights on both sides.
+
+#### Pass 30 (2026-12-10) — payment reversal: the cross-region law, the measurement corrections, and the supply shape under all four regions
+
+🥇🥇🥇 **The law of this plane, measured in code rather than inferred from
+prose: open source follows the ADJUDICATOR — not the money, and not the
+message.** Full derivation in `intel/trends.md` `T229`.
+
+- Where a scheme **decides** disputes, permissive code exists at scale:
+  `juspay/hyperswitch` (**Apache-2.0, 46,467★, pushed 2026-12-10**) models
+  `PreDispute → Dispute → PreArbitration → Arbitration → DisputeReversal` with
+  `DisputeWon`/`DisputeLost` as terminal states. Its own field names give the
+  reason: `connector_dispute_id` is the case id *the scheme* issued, and
+  `challenge_required_by` is documented in source as *"Evidence deadline of
+  dispute sent by connector."*
+- Where the remedy is a **request a counterparty may refuse**, the code stops at
+  the message definition: `"exceptions and investigations"` **0**,
+  `"request for return of funds"` **0**, `"swift gpi stop and recall"` **0**,
+  `"sepa credit transfer recall"` **0**, `"iso20022 payment cancellation"` **0**,
+  `"rtp request for return of funds"` **0**.
+- **It is not a vocabulary gap.** `moov-io/ach` (Apache-2.0, 575★, pushed
+  2026-12-10) carries **all 71 Nacha return reason codes** including `R11` and
+  `R17`. The codes exist; the lifecycle over them does not.
+
+**The regional comparison, which differs in KIND and not in degree:**
+
+| Region | Right to reversal? | Who decides | Deliverable that follows |
+|---|---|---|---|
+| North America | **Enumerated ERRORS only, never fraud** | Nobody adjudicates; originator asserts, RDFI may return `R11`/`R17` | Error-classification record + 5-banking-day clock |
+| EMEA | **Not yet — PSD3/PSR not law, applicability reported 2028** | Will be allocated by statute | Liability-allocation evidence trail, built early |
+| APAC (India) | **Yes, and rerouting on 2026-12-23** | **NPCI/UDIR**, by rulebook, with deemed outcomes | Integration with an automatic adjudicator + agent authorisation chain |
+| LATAM (Brazil) | **Yes, and mandatory since 2026-02-02** | **The central bank itself**, via MED | Multi-layer tracing + 80-day contestation response |
+
+🥇🥇 **The inversion, and it is the pass's commercial headline: the two regions
+with the STRONGEST adjudicators have the WEAKEST supply.** Brazil and India are
+the only push-rail regimes on Earth where a public authority rules on a credit
+transfer return, and `"devolucao pix"` quoted is **1** repo and
+`"upi chargeback"` quoted is **2**, both at ceiling 1★. **Where the open layer
+is richest, the adjudicator is a private card network; where the adjudicator is
+a central bank, the open layer is empty.** ⇒ **The engagement in EMEA and North
+America is to ADOPT and integrate; in APAC and LATAM it is to BUILD and, in
+Brazil's case, to SPONSOR.**
+
+##### Measurement corrections this pass makes to figures already in circulation
+
+1. 🔴🔴 **`chargeback dispute management` = 26 is an unquoted artefact; quoted it
+   is 2.** The 26 appears in `gaming`, in this KB's pass 24 gap register, and was
+   reproduced by this pass before quoting. **Any conclusion resting on it should
+   be restated with 2 — which strengthens the conclusion by an order of
+   magnitude.** `intel/trends.md` `T228`.
+2. 🔴🔴 **`curl -sI` on `github.com` cannot verify a URL in this session — it
+   returns HTTP 403 for a live repository and for one that does not exist.**
+   The scheduled task's own instruction specifies it. Use
+   `search/repositories?q=repo:<full_name>`. `T239`.
+3. ⚠️ **`moov-io/ach` is 575★ as of 2026-12-10**, not 572★ as recorded on
+   2026-11-21 at line 74 of `repos/foundations.md`.
+4. ⚠️ **Two licence badges on this plane are wrong in opposite directions**:
+   an `Apache-2.0` badge over an **edited** licence body (`T232`) and a
+   `NOASSERTION` badge over **canonical Apache-2.0 in Markdown** (`T233`).
+
+##### Sizing — refused again, for the seventh consecutive pass
+
+**No independent market sizing for payment-reversal or dispute-management
+software was located, and this pass did not look for one beyond the plane's own
+searches.** ⚠️ **Do not reuse this file's AI-in-finance aggregates to size this
+plane** — they measure a different thing, and per this KB's standing warning its
+adoption percentages are not comparable with one another (individuals versus
+organisations, vendor versus independent).
+
+##### Opportunities by region — pointer
+
+**North America** — sell the error/fraud boundary and the eligibility clock over
+`moov-io/ach`, and say plainly that the instant rails are unmeasured
+(Patterns 119, 121). **EMEA** — sell the liability-allocation evidence trail
+against the mechanism rather than a date, and clear `dvbern/iso20022`'s licence
+in writing (Patterns 124, 125). **APAC** — build the agent authorisation chain
+and verify the 2026-12-23 reroute first (Pattern 122). **LATAM** — staff the
+80-day MED contestation, build the multi-layer trace, and **sponsor** the one
+MIT Pix return library rather than forking a 0★ stub (Pattern 123).
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |

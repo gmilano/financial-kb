@@ -9,6 +9,149 @@ updated: 2026-12-10
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-10 (pass 30)
+
+**Plane: undoing an executed payment** (`intel/trends.md` **§30**). This entry is
+the **metrology, licence-mode and channel-defect** half; the duty, the agent
+layer and the regional asymmetry are in `agents/trending.md`.
+
+**🔴🔴 `T228` — the unquoted-inflation correction, and it reaches a number in
+circulation across three KBs.** Pass 29's `T218` was applied *before* anything
+was written, and it moved the plane's headline figures. Same day, same token:
+
+| Query | Unquoted | `"Quoted"` | Factor |
+|---|---|---|---|
+| `exceptions and investigations` | 201 | **0** | ∞ |
+| `payment return message` | 19 | **0** | ∞ |
+| `dispute management payment` | 87 | **0** | ∞ |
+| `estorno pagamento` | 31 | **0** | ∞ |
+| `request for return of funds` | 9 | **0** | ∞ |
+| `clawback payment` | 8 | **0** | ∞ |
+| `sepa recall` | 4 | **0** | ∞ |
+| `payment exception management` | 114 | **2** | **57×** |
+| `payment recall` | 141 | **7** | 20× |
+| `wire recall` | 20 | **1** | 20× |
+| `payment cancellation request` | 16 | **1** | 16× |
+| `chargeback dispute management` | **26** | **2** | **13×** |
+| `devolucao pix` | 8 | 1 | 8× |
+| `upi chargeback` | 11 | 2 | 5.5× |
+| `ach return` | 43 | 20 | 2.2× |
+| `chargeback representment` | 21 | 10 | 2.1× |
+| `nacha return code` | 6 | 4 | 1.5× |
+| `chargeback` | 1,556 | 1,556 | 1.0× |
+| `clawback` | 249 | 249 | 1.0× |
+| `contracargo` | 25 | 25 | 1.0× |
+| `camt.056` | 6 | 6 | 1.0× |
+
+🔴🔴 **`chargeback dispute management` = 26 is an artefact and it is in
+circulation:** `gaming` measured 26, this KB's pass 24 gap register nominated
+the plane on 26, and this pass reproduced 26 before quoting. **Quoted it is 2**
+— which strengthens the conclusion by an order of magnitude rather than
+weakening it. 🟢 **Sharpening past `T218`: single-token queries are immune —
+1.0× in 4/4 cases — and inflation scales with the count of ordinary English
+words in the phrase. The terms worth measuring are the ones regulators write,
+and those are always phrases.**
+
+🔵 **And in the other direction, because it is what saved this plane:** the
+*in-file* virginity census used substring matching, which pass 29's `T217`
+showed inflates wildly. **Substring matching can only over-count, so a census
+result of 0 is immune.** Every virginity claim of this pass is a 0; the non-zero
+results were attributed by reading the lines, which is how the card half was
+found already occupied.
+
+**🥇🥇 `T230` — pass 29's fingerprints replicate on eight new files.** MIT
+`244c9ed9d8b2` / 869 chars: **4/4 verbatim** (`Iso20022Library`,
+`prism-payroute`, `instant-transfer-switch`, `pix-sicredi`; raw lengths 1,066 /
+1,072 / 1,078 / 1,082). Apache whole-file `ddacef491153` / 8,641 chars: **5/8
+canonical**. `legal`'s corrected arithmetic also lands 4/4 at residue 0 — **and
+stays retired**, because all four files are the easy case (single ASCII holder,
+single year). 🔵 **`T220` confirmed without re-derivation: 11,358 B vs 11,357 B,
+identical fingerprints, one leading newline.**
+
+**🥇🥇🥇 `T231` — the whole-file Apache fingerprint has a FALSE-POSITIVE mode,
+and it is structural.** `Mbanq/iso20022` collapses to 8,646 / `3ce77ec6df41`,
++5, **DEVIATES** — and is instructedly correct. The +5 is one opcode, inside the
+appendix: `[yyyy] [name of copyright owner]` → `[2025] [BAAS Corporation d/b/a
+Mbanq]`. **Cut at the appendix and the bodies are byte-identical: 7,717 chars /
+`c3716932c584` both.** ⇒ ***The appendix is a form the licence instructs the
+licensor to complete, so a whole-file fingerprint flags every compliant
+publisher as a deviation.*** 🟢 **Division of labour, settling the two recipes
+the fleet now carries: cut at the appendix to adjudicate the GRANT (7,717 /
+`c3716932c584`, or 9,129 B / `59d8f0ba87ad` under `legal`'s normalisation — same
+body, two recipes, published with their recipes); whole file only to DETECT
+change (8,641 / `ddacef491153`), then diff to learn whether it was the appendix
+(lawful) or the body (not).**
+
+**🔴🔴 `T232` — an `Apache-2.0` badge over an edited NORMATIVE BODY.**
+`sebastienrousseau/camt-exceptions`: 10,287 B, 8,190 chars / `ea453aa19ac4`, no
+`APPENDIX` header. Two opcodes: an inserted `the` in **§1's definition of
+*Contribution*** and the appendix filled in and inlined (+556 B). **The second
+is Mbanq's lawful act; the first is in the grant.** ⚠️ **The badge, the API and
+the repo page all say Apache-2.0, and the only channel that flagged it was raw
+length — which `T230` says must never decide.** 🟢 **Length flags, the
+fingerprint adjudicates, the diff explains; no single instrument suffices.**
+⚠️ **Defect in `legal`'s `3034-R3` recipe: with the appendix absent, a naive
+implementation falls through to the whole file. Detect the missing marker.**
+
+**🔴 `T233` — a `NOASSERTION` that is canonical Apache-2.0 in Markdown.**
+`dvbern/iso20022`, `LICENSE.md`, 10,234 B, 8,614 chars / `57e1b013aa1d`; body
+9,180 B decomposing as **9,129 + 36 (`###`) − 16 (clause markers) + 22 (heading)
++ 9 (fences) = 9,180, residue 0**. **Confirms pass 29's `T223` with a cause it
+did not contain** — `T223`'s six cases declined because the text was genuinely
+bespoke; **this one declines because of the file extension.** 📌 **Add
+`LICENSE.md` and a Markdown stripper to the fleet's reader.**
+
+**🔴 `T234` — the second PolyForm Noncommercial in this KB, with 103 B
+unexplained.** `ChRotsides/reconcile`: 5,275 B, 4,445 chars / `0bc9d757dc7e`;
+**712 B** author preamble (`Required Notice`, commercial-contact clause,
+third-party carve-out naming `FinRCA-AI-Bench`); licence text 4,563 B /
+`6b2cfa8a776c`. **Pass 26's `T169` already recorded PolyForm on
+`ctoldigital/axuse` at 4,666 B / `1745b3b09051`.** ⚠️ **The two do not
+reconcile and `axuse` was not re-fetched (`3030-G12`) — declared, not explained
+away. A licence family with no published anchor is the condition that produced
+`T231` and `T232` for Apache.**
+
+**🔴🔴 `T239` — two of this session's four liveness channels cannot tell a real
+repository from one that does not exist, and the scheduled task specifies one of
+them.** Probed against `moov-io/ach` and the control
+`this-repo-should-not-exist-xyzq/control-negative`:
+
+| Channel | Real | Control | Discriminates |
+|---|---|---|---|
+| `curl -sI https://github.com/<owner>/<repo>` | `rc=0`, **403** | `rc=0`, **403** | **NO** |
+| `gh api repos/<owner>/<repo>` | scope-refusal message | identical | **NO** |
+| `gh api search/repositories -f q=repo:<full_name>` | `total_count=1` | error | **YES** |
+| `curl raw.githubusercontent.com/<r>/HEAD/README.md` | `200` | `404` | **YES, positive-only** |
+
+🟢 **All 28 URLs of this pass were verified on `q=repo:<full_name>`, with the
+negative control failing it.** ⚠️ **The `raw` README probe 404s on two real
+repositories — `Jazum98/contracargos`, `Sfedfcv/redesigned-pancake` — because
+neither has a `README.md`. A 404 there means "no file at this path", never "no
+repository."** 🔵 **Same class as pass 29's `T224`: a positive-only probe read
+as a two-sided test.**
+
+**🥇 `T235` — the named noise floors are QUERY-CLASS specific.**
+`chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020` re-measured — **330★, pushed
+2024-04-12, still unlicensed, third KB to measure it, replicates exactly** —
+and **absent from the top 30 of all four of this plane's noisiest queries.**
+⇒ **It is a LICENCE-term floor, not a subject-term floor.** This plane's floor
+is `Sfedfcv/redesigned-pancake` (288★, no licence, **no README**, dead
+2021-05-16, description a scrape of GitHub's own docs chrome), **which pass 29
+had already blacklisted — this is a confirmation in a new query class, not a new
+name.** 🆕 **One genuinely new floor:** `yqmark/agreement` (29★, a privacy
+policy), top hit of `payment exception management platform`. Pass 29's Bee Movie
+cluster did not appear here. 🟢 **Tag every blacklist entry with its query
+class and carry one control of each.**
+
+**🔵 Supply shape, for the record.** The reversal-message family
+(`pacs.004`, `camt.029`, `camt.056`, `camt.087`) has exactly one complete
+implementation — the three `prog-nov` Apache-2.0 repos, ceiling **13★**,
+**unpushed since 2022-07-25**. Everything newer covers one message, not the
+family. 🔵 **And a probe lesson: `moov-io/ach`'s return codes are in
+`addenda99.go` — `returnCodes.go`, `returnCode.go` and `return.go` all 404,
+because in the Nacha format a return IS an addenda record. The format decides
+the filename, not the concept.**
+
 ## 2026-12-10 (pass 29)
 
 **Plane: securities settlement acceleration** (`intel/trends.md` **§29**). This

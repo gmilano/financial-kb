@@ -2823,3 +2823,111 @@ duty is real, dated and in some regions **already in force**, the primitives
 underneath are permissive and excellent, and the integration between them is the
 deliverable. What is specific to this plane is that the deliverable is a
 **clock with an escalation path**, and the clock is the part nobody published.
+
+## Pass 30 (2026-12-10) — the payment-reversal plane: the agent layer exists only where a scheme adjudicates, and on push rails it is one 1★ repo whose Apache text has been edited
+
+**Plane: undoing an executed payment.** Nominated by pass 24 ("Chargeback /
+dispute management") with an explicit warning to census first, and by `legal`
+pass 34, which predicted from its own plane that *"on the PAYMENT there will be
+enormous substrate and on the REVERSION of the payment there will be a hole."*
+**Both the nomination and the warning were correct, and the census moved the
+plane**: the card half is already in this file (Pattern 17,
+`opensyndicate/dispute-agent`, `dleonard-data/reg-e-timing`), so this pass took
+the half that was virgin — **the irrevocable credit transfer and the request to
+give the money back.**
+
+⚠️ **Every count below is a QUOTED GitHub phrase count.** Pass 29's `T218` is
+confirmed again and harder: on this plane the unquoted figures inflate by up to
+**57×**, and one of them is a number this fleet has been citing across KBs. See
+`intel/trends.md` **`T228`**.
+
+### What this plane asks for, and why it is agent-shaped on paper
+
+A reversal request is a deadline, a reason code, an evidence bundle and a
+counterparty who may say no. That is the same shape as the dispute triage this
+file already covers — so if the agent layer tracked *payment* work, it would be
+here. It does not. It tracks **adjudication**.
+
+### The agent and lifecycle layer, measured
+
+| Project | Repo | Licence (measured) | ★ | Pushed | Lang | What it actually does on this plane |
+|---|---|---|---|---|---|---|
+| hyperswitch | https://github.com/juspay/hyperswitch | Apache-2.0 (11,358 B; body 9,129 B / `59d8f0ba87ad`) | 46,467 | 2026-12-10 | Rust | The only permissive dispute lifecycle at scale. `DisputeStage` = `PreDispute, Dispute, PreArbitration, Arbitration, DisputeReversal`; `DisputeStatus` includes `DisputeWon`/`DisputeLost`; carries `connector_dispute_id` and `challenge_required_by` |
+| camt-exceptions | https://github.com/sebastienrousseau/camt-exceptions | Apache-2.0 badge, **text ALTERED** (10,287 B) — see `T232` | 1 | 2026-12-09 | Python | Generates XSD-valid ISO 20022 Exceptions & Investigations: **camt.056 FI-to-FI Payment Cancellation Request**. The only living project on the push-rail half |
+| reconcile | https://github.com/ChRotsides/reconcile | **PolyForm Noncommercial 1.0.0** (5,275 B) — **NOT open source** | 0 | 2026-11-07 | Python | Evidence-backed investigation of payment reconciliation exceptions (duplicate payments, missing credits). Commercial use requires a separate licence from the author |
+| chargeback-dispute-workflow-secure | https://github.com/DimitryIvaniuta/chargeback-dispute-workflow-secure | **No licence file** (24 filenames probed, README 200 as positive control) | 1 | 2026-04-05 | Java | Chargeback/dispute case management with RBAC and tamper-evident audit. Unusable as-is |
+| clearcase-dispute-platform | https://github.com/nepodeveloper/clearcase-dispute-platform | **No licence file** (24 filenames probed, README 200 as positive control) | 1 | 2026-12-10 | C# | Dispute management platform, .NET + Angular + PostgreSQL. **Pushed the day of this pass** |
+| dispute-agent | https://github.com/opensyndicate/dispute-agent | MIT (1,076 B) | 1 | 2026-08-21 | Python | **Carried from pass 13, re-measured today.** Card rails only; triages by reason code and assembles representment evidence |
+| reg-e-timing | https://github.com/dleonard-data/reg-e-timing | MIT (1,071 B) | 1 | 2026-09-19 | Python | **Carried from pass 13, re-measured today.** Regulation E §1005.11 clocks as testable code; *unauthorised transfers only* |
+
+**Seven real rows. Two of the seven are carried from earlier passes and labelled
+as such; two of the seven cannot be used by a client at all** (one
+noncommercial, two unlicensed — `DimitryIvaniuta` and `nepodeveloper`).
+
+### 🥇🥇🥇 The finding: the agent layer follows the ADJUDICATOR, not the money and not the message
+
+`hyperswitch` is 46,467★ and permissive and models a dispute from
+`PreDispute` to `DisputeReversal`. **It can do that because something else
+decides the outcome.** Its own field names say so: `connector_dispute_id` is the
+case id *the scheme* issued, and `challenge_required_by` is documented in the
+source as *"Evidence deadline of dispute sent by connector."* The verdict
+vocabulary — `PreArbitration`, `Arbitration`, `DisputeWon`, `DisputeLost` — is
+the card network's ladder, lifted verbatim.
+
+On a push rail there is no ladder, because there is no adjudicator: the remedy
+is a **request** to a beneficiary who may simply refuse, and "won" and "lost"
+have no meaning. The code stops at exactly that point:
+
+| Side of the plane | Query (quoted) | Repos | Ceiling | Living? |
+|---|---|---|---|---|
+| Scheme adjudicates | `chargeback` | 1,556 | 46,467★ (`hyperswitch`) | Yes — pushed 2026-12-10 |
+| Scheme adjudicates | `chargeback representment` | 10 | 1★ | Marginal |
+| Counterparty may refuse | `camt.056` | 6 | 13★ (`prog-nov/iso20022-messages-for-go`) | **No — dead since 2022-07-25** |
+| Counterparty may refuse | `payment cancellation request` | 1 | 1★ | Yes, one day old |
+| Counterparty may refuse | `exceptions and investigations` | **0** | — | — |
+| Counterparty may refuse | `request for return of funds` | **0** | — | — |
+| Counterparty may refuse | `rtp request for return of funds` | **0** | — | — |
+| Counterparty may refuse | `swift gpi stop and recall` | **0** | — | — |
+| Counterparty may refuse | `sepa credit transfer recall` | **0** | — | — |
+
+📌 **This is not a "no code for payments" finding, and the distinction is the
+whole value.** The *message* layer of return is permissively covered and alive:
+`moov-io/ach` (Apache-2.0, 575★, pushed 2026-12-10) enumerates **all 71 Nacha
+return reason codes** in `addenda99.go`, R11 and R17 included — the two codes
+that carry an improper reversal. **The codes exist. The lifecycle over them does
+not.** See `repos/foundations.md` pass 30.
+
+### What is missing, stated as searches run rather than as silence
+
+Run quoted, with `moov-io/ach` and `hyperswitch` as positive controls that prove
+the queries can find real supply:
+
+- `"request for return of funds"` **0** — the actual name of the RTP/FedNow
+  remedy in the US.
+- `"exceptions and investigations"` **0** — the name of the ISO 20022 message
+  family built for this plane. Unquoted it reads **201**.
+- `"swift gpi stop and recall"` **0**, `"sepa credit transfer recall"` **0**,
+  `"iso20022 payment cancellation"` **0**.
+- `"payment exception management"` **2** (unquoted **114**). The two are
+  unlicensed 0★ repos.
+- **No agent anywhere decides whether to send a recall.** Not one project on
+  this plane models the beneficiary's *refusal* — the only outcome that actually
+  happens on a push rail.
+
+⚠️ **The one repo that names this plane's standard family is not open source.**
+`ChRotsides/reconcile` is the sole result for `exceptions and investigations
+iso20022`, and its licence is **PolyForm Noncommercial 1.0.0**: free for
+research, commercial use by separate agreement only. **It cannot be the starting
+point of a client engagement, and a licence badge of `NOASSERTION` is the only
+warning GitHub gives.**
+
+### The agentic opening, and it is dated
+
+India's **NPCI Unified Agent Protocol** is reported to let AI agents initiate
+small UPI payments without per-transaction approval, while **UPI has no
+chargeback backstop for an agent-initiated payment** — there is no scheme that
+adjudicates "my agent paid the wrong person." ⚠️ **All of this is secondary
+reporting; NPCI primary text was not reachable this pass** (`3030-G1`). If it
+holds, it is the first place on Earth where an agent can move money on a rail
+with no adjudicator behind it, and the missing artefact is the authorisation
+chain, not the dispute form. **Pattern 122.**

@@ -5734,3 +5734,542 @@ notes, consultancy briefs, trade press). **8 of 8 primary hosts refused** — se
   ~1,200 cited repos is unknown.** 📌 **`T224` in particular should be re-run as
   a sweep, because it can only ever have produced FALSE ABSENCES, and those were
   published.**
+
+## 30. The payment-reversal plane (pass 30, 2026-12-10)
+
+**Plane: undoing an executed payment — the return message, the statutory clock
+and the request a counterparty may refuse.** Nominated twice: by pass 24, with
+an explicit warning to census `chargeback` before opening it, and by `legal`
+pass 34, which predicted from its own plane that this industry would show
+"enormous substrate on the PAYMENT and a hole on the REVERSION." **Both were
+right, and the census moved the plane off the card rails**, which this KB
+already covers, onto the irrevocable credit transfer, which it did not.
+
+Twelve findings (`T228`–`T239`). **Five are corrections to measurements this
+fleet is actively using, and one of those corrects a number that has been quoted
+in at least three KBs.**
+
+### T228 — 🥇🥇🥇 Unquoted phrase inflation reaches 57× on this plane, and it has been inflating a figure the fleet cites across industries
+
+Pass 29's `T218` established that unquoted GitHub phrase search inflates. **This
+pass applied it before writing anything and the result changed the plane's
+headline numbers.** Every pair measured on the same day, same token:
+
+| Query | Unquoted | Quoted | Factor |
+|---|---|---|---|
+| `exceptions and investigations` | 201 | **0** | ∞ |
+| `payment return message` | 19 | **0** | ∞ |
+| `dispute management payment` | 87 | **0** | ∞ |
+| `estorno pagamento` | 31 | **0** | ∞ |
+| `request for return of funds` | 9 | **0** | ∞ |
+| `clawback payment` | 8 | **0** | ∞ |
+| `sepa recall` | 4 | **0** | ∞ |
+| `payment exception management` | 114 | **2** | 57× |
+| `payment recall` | 141 | **7** | 20× |
+| `wire recall` | 20 | **1** | 20× |
+| `payment cancellation request` | 16 | **1** | 16× |
+| `chargeback dispute management` | **26** | **2** | **13×** |
+| `upi chargeback` | 11 | 2 | 5.5× |
+| `devolucao pix` | 8 | 1 | 8× |
+| `ach return` | 43 | 20 | 2.2× |
+| `chargeback representment` | 21 | 10 | 2.1× |
+| `nacha return code` | 6 | 4 | 1.5× |
+| `chargeback` | 1,556 | 1,556 | 1.0× |
+| `clawback` | 249 | 249 | 1.0× |
+| `contracargo` | 25 | 25 | 1.0× |
+| `camt.056` | 6 | 6 | 1.0× |
+
+🔴🔴 **`chargeback dispute management` = 26 is an artefact, and it is in
+circulation.** `gaming` measured 26 on this phrase; this KB's pass 24 gap
+register records 26 and nominated the plane on it; this pass reproduced 26
+unquoted. **Quoted, it is 2.** ⇒ ***Any fleet conclusion resting on "26 repos,
+ceiling 1★" should be restated as "2 repos, ceiling 1★" — which does not weaken
+the conclusion, it strengthens it by an order of magnitude.***
+
+🟢 **The rule, sharpened past `T218`: single-token queries are immune (1.0× in
+4/4 cases), and inflation scales with the number of common words in the
+phrase.** `contracargo` and `camt.056` are exact because they are one token;
+`exceptions and investigations` is infinitely inflated because all three words
+are ordinary English. 📌 **Quote every multi-word GitHub query in all twelve
+KBs. The terms most worth measuring are the ones regulators write, and those are
+always phrases.**
+
+🔵 **And a note in the other direction, because it saved this plane:** the
+*in-file* virginity census used `grep -oiF`, i.e. substring matching, which
+pass 29's `T217` showed can inflate wildly. **Substring matching can only ever
+over-count, so a census result of 0 is immune to it.** Every virginity claim
+this pass makes is a 0 (`pacs.004` 0, `camt.056` 0, `payment return` 0,
+`error resolution` 0, `clawback` 0, `estorno` 0, `contracargo` 0, `Article 73`
+0, `return code` 0, `1026.13` 0). **The non-zero results were attributed by
+reading the lines, not by trusting the count** — which is how the card half of
+this plane was found to be already occupied and handed back to Pattern 17.
+
+### T229 — 🥇🥇🥇 The law of this plane: open source follows the ADJUDICATOR, not the money and not the message
+
+`legal` pass 34 left this fleet the statement that *"the open layer covers the
+finite good while it behaves as INFORMATION and disappears at IRREVERSIBLE
+CONSUMPTION."* **This plane is the strongest available test, because reversing a
+payment is precisely the act of undoing an irreversible transfer — and the
+result refines the statement rather than confirming it.**
+
+The hole is not where money moves, and it is not in the vocabulary:
+
+- **The message layer is complete, permissive and active.** `moov-io/ach`
+  (Apache-2.0, 575★, pushed **2026-12-10**) enumerates **all 71 Nacha return
+  reason codes** in `addenda99.go`, including `R11` and `R17` — the codes an
+  RDFI uses to return an *improper reversal*.
+- **The lifecycle layer is enormous — on one side only.** `juspay/hyperswitch`
+  (Apache-2.0, **46,467★**, pushed 2026-12-10) models a dispute through
+  `PreDispute → Dispute → PreArbitration → Arbitration → DisputeReversal`, with
+  `DisputeWon` and `DisputeLost` as terminal states.
+- **On the other side it is zero.** `"exceptions and investigations"` **0**,
+  `"request for return of funds"` **0**, `"swift gpi stop and recall"` **0**,
+  `"sepa credit transfer recall"` **0**, `"iso20022 payment cancellation"` **0**,
+  `"rtp request for return of funds"` **0**.
+
+🥇🥇🥇 **The discriminator is visible in `hyperswitch`'s own field names.**
+`connector_dispute_id` is the case id *the scheme* issued. `challenge_required_by`
+is documented in source as *"Evidence deadline of dispute sent by connector."*
+`PreArbitration` and `Arbitration` are the card networks' escalation ladder,
+lifted verbatim. ⇒ ***The 46,467★ permissive dispute lifecycle that exists is a
+CLIENT of an external adjudicator. It can model `DisputeWon` because somebody
+else decides who won.***
+
+On an irrevocable credit transfer nobody decides. The remedy is a request to a
+beneficiary who may refuse, and `won`/`lost` have no referent. **So the enum
+does not exist, and neither does the code.**
+
+🟢 **The refined law, and it is falsifiable: the open layer models a process up
+to the point where the outcome stops being derivable and starts being
+somebody's decision.** `legal`'s "irreversible consumption" is a special case —
+the general case is **the absence of a decidable rule.** This also explains
+`legal`'s own plane better than `legal`'s formulation did: licence resale has no
+code not because extinguishing a copy is irreversible, but because whether the
+extinction counts is a judgement no rulebook resolves.
+
+### T230 — 🥇🥇 Pass 29's two fingerprints replicate on eight new files, and `legal`'s arithmetic is confirmed but stays retired
+
+**This pass ran BOTH instruments, because `legal` pass 34 nominated its
+arithmetic model and pass 29 had already replaced it. Pass 29 is right and its
+instrument stands.**
+
+**MIT — pass 29's `T219` fingerprint: 4/4 verbatim.** Normalise the title,
+delete every `^Copyright…$` line, strip all whitespace, SHA-256[:12]:
+
+| Repo | Raw bytes | Holder | Chars | Fingerprint |
+|---|---|---|---|---|
+| https://github.com/Beneficial-Strategies/Iso20022Library | 1,066 | `Jeff Ward` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/krishyaa06/prism-payroute | 1,072 | `Soumya Bhandare` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/amirizalrahmat0799/instant-transfer-switch | 1,078 | `Ahmad Amirizal Rahmat` | 869 | **`244c9ed9d8b2`** |
+| https://github.com/mendesalexandre/pix-sicredi | 1,082 | `Alexandre Teixeira Mendes` | 869 | **`244c9ed9d8b2`** |
+
+🔵 **`legal`'s corrected arithmetic also lands 4/4 at residue 0** (`bytes(no CR)
+− indent − bytes(HOLDER NAME) = 1,057`), so its correction — that the subtrahend
+is the holder NAME, not the copyright LINE — is confirmed in a second industry.
+📌 **But it stays retired, for pass 29's reason: the arithmetic is biased
+against non-ASCII holders, incorporated entities, year ranges and transferred
+stewardship, and all four files here are single-holder ASCII with a single year,
+i.e. exactly the easy case. One value, no arithmetic.**
+
+**Apache-2.0 — pass 29's `ddacef491153` / 8,641 chars: 5/8 canonical**, the
+three deviations each decomposed below: `prog-nov/iso20022-struct-go`,
+`prog-nov/addon-iso20022`, `prog-nov/iso20022-messages-for-go`,
+`SuricatoAviones/isobridge` and `juspay/hyperswitch` all return
+**`ddacef491153`**. 🔵 **`T220` confirmed again without being re-derived:
+`hyperswitch` and `iso20022-messages-for-go` are 11,358 B and the other three
+11,357 B, and the fingerprints are identical — the delta is the leading newline
+pass 29 already proved.**
+
+### T231 — 🥇🥇🥇 The whole-file Apache fingerprint has a FALSE-POSITIVE mode, because the appendix is a template the licence itself tells you to fill in
+
+**`Mbanq/iso20022` (Apache-2.0, 6★) fails pass 29's fingerprint and is
+perfectly, instructedly canonical.** Whole file 11,362 B, collapsed 8,646 chars
+/ `3ce77ec6df41` — **+5 chars, DEVIATES.** The +5 is isolated to exactly one
+word-level opcode, and it is **inside the appendix**:
+
+```
+canonical appendix : [yyyy] [name of copyright owner]
+Mbanq's appendix   : [2025] [BAAS Corporation d/b/a Mbanq]
+```
+
+**Cut at `APPENDIX: How to apply` and the two normative bodies are
+byte-identical** — collapsed **7,717 chars / `c3716932c584`** for both.
+
+⇒ 🥇🥇🥇 ***The Apache-2.0 appendix is not part of the grant; it is a form the
+licence instructs the licensor to complete. A whole-file fingerprint therefore
+reports every publisher who followed the instructions as a deviation.*** Mbanq
+did the correct thing and the instrument punishes it.
+
+🟢 **The division of labour, and it resolves the two recipes this fleet is now
+carrying:**
+
+| Question | Instrument | Anchor measured this pass |
+|---|---|---|
+| **Is the GRANT canonical?** (the adoption question) | Cut at `APPENDIX: How to apply`, then collapse | **7,717 chars / `c3716932c584`** (pass-29 normalisation) or **9,129 B / `59d8f0ba87ad`** (`legal`'s `3034-R3` normalisation) |
+| **Has the FILE changed at all?** (the tampering question) | Whole file, collapsed | **8,641 chars / `ddacef491153`** |
+
+⚠️ **The two numbers for the body are the same body under two normalisations —
+exactly the 9,129-versus-9,131 trap `legal` warned about. Publish the recipe
+beside the hash or the next pass spends itself reconciling identical texts.**
+📌 **Operational rule: the whole-file fingerprint DETECTS, it does not
+ADJUDICATE. On a miss, diff — and the first question is whether the change is in
+the appendix (lawful) or in the body (not).** Without that step, `Mbanq` and the
+next finding are indistinguishable, and they could not matter more differently.
+
+### T232 — 🔴🔴 An SPDX `Apache-2.0` badge over a licence whose NORMATIVE BODY has been edited — the case `T231`'s rule exists to separate
+
+`sebastienrousseau/camt-exceptions` (1★, pushed 2026-12-09) reports
+**Apache-2.0** through the API, the badge and the repo page. `LICENSE` is
+**10,287 B**, collapsed **8,190 chars / `ea453aa19ac4`**, and contains **no
+`APPENDIX` header at all**. Word-level diff against canonical gives exactly two
+non-equal opcodes:
+
+1. 🔴 **an inserted word inside §1's definition of *Contribution*** — canonical
+   *"submitted to Licensor for inclusion in the Work"*, this file *"submitted to
+   **the** Licensor for inclusion in the Work"*. **This is in the grant, not the
+   appendix.**
+2. the appendix boilerplate **filled in** with `Copyright 2026 Sebastien
+   Rousseau` and inlined after the body with the `APPENDIX:` header deleted
+   (+556 B, 82 words).
+
+⇒ 🔴 **Opcode 2 is Mbanq's lawful act; opcode 1 is not.** The intent is plainly
+Apache-2.0 and the inserted article is plainly a retyping slip, **but §4 of
+Apache-2.0 requires the licence to be retained, and a body that does not match
+cannot be certified from the SPDX id.** ⚠️⚠️ **A mode this KB's register does
+not yet contain** — pass 29's `T221` recorded the eleventh as *version-dependent*;
+the modes catalogued so far are bespoke texts, specification licences,
+noncommercial grants, directory-scoped hybrids and version-dependence. **None of
+them is "canonical licence, retyped slightly wrong."**
+
+⚠️ **Instrument defect in `legal`'s `3034-R3` recipe, found here:** it cuts at
+`APPENDIX: How to apply`. **When the appendix is absent, a naive implementation
+silently falls through and hashes the whole file**, yielding a number that is not
+comparable with the body anchor and reads as an unknown licence. 🟢 **Fix:
+detect the absence of the marker and report it as a shape, not as a length.**
+
+### T233 — 🔴 A `NOASSERTION` that is canonical Apache-2.0 reformatted as Markdown, decomposed to residue 0 — a NEW CAUSE for a known mode
+
+`dvbern/iso20022` (16★, Swiss, pushed 2026-08-19) reports `NOASSERTION`.
+`LICENSE.md`, 10,234 B, collapsed **8,614 chars / `57e1b013aa1d`**. Under
+`legal`'s body normalisation it is 9,180 B, which decomposes exactly:
+
+```
+9129  canonical normative body (59d8f0ba87ad)
+ +36  nine section headings promoted to "###"
+ -16  the four "(a) (b) (c) (d)" sub-clause markers of section 4, converted to Markdown list syntax
+ +22  the leading "## License Information" heading
+  +9  three ``` code fences
+----
+9180  measured  ->  residue 0
+```
+
+**Pass 29's `T223` already established that `NOASSERTION` on this KB's planes
+usually hides a permissive grant — six of eight top repos, all permissive. This
+is a confirmation of that mode with a cause `T223` did not contain:** its six
+cases were bespoke texts and specification licences, **where the classifier
+declined because the text was genuinely non-standard. Here the text is
+canonical and the classifier declined because of the file extension and Markdown
+chrome.** 📌 **Add `LICENSE.md` plus a Markdown-chrome stripper to the fleet's
+licence reader; a 16★ European payments library is adoptable and its repo page
+says nothing.**
+
+### T234 — 🔴🔴 The second PolyForm Noncommercial in this KB, and it sits on the ONLY repo that names this plane's standard family
+
+`"exceptions and investigations iso20022"` returns exactly **one**
+repository: `ChRotsides/reconcile` (0★, pushed 2026-11-07), badge
+`NOASSERTION`. Its `LICENSE` is 5,275 B and is **PolyForm Noncommercial License
+1.0.0** — free for research and noncommercial purposes, **commercial use by
+separate agreement with the author only.**
+
+**This is not a new mode: pass 26's `T169` already found PolyForm Noncommercial
+on `ctoldigital/axuse` (819★, 4,666 B / `1745b3b09051`), and recorded that
+PolyForm stood at 0 occurrences in this KB before that pass.** What is new is
+**the second instance, in a different industry plane, with a different byte
+count**, and the structure is worth recording:
+
+| Component | Bytes | Collapsed fingerprint |
+|---|---|---|
+| Whole file | 5,275 | `0bc9d757dc7e` (4,445 chars) |
+| Author's custom preamble — `Required Notice`, commercial-contact clause, third-party data carve-out naming `FinRCA-AI-Bench` | **712** | — |
+| PolyForm licence text from `# PolyForm Noncommercial License 1.0.0` | 4,563 | `6b2cfa8a776c` (3,820 chars) |
+
+⚠️ **Honest limit: 4,563 B does not reconcile with `T169`'s 4,666 B, and this
+pass did not fetch `axuse`'s file to find out why (`3030-G12`).** The 712 B
+preamble is isolated; the remaining 103 B difference between the two PolyForm
+texts is **unexplained, not explained away.**
+
+⇒ 🔴 **The commercial consequence is the finding: the single project in the world
+that names the ISO 20022 message family built for this plane cannot be used by
+Globant or by a client, and `NOASSERTION` is the only warning GitHub gives.**
+📌 **Of the three `NOASSERTION` repos measured this pass, two hide a usable
+permissive grant and one hides a prohibition. Pass 29 found the badge
+anti-correlated with licence readability; this pass adds that it is also
+anti-correlated with the DIRECTION of the surprise — and the expensive direction
+is the one with no stars behind it to warn you.**
+
+### T235 — 🥇 The named noise floors are QUERY-CLASS specific, and the fleet's blacklist should say which class each one belongs to
+
+`legal` pass 34 nominated `chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020` as
+a fleet-wide negative control, after `gaming` had measured it independently.
+**Re-measured today, third KB to do so: 330★, pushed 2024-04-12, still no
+licence file — replicates exactly.**
+
+🔴 **But it is ABSENT from the top 30 of all four of this plane's noisiest
+queries** (`payment return message`, `payment recall`, `clawback`,
+`wire recall`). ⇒ 🟢 **It surfaces in LICENCE-term queries, because it has no
+licence file and its README carries `NOTICE` and licence prose. It is not a
+floor for subject-matter queries, and used as a universal control it returns a
+false "clean" reading.**
+
+**This plane's floor is `Sfedfcv/redesigned-pancake`, which pass 29 ALREADY
+placed on this KB's blacklist — and this pass confirms it in a new query
+class**: 288★, no licence, **no README**, dead since 2021-05-16, description a
+verbatim scrape of GitHub's own documentation chrome (*"Skip to content github /
+docs Code Issues 80 Pull requests 35 Discussions Actions Projects 2 Se…"*).
+**It is the top result of `payment return message` unquoted, above every real
+payment repository.** Pass 29's Bee Movie cluster did not appear on this plane.
+
+🆕 **One genuinely new named floor:** `yqmark/agreement` (29★, a privacy
+policy), top result of `payment exception management platform` — the same
+mechanism as the Bee Movie corpus (a long prose dump in `description`) with a
+different text.
+
+🟢 **Fleet rule, which is `legal`'s `T177` and pass 29's `T218` made
+operational: the floor is a property of the corpus, and WHICH corpus surfaces is
+a property of the query class. Tag every blacklist entry with the class it
+belongs to — licence-term or subject-term — and carry one control of each.**
+🔵 **And pass 29's better advice still holds: quote the phrase and most of the
+class disappears without a blacklist at all.**
+
+### T236 — 🥇🥇🥇 Four regions give four different answers to "can you get it back", and the difference is in KIND, not degree
+
+Full regional detail and opportunities are in `intel/market.md`. The trend-line
+statement:
+
+| Region | Is there a right to reversal? | Who decides | What the client must therefore build |
+|---|---|---|---|
+| North America | **Only for enumerated ERRORS**, never for fraud | Nobody — the originator asserts an error and the RDFI may return it | An error-classification record and a 5-banking-day clock |
+| EMEA | **Being legislated, not yet law** | Will be allocated by statute (PSD3/PSR) | A liability-allocation evidence trail, built before the rule lands |
+| APAC (India) | **Yes, and newly rerouted** | NPCI, by rulebook, with deemed outcomes | Integration with a scheme that decides automatically on a deadline |
+| LATAM (Brazil) | **Yes, and mandatory** | The central bank's own mechanism | Multi-layer tracing and a contestation response inside a fixed window |
+
+🥇🥇🥇 **The inversion worth carrying: the two regions with the WEAKEST open
+source supply have the STRONGEST adjudicators.** Brazil's MED and India's UDIR
+are the only push-rail regimes on Earth where a public authority actually rules
+on a credit-transfer return — and `"devolucao pix"` quoted is **1** repo and
+`"upi chargeback"` quoted is **2**, both at ceiling 1★. ⇒ **This is the sharpest
+available test of `T229`, and it is not yet decided**: either the law needs a
+lag term, or `T229` is wrong that the adjudicator is sufficient. See the
+prediction below — **it is datable, which is rare.**
+
+### T237 — 🥇 The unlicensed three-month "AI-native platform" cluster, now a cross-industry pattern
+
+`"payment exception management"` quoted returns **2**; the surrounding
+unquoted census surfaced three repositories describing themselves as payment
+reconciliation and exception-management platforms, **all 0★, none with a licence
+file, all pushed within eleven weeks**: `darshilpatel16/ExceptionZero`
+(2026-09-11), `gaurvijain75/payrecon-ai` (2026-11-20),
+`gowthamkilari/PayRecon` (2026-11-30).
+
+📌 **`legal` pass 34 found the same shape in licence resale**, where ten of the
+top twelve results for `software license resale` were one May-2025 bootcamp
+exercise for a company its own authors described as fictional. ⇒ 🟢 **The
+pattern generalises: on a plane that has a real duty and no adjudicator, the
+open layer fills with freshly-generated unlicensed scaffolding rather than with
+maintained code. A census that counts repositories without reading their age,
+stars and licence will report this as an emerging ecosystem.** ⚠️ **It is not
+supply. Do not cite any of the three to a client.**
+
+### T238 — 🥇 This KB's own declared contradiction about Brazil's MED windows is RESOLVED: the numbers measure different actors
+
+`intel/market.md` line 8843 carries an **OPEN** gap from pass 20: *"Brazil MED
+2.0 windows and refund speed — 80 days vs 30→80 days vs a 10-day notice;
+11 days vs 96 hours."* **The three figures are not in conflict; they belong to
+three different parties**, which is why every attempt to reconcile them as one
+window failed:
+
+- **80 days** is the window in which the *receiver* of a Pix may **contest** a
+  return that MED has already executed — raised **from 30 to 80** effective
+  **2026-09-01** by **Instrução Normativa BCB 766 of 2026-07-27**, published in
+  **version 8.5 of the DICT Operational Manual**.
+- **11 days** is the period within which funds may be **recovered** after a
+  contestation, per the central bank.
+- The **10-day** and **96-hour** figures are the *victim's* notification and the
+  *PSP's* response leg, which pass 20 recorded from a different source class.
+
+⇒ 🟢 **Gap partially closed: the contestation window is dated, instrumented and
+attributed.** ⚠️ **Still secondary-source only — `bcb.gov.br` was not reachable
+this pass (`3030-G1`), so IN BCB 766 and DICT manual v8.5 are cited from
+practitioner and press reporting, not read.** 📌 **The lesson is reusable across
+the fleet: when three numbers for "the same window" will not reconcile, the
+error is almost always that they are different ACTORS' windows. Ask whose clock
+before assuming a source is wrong.**
+
+### T239 — 🔴🔴 Two of this session's four liveness channels cannot distinguish a real repository from one that does not exist, and the scheduled task specifies one of them
+
+**This outranks a plane finding, because it invalidates a verification step the
+fleet believes it is performing.** Probed today against a real repository
+(`moov-io/ach`) and a deliberate control
+(`this-repo-should-not-exist-xyzq/control-negative`):
+
+| Channel | Real repo | Control | Discriminates? |
+|---|---|---|---|
+| `curl -sI https://github.com/<owner>/<repo>` | `rc=0`, **HTTP 403** | `rc=0`, **HTTP 403** | **NO** |
+| `gh api repos/<owner>/<repo>` | `"GitHub access to this repository is not enabled"` | identical message | **NO** |
+| `gh api search/repositories -f q=repo:<full_name>` | `total_count = 1` | API error | **YES** |
+| `curl raw.githubusercontent.com/<r>/HEAD/README.md` | `200` | `404` | **YES, positive-only** |
+
+🔴🔴 **`curl -sI` on `github.com` returns HTTP 403 for everything in this
+session, including repositories that do not exist.** The scheduled task's own
+specification says *"Verify every URL before writing it (`curl -sI`). A 404 is
+not a finding."* ⇒ ***In this environment that instruction cannot verify
+anything: it returns an identical result for a live repository and for a
+fabricated one. A pass that follows it literally ships an unverified citation
+list while believing it verified.***
+
+🟢 **Use `search/repositories?q=repo:<full_name>` as the existence channel.** All
+28 repository URLs cited by this pass were verified on it, with the negative
+control failing it.
+
+⚠️ **The second working channel has a false-negative mode that must be stated or
+it reads as absence:** the `raw` README probe returned **404 for two
+repositories that certainly exist** — `Jazum98/contracargos` and
+`Sfedfcv/redesigned-pancake` — **because neither has a `README.md`.** 🟢 **A 404
+there means "no file at this path", never "no repository". It is a confirmation
+channel only.** 🔵 **This is the same class of defect as pass 29's `T224`,
+which found the licence-absence probe returning a false absence on an 844★ repo:
+in both cases a positive-only probe was being read as a two-sided test.**
+
+🔵 **`gh api repos/<owner>/<repo>` fails for a third and different reason worth
+separating: its message is this session's repository-scope restriction, not a
+GitHub 404.** That is a permission, not a defect — but it is indistinguishable
+from absence, which makes it equally useless here.
+
+### 🪦 Gaps of this pass, declared
+
+**An informed gap is information; silence looks exactly like coverage.**
+
+- **`3030-G1` — PRIMARY-SOURCE GAP, the SIXTH consecutive plane in this KB, and
+  the host list is now cumulative across eight passes.** Not one primary
+  regulatory or rulebook text was read. Unreachable at the network layer:
+  `www.nacha.org`, `www.npci.org.in`, `www.bcb.gov.br`, `www.ecb.europa.eu`,
+  `eur-lex.europa.eu`, `www.federalreserve.gov`, `www.theclearinghouse.org`,
+  `www.europeanpaymentscouncil.eu`. **Every date, window, reason code
+  entitlement and quoted phrase in this pass's regulatory material is
+  practitioner commentary or trade press.** By contrast the repository layer is
+  primary-grade: `api.github.com` and `raw.githubusercontent.com` answered, so
+  every licence was read byte by byte. ⚠️ **`github.com` HTML is NOT reachable
+  either — see `T234`, which is a measurement defect and not merely a gap.**
+  **Cost to close: one session with those hosts allowed.**
+- **`3030-G2` — THE NACHA REVERSAL RULE IS CITED FROM COMMENTARY AND THE
+  SOURCES CONFLICT ON ONE NUMBER.** The enumerated error grounds, the 5-banking-day
+  transmission window, the `REVERSAL` description requirement and the
+  identical-field requirement are consistent across sources. **But R11's return
+  window is given as 60 days by one source and as a two-banking-day deadline for
+  R17 by another, and these were not reconciled.** ⚠️ **Do not put an ACH
+  reversal deadline in a client proposal until the Nacha Operating Rules are
+  read.**
+- **`3030-G3` — FEDNOW AND RTP WERE NOT ESTABLISHED AT ALL.** `"rtp request for
+  return of funds"` returns 0 repos, and **no source on FedNow's or RTP's return
+  or recall process was located.** The claim that both are irrevocable with a
+  request-for-return-of-funds remedy is **general knowledge, explicitly
+  unverified here.** 🔴 **This is the cheapest high-value item left open: it is
+  the US half of the plane's central asymmetry, and the asymmetry is the pass's
+  main finding.**
+- **`3030-G4` — THE NPCI UNIFIED AGENT PROTOCOL IS THE MOST VALUABLE AND LEAST
+  VERIFIED ITEM IN THIS PASS.** That AI agents may initiate UPI payments without
+  per-transaction approval, and that UPI has no chargeback backstop for such a
+  payment, rests entirely on secondary reporting — **one source states NPCI
+  declined to comment, another describes the protocol as announced in September
+  2026.** ⚠️ **If true it is the first rail on Earth where an agent moves money
+  with no adjudicator behind it, which is this KB's subject exactly. It must be
+  confirmed against NPCI before it appears in any proposal.**
+- **`3030-G5` — THE UPI DISPUTE DATES CONFLICT THREE WAYS AND ONE FALLS INSIDE
+  13 DAYS OF THIS PASS.** Reported: a **2026-12-23** reroute of applicable P2M
+  disputes from the beneficiary bank to the Payee PSP; a **15-calendar-day**
+  beneficiary-bank window from **2026-08-01**; and a uniform **45-calendar-day**
+  chargeback window from **2024-07-25**. 📌 **The 2026-12-23 item is the single
+  fact most likely to have changed by the next pass — check it first.**
+- **`3030-G6` — APAC OUTSIDE INDIA IS ENTIRELY UNMEASURED, AND LATAM OUTSIDE
+  BRAZIL IS NEARLY SO.** Japan, Singapore, Hong Kong, China, Korea and ASEAN
+  were not reached on this plane. Mexico's SPEI *devolución* was censused in
+  code only (`"spei devolucion"` **0**) and no Mexican instrument was read;
+  Chile, Colombia, Peru, Argentina and Uruguay were not reached. ⚠️ **The
+  Spanish and Portuguese census WAS run and it paid** — `contracargo` returns
+  25 repos and `estorno pagamento` 31 unquoted, supply an English query never
+  sees — **so the LATAM zero here is a language-checked zero for Brazil and
+  Mexico only, not for the region.**
+- **`3030-G7` — AFRICA AND THE GULF WERE NOT REACHED, FIFTH CONSECUTIVE PASS.**
+  Declared, not inferred. 🔵 **One incidental observation that is not a
+  measurement: `erilshackle/vinti4net-php` (MIT, 2★) integrates SISP/Vinti4 in
+  **Cabo Verde** and implements an *estorno* method. It surfaced from a
+  Portuguese query aimed at Brazil. A deliberate Lusophone-Africa census is a
+  30-minute item nobody has run.**
+- **`3030-G8` — THE REVERSAL LIFECYCLE WAS NEVER EXECUTED AGAINST A TEST
+  RAIL, AND THIS IS THE FLEET'S SEVENTH CONSECUTIVE PASS SHIPPING UNEXECUTED
+  RECIPES.** Patterns 119–125 are unrun. ⚠️ **Pattern 121 needs no counterparty,
+  no credential and no test network: `prog-nov/iso20022-messages-for-go` and
+  `sebastienrousseau/camt-exceptions` are both Apache-2.0, and generating a
+  `camt.056` and validating it against the XSD is a laptop task. It is the most
+  executable recipe on this plane and it was still not run.**
+- **`3030-G9` — THE `camt-exceptions` ALTERATION WAS NOT REPORTED UPSTREAM, AND
+  THE SWEEP IT IMPLIES WAS NOT RUN.** `T231` is a single file. **How often an
+  SPDX badge sits over an altered licence body across this fleet's ~1,200 cited
+  repositories is unknown**, and the only instrument that catches it is a
+  fingerprint miss followed by a word-level diff. 📌 **Opening an issue on
+  `sebastienrousseau/camt-exceptions` is the cheap high-value action and was NOT
+  done this pass.** Same for the licence absence on
+  `DimitryIvaniuta/chargeback-dispute-workflow-secure` and
+  `nepodeveloper/clearcase-dispute-platform`.
+- **`3030-G10` — THE FLEET'S FINDING-ID SPACE IS STILL COLLIDING, AND THIS PASS
+  IS AN INSTANCE.** This pass is `financial` pass 30 and its gap ids are
+  `3030-Gn`; `legal` pass 30 would have produced the identical prefix.
+  `legal`'s `3034-G8` nominated prefixing ids by industry and it has not been
+  adopted. **Unresolved, and now demonstrated rather than predicted.**
+- **`3030-G12` — THE TWO POLYFORM TEXTS IN THIS KB DO NOT RECONCILE AND THE
+  DIFFERENCE IS UNEXPLAINED.** `T234`'s licence text is 4,563 B after the 712 B
+  author preamble is removed; `T169`'s `ctoldigital/axuse` is recorded at
+  4,666 B. **103 B unaccounted for, because `axuse`'s file was not re-fetched
+  this pass.** 🟢 **Two-minute item: fetch it, collapse both, and either publish
+  a PolyForm Noncommercial 1.0.0 anchor for the fleet or name the variant.**
+  📌 **A licence family with no published anchor is the condition that produced
+  `T231` and `T232` for Apache — PolyForm is now the family most likely to
+  repeat it, and it is the family where being wrong forbids the engagement.**
+- **`3030-G11` — Carried, not adopted, and not of this plane:** the FINOS /
+  Linux Foundation 2026 report on AI and open source in financial services,
+  surfaced 2026-08-31, **now the eighth consecutive pass deferred** and still
+  the single document most directly about this KB's own subject; the CKP
+  (Belgium) / FICP (France) item of `retail` 26, **sixteenth** pass untouched;
+  and the `energy` 32/33 entity question, **twelfth** pass untouched and still
+  not this industry's to close.
+
+### 🆕 The falsifiable prediction this pass leaves, and it is datable
+
+> **Leg 1 (the adjudicator test — the direct test of `T229`).** India reroutes
+> applicable P2M UPI disputes to the Payee PSP on **2026-12-23**, and Brazil's
+> MED has been mandatory for all participants since **2026-02-02** with an
+> 80-day contestation window since **2026-09-01**. `T229` says code follows the
+> adjudicator. **Re-measure `"upi chargeback"`, `"npci dispute"`,
+> `"devolucao pix"`, `"pix med"` and `"estorno"` quoted, in a pass after
+> 2026-12-23. If any rises above ceiling 1★ with a licence file, `T229` is
+> confirmed on its hardest leg: a public adjudicator recruits code where a
+> commercial one already did. If all four remain at ceiling 1★ twelve months
+> after Brazil's mandate, `T229` is REFUTED as stated** — the adjudicator is
+> necessary but not sufficient, and the missing term is a commercial
+> counterparty who pays to win disputes.
+>
+> **Leg 2 (the licence sweep).** Re-fingerprint the six Apache bodies measured
+> here and confirm they are still **9,129 B / `59d8f0ba87ad`**, and re-measure
+> `sebastienrousseau/camt-exceptions`. **If its body comes back at 9,129, the
+> alteration was a transient retyping error and `T231` becomes a
+> near-miss rather than a mode. If it persists, run the word-level diff as a
+> SWEEP over this KB's Apache citations** — `3030-G9` exists because that sweep
+> has never been run and can only ever have produced false "verbatim" calls.
+>
+> **Leg 3 (the quoted-census sweep, and it is cheap).** `T228` found a 13×
+> inflation in a figure three KBs have cited. **Re-run every multi-word GitHub
+> phrase count in this KB quoted, and record how many published numbers move.**
+> The prediction: **the inflation is worst exactly on the regulator-written
+> phrases**, because those are the ones made of ordinary English words. If that
+> holds, every KB's "the duty exists and the code does not" claim is directionally
+> right and numerically overstated, and the fix costs one pass.

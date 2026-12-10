@@ -9,6 +9,86 @@ updated: 2026-12-10
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-10 (pass 30)
+
+**Plane: undoing an executed payment** (`intel/trends.md` **§30**). This entry is
+the **agent-layer, duty and regional-asymmetry** half; the metrology, the licence
+modes and the instrument defects are in `repos/trending.md`.
+
+⚠️ **Every count here is a QUOTED GitHub phrase count.** Pass 29's `T218` holds
+and bites harder on this plane — up to **57×** inflation unquoted, and it
+corrects a figure three KBs have been citing (`T228`).
+
+**🥇🥇🥇 The duty, and it is four different duties.** This is the first plane in
+this KB where the same question — *can the payer get the money back?* — has four
+answers that differ in **kind**:
+
+| Region | Right to reversal | Who adjudicates | Instrument (all secondary — `3030-G1`) |
+|---|---|---|---|
+| North America | **Enumerated ERRORS only; fraud is NOT a ground** | Nobody. Originator asserts; RDFI may return `R11`/`R17` | Nacha Operating Rules: 5 banking days from the erroneous entry's settlement date, `REVERSAL` description, identical `Company ID`/`SEC Code`/`Amount` |
+| EMEA | **Not yet a right** | Will be allocated by statute | PSD3/PSR Council first-reading texts reported adopted **2026-10-29**, **not law**, applicability reported ~Q2/Q3 2028. Today: EPC Recall — a request with no entitlement |
+| APAC (India) | **Yes** | **NPCI/UDIR**, by rulebook, with deemed outcomes | P2M disputes reroute to the **Payee PSP on 2026-12-23**; beneficiary-bank window **15 calendar days** from 2026-08-01; **45-day** chargeback window from 2024-07-25 (sources conflict — `3030-G5`) |
+| LATAM (Brazil) | **Yes, and mandatory** | **The central bank itself**, via MED | Mandatory for all from **2026-02-02**; receiver's contestation window **30 → 80 days** from **2026-09-01** (IN BCB 766 of 2026-07-27, DICT manual **v8.5**); recovery within **11 days** |
+
+**🥇🥇🥇 The agent-layer finding: it follows the ADJUDICATOR, not the money and
+not the message (`T229`).**
+
+- Where a scheme **decides**, the permissive agentic substrate is enormous:
+  https://github.com/juspay/hyperswitch — **Apache-2.0, 46,467★, pushed
+  2026-12-10** — models `PreDispute → Dispute → PreArbitration → Arbitration →
+  DisputeReversal`, with `DisputeWon`/`DisputeLost` terminal.
+- **Its own field names explain why it can**: `connector_dispute_id` is the case
+  id *the scheme* issued; `challenge_required_by` is documented in source as
+  *"Evidence deadline of dispute sent by connector."* The verdict vocabulary is
+  the card networks' ladder, lifted verbatim. ⇒ ***The 46,467★ dispute lifecycle
+  is a CLIENT of an external adjudicator.***
+- Where the remedy is a **request a counterparty may refuse**, the agent layer
+  is empty: `"exceptions and investigations"` **0**, `"request for return of
+  funds"` **0**, `"swift gpi stop and recall"` **0**,
+  `"sepa credit transfer recall"` **0**, `"iso20022 payment cancellation"` **0**,
+  `"rtp request for return of funds"` **0**.
+- 📌 **And it is NOT a vocabulary gap** — https://github.com/moov-io/ach
+  (Apache-2.0, **575★**, pushed 2026-12-10) carries **all 71 Nacha return reason
+  codes** in `addenda99.go`, `R11` and `R17` included. ⚠️ **This KB records it at
+  572★ on 2026-11-21; re-measured today at 575★.**
+- 🔴 **Nothing anywhere models the beneficiary's REFUSAL** — the only outcome
+  that actually occurs on a push rail.
+
+**🥇🥇 The asymmetry that decides the engagement: the strongest adjudicators sit
+on the weakest supply.** Brazil and India are the only push-rail regimes on
+Earth where a public authority rules on a credit-transfer return, and
+`"devolucao pix"` is **1** repo and `"upi chargeback"` is **2**, both ceiling
+1★. ⇒ **EMEA and North America are ADOPT-and-integrate engagements; APAC is
+BUILD; Brazil is SPONSOR.**
+
+**🥇🥇🥇 The agentic opening, and it is the newest thing on the plane.** NPCI's
+**Unified Agent Protocol** is reported to let AI agents initiate small UPI
+payments without per-transaction approval, while **UPI has no chargeback
+backstop for an agent-initiated payment** — a cardholder's right predates the
+agent and a scheme adjudicates it; UPI has nothing equivalent to inherit. ⚠️⚠️
+**Secondary only, one source reporting that NPCI declined to comment
+(`3030-G4`).** If it holds it is **the first rail on Earth where an agent moves
+money with no adjudicator behind it**, and the missing artefact is the
+**authorisation chain**, not the dispute form — **Pattern 122**.
+
+**The agent layer, measured.** Seven real rows in `agents/top.md`, of which
+**two are carried from pass 13 and relabelled** (`opensyndicate/dispute-agent`,
+`dleonard-data/reg-e-timing`) and **three cannot be used by a client at all**:
+https://github.com/ChRotsides/reconcile (**PolyForm Noncommercial 1.0.0** — and
+it is the *only* hit for this plane's standard-family name),
+https://github.com/DimitryIvaniuta/chargeback-dispute-workflow-secure and
+https://github.com/nepodeveloper/clearcase-dispute-platform (both **no licence
+file**, confirmed across 24 filenames with `README.md` at 200 as positive
+control per pass 29's `T224`).
+
+**🔵 Where the census moved the plane, which is the reusable lesson.** Pass 24
+nominated "chargeback / dispute management" **with a warning to census
+`chargeback` first**. The census found the card half already occupied by this KB
+— Pattern 17, `dispute-agent`, `reg-e-timing`, Reg E §1005.11 — so the pass took
+the half that was virgin: the **irrevocable credit transfer**. 🟢 **The warning
+was the most valuable line in pass 24's gap register. An occupied-supply check
+before opening a plane is worth more than the plane.**
+
 ## 2026-12-10 (pass 29)
 
 **Plane: securities settlement acceleration (T+2 → T+1 → T+0)** — *every regime
