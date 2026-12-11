@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Composition Patterns — Financial Services
@@ -6187,3 +6187,263 @@ immutable storage, with no derived liability conclusion anywhere in the record.
   Pattern 120 step 2.
 - ⚠️ **Any US instant-rail claim at all** until `3030-G3` closes. This pass
   located no source on FedNow or RTP returns.
+
+## Pattern 126 — The Article 5b registration dossier, with the data allowlist enforced in CI (EMEA)
+
+**Why it exists.** Art 5b(1) of Regulation (EU) 910/2014 as amended triggers
+registration on **intent to rely**, not on the 36-month clock — so this is
+billable now, and it is a prerequisite to lawful use. Art 5b(2)(c) requires the
+filing to state "the data to be requested", and **Art 5b(3) then forbids
+requesting anything else**. That turns a compliance filing into a **machine-
+checkable constraint on the bank's own code**, which nobody is selling.
+
+**Repos.** `eu-digital-identity-wallet/eudi-srv-verifier-endpoint` (Apache-2.0,
+69★) as the relying-party endpoint; `eudi-lib-jvm-openid4vp-kt` (Apache-2.0,
+37★) for the presentation requests; `eudi-srv-pid-issuer` (Apache-2.0, 43★) as
+the **test counterparty**, because there is no certified wallet to integrate
+with (`§31.3`).
+
+**Wiring.**
+
+1. Produce the registration dossier: Member State of establishment, legal name
+   and official-record registration number, contact details, **intended use**,
+   and the **enumerated attribute list** (Art 5b(2)(a)–(c)).
+2. Express that attribute list as a **single machine-readable allowlist file**
+   committed to the repo — one source of truth, versioned with the filing date.
+3. In `eudi-srv-verifier-endpoint`, build every presentation request from that
+   file. No literal attribute identifiers anywhere else in the codebase.
+4. **The CI gate:** a test that enumerates every presentation definition the
+   service can emit and asserts each requested attribute ∈ allowlist. Fail the
+   build on any superset. This is the Art 5b(3) duty as a unit test.
+5. Add the Art 5b(6) hook: a documented procedure to notify the Member State
+   "without delay" when the allowlist changes — i.e. **the allowlist file's
+   change log is the notification trigger**.
+6. Add `Balanov/mcp-attest` (MIT, 13★) if agents will drive the endpoint: it
+   tests a live MCP server against your policy **as every identity** and emits
+   auditor-verifiable evidence.
+
+**Deliverables.** The dossier, the allowlist file, the CI gate, the
+change-notification runbook. **Also satisfies Art 5b(8)** (relying party
+identifies itself to the user) and **Art 5b(9)** (pseudonyms must not be refused
+where identification is not legally required) — two requirements absent from
+every vendor deck read this pass.
+
+**Do not** price this against 2027-12-24. See Pattern 131.
+
+## Pattern 127 — The mDL accept path for CIP, on the library that is still alive (North America)
+
+**Why it exists.** On **2026-09-08** FinCEN with Fed/FDIC/NCUA/OCC staff
+confirmed a state **mDL** can satisfy documentary verification under the CIP
+Rule, **including remote account opening**, if the bank can read the credential
+and **its own CIP permits it**. There is **no obligation** — so this is a
+conversion and fraud-loss project, not a compliance one.
+
+🔴 **The trap this pattern exists to avoid:** the top-ranked ISO 18013-5 parser,
+`auth0-lab/mdl` (91★, Apache-2.0), is **archived** — last push 2026-05-21, four
+months *before* the FAQ (`§31.7`).
+
+**Repos.** `spruceid/isomdl` (**Apache-2.0 OR MIT**, 18★, pushed 2026-12-04) —
+the only live ISO 18013-5 implementation; `openwallet-foundation/multipaz`
+(Apache-2.0, 305★) for the mdoc/credential SDK surface;
+`facenox/face-antispoof-onnx` (Apache-2.0, 286★) if a liveness check is needed
+alongside — **the only cleanly-licensed, alive liveness repo in a 52-repo
+cluster** (`§31.5`).
+
+**Wiring.**
+
+1. **Deliver the CIP amendment first.** The FAQ conditions acceptance on the
+   bank's own CIP allowing it, and most CIPs predate mDLs. Artefact: the CIP
+   language plus a "can we read it" technical attestation. Small, fast, and a
+   hard prerequisite to every later phase.
+2. Build the reader on `isomdl`: parse and validate the mdoc, verify the issuer
+   signature chain against the state's trust list, check expiry, and extract
+   only the CIP-required elements.
+3. **Design dual-path, not replacement.** 20 states + 1 territory issue mDLs
+   (GSA, March 2026), so an mDL-only path serves a minority of applicants.
+   Publish the measured per-state coverage matrix as part of the design.
+4. Keep the unchanged standards explicit in the control narrative: the FAQ does
+   **not** alter BSA requirements, the fraud standard or "reasonable belief".
+
+**Deliverables.** CIP amendment + technical attestation; the reader service;
+the coverage matrix; a conversion-lift measurement plan. **Never cite
+`auth0-lab/mdl` in a proposal** — check `archived` before every recommendation
+(`T234`).
+
+## Pattern 128 — The boolean-predicate KYC MCP server (Global)
+
+**Why it exists.** An agent that performs onboarding must not have customer
+biometrics, OTPs or demographic records in its context, and under **Art 5b(10)**
+an intermediary in an EU wallet flow **may not store transaction content at
+all**. The design that solves both is already prototyped by a 31★ repo —
+`izzy-Ti/fayda-mcp`, an MCP bridge to Ethiopia's Fayda national ID
+(`agents/top.md`, this pass). 🔴 **Copy the shape, not the code: its licence
+contradicts itself across three channels and is unusable until clarified.**
+
+**Repos.** `eu-digital-identity-wallet/eudi-srv-verifier-endpoint` (Apache-2.0)
+or `mosip/esignet` (MPL-2.0) as the verification backend;
+`openwallet-foundation/acapy-vc-authn-oidc` (Apache-2.0, 157★) to expose
+credential presentation **behind standard OIDC** so the bank's existing IdP
+consumes it unchanged; `Balanov/mcp-attest` (MIT) as the conformance harness.
+
+**Wiring.**
+
+1. The MCP server exposes **predicates only**: `identity_verified`,
+   `age_over_18`, `credential_signature_valid`, `holder_authenticated`,
+   `issuer_trusted`. **No attribute values cross the boundary.** Names and dates
+   of birth are compared *inside* the service and reported as booleans.
+2. **Fail-closed on replayed credentials.** A scanned or photographed QR proves
+   issuer provenance and credential integrity but **not holder presence**: set
+   `holder_authenticated=false` and never assert `identity_verified` without
+   live authentication. This is the screenshot-replay threat model, and it is
+   the one most implementations get wrong.
+3. **Offline verification path.** Verify the credential signature against the
+   authority's public key / trust bundle only — **no OIDC callback, no webhook,
+   no client private signing key**. This makes the agent deployable at a branch
+   or in a van.
+4. **Store nothing but the predicate set and the decision.** That is both the
+   privacy design and the Art 5b(10) compliance posture (Pattern 129).
+5. Tenant isolation: enforce that caller A cannot read caller B's verification
+   records, and test it with `mcp-attest` *as every identity*.
+
+**Deliverable.** An MCP server a bank's agents can call, whose entire
+observable surface is booleans, plus the `mcp-attest` evidence bundle.
+
+## Pattern 129 — The Article 5b(10) intermediary opinion: which of your vendors may legally sit in the path (EMEA)
+
+**Why it exists.** One sentence of primary law: *"Intermediaries acting on behalf
+of relying parties shall be deemed to be relying parties and **shall not store
+data about the content of the transaction**."* The prevailing identity-verification
+vendor model **stores verification records**. Every bank that intends to
+outsource wallet acceptance needs this assessed, and **nobody is selling the
+assessment.**
+
+**Inputs.** Art 5b(1)–(10) read from primary text (`§31.2`); the bank's vendor
+inventory for onboarding; each vendor's retention schedule and data-processing
+terms.
+
+**Method.**
+
+1. Classify each vendor in the acceptance path: **intermediary (deemed relying
+   party)** vs pure processor outside the wallet flow. The test is whether it
+   acts *on behalf of* the relying party **in the wallet transaction**.
+2. For every deemed intermediary, extract the retention position and test it
+   against "shall not store data about the content of the transaction".
+   **Record the clause reference, not an opinion.**
+3. Flag the licence-channel findings as procurement risk alongside the legal
+   ones: a vendor whose GitHub presence is **unlicensed** (`FaceOnLive/IDV-Agent`,
+   729★, no licence file, "engines license themselves on first start") or an
+   **MIT wrapper around an activation-keyed engine** (`-Flutter`,
+   `-ReactNative`, 254★ each) is not open source and must not be diligenced as
+   if it were (`§31.5`–`31.6`).
+4. Recommend the architecture that removes the question: the
+   **boolean-predicate boundary** of Pattern 128, under which the intermediary
+   holds no transaction content to begin with.
+5. Note the two registration consequences: the intermediary must itself be
+   registered (5b(1)), and it inherits the 5b(3) allowlist.
+
+**Deliverable.** A vendor-by-vendor classification table with retention findings
+and clause citations, plus one recommended architecture. **This is the
+highest-margin artefact on the plane and it is derived from one line of law.**
+
+## Pattern 130 — The relying party in a MOSIP country, built on the half that is MIT (LATAM, APAC)
+
+**Why it exists.** **Peru already issues its DNI as a verifiable credential** on
+MOSIP eSignet + Inji, and Cambodia is deploying eSignet alone. **This is the only
+place on Earth where a wallet-acceptance path can be tested end-to-end today —
+which the EU, with the mandate, cannot do** (`§31.3`). ⚠️ Peru's stage is
+genuinely unclear: sources say both "pilot, 500–1,000 registrations" and
+"issuing via Peru Pass". **Confirm with RENIEC before scoping.**
+
+**Repos.** `mosip/esignet` (**MPL-2.0**, 44★) — the OIDC front door you
+integrate with, not modify; `mosip/inji-wallet` (**MIT**, 1,093 B) — forkable
+and rebrandable; `openwallet-foundation/acapy-vc-authn-oidc` (Apache-2.0) to
+land the credential behind the bank's existing OIDC IdP;
+`openwallet-foundation/multipaz` (Apache-2.0, 305★) for credential handling.
+
+**Wiring.**
+
+1. Integrate with eSignet **over OIDC**. MPL-2.0 is **file-level** copyleft:
+   calling the service triggers nothing. **Modifying MOSIP's own files and
+   shipping them is the only part legal must clear** — so design the
+   integration to require zero upstream edits, and say so in the proposal.
+2. If a branded holder wallet is in scope, **fork `inji-wallet` (MIT)** rather
+   than writing one. This is the exact inverse of the EU posture, where the
+   wallet app is EUPL-1.2 and the server is Apache-2.0 (`§31.4`).
+3. Put Pattern 128's predicate boundary in front of any agent.
+4. Reuse before verify: where a national credential exists, the margin is in
+   **orchestrating reuse and reconciling the existing record**, not in buying
+   another liveness engine.
+
+**Deliverable.** A tested relying-party path against a live national credential
+— and the reference engagement the EMEA programmes cannot yet produce.
+
+## Pattern 131 — The regulatory anchor memo, which replaces the countdown slide (EMEA, Global)
+
+**Why it exists.** Nine secondary sources state the EUDI deadlines as
+**2026-12-24** and **2027-12-24**. The primary text contains **no calendar
+date**: Art 5a(1) says "**within 24 months of the date of entry into force of
+the implementing acts**" and Art 5f(2) says "**no later than 36 months**" from
+the same event, anchored on **two separate sets of acts** (Art 5a(23) and Art
+5c(6)). The only date in Art 5a is **21 November 2024**, the deadline for the
+Commission to *adopt* them (`§31.1`). **Pricing an engagement against a derived
+date nobody has shown the arithmetic for is the risk this pattern removes.**
+
+**Method — reusable on any regulated plane.**
+
+1. **Grep the primary text for dates before quoting one.**
+   `grep -o -E "[0-9]{1,2} [A-Z][a-z]+ 20[0-9]{2}" art-005-a.md | sort -u`
+   returned exactly one line, and it was not a compliance deadline.
+2. If the clause is **relative**, identify the anchor event, the instruments
+   that create it, and their entry into force — then show the arithmetic.
+3. Read primary law over **git transport**, not from the publisher.
+   `eur-lex.europa.eu` is unreachable from this environment;
+   `lexifina/european-union-law` (HEAD `cee7ccdd5d7f`) serves consolidated EU
+   law over `raw.githubusercontent.com`, article by article, with the CELEX
+   reference in its index. Record **bytes + `sha256`** per article:
+   `art-005-a.md` 13,402 B `8a36a45bf5a4`, `art-005-f.md` 2,530 B
+   `9bb1acf253b2`, `art-005-b.md` 2,806 B `220fdd8253de`.
+4. **State the grade honestly:** *citable git mirror*, not the Official Journal.
+   The digest proves integrity **from the mirror**.
+5. Publish the memo with the derivation, the conflicting secondary dates, and
+   the clause text — and let the client's counsel set the planning date.
+
+**Deliverable.** A two-page anchor memo that replaces a countdown slide, plus
+the per-article evidence table. 🔵 **The channel is the `legal` KB's pass-35
+lesson applied: don't ask the publisher, ask git — and test the transport, not
+the host.**
+
+## Pattern 132 — The CIN discrepancy design: the Brazil pre-work that is not blocked on the Febraban agreement (LATAM)
+
+**Why it exists.** The one thing known about Brazil's direction is the shape of
+the integration under discussion: **banks checking customer data against the CIN
+database at onboarding**, per Febraban's reported talks with the digital
+government secretariat. 🔴 **There is no Bacen circular making CIN or gov.br an
+account-opening standard, and gov.br private-company login access was
+unconfirmed as of October 2026** (`§31.12`). So the compliance project cannot be
+scoped — **but the hard engineering problem can, and it is needed whatever form
+the agreement takes.**
+
+**The problem.** When the CIN record and the bank's record disagree, what
+happens? This is the question every data-matching onboarding integration fails
+on, and it is independent of the legal instrument.
+
+**Wiring.**
+
+1. Build the **discrepancy taxonomy**: name variants and diacritics, name order,
+   married/maiden names, address staleness, date-of-birth transposition, CPF–CIN
+   linkage mismatch. Classify each as *auto-resolve*, *soft-block + evidence*,
+   or *hard-block*.
+2. Map the **gov.br assurance ladder (bronze / silver / gold)** onto risk-based
+   CDD and publish a **tier-to-product matrix**: which products open at which
+   level. Gold is reachable by reading the CIN QR in the gov.br app plus facial
+   recognition — a government-defined assurance tier the bank gets for free.
+3. Hold every comparison behind the **predicate boundary** of Pattern 128, so
+   the matching service reports `name_match`, `dob_match`, `address_match` and
+   never emits the underlying values to an agent.
+4. Instrument the discrepancy rates from day one. **They are the input to the
+   business case and nobody in the region has published them.**
+
+**Deliverable.** A discrepancy taxonomy with resolution policy, the
+tier-to-product matrix, and a matching service that emits booleans. ⚠️ **Do not
+present the ~130M CIN figure as current: it is an end-2026 target, and the two
+measured figures are 45M (February 2026) and 64M (September 2026).**

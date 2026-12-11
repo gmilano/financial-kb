@@ -1,13 +1,168 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-11 (pass 31)
+
+**Plane: reusable digital identity as the KYC onboarding channel**
+(`intel/trends.md` **§31**). This entry is the **metrology, licence-mode and
+channel-defect** half; the duty, the agent layer and the regional asymmetry are
+in `agents/trending.md`.
+
+**🥇🥇 `T229` — THE LICENCE SPLITS BY LAYER, AND THE TWO BIG STACKS SPLIT ON
+OPPOSITE LAYERS.** This is the most directly commercial licence finding this KB
+has recorded, because it changes which half of a stack a studio may build on
+depending only on which continent the engagement is on.
+
+| Stack | Server / platform layer | Client / app layer | Spec | Docs |
+|---|---|---|---|---|
+| **EU reference impl.** (`eu-digital-identity-wallet`) | **Apache-2.0** — `eudi-srv-verifier-endpoint` (69★), `eudi-srv-pid-issuer` (43★), `eudi-web-verifier` (38★), all `eudi-lib-*` | **EUPL-1.2** — `eudi-app-android-wallet-ui` (245★), `-ios-` (93★), `av-app-android-` (310★); 13,961 B `7fe97aa18fcf` | **CC BY 4.0**, badge `NOASSERTION`, 249 B `642eba3b157b` | — |
+| **MOSIP** (LATAM/APAC/Africa substrate) | **MPL-2.0** — `mosip/mosip` (90★), `esignet` (44★), `id-authentication` (23★), `mosip-infra` (23★), `pre-registration` (19★), `commons` (19★); 16,725 B `1f256ecad192` | **MIT** — `inji-wallet` (1,093 B `fa668fc3547b`), `android-registration-client` | — | **CC0-1.0** |
+
+📌 **EU: permissive server, copyleft app. MOSIP: copyleft server, permissive
+app.** A studio rule of *"we only build on permissive"* yields the **opposite
+buildable half** on the two stacks. **Restate the rule as: identify the layer we
+will modify, then check THAT layer.** Org-level and badge-level answers are
+wrong in both directions here. 🥇 **And the practical consequence is friendly:
+a bank is a relying party, so in EMEA the half it needs is the Apache-2.0 half —
+the licence objection to an EUDI programme does not survive contact with the
+repo list.**
+
+**🔴🔴 `T230` — THE APACHE-2.0 BYTE-LENGTH DISCRIMINATOR IS DEAD, AND IT FAILS IN
+BOTH DIRECTIONS ON ONE PLANE IN ONE HOUR.** `agents/top.md` has used
+*"Apache-2.0 ≈ 11.35 kB"* for ten passes. Genuine Apache-2.0 files measured
+today:
+
+**9,424 · 9,425 · 10,176 · 10,772 · 10,766 · 11,340 · 11,347 · 11,357 · 11,358 · 11,373 · 11,402 B**
+
+— **eleven distinct lengths spanning 1,978 bytes.** A gate calibrated at
+11.35 kB **rejects the entire EUDI reference implementation at 9,425 B** — i.e.
+exactly the code a bank needs.
+
+- **Cause measured, not guessed.** The EUDI variant is 9,425 B / **132 lines**;
+  `grep -c APPENDIX` → **0** (the "How to apply" boilerplate deleted, −70 lines
+  vs the canonical 202) and it is **left-aligned** — `head -1 | cat -A` gives
+  `Apache License$` where canonical gives 33 leading spaces. **Two independent
+  edits, neither touching the grant.**
+- **Direction 1 — same text, different length.** `eudi-srv-wallet-provider`
+  9,424 B `e5ed8489a947` vs `eudi-srv-verifier-endpoint` 9,425 B
+  `30251107b551`. `cmp` → *"EOF on wp.lic after byte 9424, in line 132"*;
+  `diff` → `\ No newline at end of file`. **One trailing newline, two digests.**
+- **Direction 2 — different bytes, same length.** `openwallet-foundation/sd-jwt-js`
+  11,357 B `c71d239df917` (201 lines) vs `spruceid/ssi` 11,357 B
+  `58d1e17ffe51` (201 lines). `ssi` has **a leading blank line added and the
+  trailing newline removed** — two edits that **cancel to the same byte count**.
+  **Same length, same line count, different digest, identical licence.**
+
+📌 **Length over-merges; digests over-split. Replacement test, run against all
+four files, passes all four:**
+
+```sh
+grep -c "END OF TERMS AND CONDITIONS" LICENSE   # >= 1
+head -3 LICENSE | grep -cE "Apache License"     # >= 1
+```
+
+🔵 **Fingerprint caution, with cross-KB corroboration:** Apache-2.0 at
+**11,357 B / `c71d239df917`** is the same file the `legal` KB recorded for
+`ZongziForu/cn-law-hub` at HEAD, and it appears here on **two unrelated repos**
+(`sd-jwt-js`, `waltid-identity`). **A digest match is not evidence of shared
+origin — it is evidence of a shared canonical variant.** This also closes
+pass 28's length-statistics triangle from the other side: content can match
+while bytes differ by one.
+
+**🔴 `T231` — THE LICENCE CHANNEL PRODUCES ITS FIRST RECORDED FALSE NEGATIVE,
+ON THE MOST PERMISSIVE REPO ON THE PLANE.** `spruceid/isomdl` has **no `LICENSE`
+file** — the path 404s. Its grant is **`license = "Apache-2.0 OR MIT"`** in
+`Cargo.toml` (2,798 B) with `LICENSE-APACHE` (11,357 B) and `LICENSE-MIT`
+(1,077 B) beside it. This KB's documented defects were all in the **metadata**
+channel; this is the **licence** channel failing, and it fails on **the only live
+ISO 18013-5 implementation** — the library the North America mDL duty runs on.
+📌 **Probe correction: add `LICENSE-APACHE`/`LICENSE-MIT`/`LICENSE-BSD` (the Rust
+dual-licence convention) and the package manifest (`Cargo.toml`,
+`package.json`, `pyproject.toml`, `pom.xml`) as channels of their own.**
+
+**🔴🔴 `T232` — 71% OF THE IDENTITY-VERIFICATION CLUSTER CARRIES NO USABLE
+GRANT, AND "PERMISSIVE AND ALIVE" SURVIVES AT 2 OF 52.** Five queries,
+deduplicated by repo, every repo ≥150★:
+
+| SPDX badge | Repos | Share |
+|---|---|---|
+| **`NONE`** (no licence file → all rights reserved) | **27** | 52% |
+| **`NOASSERTION`** | **10** | 19% |
+| MIT | 8 | 15% |
+| Apache-2.0 | 6 | 12% |
+| BSD-3-Clause | 1 | 2% |
+| **Total** | **52** | |
+
+Then the survivors filter twice more:
+
+1. **Permissive AND pushed since 2026-01-01: 5 of 52.** The cluster's
+   Apache-2.0 leader `minivision-ai/Silent-Face-Anti-Spoofing` (**1,867★**) has
+   not been pushed since **2023-10-03**; `zeusees/Zeusee-Face-Anti-spoofing`
+   (674★) since **2019-11-18**.
+2. 🔴 **Two of those five are MIT wrappers around a licence-key-activated
+   proprietary engine.** `FaceOnLive/Face-Recognition-SDK-Flutter` and
+   `-ReactNative` (254★ each) carry a **canonical MIT `LICENSE`** (1,066 B
+   `c281afc83538`) while the README documents
+   `getMachineCode · setActivation · init · getLicenseStatus`, keys "bound to
+   your app id or machine code", and demo keys valid only for the vendor's own
+   app ids. **The grant is true and useless: it covers the binding, not the
+   engine.**
+3. **One of the remaining three has a non-commercial carve-out.**
+   `facex-engine/facex` (356★, Apache-2.0 11,358 B) states in its README: *"The
+   top-level license is Apache 2.0. The detector header carries a **CC BY-NC-SA
+   4.0** notice and NN2 has its own license file."*
+
+➡️ **Cleanly usable, alive, permissive: 2 of 52 (3.8%)** —
+`facenox/face-antispoof-onnx` (286★) and `VibeTensor/attestix` (610★), **and
+attestix does a different job.** For the duty itself, the count is **one**.
+📌 **`P85` (read the README as its own channel) earned its keep three times on
+one plane: it caught the NC carve-out, the activation-key wrapper and the
+per-request licence.**
+
+**🥇 `T233` — THE MAINTAINED SUCCESSOR IS FINDABLE ONLY THROUGH THE DEAD
+PARENT'S README.** `facenox/face-antispoof-onnx` (286★, Apache-2.0 11,347 B
+`9df8ad985dda`, clean in all four channels) is the live ONNX repackaging of the
+**1,867★ repo dead since 2023** — and it says so in its own README, crediting
+Minivision. **Star-sorting puts the corpse six rows above the living fork.**
+`T32` confirmed again with a new mechanism: **when a leader dies, grep its
+README for the fork before concluding the capability is unmaintained.**
+
+**🔴 `T234` — TWO ARCHIVED REPOS, AND BOTH SIT ON A LIVE DUTY.**
+`auth0-lab/mdl` (91★, Apache-2.0 10,176 B `1c46d7b2bed9`), **archived
+2026-05-21** — the top mdoc parser, archived **four months before** FinCEN
+cleared mDLs for CIP. And `openwallet-foundation/sd-jwt-js` (83★, Apache-2.0
+11,357 B `c71d239df917`), **archived 2026-11-04** — **the OpenWallet
+Foundation's own JavaScript SD-JWT implementation, archived while SD-JWT VC is a
+format the EUDI stack depends on.** 📌 **`archived` is reported by the metadata
+channel and by nothing else; `git ls-remote` and a `LICENSE` read both look
+perfectly healthy on an archived repo. Always read the `archived` field.**
+
+**🔵 `T235` — NEW ENVIRONMENT FACT FOR THE FLEET: GITHUB ORG-LISTING ENDPOINTS
+ARE BLOCKED HERE.** `gh api orgs/{org}/repos` → *"This GitHub API path is not
+available: sessions are bound to their configured repositories."* **The working
+substitute is `gh api -X GET search/repositories -f q='user:<org> sort:stars'
+-f per_page=100`**, which this pass used for every org census above. And the
+documented `search/repositories` **false negatives reproduced exactly**:
+`mosip/inji-wallet` (2,149 refs, MIT) and
+`eudi-srv-web-verifier-endpoint-23220-4-kt` (558 refs, Apache-2.0) both returned
+**HTTP 422 "resources do not exist"**, while `mosip/mosip-platform` returned 422
+**and genuinely does not exist** (0 refs). **Only `git ls-remote` discriminated
+between the two cases.**
+
+**`T236` — the spec is not software, third instance and the cleanest yet.**
+`eudi-doc-architecture-and-reference-framework` is the **most-starred repo in the
+entire EU wallet org (783★)**, its badge is `NOASSERTION`, and its `LICENCE` is
+**249 B**: *"…© 2026 by European Commission is licenced under Attribution 4.0
+International."* → **CC BY 4.0.** Confirms `§22` (spec/code/data are three
+licence classes) and `§18` (`NOASSERTION` is not a finding).
 
 ## 2026-12-10 (pass 30)
 

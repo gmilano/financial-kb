@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1633,6 +1633,49 @@ is no chargeback on a credit-push rail in this region — the word belongs to th
 card networks, and using it in a proposal tells a US payments operations lead
 immediately that the vendor does not know the rails.
 
+
+---
+
+#### Reusable identity / KYC onboarding — North America (pass 31, 2026-12-11)
+
+**Market map.** The substrate exists and the duty does not. **20 states + 1
+territory** issue mobile driver's licences (GSA, March 2026). On **2026-09-08**
+FinCEN with Federal Reserve, FDIC, NCUA and OCC staff issued FAQs confirming
+that an unexpired, government-issued **verifiable digital credential such as a
+state mDL can satisfy documentary verification under the CIP Rule**, including
+**remote** account opening — provided the bank can read the credential, it
+evidences nationality or residence with a photograph or similar safeguard, and
+the bank's own CIP permits it. Reported circulated by the FDIC as **FIL-56-2026**.
+
+🔴 **The legal form is the finding: this is a staff FAQ, the weakest instrument
+on the plane.** It explicitly does **not** change BSA requirements and sets **no
+new supervisory expectation**, and **banks are not required to accept an mDL**.
+Fraud and "reasonable belief" standards are unchanged. Non-government digital
+credentials remain usable only as *one* of a bank's methods.
+
+**Opportunity, placed.** There is **no compliance deadline to sell here**, so
+anyone pitching an "mDL compliance programme" in this region is selling a
+deadline that does not exist. The buyer is a **product owner**, and the pitch is
+**conversion and fraud loss**, not compliance:
+
+1. **The mDL accept path as a conversion project.** Remote onboarding is
+   explicitly in scope, so the deliverable is a reader path that shortens
+   document-upload abandonment. The code is `spruceid/isomdl` (Apache-2.0 OR
+   MIT) — **not** `auth0-lab/mdl`, which is **archived** (§31.7) despite ranking
+   first at 91★.
+2. **A CIP-amendment memo.** The FAQ conditions acceptance on *the bank's own
+   CIP allowing it*. Most CIPs predate mDLs. **The billable artefact is the CIP
+   language plus the "can we read it" technical attestation** — small, fast, and
+   a prerequisite to every later phase.
+3. **The 20-state coverage matrix.** With 20 of 51 jurisdictions issuing, an
+   mDL-only path serves a minority of applicants. The honest deliverable is a
+   **dual-path design** with measured per-state coverage, not a replacement.
+
+🔴 **What NOT to sell here:** a "digital identity wallet mandate" programme.
+There is no mandate in North America. Importing the EMEA narrative into a US
+engagement misreads a staff FAQ as a rule, and a US BSA officer will catch it in
+the first meeting. Also do not quote the FinCEN date as settled — sources give
+**2026-09-08** and **2026-09-09** (§31.13).
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3399,6 +3442,66 @@ date. **The texts are not law, the applicability is reported as 2028, and the
 sources disagree with each other.** Anyone quoting a firm PSD3 deadline today is
 quoting a secondary source — including this file, which says so.
 
+
+---
+
+#### Reusable identity / KYC onboarding — EMEA (pass 31, 2026-12-11)
+
+**Market map.** This is the only region with a **binding duty that names banks**,
+and the only region where **the thing to integrate with does not yet exist**.
+Primary text read this pass (§31.1–31.2): consolidated **Regulation (EU)
+910/2014 as amended by (EU) 2024/1183**, Arts 5a(1), 5b and 5f(2).
+
+- **Art 5f(2) enumerates "banking, financial services"** among the sectors whose
+  private relying parties must accept the wallet — **+36 months from the entry
+  into force of the implementing acts**, derived in circulation as 2027-12-24.
+  🔴 **The primary text contains no calendar date.**
+- **Art 5a(1)**: Member States provide at least one wallet at **+24 months**
+  (derived as 2026-12-24 — **13 days from this pass**).
+- 🔴 **Substrate reality: no Member State had a certified wallet as of
+  2026-11-30**, and the Commission had published no list in the Official
+  Journal. 24 of 27 reported as expected to miss. **Denmark's AltID** has been
+  in production since **2026-06-03**; Germany reported for **2027-01-02**,
+  Finland and the Netherlands into 2027, Sweden testing from December 2026,
+  Malta's provider tender bid deadline **2026-12-09**.
+
+**Opportunity, placed — and the sequencing is the whole value.**
+
+1. 🥇 **The Art 5b registration dossier, and it is sellable this quarter.**
+   Registration is triggered by **intent to rely** (Art 5b(1)), *not* by the
+   36-month clock, and it must state **the data to be requested** (5b(2)(c)).
+   Then 5b(3) makes that filing a **hard allowlist**: "shall not request… any
+   data other than that indicated". **Deliverable: the registration dossier plus
+   a CI conformance test asserting every OpenID4VP request is a subset of the
+   filed list.** Nobody is selling this; it is a prerequisite to lawful use.
+2. 🥇🥇 **The Art 5b(10) intermediary opinion — the most sellable sentence on
+   the plane.** "Intermediaries acting on behalf of relying parties shall be
+   deemed to be relying parties and **shall not store data about the content of
+   the transaction**." Every bank that plans to outsource wallet acceptance to
+   an IDV vendor needs this assessed, and **the prevailing vendor model stores
+   verification records**. Deliverable: an intermediary-classification and
+   data-retention opinion naming which vendors can lawfully sit in the path.
+3. **The anchor memo instead of a countdown.** Because both deadlines are
+   relative clocks on an unstated anchor (§31.1), the defensible artefact is a
+   memo identifying the implementing acts under Art 5a(23) and Art 5c(6), their
+   entry into force, and the arithmetic. **Sell the anchor, not the date.**
+4. **Build the bank side now, on Apache-2.0.** `eudi-srv-verifier-endpoint`,
+   `eudi-srv-pid-issuer` and the `eudi-lib-*` family are **all Apache-2.0**
+   (§31.4). The EUPL-1.2 licence attaches only to the **citizen wallet app**,
+   which a bank has no reason to fork. **The licence objection to this programme
+   does not survive contact with the repository list.**
+5. **Pseudonym support (Art 5b(9)) and mutual relying-party authentication
+   (Art 5b(8))** are two concrete, testable requirements absent from every
+   vendor deck read this pass.
+
+🔴 **What NOT to sell here:** an end-to-end EUDI integration with an acceptance
+test against a real wallet. **There is no certified wallet to test against.**
+Scope the engagement to the relying-party side, the registration dossier and
+conformance against the reference implementation — and say in the proposal that
+end-to-end certification is **blocked on the Commission's OJ list**, not on the
+delivery team. Also: **Art 5f(1) binds public-sector bodies with no grace
+period** and is routinely conflated with the bank clause — do not quote it at a
+bank.
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5130,6 +5233,60 @@ DuitNow-style switch routing ISO 20022 `pacs` messages.
 45-day window. **Three different timelines are in circulation and they conflict.**
 Confirm against NPCI's circular before pricing anything against a number.
 
+
+---
+
+#### Reusable identity / KYC onboarding — APAC (pass 31, 2026-12-11)
+
+**Market map.** The region where reusable identity **already works at national
+scale**, and where the instruments are **permissions rather than duties**.
+
+- **India** — DigiLocker-issued Aadhaar is an **officially valid document** under
+  the PMLA rules; every DigiLocker account is tied to an Aadhaar number. The
+  **CKYC** central registry lets an institution reuse another's KYC record
+  rather than repeat it. **This is the most mature reusable-KYC stack on Earth
+  and it predates the EU's by years.**
+- **Singapore** — **MyInfo** via Singpass; MAS has treated it since a **2018**
+  circular as "a reliable and independent source" for name, identification
+  number, nationality, date of birth and residential address. ⚠️ It does **not**
+  complete KYC on its own.
+- **Australia** — the **Digital ID Act**: accreditation is **voluntary**, run by
+  the **ACCC** as Digital ID Regulator with a public register. Private-sector
+  entry to AGDIS at the **end of 2026** (**2026-11-30** per one source,
+  **2026-12-01** per ACCC guidance — §31.13). **7 services accredited**;
+  **Australia Post's accreditation ended at its own request on 2025-10-31**,
+  which is the plane's one measured *withdrawal*.
+- **Korea** — the **AI Basic Act**, the region's first binding comprehensive AI
+  statute, in force since January 2026. **MAS required AI-assisted red teaming
+  of critical internet-facing systems at key financial institutions from
+  2026-07-01.** **APRA** has pressed boards on AI oversight. Agentic AI itself
+  is largely unregulated; Singapore's Model AI Governance Framework is the
+  reference point.
+
+**Opportunity, placed.**
+
+1. **Reuse, not verification.** Where CKYC and MyInfo exist, the margin is in
+   **orchestrating reuse** — pulling an existing verified record and
+   reconciling it — not in buying another liveness engine. The engagement is
+   integration and data-lineage, and it is cheaper than the EMEA equivalent
+   because the counterparty exists.
+2. **The MOSIP belt is here.** Most of MOSIP's up-to-29 signed country MoUs are
+   in Asia-Pacific and Africa; **Cambodia is rolling out eSignet only**, Sri
+   Lanka piloted ahead of a mid-2026 launch. **Licence posture flips in this
+   belt: the platform is MPL-2.0 and the client apps are MIT** (§31.4) — the
+   mirror image of EMEA.
+3. **The Australian accreditation decision as an advisory product.** Because
+   accreditation is voluntary and one accredited provider has already
+   **withdrawn**, the real question a bank has is *should we accredit, or
+   consume an accredited provider?* That is a two-week decision memo with a
+   measured precedent, and it is not a compliance project.
+
+🔴 **What NOT to sell here:** a single "APAC digital identity" programme. India,
+Singapore, Australia and Korea are **four unrelated instruments of three
+different legal kinds** — an OVD designation, a supervisory circular, a
+voluntary accreditation scheme and an AI statute. **Pass 29 found APAC to be
+four unrelated timetables on its own plane; this plane independently finds the
+same shape.** Price per jurisdiction.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8544,6 +8701,65 @@ and verify the 2026-12-23 reroute first (Pattern 122). **LATAM** — staff the
 80-day MED contestation, build the multi-layer trace, and **sponsor** the one
 MIT Pix return library rather than forking a 0★ stub (Pattern 123).
 
+
+---
+
+#### Reusable identity / KYC onboarding — LATAM (pass 31, 2026-12-11)
+
+**Market map.** The region with **real deployment and no duty whatsoever** — and
+this pass states that as a measurement, not an impression (§31.12).
+
+- **Brazil** — the **CIN** (Carteira de Identidade Nacional), linked to
+  **gov.br**: **45M issued by February 2026**, **64M by September 2026**, target
+  **~130M by end-2026** (three conflicting figures — §31.13). gov.br accounts
+  are **bronze / silver / gold**; reading the CIN QR in the gov.br app followed
+  by facial recognition is one route to **gold**. 🔴 **No Bacen circular found
+  making CIN or gov.br an account-opening standard.** **Febraban is reported in
+  *talks*** with the digital government secretariat on a cooperation agreement
+  under which banks would check customer data against the CIN database at
+  onboarding. **Private-company access to gov.br login was unconfirmed as of
+  October 2026.**
+- **Peru** — **RENIEC** signed an MoU with IIIT-Bangalore in February 2024 and
+  piloted **MOSIP eSignet + Inji** integrated with the existing national ID;
+  a 2026 source reports Peru now **issues the DNI as a verifiable credential**
+  in a wallet called **Peru Pass**. ⚠️ **Sources do not reconcile "pilot,
+  500–1,000 registrations" with "issuing"; both are printed.**
+- **Mexico** — CURP biométrica / RENAPO integration and CNBV *Circular Única de
+  Bancos* KYC procedures with INE-padrón validation are reported **only by
+  identity vendors**; no primary text was read. **Fintech AI adoption rose from
+  60% (2025) to 77% (2026)** — the fastest in the region; Colombia 66%.
+- **Regional** — an **IDB** report (February 2026) describes a shift toward
+  **federated models** with identity brokers over certificates, biometrics or
+  digital banking. **Six of MOSIP's country MoUs are in Latin America.**
+
+**Opportunity, placed.**
+
+1. 🥇 **Be ready for the Febraban agreement before it lands.** The one thing
+   known about Brazil's direction is that the integration contemplated is
+   **banks checking customer data against the CIN database at onboarding**. The
+   pre-work is a **data-matching and discrepancy-handling design** — what
+   happens when the CIN record and the bank record disagree — which is needed
+   whatever form the agreement takes, and is **not** blocked on it.
+2. **Peru is the fleet's reference MOSIP-in-LATAM engagement.** A national ID
+   already issued as a verifiable credential means the **relying-party side is
+   buildable today** on `mosip/inji-wallet` (**MIT**) and eSignet (MPL-2.0).
+   This is the only place in the region where a wallet-acceptance path can be
+   tested end-to-end — **which EMEA, with the mandate, cannot do.**
+3. **Sell the gov.br assurance-level ladder as a risk control.** Bronze / silver
+   / gold is a ready-made, government-defined assurance tier that maps onto
+   risk-based CDD. The artefact is a **tier-to-product matrix**: which products
+   open at which gov.br level.
+4. **The identity-fraud pitch, because the duty pitch is unavailable.** Regional
+   sources converge on **continuous verification** — identity plus behaviour
+   plus context — and on there being **no regional KYC standard**, with each
+   institution verifying differently. That absence is the opportunity: a
+   reference onboarding architecture is a differentiator here, not a commodity.
+
+🔴 **What NOT to sell here:** a compliance-deadline programme. **There is no
+instrument on this plane in LATAM** — not a weak one, none found. Quoting the
+EUDI dates to a Brazilian or Mexican bank prices a duty that does not apply to
+them. And **do not present the 130M CIN figure as current**: it is a target, and
+the two measured figures are 45M and 64M.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Foundational Repositories — Financial Services
@@ -3209,3 +3209,98 @@ usable permissive grant and one hides a prohibition.** See `T234`.
   https://github.com/Naresh-Paturi-Community/openrecon).
 - **Fraud scoring** is well supplied and already covered by this KB; it predicts
   the loss, it does not undo the payment.
+
+## Pass 31 (2026-12-11) — the reusable-identity foundations: the bank side is Apache-2.0 all the way down
+
+**Plane:** reusable digital identity as the KYC onboarding channel
+(`intel/trends.md` **§31**). This is the layer under the agents: the credential
+formats, the OpenID4VC protocol implementations, and the **verifier / relying-party
+services a bank actually deploys**.
+
+🥇🥇 **The headline for a studio: a bank on this plane is a *relying party*, and
+every relying-party component in the EU reference implementation is
+Apache-2.0.** The only copyleft part of the EU stack is the **citizen wallet
+app** (EUPL-1.2), which a bank has no reason to fork. **The licence objection to
+an EUDI programme does not survive contact with the repository list** (`§31.4`).
+
+⚠️ **The licence-byte rule at the top of this file does not hold here.** Genuine
+Apache-2.0 files on this plane measure **eleven distinct lengths, 9,424–11,402 B**
+(`§31.9`). Lengths and digests below are **evidence of what was read**, not
+classifiers. The working test is `grep -c "END OF TERMS AND CONDITIONS"` plus a
+head match on `Apache License.*Version 2\.0`.
+
+### Permissive — the relying-party (bank-side) stack
+
+| Repo | Licence (bytes · `sha256`) | Stars | Pushed | Role in a build |
+|---|---|---|---|---|
+| https://github.com/eu-digital-identity-wallet/eudi-srv-verifier-endpoint | Apache-2.0 · 9,425 B `30251107b551` | 69 | 2026-12-10 | 🥇 **The relying-party endpoint — this is the bank's component.** Backend REST service acting as Verifier/RP trusted end-point. Start here, not at the wallet |
+| https://github.com/eu-digital-identity-wallet/eudi-srv-pid-issuer | Apache-2.0 · 9,425 B `30251107b551` | 43 | 2026-12-10 | PID/**mDL** issuer micro-service per OpenID4VCI. Use it as the test counterparty while **no certified wallet exists** (`§31.3`) |
+| https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt | Apache-2.0 · 9,425 B `30251107b551` | 37 | 2026-12-08 | OpenID4VP (presentation) in Kotlin — the protocol the Art 5b(3) data allowlist is enforced on |
+| https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vci-kt | Apache-2.0 · 9,425 B `30251107b551` | 48 | 2026-12-09 | OpenID4VCI (issuance) in Kotlin |
+| https://github.com/eu-digital-identity-wallet/eudi-web-verifier | Apache-2.0 | 38 | 2026-12-08 | Web front end for the verifier endpoint — a demo harness for a client workshop |
+| https://github.com/openwallet-foundation/multipaz | Apache-2.0 · 11,358 B `cfc7749b96f6` | 305 | 2026-12-10 | **The credential SDK with the broadest reach** — mdoc/mDL and digital credentials, Linux Foundation governance. The APAC/NA counterpart to the EU libs |
+| https://github.com/openwallet-foundation/acapy | Apache-2.0 · 11,402 B `177aa43a6265` | 495 | 2026-12-08 | **The most-starred permissive project on the plane.** Server-side agent framework for decentralised identity (non-mobile). Paired: `acapy-vc-authn-oidc` (157★, Apache-2.0) puts **VC authentication behind OIDC** — the shortest path from a wallet to an existing bank IdP |
+| https://github.com/walt-id/waltid-identity | Apache-2.0 · 11,357 B `c71d239df917` | 332 | 2026-12-11 | Issue / hold / verify, explicitly positioned for **eIDAS 2**. Community edition is the Apache-2.0 tier of a commercial product — check feature boundaries before architecting on it |
+| https://github.com/procivis/one-core | Apache-2.0 · 11,340 B `d3685c06c1d8` | 163 | 2026-12-04 | Issue, hold and verify with **eIDAS 2.0, ISO 18013-5 mdocs, IETF SD-JWT VC, OID4VC and W3C VCs** in one core. The widest standards surface measured on the plane |
+| https://github.com/spruceid/isomdl | **Apache-2.0 OR MIT** · `LICENSE-APACHE` 11,357 B + `LICENSE-MIT` 1,077 B, declared in `Cargo.toml` | 18 | 2026-12-04 | 🥇 **The only live ISO 18013-5 (mdoc) implementation** — and therefore the library for the **North America mDL duty** (`§31.7`). Rust. ⚠️ It has **no `LICENSE` file**, so this KB's single-path probe reports "no licence found" on the most permissive repo on the plane (`§31.8`) |
+| https://github.com/spruceid/ssi | Apache-2.0 · 11,357 B `58d1e17ffe51` | 266 | 2026-12-10 | Core decentralised-identity library (Rust). Same byte length as `waltid-identity`, **different digest** — see the metrology note below |
+| https://github.com/Sphereon-Opensource/OID4VC | Apache-2.0 · 11,347 B `640f3b74b93e` | 93 | 2026-07-03 | TypeScript OID4VC modules for **issuers, holders and RPs**. The JS/TS alternative to the Kotlin EU libs |
+| https://github.com/facenox/face-antispoof-onnx | Apache-2.0 · 11,347 B `9df8ad985dda` | 286 | 2026-10-15 | 🥇 **The only cleanly-licensed, alive, four-channel-clean liveness repo found in a 52-repo cluster** (`§31.5`). ONNX packaging of Minivision's Silent-Face-Anti-Spoofing, credited in its README. **Its 1,867★ Apache-2.0 parent has been dead since 2023-10-03 and still outranks it** |
+| https://github.com/openeudi/core | Apache-2.0 · 10,772 B `1c84f00d35c6` | **1** | 2026-10-21 | Framework-agnostic **TypeScript SDK for EUDI age and identity verification over OpenID4VP** — i.e. it targets exactly the relying-party gap. ⚠️ **1 star, not an official Commission project.** Listed because the gap is real, flagged because the project is unproven |
+
+### Copyleft and mixed — usable, but the layer decides
+
+| Repo | Licence | Stars | Note |
+|---|---|---|---|
+| https://github.com/mosip/esignet | **MPL-2.0** · 16,725 B `1f256ecad192` | 44 | OIDC authentication service for national-scale verification. **File-level copyleft: integrating is fine; modifying and shipping its files is the part legal clears.** The LATAM/APAC/Africa substrate |
+| https://github.com/mosip/inji-wallet | **MIT** · 1,093 B `fa668fc3547b` | — | The MOSIP holder wallet. **MIT — the mirror image of the EU split** (`§31.4`) |
+| https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui | **EUPL-1.2** · 13,961 B `7fe97aa18fcf` | 245 | The citizen wallet prototype. **The only copyleft component in the EU stack, and a bank does not need it** |
+| https://github.com/facex-engine/facex | Apache-2.0 top level · 11,358 B `cfc7749b96f6` — **but a `CC BY-NC-SA 4.0` notice on the detector header** per its own README | 356 | 🔴 **Mixed licence with a non-commercial component.** The carve-out is identified and therefore excludable — but it must be excluded. Its README also declines to pin an immutable training-data snapshot |
+
+### 🔴 Archived — two of them, and both matter
+
+| Repo | Stars | Last push | Why it matters |
+|---|---|---|---|
+| https://github.com/auth0-lab/mdl | 91 | **2026-05-21** · `archived: true` | The most-starred ISO 18013-5 mdoc parser, **archived four months before FinCEN told US banks they may read an mDL for CIP** (`§31.7`). Still ranks first |
+| https://github.com/openwallet-foundation/sd-jwt-js | 83 | **2026-11-04** · `archived: true` | 🔴 **The OpenWallet Foundation's JavaScript SD-JWT implementation is archived** — and **SD-JWT VC is a credential format the EUDI stack depends on.** For TS/JS work use `Sphereon-Opensource/OID4VC` or `openeudi/core`; for JVM use the EU libs |
+
+### 🔴🔴 Metrology: licence length fails in BOTH directions, measured on one plane in one day
+
+This KB has used byte length to classify licences for ten passes. This plane
+breaks it twice, in opposite ways:
+
+- **Same text, different length.** `eudi-srv-wallet-provider` (9,424 B
+  `e5ed8489a947`) vs `eudi-srv-verifier-endpoint` (9,425 B `30251107b551`).
+  `cmp` → *"EOF on wp.lic after byte 9424, in line 132"*; `diff` → `\ No newline
+  at end of file`. **Identical licence text; one trailing newline; two digests.**
+- **Different bytes, same length.** `openwallet-foundation/sd-jwt-js` (11,357 B
+  `c71d239df917`, 201 lines) vs `spruceid/ssi` (11,357 B `58d1e17ffe51`, 201
+  lines). `diff` shows `ssi` has **a leading blank line added and the trailing
+  newline removed** — two edits that cancel to the same byte count. **Same
+  length, same line count, different bytes, identical licence.**
+
+📌 **So length over-merges and digests over-split, on the same plane, in the same
+hour.** The replacement test was run against all four files and passes all four:
+
+```sh
+grep -c "END OF TERMS AND CONDITIONS" LICENSE   # >= 1
+head -3 LICENSE | grep -cE "Apache License"     # >= 1
+```
+
+🔵 **Cross-KB corroboration, offered as a fingerprint fact:** Apache-2.0 at
+**11,357 B with `sha256` prefix `c71d239df917`** is the same file the `legal` KB
+recorded for `ZongziForu/cn-law-hub` at `HEAD`, and it appears here on both
+`openwallet-foundation/sd-jwt-js` and `walt-id/waltid-identity`. **That digest
+is a widely-shared canonical variant, not a repo-specific fact — do not treat a
+digest match as evidence of a shared origin.**
+
+### Probe-path correction (affects every future pass)
+
+`spruceid/isomdl` proves the licence channel can produce a **false negative**:
+the grant is `Apache-2.0 OR MIT`, and the files are `LICENSE-APACHE` and
+`LICENSE-MIT` with the declaration in `Cargo.toml`. **Add to the probe:**
+
+1. `LICENSE-APACHE`, `LICENSE-MIT`, `LICENSE-BSD` (the Rust dual-licence
+   convention), and
+2. the **package manifest** — `Cargo.toml`, `package.json`, `pyproject.toml`,
+   `pom.xml` — whose `license` field is a first-class declaration.

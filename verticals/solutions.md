@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Vertical Platforms — Financial Services
@@ -2171,3 +2171,59 @@ recall platform" is selling the integration with extra steps.
 card and PSP rails only.** For irrevocable credit transfers there is no
 platform, no permissive lifecycle, and the one project that names the standard
 family is noncommercially licensed. **Two engagements, not two configurations.**
+
+## Pass 31 (2026-12-11) — the identity platform layer: MOSIP is the OpenMRS of national ID
+
+**Plane:** reusable digital identity as the KYC onboarding channel
+(`intel/trends.md` **§31**). These are the *working systems* on this plane — the
+Fineract-for-banking equivalents — rather than the libraries, which are in
+`repos/foundations.md`.
+
+🥇 **MOSIP is the clearest "real platform you customise with AI on top" this KB
+has added since Fineract.** It is to national identity what **OpenMRS** is to
+health records and **Odoo** to ERP: a complete, deployed, production system that
+governments run at population scale, with an integration surface rather than a
+blank page. ⚠️ **And unlike Fineract, its licence is copyleft at the layer you
+integrate with** — see the layer rule below.
+
+### The platforms
+
+| Platform | Repo | Licence (verified) | Stars | Stack | Use case |
+|---|---|---|---|---|---|
+| **MOSIP** (Modular Open Source Identity Platform) | https://github.com/mosip/mosip | **MPL-2.0** | 90 | Java / Spring, Kubernetes, modular | **The core national-ID platform of record for open source.** Registration, UIN issuance, ID authentication, pre-registration. **Deployed or deploying in the Philippines, Morocco, Sri Lanka, Ethiopia, Guinea, Togo and others; up to 29 signed country MoUs, mostly APAC and Africa, six in Latin America.** Uganda's NIRA completed the first **brownfield** migration — **28M+ records migrated plus ~6.7M new registrations**; **Nigeria is migrating ~120M people**, the largest yet. 2026 roadmap: technical-debt reduction, **quantum-safe cryptography**, policy-driven UIN updates |
+| **MOSIP eSignet** | https://github.com/mosip/esignet | **MPL-2.0** · 16,725 B `1f256ecad192` | 44 | Java, OIDC | **The authentication front door, and the piece adopted on its own.** OIDC-based verification and authentication at national scale. **Cambodia is rolling out eSignet only; Peru piloted eSignet + Inji against its existing national ID.** This is the component a bank integrates with in a MOSIP country |
+| **MOSIP Inji Wallet** | https://github.com/mosip/inji-wallet | **MIT** · 1,093 B `fa668fc3547b` | — | React Native | The holder wallet. **MIT — fork it freely.** The citizen-side app in the MOSIP world, and the licence mirror-image of the EU's EUPL-1.2 wallet |
+| **EUDI relying-party stack** | https://github.com/eu-digital-identity-wallet/eudi-srv-verifier-endpoint (+ `eudi-srv-pid-issuer`, `eudi-web-verifier`) | **Apache-2.0** · 9,425 B `30251107b551` | 69 / 43 / 38 | Kotlin / Spring, OpenID4VP + OpenID4VCI | **Not a platform to run a business on — the reference implementation of the bank's own side of the EU duty.** Deploy the verifier as the acceptance endpoint and the PID issuer as the **test counterparty**, because **no certified wallet exists to integrate against** (`§31.3`) |
+| **ACA-Py + VC-AuthN-OIDC** | https://github.com/openwallet-foundation/acapy · `/acapy-vc-authn-oidc` | **Apache-2.0** · 11,402 B `177aa43a6265` | 495 / 157 | Python, server-side | **The shortest path from a credential to an existing bank IdP.** ACA-Py is the server-side identity agent framework; `acapy-vc-authn-oidc` puts verifiable-credential presentation **behind a standard OIDC flow**, so the bank's existing identity provider consumes it without being rewritten. **Linux Foundation / OpenWallet governance** |
+| **Procivis One Core** | https://github.com/procivis/one-core | **Apache-2.0** · 11,340 B `d3685c06c1d8` | 163 | Rust | Issue, hold and verify with **eIDAS 2.0, ISO 18013-5 mdoc, IETF SD-JWT VC, OID4VC and W3C VC in a single core** — the widest standards surface measured. Useful where one codebase must serve both the EU and the mdoc world |
+| **walt.id Community Stack** | https://github.com/walt-id/waltid-identity | **Apache-2.0** · 11,357 B `c71d239df917` | 332 | Kotlin/JVM | Issuer, wallet and verifier services positioned explicitly for **eIDAS 2**. ⚠️ **Open-core: this is the Apache-2.0 community edition of a commercial product** — map the feature boundary before architecting on it |
+
+### 🔴 The layer rule, because it decides the engagement
+
+**MOSIP's platform is MPL-2.0 and its client apps are MIT. The EU's server and
+libraries are Apache-2.0 and its client app is EUPL-1.2.** The two stacks put
+copyleft on **opposite layers** (`§31.4`), so:
+
+- **In a MOSIP country** (most of APAC, Africa, and Peru in LATAM): *integrating*
+  with eSignet is unproblematic — MPL-2.0 is **file-level** copyleft, so calling
+  it over OIDC triggers nothing. **Modifying MOSIP's own files and shipping them
+  is what legal must clear.** The wallet, by contrast, can be forked and
+  rebranded freely under MIT.
+- **In the EU**: the bank-side components are **all Apache-2.0** and can be
+  forked outright. The **only** copyleft component is the citizen wallet app,
+  and a bank has no reason to touch it.
+
+📌 **Therefore the same studio policy — "permissive only" — permits forking the
+app and not the server in one hemisphere, and the server and not the app in the
+other.** State the layer in the proposal, not the licence.
+
+### What AI goes on top
+
+The platforms above **verify identity; they do not decide anything.** The
+agentic layer worth building on them is the one `fayda-mcp` prototypes
+(`agents/top.md`, this pass): an MCP surface that exposes **boolean predicates
+only** — `identity_verified`, `age_over_18`, `credential_signature_valid` — so
+that biometrics, OTPs and demographic records never enter an LLM context.
+🥇 **That design is also the cleanest way to satisfy Art 5b(10) of the EU
+Regulation, which forbids an intermediary from storing transaction content: a
+predicate is not content.**

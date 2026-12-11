@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Financial Services AI — Current Trends
@@ -6273,3 +6273,371 @@ from absence, which makes it equally useless here.
 > phrases**, because those are the ones made of ordinary English words. If that
 > holds, every KB's "the duty exists and the code does not" claim is directionally
 > right and numerically overstated, and the fix costs one pass.
+
+## 31. The reusable-identity plane: the KYC channel (pass 31, 2026-12-11)
+
+**Plane:** *reusable digital identity as the customer-onboarding channel* — the
+government-issued credential (EUDI Wallet, mDL, Aadhaar/DigiLocker, MyInfo, CIN,
+MOSIP-issued national ID) presented to a bank instead of a scanned document.
+This plane has never been touched by this KB: `mosip`, `eudi`, `digital
+identity`, `DigiLocker`, `openwallet`, `mDL` and `digital euro` returned **zero
+hits across all 35,389 lines** before this pass.
+
+### 31.1 🥇🥇🥇 PRIMARY LAW READ, AND IT CORRECTS EVERY SECONDARY SOURCE: THE EU DEADLINES ARE NOT DATES
+
+Nine secondary sources — law firms, identity vendors, trade press — state the two
+EUDI dates as hard calendar dates: **24 December 2026** (Member States provide a
+wallet) and **24 December 2027** (banks must accept one). This pass read the
+**consolidated Regulation (EU) No 910/2014 as amended by Regulation (EU)
+2024/1183**, Articles 5a, 5b and 5f, as primary text.
+
+**There is no calendar date in either operative clause.**
+
+| Clause | What the primary text actually says | Bytes / `sha256` |
+|---|---|---|
+| **Art 5a(1)** | "each Member State shall provide at least one European Digital Identity Wallet **within 24 months of the date of entry into force of the implementing acts** referred to in paragraph 23 of this Article and in Article 5c(6)" | 13,402 B · `8a36a45bf5a4` |
+| **Art 5f(2)** | private relying parties "…**no later than 36 months from the date of entry into force of the implementing acts** referred to in Article 5a(23) and Article 5c(6) and **only upon the voluntary request of the user**, also accept European Digital Identity Wallets" | 2,530 B · `9bb1acf253b2` |
+| **Art 5b** | registration duties, triggered by intent and not by any clock | 2,806 B · `220fdd8253de` |
+
+**The only calendar date in Article 5a is `21 November 2024`** — and it is the
+deadline for the Commission to **adopt** the implementing acts, not for anything
+to enter into force. Measured, not inferred: `grep -o -E "[0-9]{1,2}
+[A-Z][a-z]+ 20[0-9]{2}" art-005-a.md | sort -u` returns exactly one line.
+
+**Consequences, and they are commercial:**
+
+1. Both deadlines are **relative clocks on an anchor the Regulation does not
+   state**, and the anchor is **two separate sets of implementing acts**
+   (Art 5a(23) *and* Art 5c(6)). The circulating dates are a **derivation**,
+   consistent with an entry into force of 2024-12-24 — secondary sources
+   independently report that Regulation 2025/848 on relying-party registration
+   "applies from 24 December 2026", which fits — but **the derivation is nobody's
+   published arithmetic**, and no source shows its work.
+2. This is `§17` ("a date is not a durable fact") in its strongest form yet.
+   Previous instances were dates that **moved**. This is a date that **was never
+   in the law**. 📌 **Fleet rule: before pricing an engagement against a
+   regulatory date, grep the primary text for the date. If the clause is
+   relative, the deliverable is the anchor memo, not the countdown.**
+
+### 31.2 🥇 FOUR DUTIES IN ART 5b AND 5f THAT NO SECONDARY SOURCE CARRIED, AND EACH IS AN ENGINEERING REQUIREMENT
+
+Read from the primary text, absent from all nine secondary sources:
+
+- **Art 5f(2) — the trigger is conditional, and one limb is self-inflicted.** The
+  duty binds only where strong user authentication is "required by Union or
+  national law" **or where it "is required by contractual obligation"**. A bank
+  can bring *itself* into scope through its own contract terms. Scope is
+  therefore a **bank-specific finding**, not a regional fact.
+- **Art 5f(2) — "only upon the voluntary request of the user."** The bank owes an
+  **accept path**, not a migration. Build a route that works when a user
+  presents a wallet; do not budget a channel rebuild.
+- **Art 5b(2)(c) + 5b(3) — the registered data list is a hard allowlist.**
+  Registration must state "the data to be requested", and then: "Relying parties
+  **shall not request** users to provide any data other than that indicated
+  pursuant to paragraph 2, point (c)." Your OpenID4VP presentation request must
+  be a **subset of your filed registration**. That is testable in CI.
+- **Art 5b(9) — pseudonyms cannot be refused** "where the identification of the
+  user is not required by Union or national law."
+- 🔴🔴 **Art 5b(10) — the one that reclassifies an industry: "Intermediaries
+  acting on behalf of relying parties shall be deemed to be relying parties and
+  shall not store data about the content of the transaction."** An IDV vendor or
+  BPO operating the wallet-acceptance path **is itself a relying party** and is
+  **forbidden to store transaction content**. The prevailing IDV vendor model
+  stores verification records. 📌 **This is the single most sellable sentence on
+  the plane and it is one line of primary law.**
+- **Art 5b(1) — registration is triggered by intent**, "where a relying party
+  intends to rely upon" a wallet — so it is due **before** use and is
+  independent of the 36-month clock. Also **Art 5b(8)**: the relying party must
+  identify itself to the user (mutual authentication).
+- **Art 5f(1)**: public-sector bodies must accept with **no grace period** — a
+  different clause from the one that binds banks, and frequently conflated.
+
+⚠️ **Evidence grade, stated and not inflated.** This is the **Lexifina git
+mirror** of consolidated EU law (`lexifina/european-union-law`, HEAD
+`cee7ccdd5d7f`), whose own index links the eur-lex CELEX
+`32014R0910` and states "3 versions, latest in force 2024-10-18". The `sha256`
+proves integrity **from the mirror**, not from the Official Journal. Grade:
+*citable git mirror* — two grades above the trade press this plane would
+otherwise rest on, and still not official. 🔵 **Channel credit: this is the
+`legal` KB's pass-35 lesson applied, not discovered — "don't ask the publisher,
+ask git." `eur-lex.europa.eu` remains unreachable from this environment.**
+
+### 31.3 🥇🥇 THE LAW OF THE PLANE: THE DUTY AND THE SUBSTRATE ARE IN DIFFERENT REGIONS
+
+Every prior plane in this KB found regulation **following** deployment. This is
+the first plane where the region that legislated hardest is the region where the
+thing **does not exist**, and the three regions with working deployment have no
+duty at all.
+
+| Region | Legal form of the instrument | Binding? | Clock | State of the substrate |
+|---|---|---|---|---|
+| **EMEA** | Regulation (EU) 910/2014 as amended, Arts 5a(1)/5b/5f(2) + implementing acts | **Yes** — on Member States, then on banks by name ("banking, financial services" enumerated in Art 5f(2)) | anchor **+24mo** / **+36mo**; derived as 2026-12-24 / 2027-12-24 | 🔴 **Zero certified wallets.** No Member State had a certified wallet as of 2026-11-30; the Commission had published no list in the OJ. 24 of 27 reported in September as expected to miss. Denmark's **AltID** live in production since 2026-06-03; Finland → 2027, Germany → reported 2027-01-02, Netherlands → late 2027, Sweden test from Dec 2026, Malta's tender bid deadline was 2026-12-09 |
+| **North America** | FinCEN + Fed/FDIC/NCUA/OCC **staff FAQ**, 2026-09-08 (FDIC circulated as FIL-56-2026, per secondary) | **No.** Explicitly creates no new supervisory expectation and does not change BSA requirements; **banks do not have to accept** | in effect now | ✅ **20 states + 1 territory** issue mDLs (GSA, March 2026) |
+| **APAC** | Australia **Digital ID Act** — *voluntary accreditation*; private-sector entry Nov/Dec 2026. Singapore: MAS treats **MyInfo** as "a reliable and independent source" (2018 circular). India: DigiLocker-issued Aadhaar is an **officially valid document** under the PMLA rules; **CKYC** central registry | accreditation voluntary; the India/Singapore instruments are *permissions*, not duties | AU private sector from 2026-11-30 **or** 2026-12-01 (sources differ) | ✅ Working at national scale for years. AU: 7 services accredited; Australia Post's accreditation **ended at its own request** 2025-10-31 |
+| **LATAM** | 🔴 **None found.** Febraban reported in *talks* with the digital government secretariat on a cooperation agreement | **No** | — | 🟡 Being built. Brazil **CIN**: 45M (Feb 2026), 64M (Sep 2026), target ~130M by end-2026 — **three conflicting figures**. Peru issues the **DNI as a verifiable credential** on MOSIP eSignet + Inji |
+
+📌 **The sales motion inverts with the region, and so does the risk register.**
+In EMEA you sell against a clock for a product that **cannot be tested
+end-to-end today** — there is no certified counterparty wallet to integrate
+with. In NA/APAC/LATAM you sell a capability that **already works and nobody is
+obliged to use**, so the buyer is a product owner chasing conversion, not a
+compliance officer chasing a date. **Selling the EMEA deck in São Paulo names a
+deadline that does not exist there; selling the LATAM deck in Frankfurt omits
+the only reason the budget exists.**
+
+### 31.4 🥇🥇 THE LICENCE SPLITS BY LAYER — AND THE TWO BIG STACKS SPLIT ON OPPOSITE LAYERS
+
+**The EU reference implementation (`eu-digital-identity-wallet`) licenses by
+layer, and the half a bank needs is the permissive half.**
+
+| Layer | Repos (stars) | Licence | Bytes |
+|---|---|---|---|
+| Citizen **wallet app** | `eudi-app-android-wallet-ui` (245), `eudi-app-ios-wallet-ui` (93), `av-app-android-wallet-ui` (310) | **EUPL-1.2** | 13,961 B `7fe97aa18fcf` |
+| **Server / relying-party** | `eudi-srv-verifier-endpoint` (69), `eudi-srv-pid-issuer` (43), `eudi-web-verifier` (38), `eudi-srv-wallet-provider` (6) | **Apache-2.0** | 9,425 / 9,424 B |
+| **Libraries** | `eudi-lib-android-wallet-core` (66), `eudi-lib-jvm-openid4vci-kt` (48), `eudi-lib-ios-wallet-kit` (44), `eudi-lib-jvm-openid4vp-kt` (37) | **Apache-2.0** | 9,425 B |
+| **The specification** | `eudi-doc-architecture-and-reference-framework` (**783 — the most-starred repo in the org**) | **CC BY 4.0**, badge says `NOASSERTION` | 249 B `642eba3b157b` |
+
+A bank is a **relying party**. It needs the verifier, the issuer and the libs —
+**all Apache-2.0**. It does **not** need the wallet app, which is the only
+copyleft part. 📌 **So the correct answer to "can we build on the EU wallet?" is
+yes for everything a bank touches, and the EUPL question never arises unless
+someone proposes forking the citizen app. Nobody should.**
+
+🔴 **And MOSIP — the substrate for LATAM, APAC and Africa — splits on the
+EXACT OPPOSITE layer:**
+
+| Layer | Repos | Licence |
+|---|---|---|
+| Core platform / auth server | `mosip/mosip` (90), `mosip/esignet` (44), `mosip/id-authentication` (23), `mosip/mosip-infra` (23), `mosip/pre-registration` (19), `mosip/commons` (19), `mosip/registration` (10) | **MPL-2.0** (16,725 B `1f256ecad192`) |
+| **Client apps** | `mosip/inji-wallet` (**MIT**, 1,093 B `fa668fc3547b`), `mosip/android-registration-client` (**MIT**) | **MIT** |
+| Documentation | `mosip/documentation` (55) | **CC0-1.0** |
+
+📌 **EU: permissive server, copyleft app. MOSIP: copyleft server, permissive
+app.** A studio rule of "we only build on permissive" therefore yields the
+**opposite buildable half** depending on which continent the engagement is on.
+The rule must be restated as *"identify the layer we will modify, then check
+that layer"* — the org-level or badge-level answer is wrong in both directions
+here. **MPL-2.0 is file-level copyleft: integrating with eSignet is fine;
+modifying its files and shipping them is the part legal must clear.**
+
+### 31.5 🔴🔴 71% OF THE IDENTITY-VERIFICATION CLUSTER CARRIES NO USABLE GRANT — AND THE "PERMISSIVE AND ALIVE" SURVIVORS ARE 2 OF 52
+
+Measured this pass across five queries, deduplicated by repo, every repo ≥150
+stars:
+
+| Licence (SPDX badge) | Repos | Share |
+|---|---|---|
+| **`NONE`** (no licence file → all rights reserved) | **27** | 52% |
+| **`NOASSERTION`** | **10** | 19% |
+| MIT | 8 | 15% |
+| Apache-2.0 | 6 | 12% |
+| BSD-3-Clause | 1 | 2% |
+| **Total distinct repos** | **52** | |
+
+**37 of 52 (71%) carry no grant Globant can build on.** Then the survivors get
+filtered twice more:
+
+- **Permissive AND pushed since 2026-01-01: 5 of 52.** The other ten permissive
+  repos are stale — the cluster's Apache-2.0 leader,
+  `minivision-ai/Silent-Face-Anti-Spoofing` (**1,867★**), has not been pushed
+  since **2023-10-03**; `zeusees/Zeusee-Face-Anti-spoofing` (674★) since
+  **2019-11-18**.
+- 🔴 **Two of those five are MIT wrappers around a licence-key-activated
+  proprietary engine.** `FaceOnLive/Face-Recognition-SDK-Flutter` (254★) and
+  `-ReactNative` (254★) carry a **canonical MIT `LICENSE`** (1,066 B
+  `c281afc83538`) while the README documents
+  `getMachineCode · setActivation · init · getLicenseStatus`, "license keys
+  bound to your app id or machine code", and ships demo keys valid only for the
+  vendor's own app ids. **The MIT grant is true and useless: it covers the
+  binding, not the engine.**
+- **One of the remaining three carries a non-commercial carve-out.**
+  `facex-engine/facex` (356★, Apache-2.0 11,358 B `cfc7749b96f6`) states in its
+  README: *"The top-level license is Apache 2.0. The detector header carries a
+  **CC BY-NC-SA 4.0** notice and NN2 has its own license file."*
+
+➡️ **Cleanly usable, alive and permissive: 2 of 52 (3.8%)** —
+`facenox/face-antispoof-onnx` (286★, Apache-2.0 11,347 B `9df8ad985dda`, clean
+in all four channels) and `VibeTensor/attestix` (610★, Apache-2.0 10,766 B
+`8640a127d492`) — and **attestix does a different job** (identity *for* agents,
+not *of* customers). **For the actual duty, the count is one.**
+
+🥇 **And `facenox/face-antispoof-onnx` is the live, ONNX-packaged descendant of
+the dead 1,867★ leader** — its README credits "Silent Face Anti-Spoofing project
+by Minivision AI, licensed under Apache-2.0". **Star-sorting hides it: 1,867★
+dead above 286★ alive.** `T32` confirmed again, with the new wrinkle that the
+maintained successor is *findable only through the dead parent's README*.
+
+### 31.6 🔴 THE 729★ TRAP: THE TOP "IDENTITY VERIFICATION AGENT" IS NOT OPEN SOURCE AT ALL
+
+`FaceOnLive/IDV-Agent` — **729★, pushed 2026-12-11 (today)**, the top hit for
+both `"KYC" agent AI` and `identity verification AI` — has **no licence file**
+(`LICENSE`, `.txt`, `.md`, `LICENCE`, `COPYING` all 404) and its README sells
+the model outright: the output is delivered "to your own private GitHub
+repository" with "**a per-request license**", and "the engines **license
+themselves on first start**". It is a commercial product with a GitHub front
+door and a star count. 📌 **No licence file is not an oversight to be waived; it
+is "all rights reserved". This repo is the plane's single most likely
+procurement accident.**
+
+### 31.7 🔴 THE REGULATOR OPENED THE DOOR IN NA FOUR MONTHS AFTER THE LIBRARY WAS ARCHIVED
+
+`auth0-lab/mdl` (**91★, Apache-2.0** 10,176 B `1c46d7b2bed9`) — "Parse and
+validate MDOC CBOR encoded binaries according to ISO 18013-5", the most-starred
+mdoc parser — is **`archived: true`**, last push **2026-05-21**. FinCEN and the
+four prudential agencies told US banks they may read an mDL for CIP on
+**2026-09-08**. **The door opened four months after the most popular way through
+it was archived.** The live replacement is `spruceid/isomdl` — **18★**, pushed
+2026-12-04. A 91★-to-18★ step down, and the 91★ repo still ranks first.
+
+### 31.8 🔴 LICENCE-CHANNEL DEFECT: THE KB'S OWN PROBE RETURNS "NO LICENCE" ON THE PLANE'S ONLY LIVE MDOC LIBRARY
+
+`spruceid/isomdl` has **no `LICENSE` file** — the path 404s. Its grant is
+**`license = "Apache-2.0 OR MIT"`** declared in `Cargo.toml` (2,798 B), with
+`LICENSE-APACHE` (11,357 B) and `LICENSE-MIT` (1,077 B) beside it. The
+verification method in `agents/top.md` probes `LICENSE` and variants, so it
+reports **"NO LICENSE FILE FOUND"** on a repo that is in fact **dual permissive
+— the most permissive state on the plane.** This is a **false negative in the
+licence channel**, the first this KB has recorded (the documented defects were
+all in the metadata channel).
+
+📌 **Method correction, executable:** add two channels —
+**(1)** `LICENSE-APACHE` / `LICENSE-MIT` / `LICENSE-BSD` (the Rust dual-licence
+convention), and **(2)** the **package manifest** — `Cargo.toml`,
+`package.json`, `pyproject.toml`, `pom.xml` — whose `license` field is a
+first-class declaration, not a hint.
+
+### 31.9 🔴🔴 THE APACHE-2.0 BYTE-LENGTH DISCRIMINATOR IS DEAD: ELEVEN DISTINCT LENGTHS, ALL GENUINELY APACHE-2.0
+
+`agents/top.md` states the rule this KB has used for ten passes:
+*"Apache-2.0 ≈ 11.35 kB"*. On this plane, files that are genuinely Apache-2.0
+measure:
+
+**9,424 · 9,425 · 10,176 · 10,766 · 10,772 · 11,340 · 11,347 · 11,357 · 11,358 · 11,373 · 11,402 B**
+
+— eleven distinct lengths spanning **1,978 bytes**, a ±10% band. A gate
+calibrated at 11.35 kB **rejects the entire EUDI reference implementation**,
+which sits at 9,425 B — i.e. it rejects exactly the Apache-2.0 code a bank needs.
+
+**Cause measured, not guessed.** The EUDI variant is 9,425 B / **132 lines** and
+`grep -c APPENDIX` returns **0**: the "How to apply the Apache License to your
+work" appendix has been deleted (−70 lines vs the canonical 202). It is also
+**left-aligned** — `head -1 | cat -A` gives `Apache License$` where the
+canonical text gives 33 leading spaces. **Two independent edits, neither
+changing the grant.**
+
+🥇 **And the finest instance this KB has measured: 9,424 vs 9,425 B differ by
+exactly one trailing newline.** `cmp` → "EOF on wp.lic after byte 9424, in line
+132"; `diff` → `\ No newline at end of file`. **Identical licence text, two
+different `sha256` (`e5ed8489a947` vs `30251107b551`).** A bare-hash gate calls
+`eudi-srv-wallet-provider` a different licence from `eudi-srv-verifier-endpoint`.
+This closes the `pass-28` length-statistics triangle from the other side: bytes,
+words and lines can match while content differs — **and content can match while
+bytes differ by one.**
+
+📌 **Replacement test, and it is two greps:**
+`grep -c "END OF TERMS AND CONDITIONS"` ≥ 1 **and** a head match on
+`Apache License.*Version 2\.0`. **Never a size band. Never a bare digest.**
+
+### 31.10 THE ONLY GENUINELY AGENTIC THING ON THE PLANE IS 31★, WIRED TO A NATIONAL ID, AND ITS LICENCE CONTRADICTS ITSELF
+
+`izzy-Ti/fayda-mcp` (31★, badge `NOASSERTION`, pushed 2026-10-19) is an MCP
+server bridging AI agents to **Ethiopia's Fayda national ID via MOSIP eSignet**.
+
+🔴 **Three channels, three answers.** Its `LICENSE` is **751 B** — the Apache-2.0
+**short-form notice** ("Licensed under the Apache License, Version 2.0… You may
+obtain a copy of the License at…"), not the licence; 751 B cannot be Apache-2.0
+(measured 9.4–11.4 kB) and is not MIT (measured 1,062–1,093 B). Its README
+**badge** says MIT, and its `## License` section says "MIT License. See
+LICENSE for details." The file says Apache-2.0 by reference; the README says MIT
+twice. **Unusable until the maintainer clarifies — and it is the only agent on
+this plane wired to a live national ID system.**
+
+🥇 **Its architecture, however, is the pattern to copy, and it is the privacy
+boundary agentic KYC needs.** From the README: it returns **minimal boolean
+predicates** — `identity_verified`, `age_over_18`,
+`credential_signature_valid` — "strictly forbidding citizen biometrics, OTPs, or
+demographic dumps from entering LLM contexts"; offline high-density QR
+verification runs with "**no OIDC callback, no webhook, and no client private
+signing key**" (authority public key only); and a scanned physical QR validates
+issuer provenance while setting **`holder_authenticated=false`**, never
+asserting `identity_verified` without live authentication — "copied/screenshotted
+QR threat model is enforced fail-closed". 📌 **A 31★ repo out of Addis Ababa has
+the correct agentic-KYC privacy design, and the fleet should copy the shape
+rather than the code.** It also pairs with **Art 5b(10)**: boolean predicates
+are the natural way to be an intermediary that stores no transaction content.
+
+### 31.11 Discovery: `T218` confirmed, and one token that cannot inflate
+
+| Query | Unquoted | `"Quoted"` | Factor |
+|---|---|---|---|
+| `identity verification agent` | 802 | **7** | **114×** |
+| `KYC agent` | 758 | 124 | 6.1× |
+| `onboarding agent` | 3,512 | 798 | 4.4× |
+| `relying party` | 947 | 453 | 2.1× |
+| `EUDI wallet` | 282 | 199 | 1.4× |
+| `verifiable credential` | 678 | 492 | 1.4× |
+| `eIDAS 2` | 90 | 55 | 1.6× |
+| **`mdoc`** | **698** | **698** | **1.0×** |
+
+🥇 **`mdoc` is this KB's first measured 1.0× — a single token with no
+whitespace cannot be split, so quoting is a no-op.** 📌 **The corollary is
+useful: when the domain has a one-word term of art, search it unquoted without
+penalty, and prefer it as the discovery key. On this plane `mdoc` outperforms
+every multi-word phrase.**
+
+### 31.12 Informed gaps — measured, because silence looks like coverage
+
+- `account aggregator india open source stars:>50` → **top hit was an OpenWrt
+  config file at 375★.** Zero relevant results. **No open-source India Account
+  Aggregator implementation found.**
+- `EUDI wallet germany bundesdruckerei stars:>5` → **0 results.** A third-party
+  blog reports Germany mirrored its national wallet (iOS, Android, backend) to
+  GitHub; **this pass could not locate it.** Unresolved, forwarded.
+- **No open-source code found** for Brazil's CIN/gov.br bank integration, nor
+  for Mexico's CURP biométrica / RENAPO.
+- **No Bacen circular or CNBV rule found** making CIN or gov.br an
+  account-opening standard. For Mexico, the CNBV Circular Única de Bancos
+  KYC/AML procedures and INE-padrón validation are reported **only by
+  identity vendors**, not read.
+- **LATAM has no instrument on this plane.** Stated, not inferred: Febraban is
+  in *talks*; gov.br private-company login access was **unconfirmed as of
+  October 2026**.
+- `AML compliance agent LLM stars:>50 pushed:>2026-06-01` → **0 results.**
+- 🔵 **New environment fact for the fleet: GitHub org-listing endpoints are
+  blocked here.** `gh api orgs/{org}/repos` → *"sessions are bound to their
+  configured repositories"*. **The working substitute is
+  `search/repositories -f q='user:<org> sort:stars'`**, which this pass used for
+  every org census above. `search/repositories` with `repo:<slug>` also still
+  produced its documented **false negatives** — `mosip/inji-wallet` (2,149 refs,
+  MIT) and `eudi-srv-web-verifier-endpoint-23220-4-kt` (558 refs, Apache-2.0)
+  both returned HTTP 422 "resources do not exist", while `mosip/mosip-platform`
+  returned 422 **and genuinely does not exist** (0 refs). **Only `git ls-remote`
+  discriminated.**
+
+### 31.13 Conflicts printed unresolved
+
+1. **EUDI relying-party date**: 2027-12-24 (most) vs "roughly a year after
+   availability" vs "late 2027"; one law-firm source frames the whole timetable
+   as "tasks to be completed by December 2027". **Primary text: +36 months from
+   an unstated anchor (§31.1).**
+2. **Australia private-sector entry**: 2026-11-30 vs 2026-12-01 (ACCC guidance).
+3. **FinCEN FAQ date**: 2026-09-08 (most) vs 2026-09-09.
+4. **Brazil CIN issuance**: 45M (Feb 2026) vs 64M (Sep 2026) vs ~130M target
+   (end-2026) — three figures, one year.
+5. **Peru**: "pilot, 500–1,000 registrations" (World Bank / MOSIP MoU framing)
+   vs "now issues the DNI as a verifiable credential in a wallet called Peru
+   Pass" (podcast, 2026). **Both printed; stage genuinely unclear.**
+6. **EUDI wallets delivered**: "only three Member States have delivered a
+   wallet" vs an index showing **no certified wallet in any Member State** as of
+   2026-11-30. These are reconcilable — *delivered* ≠ *certified* — and the
+   distinction is the finding: **certification, not delivery, is what Art 5f
+   acceptance attaches to.**
+7. **Adoption baseline for the industry** (unchanged from §1, restated with this
+   pass's source): CCAF 2026 gives **81% adopting at some level** and **40% at
+   advanced stages vs 20% of regulators**; fintechs lead incumbents **47% to
+   30%** on advanced adoption and **57% to 45%** on agentic AI; **55%** of
+   industry (and **76%** of large institutions) cannot measure AI value; **73%**
+   name data privacy the top risk; advanced economies are **~7×** more likely to
+   reach "transforming" than EMDEs. 📌 **That last ratio is the one to quote on
+   this plane, because it is the gap the reusable-identity substrate actually
+   closes.**

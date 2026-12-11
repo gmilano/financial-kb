@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -2931,3 +2931,65 @@ reporting; NPCI primary text was not reachable this pass** (`3030-G1`). If it
 holds, it is the first place on Earth where an agent can move money on a rail
 with no adjudicator behind it, and the missing artefact is the authorisation
 chain, not the dispute form. **Pattern 122.**
+
+## Pass 31 (2026-12-11) — the reusable-identity plane: the agent layer is INVERTED
+
+**Plane:** reusable digital identity as the KYC onboarding channel
+(`intel/trends.md` **§31**). Analysis of the duty, the regions and the metrology
+is there; this section is the agent tier and its licence state.
+
+🥇🥇 **The structural finding, and it is the opposite of every prior plane in
+this KB: there are five permissively-licensed, actively-pushed projects for
+giving an *agent* an identity, and essentially nothing for having an agent use a
+*customer's* identity.** The agent layer on this plane did not fail to
+materialise — **it materialised pointing the other way.** Prior planes measured
+empty tiers (`pass 28`), thin tiers (`pass 16`) or tiers wrapping a register
+(`pass 24`). This is the first tier that is **well populated and solving the
+inverse problem**.
+
+Measured, not asserted: `identity verification agent` returns **7** repos as a
+quoted phrase (802 unquoted — a **114×** inflation, `T218`), and the top
+unquoted hit is not open source at all (see the exclusion below).
+
+### The rows — six real repos, verified this pass
+
+Verification: three channels per `agents/top.md`, plus the README read as its
+own channel (`P85`). ⚠️ **The byte-length rule stated at the top of this file
+fails on this plane — Apache-2.0 measured at eleven distinct lengths from 9,424
+to 11,402 B (`§31.9`). Lengths below are recorded as evidence, not as
+classifiers.**
+
+| Agent / project | Repo | Licence (verified) | Stars | Pushed | Region | What it does, and the honest limit |
+|---|---|---|---|---|---|---|
+| **Fayda MCP** | https://github.com/izzy-Ti/fayda-mcp | 🔴 **CONTRADICTORY — do not adopt yet.** `LICENSE` is 751 B of the Apache-2.0 *short-form notice*, not the licence; README badge and `## License` both say **MIT**; SPDX badge says `NOASSERTION` | 31 | 2026-10-19 | EMEA | **The only agent on this plane wired to a live national ID** — MCP tools over **Ethiopia's Fayda** (MOSIP eSignet): OIDC verification, citizen-details matching, offline QR. 🥇 **Its design is the pattern to copy:** returns only boolean predicates (`identity_verified`, `age_over_18`, `credential_signature_valid`), forbids biometrics/OTPs/demographics entering LLM context, offline QR needs no callback and no client private key, and a scanned physical QR sets `holder_authenticated=false` fail-closed against screenshot replay. **Copy the shape; the code is unusable until the licence is clarified** |
+| **Didit Agent Skills** | https://github.com/didit-protocol/skills | **MIT**, 1,062 B `30138bcef55d` | 31 | 2026-12-10 | Global | Vendor's official plugin + agent skills for Claude/Codex/Cursor: identity verification, KYC, KYB, AML screening, biometrics, transaction monitoring. Hosted MCP server + 20 REST skills. ⚠️ **The MIT grant covers the skills, not the service** — the verification itself is a commercial hosted API. Genuinely useful as an **integration reference**; not a build-on |
+| **attestix** | https://github.com/VibeTensor/attestix | **Apache-2.0**, 10,766 B `8640a127d492` | 610 | 2026-12-10 | Global | AI-agent identity, signed credentials, delegated authority, portable attestation. **The most-starred clean-licence project on the plane.** Consistent across all four channels (badge, `LICENSE`, README `## License`, and its own citation block). **Different job from customer KYC — do not propose it as one** |
+| **AGNTCY Identity** | https://github.com/agntcy/identity | **Apache-2.0**, 11,373 B `17e8e31c4643` | 111 | 2026-10-07 | Global | Onboard, create and verify identities for agents, **MCP servers** and multi-agent systems. Paired spec repo `agntcy/identity-spec` (23★, Apache-2.0). The closest thing to a standards-track answer for agent identity |
+| **atlas** | https://github.com/Raj-glitch-max/atlas | **Apache-2.0**, 11,347 B `447e21005671` | 124 | 2026-11-30 | Global | Capability delegation and authorisation for agents: scoped, attenuable tokens bound to **SPIFFE** workload identity, **verified fully offline**. Go, SPIRE, gRPC, MCP. The offline-verification property is what makes it relevant to a bank's audit trail |
+| **mcp-attest** | https://github.com/Balanov/mcp-attest | **MIT**, 1,068 B `8917da72015c` | 13 | 2026-12-07 | Global | Authorisation conformance harness for MCP servers: test a live server against your own policy **as every identity**, and emit auditor-verifiable evidence. **This is the test rig for the Art 5b(3) allowlist** (`§31.2`) — the one control on this plane that is mechanically checkable |
+
+**Six rows, all with a real repo, a licence read by bytes, and a push date.
+Three of the six are not customer-identity agents and the table says so in
+place.** No row was added to reach a count.
+
+### 🔴 Excluded, and the exclusion is the warning
+
+| Repo | Stars | Why excluded |
+|---|---|---|
+| https://github.com/FaceOnLive/IDV-Agent | **729** | **No licence file of any kind** — `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `LICENCE` and `COPYING` all return 404. The README sells "**a per-request license**" and states "the engines **license themselves on first start**". It is a commercial product with a GitHub front door. **It is the top hit for both `"KYC" agent AI` and `identity verification AI`, it was pushed today, and it is the plane's most likely procurement accident.** No licence file is not a gap to be waived — it is all rights reserved |
+| https://github.com/FaceOnLive/Face-Recognition-SDK-Flutter · `-ReactNative` | 254 · 254 | **MIT badge and a canonical MIT `LICENSE` (1,066 B `c281afc83538`) wrapped around a licence-key-activated proprietary engine.** README documents `getMachineCode · setActivation · init · getLicenseStatus`, "license keys bound to your app id or machine code", and ships demo keys valid only for the vendor's own app ids. **The grant is true and useless: it covers the binding, not the engine.** These two are *two of the only five* permissive-and-alive repos in a 52-repo cluster (`§31.5`) — which is why that 5 must be read as 3 |
+
+### What this means for a studio engagement
+
+1. **For customer KYC, there is no agent to adopt — there is a path to build.**
+   The buildable pieces are the **relying-party server and libraries**, all
+   Apache-2.0 (`repos/foundations.md`, this pass), with the agent layer on top
+   written by the studio. Fayda MCP shows the correct output contract.
+2. **For agent governance, the tier is unusually strong and permissive.** If a
+   bank is deploying agents against customer data, `attestix` + `atlas` +
+   `mcp-attest` is a coherent, four-channel-clean, Apache/MIT control set — and
+   it answers the examiner question `pass 27` named (can you stop it, can you
+   prove what it did) better than anything that plane found.
+3. **Never quote a star count on this plane without the licence.** The two
+   highest numbers in the whole cluster — 729★ and 1,867★ — are, respectively,
+   unlicensed commercial software and a repo dead since 2023.
