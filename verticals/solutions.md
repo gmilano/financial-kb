@@ -2227,3 +2227,69 @@ that biometrics, OTPs and demographic records never enter an LLM context.
 🥇 **That design is also the cleanest way to satisfy Art 5b(10) of the EU
 Regulation, which forbids an intermediary from storing transaction content: a
 predicate is not content.**
+
+## Pass 32 (2026-12-11) — the customisable surface for a delegated duty is a spreadsheet, not a platform
+
+**The pattern this KB keeps finding — Fineract for banking, MOSIP for national
+ID, OpenMRS for health — does not repeat on the delegated layer.** There is no
+"Odoo of DORA". What exists instead is a **published template with a published
+schema**, and the customisable surface is the validation logic over it.
+
+That is not a disappointment; it is a cheaper engagement shape, and it is worth
+saying precisely why.
+
+### The register of information is the platform
+
+DORA Art. 28(3) requires each financial entity to maintain a register of
+information on all contractual arrangements for ICT services. The ESAs' template
+(Implementing Regulation **(EU) 2024/2956**, per secondary sources — the primary
+text was not reachable, see `3032-G1`) structures it as **14 tables** with coded
+identifiers such as `B_01.01` (the entity maintaining the register) and
+`B_05.01` (ICT third-party service providers).
+
+**A 14-table schema with coded fields is exactly the kind of artefact an agent
+layer sits on well**, and it is why the only real tier this pass found is
+register-shaped. The open encodings of that schema:
+
+| Platform / tool | Licence | Stars | Customisable surface | Verdict for a studio |
+| --- | --- | ---: | --- | --- |
+| [`crayfisher92/dora-roi-toolkit`](https://github.com/crayfisher92/dora-roi-toolkit) | **MIT** | 0 | **69 validation rules**, template generation, export | **The one to build on.** Permissive, current, and the rules are the asset |
+| [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register) | **MIT** | 0 | six contract-hygiene checks over a CSV | Complementary: it audits a register it does not create |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) | **AGPL-3.0 + proprietary** | 4,753 | full GRC platform, framework library | ❌ **Do not fork.** Directory-scoped multi-licence with a commercial tier (`T244`) |
+| [`arnoldwender/wm-wp-dora-ict-register`](https://github.com/arnoldwender/wm-wp-dora-ict-register) | GPL-2.0 | 0 | WordPress CPT + CSV export | ❌ Copyleft, and the author says it is not the register |
+
+🔴 **The honest shape of this tier: two MIT repos at zero stars, both under six
+weeks old, and the best-known platform in the space is one a permissive-only
+policy forbids.** That is the whole customisable surface. Reporting five would
+require inventing three.
+
+### The identity platform layer — what pass 31 found, with the licences now measured
+
+Pass 31 established MOSIP as "the OpenMRS of national ID" and recorded the
+split-hemisphere licence policy. **This pass adds the relying-party half**, which
+is the part a bank actually deploys, and all five implementations are Apache-2.0
+(`agents/top.md`, this pass). The platform conclusion is unchanged and now
+better evidenced: **the bank-side components are permissive everywhere; only the
+citizen wallet app carries copyleft, and a bank has no reason to touch it.**
+
+⚠️ **Germany's national wallet is the exception worth knowing**: its source was
+mirrored to GitHub in 2026 under **EUPL-1.2 for the iOS and Android apps** and
+Apache-2.0 for the backend and libraries (secondary source; the repos themselves
+were not opened this pass — `3032-G7`). EUPL-1.2 is copyleft with an explicit
+compatibility list. **Same rule as pass 31: state the layer, not the licence.**
+
+### Core banking and ERP, for the engagement that starts one layer down
+
+| Platform | Licence | Stars | Branch | What it gives you | Watch out |
+| --- | --- | ---: | --- | --- | --- |
+| [`apache/fineract`](https://github.com/apache/fineract) | Apache-2.0 | 2,719 | `develop` | Core banking: accounts, loans, accounting, **business events over Kafka/JMS** | **No official AI agent layer exists.** The mailing list has opened the discussion and reached no policy; the MCP integration circulating for Mifos X is a **third-party vendor offering**, not an Apache or Mifos release |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | Apache-2.0 | 1,182 | **`trunk`** | ERP: accounting, orders, purchasing, inventory, manufacturing | **Use this handle.** `apache/ofbiz` is archived (`T248`) |
+| [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | MIT | 24,336 | **`2.2`** | CRM, Laravel | Default branch is `2.2` |
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | GPL-3.0 | 42,084 | `develop` | Full ERP | Copyleft |
+| [`hcengineering/platform`](https://github.com/hcengineering/platform) | **EPL-2.0** | 28,310 | `develop` | Project/work management | **Widely mis-cited as Apache-2.0** |
+
+📌 **The event bus is the integration point, and it is already there.** Fineract
+emits business events to Kafka or any JMS broker. An agent layer on Fineract does
+not need to be invasive: subscribe to the event stream, never patch the core.
+That keeps the Apache-2.0 fork boundary clean and is the same predicate-boundary
+discipline Pattern 128 established for identity.

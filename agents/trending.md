@@ -9,6 +9,62 @@ updated: 2026-12-11
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-11 (pass 32)
+
+**Plane: the delegated layer** — agents for a duty whose content lives in a
+document the regulation only points at. New this week on this plane, all
+verified by `git ls-remote` with three invented controls at `rc=128`:
+
+| Repo | Licence | Stars | Created | Last push | Why it is new |
+| --- | --- | ---: | --- | --- | --- |
+| [`crayfisher92/dora-roi-toolkit`](https://github.com/crayfisher92/dora-roi-toolkit) | **MIT** | 0 | **2026-11-05** | 2026-11-23 | First open encoding of the Register of Information validation logic — **69 rules** |
+| [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register) | **MIT** | 0 | **2026-11-16** | 2026-11-16 | Contract-hygiene checker over an existing register |
+| [`arnoldwender/wm-wp-dora-ict-register`](https://github.com/arnoldwender/wm-wp-dora-ict-register) | GPL-2.0 | 0 | 2026-11-19 | 2026-11-25 | WordPress plugin; author states it is **not** the register |
+| [`su-engineering/eudiw-adapter`](https://github.com/su-engineering/eudiw-adapter) | Apache-2.0 | 2 | **2026-11-16** | 2026-12-07 | Self-hosted EUDI verifier returning **minimised claims** |
+| [`eudi-verify/eudi-verify`](https://github.com/eudi-verify/eudi-verify) | Apache-2.0 | 2 | 2026-06-11 | 2026-12-08 | Framework-agnostic verifier kit; Apache text **re-wrapped but verbatim** (`T242`) |
+| [`aowang-ai/awesome-finance-agents`](https://github.com/aowang-ai/awesome-finance-agents) | CC0-1.0 | **116** | 2026-10-11 | 2026-12-11 | Bilingual finance-agent index. **Served as 14,828★ — a 128× inflation (`T247`)** |
+
+🔴 **Four of the six are under six weeks old and five of the six have 2 stars or
+fewer.** The DORA register tier came into existence in **November 2026** — five
+weeks before this pass. That is the trend: **the agent layer for a delegated duty
+appears only once the delegated act has been in force long enough to hurt.**
+
+⚠️ **Not links, because they do not exist** (`32.4`): the search engine served
+`sebastianfoerste/dora-third-party-register-and-resilience-workbench` and
+`ANewSmurf/DORA---Registre-des-Tiers` as full GitHub repository pages with
+feature descriptions. Both `rc=128`.
+
+⚠️ **Live but invisible to the metadata channel** (`T245`):
+`mswitach/awesome-agentic-commerce-latam` — `ls-remote rc=0`, `raw` serves a
+19,757 B README and an MIT `LICENSE`, and `search/repositories` returns
+`total_count = 0` on three consecutive attempts with a live control passing.
+
+### Sealed-envelope score — pass 32
+
+Envelope: `compose/predictions_pass32.md`, **4,757 B / `sha256 11205673ad9f`**,
+sealed **`2026-12-11T19:36:37Z`**, before the first WebSearch. Left unedited and
+byte-verifiable. **4 HIT · 1 SPLIT · 1 PARTIAL · 2 FAIL.**
+
+| id | Prediction | Score | What actually happened |
+| --- | --- | --- | --- |
+| `32-P1` | DORA **and** ≥1 of its RTS are in the EU corpus ⇒ the delegated layer is readable | **SPLIT → the decisive half FAILED** | DORA is there (1 version, *as enacted*). **0 of 9 RTS, and 0 delegated + 0 implementing acts of any kind across 167 acts.** The failure produced `T240`, the headline |
+| `32-P2` | DORA's verb is RTS, not `Annex`; an `Annex` grep under-detects | **HIT, exactly** | `Annex` = **5** in 2 peripheral articles; `regulatory technical standards` = **34** across **10 of 64** |
+| `32-P3` | `dora` census dominated by DevOps DORA metrics; secondary mine *Dora the Explorer* | **PARTIAL** | 18,113 repos. DevOps half right; **Dora the Explorer absent**; the head is **robotics middleware (4,139★) and a Chinese CMS (3,554★)** — causes I never considered. Right term, half-wrong cause — `legal` `#72`'s shape |
+| `32-P4` | <5 DORA agents with a real licence and live handle; tier is register-shaped | **HIT** | 7 handles, **3 licensed, 2 permissive**, both 0★ and <6 weeks old. Register-shaped, not testing-shaped |
+| `32-P5` | the amendment-tracking duty is unimplemented | **HIT — 5 for 5 across industries** | `regulatory technical standards tracking` = **1**, `delegated act tracking` = **4**, controls at 0 |
+| `32-P6` | LATAM's pass-28 tail is a **misfile, not an absence**; 29–30 covered it unnamed | **FAIL** | Passes **29, 30 and 31 have ZERO mentions** anywhere in the LATAM block. A real three-pass absence **plus** a misfile. Fixed this pass |
+| `32-P7` | EMEA holds the instrument, APAC the running implementation | **HIT** | eIDAS2 binds in 13 days with no certified wallet; MAS has mandated AI red-teaming **since 2026-07-01** (`32.7`) |
+| `32-P8` | either a badge is correct-in-name/false-in-text, or the Apache invariant holds everywhere | **HIT (first branch)** | Invariant verified **against `apache.org` as primary** (9,984 B / `2fe6060f4405`), and **three distinct deviations** found: `T242`, `T243`, `T244` |
+
+📌 **The two failures taught the most, for the third consecutive pass in this
+fleet.** `32-P1` failed against the substrate and produced the level trap;
+`32-P6` failed against my own pre-seal measurement of this repository and exposed
+a regional drift that four passes had not fixed. **Keep the rule: at least two
+predictions must be able to fail against something already measured.** Mine were
+`32-P1` (an inherited substrate claim) and `32-P6` (a counter I measured myself
+before sealing) — and **both failed**, which is the envelope working, not the
+envelope breaking.
+
 ## 2026-12-11 (pass 31)
 
 **Plane: reusable digital identity as the KYC onboarding channel**

@@ -3304,3 +3304,133 @@ the grant is `Apache-2.0 OR MIT`, and the files are `LICENSE-APACHE` and
    convention), and
 2. the **package manifest** — `Cargo.toml`, `package.json`, `pyproject.toml`,
    `pom.xml` — whose `license` field is a first-class declaration.
+
+## Pass 32 (2026-12-11) — the substrate under a delegated obligation, and two licence constants instead of one
+
+**What this pass needed from the foundation layer:** a corpus that can answer
+*"what did this rule say on day D"* for a financial obligation whose content sits
+in a Commission Delegated Regulation. The answer is that the corpus exists, is
+excellent, and **does not hold the delegated layer at all** (`T240`). That is a
+foundation-layer fact, so it belongs here as well as in `intel/trends.md`.
+
+### The legal substrate
+
+| Repo | Licence (measured) | Stars | Branch | Last push | What it is |
+| --- | --- | ---: | --- | --- | --- |
+| [`lexifina/global-law`](https://github.com/lexifina/global-law) | **CC0-1.0** (`LICENSE.md`, 935 B) | 2,506 | `main` | 2026-12-11 | One git history per country's law. **1,117 corpora** in `manifest.json` — independently reproducing `legal` pass 36's count exactly |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | NOASSERTION | **0** | `main` | 2026-12-10 | **The EU corpus is a submodule in a separate repo**, which `global-law` mounts at `european-union/union/acts`. One file per article, one commit per amending act |
+
+🔴 **Structural fact worth more than its star count: the EU law that `global-law`
+exposes is not in `global-law`.** `manifest.json` gives
+`"url": "https://github.com/lexifina/european-union-law.git"`. A reader who
+clones `global-law` without submodules has the index and none of the EU text, and
+**the repo that holds the actual EU law has zero stars** — so every discovery
+signal points at the wrapper, not the content.
+
+### What the EU corpus holds, measured not assumed
+
+From `european-union/union/acts` in `manifest.json`, read 2026-12-11:
+
+- `acts: 10070`, `coverage: "10070 acts, 10627 dated versions from 1001-01-01 to 2026-11-02"`
+- `history: "in-force"`, `record_to: 2026-11-03`, `checked_on: 2026-11-03`
+- the index table in its `README.md` lists **167** act folders
+
+⚠️ **This retires an inherited figure (`T249`).** `legal` pass 36 recorded
+`european-union/union/acts` as holding *"the AI Act consolidated + 44.631 acts in
+force"*. **`44631` appears nowhere in `manifest.json`, and no corpus in the file
+has that act count** (the largest is `romania/national/acts` at 539,414; the sum
+across all 1,117 corpora is 1,129,790). The EU figure is **10,070**. I did not
+reconcile where 44,631 came from and I am not guessing — the number to carry
+forward is 10,070, with the date it was read.
+
+### DORA in the corpus — present, and thinner than it looks
+
+| Folder | Act | Versions | History (verbatim from the index) |
+| --- | --- | ---: | --- |
+| `dora/` | Regulation (EU) 2022/2554 | **1** | `as enacted, in force 2023-01-16` |
+
+**One version, "as enacted".** The corpus's own headline capability —
+point-in-time retrieval — **does not apply to DORA**, because there is only one
+version to retrieve. A studio that promises "DORA as it stood on date D" from
+this substrate is promising something the data cannot do.
+
+And the nine RTS/ITS that carry DORA's actual content are **absent, all nine**:
+
+| Searched in the EU corpus index | Occurrences |
+| --- | ---: |
+| `2024/1502`, `2024/1772`, `2024/1773`, `2024/1774` | **0** each |
+| `2025/301`, `2025/302`, `2025/532`, `2025/1190` | **0** each |
+| `2024/2956` (Register of Information ITS) | **0** |
+| any `Commission Delegated Regulation` | **0** |
+| any `Commission Implementing Regulation` | **0** |
+
+🥇 **Zero delegated and zero implementing acts of any kind across 167 indexed
+acts.** Also absent: **Regulation (EU) 2024/1183** (the amending act that created
+eIDAS2) and **Regulation (EU) 2026/1744** (the Digital Omnibus, which moved the AI
+Act's own Annex III date). eIDAS `910/2014` and the AI Act are present; **the
+instruments that changed them are not.** Full reasoning in `T240`.
+
+### Licence metrology — the Apache recipe needed a second constant
+
+This pass re-ran both fleet constants on new files and **verified the Apache one
+against primary source**: `apache.org/licenses/LICENSE-2.0.txt` is reachable from
+this environment (HTTP 200, **11,358 B raw**) and normalises to exactly
+**9,984 B / `2fe6060f4405`**. The inherited constant is correct.
+
+**But one constant cannot answer both questions a studio asks.** See `T242`:
+
+| Question | Normalisation | Constant |
+| --- | --- | --- |
+| *Is this file the canonical Apache file?* | strip `\r`; cut `TERMS AND CONDITIONS` → `END OF TERMS AND CONDITIONS`, **excluding** the 27-byte end marker | **9,984 B / `2fe6060f4405`** |
+| *Is the grant verbatim regardless of wrapping?* | the above, then `' '.join(t.split())` | **9,028 B / `efc42672d5e2`** ← **new this pass** |
+
+Measured across six Apache files:
+
+| File | Canonical? | Verbatim? | Verdict |
+| --- | --- | --- | --- |
+| `apache.org` (primary) | 9,984 / `2fe6060f4405` | 9,028 / `efc42672d5e2` | reference |
+| `TauricResearch/TradingAgents` | ✅ same | ✅ same | canonical |
+| `su-engineering/eudiw-adapter` | ✅ same | ✅ same | canonical |
+| `a-sit-plus/wallet-relying-party` | ✅ same | ✅ same | canonical |
+| `eudi-verify/eudi-verify` | ❌ 9,984 / **`c703fc2d634a`** | ✅ `efc42672d5e2` | **re-wrapped, grant intact** |
+| `eu-digital-identity-wallet` ×2 | ❌ 9,323 / `319758b90fed` | ❌ 9,015 / `f33f80f43729` | **degraded transcription** (`T243`) |
+
+🔴 **`eudi-verify` is the case that proves the second constant is required: the
+same length (9,984 B), a different hash, and identical words.** Had I stopped at
+the inherited recipe I would have published "modified Apache licence" about a
+file whose grant is verbatim. The handoff's canal 5 (*word-diff against
+`apache.org`*) is the right follow-up and it returned clean — **so the correct
+verdict is non-canonical whitespace, not a modified licence.** This is the same
+wrap problem the handoff found in MIT (`slaw` at 18 columns vs `mike` at 19);
+**it occurs in Apache too, and the published Apache recipe had no defence
+against it until now.**
+
+MIT re-verified on five files: **4 of 5 at 1,020 B / `fe2a9817987f`**
+(`FinGPT`, `dora-roi-toolkit`, `dora-ict-register`, `Claude-Skills-GRC`), across
+four distinct raw sizes (1,068–1,086 B). The fifth is `T244` and is not MIT at all.
+
+### Platform and ERP substrate, re-verified
+
+| Repo | Licence | Stars | Branch | Last push | Note |
+| --- | --- | ---: | --- | --- | --- |
+| [`apache/fineract`](https://github.com/apache/fineract) | Apache-2.0 | 2,719 | **`develop`** | 2026-12-11 | Core banking; emits business events over Kafka/JMS |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | Apache-2.0 | 1,182 | **`trunk`** | 2026-12-11 | The **live** OFBiz. See `T248` |
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | **GPL-3.0** | 42,084 | `develop` | 2026-12-11 | Copyleft — forking it ships your changes |
+| [`hcengineering/platform`](https://github.com/hcengineering/platform) | **EPL-2.0** | 28,310 | `develop` | 2026-11-09 | Huly. **Roundups call this Apache-2.0; it is EPL-2.0** — weak copyleft with a patent clause |
+| [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) | MIT | 24,336 | **`2.2`** | 2026-12-11 | The only genuinely permissive CRM of the four |
+| [`finos/morphir`](https://github.com/finos/morphir) | Apache-2.0 | 221 | `main` | 2026-12-02 | Business logic as data — the FINOS piece that fits a rules-from-RTS pattern |
+| [`finos/common-domain-model`](https://github.com/finos/common-domain-model) | **NOASSERTION** | 306 | `master` | 2026-12-11 | `LICENSE.md` is 16,142 B and non-standard; read it before adopting |
+
+⚠️ **Five of the seven are not on `main`** (`develop` ×3, `trunk`, `2.2`,
+`master`). On this plane the branch field is not a detail: four of these are the
+substrate a DORA or identity engagement would actually fork.
+
+### Probe-path note, extending the pass-19 correction
+
+`raw.githubusercontent.com` returns **HTTP 200** from this environment for repos
+that are **not attached to the session**, where `gh api repos/{owner}/{repo}/...`
+is refused (`T250`). That is how every licence file, the `manifest.json`
+(1,781,271 B) and all 64 DORA articles in this pass were read. **Add it to the
+probe as the content channel of record;** `gh api search/repositories` stays the
+metadata channel, and `git ls-remote` the existence channel — and see `T245`,
+because those two channels **disagree** on at least one live repo.

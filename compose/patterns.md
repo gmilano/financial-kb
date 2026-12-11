@@ -6447,3 +6447,163 @@ on, and it is independent of the legal instrument.
 tier-to-product matrix, and a matching service that emits booleans. ⚠️ **Do not
 present the ~130M CIN figure as current: it is an end-2026 target, and the two
 measured figures are 45M (February 2026) and 64M (September 2026).**
+
+## Pattern 133 — The delegation map: the deliverable that replaces "we read the regulation" (EMEA, Global)
+
+**Problem.** A client asks for a DORA or AI Act readiness assessment. The
+instinct is to read the regulation. `T240` and `T241` show why that produces a
+document with a hole in it: **ten of DORA's 64 articles delegate their content to
+nine Commission acts, and no open corpus holds any of them.**
+
+**Wire it up.**
+
+1. **Pull the primary text.** `lexifina/european-union-law` over
+   `raw.githubusercontent.com` (`T250`): `dora/README.md` is the article index,
+   `dora/art-NNN.md` the articles — one file per article, 64 files, 193,375 B.
+   No clone and no repo attachment needed.
+2. **Detect delegation, with the widened instrument.** Per article, count
+   `regulatory technical standards`, `implementing technical standards`,
+   `delegated act`, `Power is delegated`, **and** `Annex`. 🔴 **Do not grep
+   `Annex` alone — on DORA it returns 5 hits in 2 peripheral articles and
+   certifies a false clean (`T241`).**
+3. **Emit one row per delegating article**: article → delegation verb →
+   the act that fills it → **that act's OJ number, version and date** → whether
+   your corpus holds it (for DORA today: **0 of 9**).
+4. **Mark every unfilled row `CONTENT NOT READ`.** Not "compliant", not
+   "reviewed" — the honest status is that the obligation's text was not available.
+5. **Ship the map as the deliverable**, with the article hashes so the client can
+   prove which text you read (`art-015.md` = 2,939 B / `1b18c272c0bb`,
+   `art-028.md` = 9,625 B / `44ea5a6e3e33`).
+
+**Deliverable.** A 10-row delegation map for DORA with 9 rows marked unread, and
+the one-line reason. ⚠️ **A readiness report that does not contain this table is
+claiming to have read law it has not read.**
+
+## Pattern 134 — The register of information, built on the only open rule set (EMEA)
+
+**Problem.** DORA Art. 28(3) requires a maintained register of ICT contractual
+arrangements, structured by the ESAs' template as **14 coded tables**
+(`B_01.01`, `B_05.01`, …). Clients want a tool. `agents/top.md` this pass shows
+the whole open tier is **two MIT repos at zero stars, both under six weeks old.**
+
+**Wire it up.**
+
+1. **Start from [`crayfisher92/dora-roi-toolkit`](https://github.com/crayfisher92/dora-roi-toolkit)** (MIT, pushed 2026-11-23).
+   Its **69 validation rules** are the only open encoding of the register's
+   validation logic this pass found. ⚠️ Its *programme* modules are marked
+   experimental by the author — use the validation and export paths, not those.
+2. **Layer [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register)** (MIT) as the
+   second pass: exit plans, audit-and-access rights, LEI validity, undeclared
+   subcontractors, non-EEA data location, contract expiry. **It audits a register
+   it does not create, so the two compose rather than compete.**
+3. **Resolve LEIs against GLEIF, not against the client's spreadsheet.** Both
+   tools check LEI *validity*; neither owns the authority.
+4. **Put the agent on the exceptions, never on the submission.** The agent
+   drafts explanations for failed rules and proposes field values; **a human
+   files.** Same proposer/accepter boundary as Pattern 128.
+5. **Do not fork `intuitem/ciso-assistant-community`** however well it ranks —
+   AGPL-3.0 plus a proprietary commercial tier, scoped by directory (`T244`).
+
+**Deliverable.** A register pipeline whose validation rules are traceable to an
+MIT repo, plus a sponsorship line item for that repo. 📌 **`legal` pass 34's
+adopt-versus-sponsor distinction: on this plane the answer is SPONSOR —
+two maintainers at 0★ carry the whole open rule set.**
+
+## Pattern 135 — The thirteen-day relying party (EMEA)
+
+**Problem.** eIDAS2's Member State wallet duty binds **2026-12-24** and private
+relying-party acceptance **2027-12-24** (`32.2`). A bank needs to accept wallet
+credentials and has one year, not three.
+
+**Wire it up.** All five implementations are Apache-2.0 and all were pushed within
+the last two weeks (`agents/top.md`):
+
+1. **JVM shop** → [`eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt`](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt) (37★), or
+   [`su-engineering/eudiw-adapter`](https://github.com/su-engineering/eudiw-adapter) (Apache **verbatim and canonical**) for a
+   self-hosted Java verifier that returns **minimised claims** over OpenID4VP + HAIP.
+2. **Web/TypeScript shop** → [`eudi-verify/eudi-verify`](https://github.com/eudi-verify/eudi-verify) (web component,
+   typed client SDK, React wrapper, Node handlers, OpenAPI).
+3. **Kotlin reference** → [`a-sit-plus/wallet-relying-party`](https://github.com/a-sit-plus/wallet-relying-party) — ⚠️ **default branch
+   `develop`**, OpenID4VP 1.0.
+4. **Hold the predicate boundary of Pattern 128**: the verifier returns
+   `identity_verified`, `age_over_18`, `credential_signature_valid` — booleans
+   only. No biometric, OTP or demographic value enters an agent context. 🥇 **A
+   predicate is not content**, which is also how Art. 5b(10) is satisfied.
+5. **Record the licence state in the SBOM, not the badge.** Two of these five
+   ship a degraded Apache file (`T243`): the grant is intact, **and a document
+   citing "Apache-2.0 §4(c)" has no referent in the copy the EU ships.** Cite
+   `apache.org` as the canonical text.
+
+**Deliverable.** A verifier accepting wallet credentials behind a boolean API,
+with the branch and licence facts written down. ⚠️ **Do not promise "certified":
+the index position this KB carries is that no Member State had a certified wallet
+as of 2026-11-30, and acceptance under Art. 5f attaches to certification, not
+delivery.**
+
+## Pattern 136 — The amendment watcher, which is the gap nobody has filled (Global)
+
+**Problem.** `32.5` measures it: `regulatory technical standards tracking` = **1
+repo**, `delegated act tracking` = **4**, and the fifth consecutive industry
+confirms that **nothing watches the instrument that carries your obligation.**
+Every tool detects or validates a *current* state.
+
+**Wire it up** — this is a build, not an adoption, and it is small:
+
+1. **Pin what you relied on.** For each obligation, store the delegating article
+   **and the delegated act's identifier, version and date** — Pattern 133's map
+   is the input. A status with no `as_of` is `legal` `3036-R1`'s trap.
+2. **Watch the second level, not the first.** DORA 2022/2554 has not changed
+   since 2023-01-16; **its nine RTS are what move**, and eIDAS2's five
+   implementing acts were amended in 2026 (`32.2`). Watching the regulation finds
+   nothing; watching the delegated acts finds everything.
+3. **Where the source is reachable, diff it; where it is not, say so.** EUR-Lex,
+   EBA and ESMA are policy-blocked from this environment in **both** `curl` and
+   `WebFetch` (`T246`), and the open corpus holds **zero** delegated acts
+   (`T240`). ⇒ **The watcher's honest output today is a list of instruments it
+   cannot see.** Publish that list; it is the finding.
+4. **Notify the artefact, not the inbox.** When a delegated act moves, the thing
+   that must change is the register, the assessment or the control — so the
+   watcher writes to the deliverable's issue tracker, not to a digest nobody reads.
+5. **Switch it on.** `legal` pass 36's gate was that the only corpus with change
+   detectors has them *"built and tested, but not switched on yet."* **The loop
+   fails for want of being enabled, not for want of code.**
+
+**Deliverable.** A pinned obligation→act→version table, a watcher over the
+delegated layer, and an explicit unwatchable list. 🥇 **This is the only pattern
+in this file with no competitor in open source, in any of five industries.**
+
+## Pattern 137 — The agentic-payments mandate on a LATAM rail (LATAM)
+
+**Problem.** The region's rail is Pix, not a card, and an autonomous agent needs
+a **scoped, capped, revocable mandate** rather than a bearer credential. Brazil's
+Open Finance has payment initiation and **Pix Automático** is a recurring
+standing authorisation that every participant must support.
+
+**Wire it up.**
+
+1. **Read the region's index first** — `mswitach/awesome-agentic-commerce-latam`
+   (MIT, © 2026 CodeSpar; **19,757 B README, 16 distinct repo links**). ⚠️ **Not
+   a link: `search/repositories` cannot see this repo (`T245`), though
+   `ls-remote` and `raw` both serve it.** ⚠️ **And it is partly
+   self-referential — several listed repos belong to its own author — so treat it
+   as a map, not a ranking (`3032-G6`).**
+2. **Take the rails layer from [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam)** (MIT, 279★,
+   pushed 2026-11-13): MCP servers for **Pix, NF-e, banking and fiscal across
+   Brazil, Mexico, Argentina, Colombia, Chile and Peru**. This is the most
+   substantial permissive LATAM agent-rails repo this pass verified.
+3. **Keep the layering straight**, as the index itself insists: the **commerce
+   layer** (ACP, UCP, AP2) is where an agent discovers and checks out; the
+   **rails** (Pix, cards, stablecoins, x402) move money. Any protocol plugs into
+   any rail. **Choose the rail from the corridor, not from the protocol.**
+4. **Make Pix Automático the mandate primitive.** It is structurally what an
+   agent mandate needs — signed, capped, revocable, recurring — and it is already
+   live and mandatory for participants. **Do not invent a mandate format when the
+   rail ships one.**
+5. **Emit the fiscal document.** A purchase in Brazil legally needs an NF-e; the
+   MCP servers above cover it. **An agent that pays and does not invoice has not
+   completed the transaction.**
+
+**Deliverable.** An agent that initiates a capped recurring Pix under a signed
+mandate and emits the fiscal document, with the mandate's scope auditable.
+⚠️ **Belvo's Open Finance MCP layer is commercial, not open source** — name it as
+a buy option, never as a fork.

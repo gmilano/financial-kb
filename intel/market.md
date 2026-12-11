@@ -1676,6 +1676,41 @@ There is no mandate in North America. Importing the EMEA narrative into a US
 engagement misreads a staff FAQ as a rule, and a US BSA officer will catch it in
 the first meeting. Also do not quote the FinCEN date as settled — sources give
 **2026-09-08** and **2026-09-09** (§31.13).
+
+#### The delegated layer — North America (pass 32, 2026-12-11)
+
+**The region has no delegated layer on this plane, and that is the opportunity,
+not the gap.** Where EMEA's obligations are filled in by nine Commission acts
+nobody can read (`T240`), the US instrument moved the other way: **Executive
+Order 14405 (2026) on integrating financial technology innovation into regulatory
+frameworks**, and Baker McKenzie reads 2026 as the year deregulation gains
+momentum. There is no US analogue of an RTS whose text is unavailable.
+
+**Adoption.** CCAF 2026 (628 institutions, vendors and regulators across 151
+jurisdictions): **81% adopting at some level, 40% at advanced stages — about
+double the regulators' 20%**; fintechs lead incumbents **47% to 30%** on advanced
+adoption. Deloitte (March 2026) puts **agentic** AI adoption at moderate-or-higher
+at **21% in financial services, below the cross-industry average**. US live use
+cases concentrate in data analysis and reporting, document extraction, and credit
+underwriting and decisioning.
+
+**What is specific to the region and sellable.** Industry self-governance is the
+instrument here, not a regulation: the **FINOS-led Common Controls for AI
+Services** effort includes **Citi, Morgan Stanley and Bank of America**. That
+matters on this plane because **a control catalogue is the artefact an RTS would
+otherwise be** — and it is open, readable and versioned, which the EU's second
+level is not.
+
+📌 **Engagement shape: sell the control catalogue, not the compliance clock.**
+A North American bank has no 2026-12-24 deadline; it has an examiner who asks
+whether you can stop an agent and prove what it did. `finos/morphir`
+(Apache-2.0, 221★) is the piece that expresses control logic as data, and
+Pattern 136's amendment watcher applies to the catalogue's own versions.
+
+⚠️ **The UK's separate CTPP regime is not DORA**: four providers designated in
+July 2026 (AWS, Google Cloud, Microsoft, Oracle). Do not merge the two lists in
+a client deck.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3502,6 +3537,59 @@ end-to-end certification is **blocked on the Commission's OJ list**, not on the
 delivery team. Also: **Art 5f(1) binds public-sector bodies with no grace
 period** and is routinely conflated with the bank clause — do not quote it at a
 bank.
+
+#### The delegated layer — EMEA (pass 32, 2026-12-11)
+
+**This region is the plane.** Three instruments, all of which put their content
+one level down from the document a client can read.
+
+**1. DORA — in force, and its substance is in nine acts no open corpus holds.**
+Ten of its 64 articles delegate (`T241`); the nine RTS/ITS are
+`2024/1502`, `2024/1772`, `2024/1773`, `2024/1774`, `2025/301`, `2025/302`
+(ITS), `2025/532`, `2025/1190` and `2024/2956` (the Register of Information ITS).
+**The ESAs designated the first 19 critical ICT third-party providers on
+2025-11-18** — AWS, Microsoft Azure, Google Cloud, IBM, Bloomberg, LSEG, TCS,
+Orange, and others including Capgemini, Kyndryl, NTT DATA, Oracle and SAP.
+2026 is the first full year of direct oversight. **Art. 35 provides periodic
+penalty payments of up to 1% of average daily worldwide turnover** for a critical
+provider. ⚠️ A widely repeated "10% of annual global turnover" figure could not
+be verified and should not be quoted (`3032-G2`). ⚠️ One provider reportedly
+appealed its designation in early 2026 arguing its services are not "ICT
+services" under DORA; **no outcome in any source** — and if it succeeds the
+definition itself moves.
+
+**2. eIDAS2 — the deadline is computed, not written, and it is 13 days away.**
+Member State wallets due **2026-12-24** (24 months from the implementing acts'
+entry into force on 2024-12-24); private relying-party acceptance **2027-12-24**
+(36 months), **exempting micro and small enterprises** per Recommendation
+2003/361/EC. The 2026 amendments to those acts are cited inconsistently by
+secondary sources as **(EU) 2026/1731** and **(EU) 2026/1730** (both in force
+2026-08-11) and neither is verifiable from here (`32.2`, `3032-G1`).
+
+**3. The AI Act — its own clock moved because the second level was late.**
+Regulation (EU) **2026/1744** (OJ 2026-07-24, in force 2026-07-27) deferred
+**Annex III high-risk to 2027-12-02** (+16 months) and Annex I embedded to
+2028-08-02. **Art. 50 transparency, the prohibitions and GPAI duties were not
+deferred.** The recital's stated reason is the delayed availability of standards,
+common specifications and guidance (`32.3`). 🔴 **Any deck still showing
+2026-08-02 as the Annex III date is five months stale.**
+
+**Adoption.** An AWS-commissioned Celent read says **67% of banks plan to launch
+customer-facing generative AI in 2026**. Deloitte's EMEA model-risk work finds AI
+model use growing fastest among *smaller* institutions, concentrated in fraud
+detection and customer experience, **with governance gaps persisting**. Forvis
+Mazars' framing is the one to use in a proposal: scaling AI needs model
+governance, validation, explainability, monitoring, human oversight and data
+lineage — **capabilities a regulated institution already owns through model risk
+management.** Fenergo expects AI in compliance to become a necessity in 2026,
+driven by financial-crime capacity pressure.
+
+📌 **Engagement shape: the delegation map (Pattern 133) is the entry product, the
+register (Pattern 134) is the first build, and the relying party (Pattern 135) is
+the thing with a date on it.** ⚠️ **Do not promise "certified" wallets: the index
+position this KB carries is no certified wallet in any Member State as of
+2026-11-30, and Art. 5f acceptance attaches to certification, not delivery.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5287,6 +5375,45 @@ different legal kinds** — an OVD designation, a supervisory circular, a
 voluntary accreditation scheme and an AI statute. **Pass 29 found APAC to be
 four unrelated timetables on its own plane; this plane independently finds the
 same shape.** Price per jurisdiction.
+
+#### The delegated layer — APAC (pass 32, 2026-12-11)
+
+**The region inverts the plane: implementation is running, and almost none of it
+is anchored in a delegated act.** This is `32-P7` confirmed, and it makes APAC
+the best *reference* market for an EMEA deal.
+
+**What is actually in force and operating:**
+
+- **Singapore (MAS)** — published the **SAFR white paper on runtime governance
+  for AI agents**, and **required key institutions to run AI-assisted
+  red-teaming from 2026-07-01**. 🥇 **A live operational duty, five months old,
+  on exactly the control EMEA is still writing standards for.**
+- **South Korea** — a **binding, risk-based AI statute passed January 2026**.
+- **Japan** — a **second AI Basic Plan** covering agentic AI safeguards.
+- **Australia (APRA)** — formally urged boards of banks, insurers and super
+  trustees to strengthen oversight of AI risk.
+- **Malaysia** — discussion paper on AI in finance (fairness, accountability,
+  explainability). **Philippines** — proposed AI Regulation Act creating a
+  National AI Commission.
+
+**Adoption.** China and Singapore lead; Hong Kong, South Korea and India are
+strong. One survey puts **~75% of institutions adopting or planning generative AI
+between 2026 and 2028**. ⚠️ **The governance counter-number is the one to quote:
+only **54%** of Asia-Pacific firms have a fully established AI assurance
+programme, against **59%** globally** (ComplyAdvantage) — so the region leads on
+deployment and trails on assurance. Regulation Asia's framing for 2026 is
+regulator–industry **"co-creation"**, which is a different instrument class from
+delegated rule-making entirely.
+
+📌 **Engagement shape: APAC buys the runtime, EMEA buys the paper.** Sell
+red-teaming harnesses, agent runtime governance and assurance programmes here —
+and **cite the MAS requirement as evidence in European proposals**, because it is
+the only place where the control EMEA is drafting standards for has been running
+under supervisory expectation for five months.
+
+⚠️ **All of the above is consultancy and trade press. No primary regulator text
+was reachable from this environment (`3032-G5`).**
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -6957,6 +7084,59 @@ and Pix participant integration is work this studio already understands.
 commercial-blog grade. Quote them as signals, never as commitments.** Pattern
 110 and Pattern 112.
 
+
+
+#### The delegated layer — LATAM (pass 32, 2026-12-11)
+
+🔴 **This block also closes a three-pass drift in this file, declared rather than
+quietly fixed.** Measured before writing: the last pass-numbered block in this
+LATAM section was **pass 28**, and **passes 29, 30 and 31 have zero mentions
+anywhere in it** — while pass 31's LATAM content was written into
+`### Global / cross-region` under the heading *"Reusable identity / KYC
+onboarding — LATAM (pass 31, 2026-12-11)"*, where a region filter cannot find it.
+**My own sealed prediction `32-P6` said this was a misfile and not an absence; it
+is both, and the prediction failed.** The pass-31 block is left where it is —
+these files are append-only and renumbering is deleting — and this block restores
+the region's own section.
+
+**On the plane itself, the honest finding is that LATAM has no delegated layer
+and no equivalent of one.** There is no regional RTS mechanism, no DORA analogue
+and no wallet-acceptance deadline. Chambers' Mexico guide records **no dedicated
+AI-specific financial regulation**, with authorities applying general risk
+management and consumer protection standards instead. UBS names the real
+constraints: infrastructure gaps, implementation cost, talent retention and
+**regulatory uncertainty**. **That is a measured absence, not a silence** — and it
+means the Pattern 133 delegation map has no LATAM edition.
+
+**Where the region genuinely leads, and it is the agent layer:**
+
+- **Brazil** has fully operational data sharing, Pix payment initiation and Open
+  Insurance, and is widely treated as a global benchmark; one source puts active
+  consents above **128 million**. **Pix Automático** (live since 2025) is a
+  recurring standing authorisation that **every participant must support** —
+  structurally a scoped, capped, revocable **agent mandate**, which is precisely
+  what EMEA is still specifying.
+- **Mexico** is the adoption leader by one regional count: fintech AI adoption
+  **60% (2025) → 77% (2026)**, against Colombia's 66% (2025). Its open-finance
+  infrastructure is still being refined — data quality and a consistent
+  bank–fintech API standard are incomplete. **Belvo** launched an **MCP layer
+  connecting AI agents to Open Finance data** (August 2026) — **commercial, not
+  open source.**
+- **Open source**: [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) (**MIT, 279★**, pushed
+  2026-11-13) — MCP servers for Pix, NF-e, banking, fiscal, logistics and
+  messaging across **Brazil, Mexico, Argentina, Colombia, Chile and Peru**. The
+  region's index is `mswitach/awesome-agentic-commerce-latam` (MIT, © 2026
+  CodeSpar) — ⚠️ **written as text, not a link, because `search/repositories`
+  cannot see it although it is live (`T245`)**, and ⚠️ **partly self-referential,
+  since several listed repos belong to its own author (`3032-G6`)**.
+
+📌 **Engagement shape, and it is the reverse of EMEA's: there is no compliance
+clock to sell, and the rail is further ahead than Europe's.** Sell agentic
+payments on Pix with a real mandate (Pattern 137). ⚠️ **Evident's AI Index for
+LATAM banks (July 2026) ranks 20 major banks on AI maturity across four
+pillars — use it for positioning, and note that several regional adoption figures
+come from vendor marketing (Akurateco, SoFi, Finnosummit) and are directional
+only.**
 
 ### Global / cross-region
 
@@ -8760,6 +8940,52 @@ instrument on this plane in LATAM** — not a weak one, none found. Quoting the
 EUDI dates to a Brazilian or Mexican bank prices a duty that does not apply to
 them. And **do not present the 130M CIN figure as current**: it is a target, and
 the two measured figures are 45M and 64M.
+
+#### The delegated layer — Global / cross-region (pass 32, 2026-12-11)
+
+**The cross-region statement of this plane:** wherever an obligation's content is
+delegated one level down, **the open layer stops at the first level**. Measured,
+not inferred (`T240`): the only open point-in-time corpus of EU law holds **167
+acts, zero delegated regulations and zero implementing regulations**, and misses
+both the act that created eIDAS2 and the act that moved the AI Act's deadline.
+
+**Where the opportunity is, globally:**
+
+1. **The delegation map (Pattern 133)** is a deliverable in every jurisdiction
+   with a two-level instrument, and nothing produces it. Its honest output
+   includes a list of texts it could not read.
+2. **The amendment watcher (Pattern 136)** has **no competitor in open source in
+   five consecutive industries**: `regulatory technical standards tracking` = **1
+   repo**, `delegated act tracking` = **4**, `statute amendment tracking` = **0**
+   (`legal`), controls at 0. **The duty to notice that your obligation's text
+   changed is the fleet's longest-standing unfilled gap.**
+3. **The register of information (Pattern 134)** is the one place the open tier
+   exists at all — **two MIT repos, both 0★, both under six weeks old.** Sponsor,
+   do not fork.
+
+**Cross-region adoption baseline** (CCAF 2026, restated with this pass's reading):
+**81%** adopting at some level, **40%** at advanced stages vs **20%** of
+regulators; fintechs over incumbents **47%–30%**; **55%** of industry (and
+**63%** of regulators) cannot measure AI value; **73%** name data privacy the top
+risk; advanced economies **~7×** more likely to reach "transforming" than EMDEs.
+
+**Governance and evidence layer worth naming, verified this pass:**
+
+| Repo | Licence | Stars | Note |
+| --- | --- | ---: | --- |
+| [`finos/morphir`](https://github.com/finos/morphir) | Apache-2.0 | 221 | Business logic as data — the natural home for rules derived from an RTS |
+| [`Sushegaad/Claude-Skills-Governance-Risk-and-Compliance`](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | MIT | 1,159 | GRC as skill files for LLM agents |
+| [`finos/common-domain-model`](https://github.com/finos/common-domain-model) | **NOASSERTION** | 306 | 16,142 B non-standard `LICENSE.md`; read it first |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) | **AGPL-3.0 + proprietary** | 4,753 | ❌ The most discoverable DORA tool is the one a permissive policy forbids (`T244`) |
+
+🔴 **The method finding that generalises beyond this industry (`T246`): an
+environment's host allow-list is a value with an expiry date.**
+`federalregister.gov`, recorded as permitted by this KB's `T214`, now returns
+**403**; EUR-Lex, EBA, ESMA and `ec.europa.eu` are blocked in **both** `curl` and
+`WebFetch`. **Re-measure the hosts before planning a pass around them.**
+Conversely `raw.githubusercontent.com` (200) and `apache.org` (200) are open, and
+the first is what made this pass's primary-text work possible (`T250`).
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -9880,3 +10106,26 @@ exactly like coverage.**
     question of whether `Alliance for Energy Innovation, LLC` and `Alliance for
     Sustainable Energy, LLC` are one entity or two — **ninth** pass untouched
     and still not this industry's to close.
+
+### Gap register — pass 32 additions (2026-12-11)
+
+⚠️ **Convention note, measured before writing: the last gap register in this
+section is `pass 27`.** Passes 28–31 added gap ids (`3029-G*`, `3030-G*`,
+`3031-G*` live in `intel/trends.md` and elsewhere) **without adding a block
+here**, so this register has drifted from the gap series it indexes. I am **not**
+renumbering or relocating anything — append-only — and I am recording the drift
+so the next pass can see it. These are `financial`'s own ids in this KB's
+measured `30NN-Gn` form.
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3032-G1`** | **The nine DORA RTS/ITS primary texts are unread, and so is the Digital Omnibus.** EUR-Lex, EBA, ESMA, `finance.ec.europa.eu` and `digital-strategy.ec.europa.eu` are **policy-blocked in both `curl` and `WebFetch`** (`T246`), and the open corpus holds **zero** delegated acts (`T240`). Everything in `32.3` and the RTS enumeration is **secondary-source**. **Do not burn budget retrying EUR-Lex** | **OPEN — structural, not fixable from here** |
+| **`3032-G2`** | **DORA CTPP oversight outcomes.** The 19 designations (2025-11-18) are well attested; **no completed inspection, examination or binding recommendation is confirmed by any source**, the "10% of annual global turnover" penalty figure is unverified against Art. 35's 1%-of-daily-turnover mechanism, and the reported **appeal against a designation** has no recorded outcome | **OPEN** |
+| **`3032-G3`** | **The "only 40% filed the register before the March deadline" figure is single-source vendor content** and was not corroborated. It is the most quotable number on this plane and the least verified — **do not put it in a client deck as it stands** | **OPEN** |
+| **`3032-G4`** | **Middle East and Africa: no product layer again.** Deloitte Middle East governance material exists; no MEA-specific delegated-layer instrument or repo was found. Consistent with `legal` `3036-G3`, now many passes running | **OPEN — nth consecutive** |
+| **`3032-G5`** | **APAC primary regulator texts unread.** MAS SAFR, the Korean AI statute (Jan 2026), Japan's second AI Basic Plan and the APRA letter are all **consultancy/trade-press summaries**. `32.7`'s regional inversion rests on them | **OPEN** |
+| **`3032-G6`** | **The LATAM index is partly self-referential** — several repos listed in `mswitach/awesome-agentic-commerce-latam` belong to its own author (CodeSpar), including `codespar/mcp-dev-latam`. Treat it as a map, never a ranking. **No independent LATAM index was found** | **OPEN** |
+| **`3032-G7`** | **Germany's national wallet repos were not opened.** EUPL-1.2 (apps) / Apache-2.0 (backend) is secondary-source; the licence files were not measured as `T242`/`T243` measured the others. **Cheap and high value for the next pass** | **OPEN — nominated** |
+| **`3032-G8`** | **`intuitem`'s `enterprise/LICENSE.md` was not read.** The AGPL-plus-commercial split is established from the root file's own words (`T244`); the commercial terms themselves are unmeasured, so "not adoptable" rests on the AGPL half | **OPEN** |
+| **`3032-G9`** | **The origin of the retired 44,631 EU act count is unexplained** (`T249`). The current figure is 10,070. I did not reconcile the two and did not guess | **OPEN — low value, recorded for honesty** |
+| **`3031-G7`** | *(inherited)* the implementing acts anchoring the Art 5a/5f clocks | ✅ **CLOSED this pass** — `32.2` gives both anchors, both dates and the small-enterprise exemption. ⚠️ **Partially**: the 2026 amending acts remain unverifiable and the Art. 5f(1) public-body date is genuinely unresolved in the sources |

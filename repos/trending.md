@@ -9,6 +9,47 @@ updated: 2026-12-11
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-11 (pass 32)
+
+**Substrate and licence movement on the delegated-layer plane.** Verified by
+`ls-remote` + `search/repositories`, content read over
+`raw.githubusercontent.com` (`T250`).
+
+| Repo | Licence (measured) | Stars | Branch | Last push | Movement |
+| --- | --- | ---: | --- | --- | --- |
+| [`lexifina/european-union-law`](https://github.com/lexifina/european-union-law) | NOASSERTION | **0** | `main` | 2026-12-10 | **The EU corpus is a separate submodule repo with zero stars** — the starred wrapper does not contain the law |
+| [`lexifina/global-law`](https://github.com/lexifina/global-law) | **CC0-1.0** (935 B) | 2,506 | `main` | 2026-12-11 | **1,117 corpora** reproduced exactly; its EU act count is **10,070**, retiring an inherited 44,631 (`T249`) |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | Apache-2.0 | 1,182 | **`trunk`** | 2026-12-11 | The live OFBiz. **`apache/ofbiz` is archived since 2020 and its own redirect is broken** (`T248`) |
+| [`apache/fineract`](https://github.com/apache/fineract) | Apache-2.0 | 2,719 | **`develop`** | 2026-12-11 | Still the core-banking substrate; **no official AI agent layer**, the circulating Mifos X MCP is third-party |
+| [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) | **MIT** | 279 | `main` | 2026-11-13 | Pix / NF-e / banking MCP servers across six LATAM countries — the substantial permissive LATAM rails repo |
+| [`finos/common-domain-model`](https://github.com/finos/common-domain-model) | **NOASSERTION** | 306 | `master` | 2026-12-11 | `LICENSE.md` is 16,142 B and non-standard — read before adopting |
+| [`hcengineering/platform`](https://github.com/hcengineering/platform) | **EPL-2.0** | 28,310 | `develop` | 2026-11-09 | **Roundups call it Apache-2.0. It is EPL-2.0** (`T247`) |
+| [`shiyu-coder/Kronos`](https://github.com/shiyu-coder/Kronos) | MIT | 48,773 | `master` | **2026-04-13** | **Eight months quiet at 48.7k stars.** `T32` again |
+
+### Licence metrology this week
+
+- **Apache-2.0 verified against primary source**: `apache.org/licenses/LICENSE-2.0.txt`
+  (HTTP 200, 11,358 B) → **9,984 B / `2fe6060f4405`**. The inherited constant is correct.
+- **A second Apache constant published** (`T242`): whitespace-**collapsed**
+  **9,028 B / `efc42672d5e2`**, which answers *"is the grant verbatim?"* while the
+  first answers *"is the file canonical?"* **One constant is not enough and the
+  gap would have produced a false "modified licence" call.**
+- **MIT**: 4 of 5 at **1,020 B / `fe2a9817987f`** across four distinct raw sizes
+  (1,068–1,086 B). The fifth was not MIT at all (`T244`).
+- **New `NOASSERTION` cause**: directory-scoped multi-licence with a proprietary
+  commercial tier (`intuitem/ciso-assistant-community`, 4,753★).
+
+### Channel notes
+
+🟢 **`raw.githubusercontent.com` works for repos not attached to the session**,
+where `gh api repos/...` is refused — this week it carried 14 licence files, a
+1,781,271 B manifest and **all 64 DORA articles** (`T250`).
+🔴 **`curl -sI` against `github.com` is still 403 for real repos and invented
+controls alike** — independent replication of `T239`.
+🔴 **The host allow-list has changed**: `federalregister.gov`, recorded as
+allowed by this KB's `T214`, now returns **403** (`T246`). EUR-Lex, EBA, ESMA and
+`ec.europa.eu` are blocked in **both** `curl` and `WebFetch`.
+
 ## 2026-12-11 (pass 31)
 
 **Plane: reusable digital identity as the KYC onboarding channel**

@@ -2993,3 +2993,87 @@ place.** No row was added to reach a count.
 3. **Never quote a star count on this plane without the licence.** The two
    highest numbers in the whole cluster — 729★ and 1,867★ — are, respectively,
    unlicensed commercial software and a repo dead since 2023.
+
+## Pass 32 (2026-12-11) — the delegated layer: an agent tier for a duty whose text is missing
+
+**The plane.** `legal` pass 36 (`3036-R2`) nominated this industry by name for the
+annex trap. This pass ran it and the trap turned out to be **a special case of a
+larger one**, which is the finding of the pass (`T240`). The agent question the
+plane asks is narrow and answerable: *if the obligation's content lives in a
+Regulatory Technical Standard, is there an agent that reads the RTS?*
+
+**Answer: no. There is an agent tier for the DORA Register of Information, and
+nothing for the other nine tenths of the delegated layer.** The tier is
+register-and-report shaped, not resilience-testing shaped — which is what
+`32-P4` predicted before the first search, and it scored a hit.
+
+### The DORA tier, verified 2026-12-11
+
+Every row below resolves by `git ls-remote --exit-code` (three invented controls
+at `rc=128`). Stars, licence, branch and push date from
+`gh api search/repositories`. **Read the licence column before the star column.**
+
+| Repo | Licence | Stars | Last push | Created | What it actually does |
+| --- | --- | ---: | --- | --- | --- |
+| [`crayfisher92/dora-roi-toolkit`](https://github.com/crayfisher92/dora-roi-toolkit) | **MIT** | 0 | 2026-11-23 | 2026-11-05 | Python: build, validate and export the Register of Information against the ESAs' templates; a 69-rule validation engine; emits a blank template. The DORA *programme* modules are marked experimental by the author |
+| [`jvch0512/dora-ict-register`](https://github.com/jvch0512/dora-ict-register) | **MIT** | 0 | 2026-11-16 | 2026-11-16 | CSV checker over an existing register: missing exit plans, audit-and-access rights, LEI validity, undeclared subcontractors, non-EEA data location, expiring contracts. Does **not** generate the template |
+| [`arnoldwender/wm-wp-dora-ict-register`](https://github.com/arnoldwender/wm-wp-dora-ict-register) | GPL-2.0 | 0 | 2026-11-25 | 2026-11-19 | WordPress plugin: provider and contract list, LEI validation, CSV export. **The author states in the repo that it is not the Register of Information** |
+| [`ark-forge/mcp-dora`](https://github.com/ark-forge/mcp-dora) | **NONE** | 0 | 2026-09-25 | 2026-04-08 | DORA compliance scanner as an MCP server, 7 tools, aimed at banks, payment institutions, CASPs and ICT providers. **No licence file — not adoptable** |
+| [`ajchihiyah/DORA-ICT-Third-Party-Risk-Monitor-Compliance-Dashboard`](https://github.com/ajchihiyah/DORA-ICT-Third-Party-Risk-Monitor-Compliance-Dashboard) | **NONE** | 1 | 2026-09-25 | 2026-07-14 | SOC-analyst frontend: real-time third-party risk, concentration tracking, exit-strategy simulation. **No licence file** |
+| [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community) | **AGPL-3.0 + proprietary** | 4,753 | 2026-12-11 | 2023-09-20 | GRC platform; the **top-starred hit for both `dora` and `DORA compliance`**. See `T244` — the licence is directory-scoped and **includes a commercial component. Not adoptable under a permissive-only policy** |
+| [`Sushegaad/Claude-Skills-Governance-Risk-and-Compliance`](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | MIT | 1,159 | 2026-12-06 | 2026-03-16 | GRC skills for LLM agents; compliance guidance as skill files rather than a service |
+
+**Seven rows, and that is the whole tier — I am not padding it.** Of the seven,
+**two are permissive, alive and actually about the register** (`dora-roi-toolkit`,
+`dora-ict-register`), and **both have 0 stars and are five weeks old**. Two have
+**no licence at all**. One is explicitly not the thing its name suggests. One is
+AGPL-plus-commercial and is the one every search engine puts first.
+
+🔴 **The studio consequence, stated plainly: on this plane there is nothing to
+adopt and the build is small.** The register is a 14-table spreadsheet with a
+published schema; `dora-roi-toolkit`'s 69 rules are the only open encoding of the
+validation logic this pass found, and sponsoring that one maintainer is cheaper
+than writing the rules again. **`legal` pass 34's adopt-versus-sponsor
+distinction applies, and the verdict here is SPONSOR.**
+
+### The reusable-identity relying-party tier — correcting pass 31's "INVERTED" call
+
+Pass 31 reported that on the identity plane *"the agent layer is INVERTED"* —
+libraries exist, agents do not. **That holds, and this pass can now name the
+libraries with licences measured file-by-file rather than from badges.**
+
+| Repo | Licence (badge) | Licence (measured) | Stars | Branch | Last push |
+| --- | --- | --- | ---: | --- | --- |
+| [`eu-digital-identity-wallet/eudi-web-verifier`](https://github.com/eu-digital-identity-wallet/eudi-web-verifier) | Apache-2.0 | **Apache-2.0, degraded transcription** (`T243`) | 38 | `main` | 2026-12-11 |
+| [`eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt`](https://github.com/eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt) | Apache-2.0 | **Apache-2.0, degraded transcription** (`T243`) | 37 | `main` | 2026-12-11 |
+| [`a-sit-plus/wallet-relying-party`](https://github.com/a-sit-plus/wallet-relying-party) | Apache-2.0 | **Apache-2.0 verbatim and canonical** | 5 | `develop` | 2026-11-30 |
+| [`eudi-verify/eudi-verify`](https://github.com/eudi-verify/eudi-verify) | Apache-2.0 | **Apache-2.0 verbatim, re-wrapped** (`T242`) | 2 | `main` | 2026-12-08 |
+| [`su-engineering/eudiw-adapter`](https://github.com/su-engineering/eudiw-adapter) | Apache-2.0 | **Apache-2.0 verbatim and canonical** | 2 | `main` | 2026-12-07 |
+
+⚠️ **`a-sit-plus/wallet-relying-party` is on `develop`, not `main`.** A clone
+that assumes `main` gets nothing.
+
+🥇 **Five relying-party implementations, all Apache-2.0, all alive within the
+last two weeks — and the two with the most stars are the two whose licence file
+is a degraded copy.** The grant is intact in substance in all five; the
+difference is documentary, and `T243` says exactly what it is. **For a bank
+engagement the licence is permissive in every case: this tier is buildable.**
+
+### General-purpose financial agents — the standing table, re-verified this pass
+
+| Repo | Licence | Stars | Branch | Last push | Note |
+| --- | --- | ---: | --- | --- | --- |
+| [`TauricResearch/TradingAgents`](https://github.com/TauricResearch/TradingAgents) | Apache-2.0 | 126,089 | `main` | 2026-12-08 | Apache text **verbatim and canonical** (9,984 B / `2fe6060f4405`) |
+| [`shiyu-coder/Kronos`](https://github.com/shiyu-coder/Kronos) | MIT | 48,773 | `master` | **2026-04-13** | **Eight months without a push.** Foundation model for market data |
+| [`anthropics/financial-services`](https://github.com/anthropics/financial-services) | Apache-2.0 | 41,796 | `main` | 2026-11-30 | Agents and workflow templates for finance; no repo description |
+| [`AI4Finance-Foundation/FinGPT`](https://github.com/AI4Finance-Foundation/FinGPT) | MIT | 21,796 | `master` | 2026-12-10 | MIT text verbatim (1,020 B / `fe2a9817987f`) |
+| [`AI4Finance-Foundation/FinRobot`](https://github.com/AI4Finance-Foundation/FinRobot) | Apache-2.0 | 8,564 | `master` | 2026-12-08 | Multi-agent financial analysis |
+| [`ginlix-ai/LangAlpha`](https://github.com/ginlix-ai/LangAlpha) | Apache-2.0 | 2,390 | `main` | 2026-12-11 | General agent engine tuned for financial research |
+| [`virattt/ai-financial-agent`](https://github.com/virattt/ai-financial-agent) | **NOASSERTION** | 2,047 | `main` | **2025-08-19** | **Unlicensed and 16 months stale.** Proof-of-concept only |
+| [`codespar/mcp-dev-latam`](https://github.com/codespar/mcp-dev-latam) | MIT | 279 | `main` | 2026-11-13 | MCP servers for Pix, NF-e, banking and fiscal across six LATAM countries |
+| [`aowang-ai/awesome-finance-agents`](https://github.com/aowang-ai/awesome-finance-agents) | CC0-1.0 | **116** | `main` | 2026-12-11 | Bilingual index. **Served to me as 14,828★ — see `T247`, a 128× inflation** |
+
+⚠️ **Four of the nine are not on `main`** (`master` ×3 plus the branch notes
+above), and **two of the top four by stars are stale or unlicensed.** `T32`
+confirmed again: never sort this table by stars without reading the two columns
+to the right.

@@ -6648,3 +6648,457 @@ every multi-word phrase.**
    reach "transforming" than EMDEs. 📌 **That last ratio is the one to quote on
    this plane, because it is the gap the reusable-identity substrate actually
    closes.**
+
+### T240 — 🥇🥇🥇 THE ANNEX TRAP IS A SPECIAL CASE OF A LEVEL TRAP: THE OPEN EU CORPUS HOLDS ZERO DELEGATED AND ZERO IMPLEMENTING ACTS
+
+**This is the pass's headline, it answers the question `legal` pass 36 nominated
+this industry for, and it is bigger than the question asked.**
+
+`legal` `3036-R2` found that the AI Act's art. 6 cites `Annex III` seven times
+while the corpus holds 113 articles and zero annexes, and nominated `financial`
+to apply the same test to DORA's RTS/ITS and technical annexes. Applied here, the
+test comes back with a **stronger and more general result.**
+
+Measured 2026-12-11 against `lexifina/european-union-law` at `main`
+(read over `raw.githubusercontent.com`; `manifest.json` = 1,781,271 B):
+
+| Instrument present in the corpus | Count |
+| --- | ---: |
+| act folders in the EU index (`README.md`) | **167** |
+| `dora/` — Regulation (EU) 2022/2554 | **1 version, `as enacted, in force 2023-01-16`** |
+| the nine DORA RTS/ITS (`2024/1502`, `2024/1772`, `2024/1773`, `2024/1774`, `2025/301`, `2025/302`, `2025/532`, `2025/1190`, `2024/2956`) | **0 — all nine** |
+| any `Commission Delegated Regulation` | **0** |
+| any `Commission Implementing Regulation` | **0** |
+| Regulation (EU) **2024/1183** (creates eIDAS2 by amending `910/2014`) | **0** |
+| Regulation (EU) **2026/1744** (Digital Omnibus — moved the AI Act's Annex III date) | **0** |
+| eIDAS `910/2014`, AI Act `1689` | present |
+
+🔴 **It is not that annexes are missing. It is that the entire second level of EU
+law is missing** — delegated acts, implementing acts, and the amending
+regulations that change the first level. And **for financial services that second
+level IS the obligation**:
+
+1. **DORA's substance** lives in nine RTS/ITS. None are there.
+2. **eIDAS2's clocks** are anchored in five implementing acts (see `32.2`). None
+   are there — nor is the act that created eIDAS2.
+3. **The AI Act's own deadline moved** by Regulation (EU) 2026/1744. Not there.
+
+⇒ **A consumer reading this corpus sees the AI Act with an Annex III deadline
+that has in fact been postponed by sixteen months, and DORA as a self-contained
+regulation it is not.** The first level without the second level is not a partial
+record; on this plane it is a misleading one.
+
+📌 **AND SAY THE HONEST HALF, AS `legal` DID: this is not a defect of the
+publisher.** The `README.md` **declares it in writing** — *"Recitals and annexes
+of regulations and directives: not yet in this record; only the articles are"* —
+and this is still the only open corpus on earth where the question can even be
+posed. **The defect is the consumer who treats "the regulation is in the corpus"
+as "the obligation is in the corpus."** Fourth industry confirming the family,
+first where it generalises from annex to level.
+
+### T241 — 🥇🥇 DORA'S DELEGATION VERB IS NOT `Annex`, SO THE INHERITED INSTRUMENT REPORTS A FALSE CLEAN
+
+All 64 DORA articles downloaded and measured (193,375 B total, no 404 stubs):
+
+| Token | Occurrences | Articles |
+| --- | ---: | ---: |
+| `regulatory technical standards` | **34** | **10** |
+| `delegated act` | 10 | — |
+| `implementing technical standards` | 6 | — |
+| **`Annex`** | **5** | **2** |
+
+**The five `Annex` hits are in art. 59 and art. 60 — the amending and
+transitional provisions, not the duties.** Meanwhile the ten articles that
+delegate are the core of the regulation: **15** (ICT risk-management tools),
+**16** (simplified framework), **18** (incident classification), **20**
+(reporting), **26** (threat-led penetration testing), **28** and **30** (third-party
+contracts), **41**, **60**, **61**.
+
+Article 15 verbatim (2,939 B / `sha256 1b18c272c0bb`), closing sentence:
+
+> *"Power is delegated to the Commission to supplement this Regulation by
+> adopting the regulatory technical standards referred to in the first paragraph
+> in accordance with Articles 10 to 14 of Regulations (EU) No 1093/2010, (EU)
+> No 1094/2010 and (EU) No 1095/2010."*
+
+…after seven sub-delegations (a)–(g), each of which "specif[ies] further" an
+article that **is** in the corpus. **Art. 15 reads as a complete article and is,
+by its own words, an empty frame.**
+
+🔴 **An annex-trap instrument that greps for `Annex` scores DORA as clean: five
+hits in two peripheral articles.** The instrument must be widened to
+`regulatory technical standards`, `implementing technical standards`,
+`delegated act` and `Power is delegated` — or it certifies as "primary text read"
+a regulation whose ten most important articles point somewhere else.
+📌 **`32-P2` predicted exactly this before the first search and scored a hit.**
+
+### T242 — 🔧🔧 APACHE-2.0 NEEDS **TWO** CONSTANTS, AND ONE CONSTANT WOULD HAVE MADE ME PUBLISH A FALSE "MODIFIED LICENCE"
+
+Extends `T231`–`T233` and `31.9`. The inherited constant was **verified against
+primary source**: `apache.org/licenses/LICENSE-2.0.txt` is reachable here
+(HTTP 200, 11,358 B raw) and normalises to **9,984 B / `2fe6060f4405`** exactly.
+
+**But length and hash answer different questions, and the fleet published only one.**
+
+| Question a studio actually asks | Normalisation | Constant |
+| --- | --- | --- |
+| Is this the canonical Apache **file**? | strip `\r`; cut `TERMS AND CONDITIONS` → `END OF TERMS AND CONDITIONS` **excluding** the 27-byte marker | **9,984 B / `2fe6060f4405`** |
+| Is the **grant** verbatim, whatever the wrapping? | the above, then `' '.join(t.split())` | **9,028 B / `efc42672d5e2`** ← **new** |
+
+`eudi-verify/eudi-verify` is the proof the second one is required:
+
+- canonical test: **9,984 B** — *the same length* — but hash **`c703fc2d634a`** ≠ `2fe6060f4405`
+- word comparison: **identical, every word**
+- collapsed test: **9,028 B / `efc42672d5e2`** — *equal to primary*
+- the 21 differing byte positions are all `\n`+indent vs re-flowed text
+
+⇒ **Same length, same words, different bytes. Verdict: verbatim grant,
+non-canonical line wrapping — NOT a modified licence.** A byte-hash-only
+instrument calls it modified; a length-only instrument calls it canonical;
+**both are wrong, and only running both plus a word-diff gets it right.**
+
+📌 **This is the same wrap problem the handoff found in MIT** (`slaw` wrapping at
+18 columns and `mike` at 19, same grant, same 1,023 B, different hashes). **It
+occurs in Apache too, and the published Apache recipe had no defence against it.**
+Canal 5 (*word-diff against `apache.org` when the invariant fails*) is the
+correct follow-up and it is what separated this case from `T243`.
+
+### T243 — 🔴🔴 THE EU'S **OWN** WALLET REFERENCE IMPLEMENTATION SHIPS A DEGRADED APACHE-2.0, AND §4'S (a)–(d) CONDITIONS HAVE LOST THEIR LABELS
+
+`eu-digital-identity-wallet/eudi-web-verifier` (38★) and
+`eudi-lib-jvm-openid4vp-kt` (37★) carry **byte-identical** `LICENSE` files
+(9,425 B raw → 9,323 B / `319758b90fed` canonical-normalised → 9,015 B /
+`f33f80f43729` collapsed). **Identical on both repos ⇒ an org-wide template, not
+a one-off slip.**
+
+Word-diff against `apache.org` shows what happened:
+
+| Canonical | As shipped |
+| --- | --- |
+| `"control"` | `" control"` |
+| `"submitted"` | `" submitted"` |
+| `(including` | `( including` |
+| `(a)` `(b)` `(c)` `(d)` | **deleted — 0 occurrences of each in the whole file** |
+
+Section 4 (Redistribution) as shipped runs its four conditions together as bare
+sentences joined by *"; and"*. **The words of the grant survive; the sub-clause
+labels do not.**
+
+🔴 **Why this is not pedantry: §4 is the clause a studio must satisfy when it
+redistributes, and any compliance document that cites "Apache-2.0 §4(c)" has no
+referent in the copy the EU actually ships.** The cause is transcription from
+rendered output (the stray spaces inside quoted defined terms are the
+fingerprint). **The licence is Apache-2.0 in substance and the repos are safe to
+build on — and the licence file is not the licence text.** A badge can be correct
+in name, and the file beneath it can be a lossy copy; no SPDX sweep sees either
+this or `T242`.
+
+### T244 — 🔴🔴 THE TIER-0 TYPE GUARD HAS A FALSE-POSITIVE MODE, AND IT FIRES ON THE TOP-STARRED REPO OF THE WHOLE CENSUS
+
+The inherited recipe says *"Tier 0 type guard first: classify the text before
+measuring."* **It is still right, and it is not sufficient.**
+
+`intuitem/ciso-assistant-community` — **4,753★, the top-starred result for BOTH
+`dora` (18,113 repos) and `DORA compliance` (388)**, API licence `NOASSERTION`.
+My guard classified it **MIT**, because `LICENSE.md` contains the string
+*"Permission is hereby granted, free of charge"*. The MIT invariant then
+deviated (959 B / `0d19c3d3f4ea` vs 1,020 B / `fe2a9817987f`), which is what sent
+me to the diff. The file's actual first line:
+
+> *"Source code in this repository is variously licensed under the GNU Affero
+> General Public License (AGPL), or the [intuitem Commercial License]
+> (enterprise/LICENSE.md). - All the files within the top-level "enterprise"
+> directory are released under the intuitem Commercial Software License."*
+
+⇒ **AGPL-3.0 plus a proprietary commercial licence, scoped by directory.** The
+MIT phrase appears because a *third* licence is quoted later in the same
+multi-licence file.
+
+📌 **The guard must classify on the file's FIRST declarative sentence, not on
+whether a known phrase appears anywhere in it** — a multi-licence file contains
+several known phrases by construction. **And the studio consequence is hard: the
+single most discoverable DORA tool in open source is one a permissive-only policy
+forbids outright.** Add to the `NOASSERTION` cause register as
+*directory-scoped multi-licence with a commercial tier.*
+
+### T245 — 🔴🔴 A FOURTH VERIFICATION STATE IS REAL AND REPRODUCIBLE: A LIVE REPOSITORY THAT `search/repositories` CANNOT SEE
+
+Extends `T239`. The handoff warned explicitly that *"one empty `search repo:`
+reply is a TRANSIENT, not the 'fourth state' — RETRY BEFORE NAMING A CAUSE."*
+**I retried. It is not transient.**
+
+`mswitach/awesome-agentic-commerce-latam`:
+
+| Channel | Result |
+| --- | --- |
+| `git ls-remote --exit-code` | **`rc=0`** — live, `main` |
+| `raw.githubusercontent.com/.../README.md` | **HTTP 200, 19,757 B of real content** |
+| `raw.../LICENSE` | **HTTP 200, 1,065 B — MIT, "Copyright (c) 2026 CodeSpar"** |
+| `gh api search/repositories -f q=repo:…` | **`total_count = 0`, three consecutive attempts** |
+| same call, live control `codespar/mcp-dev-latam` | **`total_count = 1`** in the same pattern |
+
+⇒ **The repository demonstrably exists and serves content while the search index
+reports it absent, reproducibly, with a positive control passing.**
+
+🔴 **Protocol correction for the fleet: `search/repositories` `NO_RESULT` is NOT
+proof of non-existence.** The authorities are not interchangeable:
+
+- **existence** → `git ls-remote --exit-code --symref` (and `raw.githubusercontent.com`)
+- **metadata** (stars / licence / branch / `pushed_at` / `archived`) → `gh api search/repositories`
+- **content** → `raw.githubusercontent.com` (`T250`)
+
+A handle that fails `ls-remote` is dead. **A handle that fails only `search` is
+unindexed, and this pass found one.** Note the asymmetry this preserves: the two
+handles in `32.4` are genuinely dead, because they failed **`ls-remote`**.
+
+### T246 — 🔴 THE SESSION'S HOST ALLOW-LIST HAS CHANGED SINCE IT WAS RECORDED, AND THIS KB'S `T214` IS NOW WRONG
+
+`T214` / `legal` `3032-R5` recorded a host allow-list for this environment that
+**named `federalregister.gov` as permitted**. Measured today, with the proxy
+naming the cause in plain text (*"this session's network settings don't allow
+this host"*):
+
+| Host | Result |
+| --- | --- |
+| `eur-lex.europa.eu` | **403 / ENOTFOUND** (blocked in `curl` **and** `WebFetch`) |
+| `www.eba.europa.eu`, `www.esma.europa.eu` | **403** |
+| `finance.ec.europa.eu`, `digital-strategy.ec.europa.eu` | **403** |
+| **`www.federalregister.gov`** | **403 — previously recorded as ALLOWED** |
+| `www.apache.org` | **200** |
+| `raw.githubusercontent.com` | **200 / 301** |
+
+📌 **An allow-list is a value with an expiry date, not a fact** — the same lesson
+`legal` `3036-R1` drew about a status field, now shown for network policy.
+**Re-measure the host before planning a pass around it; do not plan from an
+inherited list.** `curl -sI` against `github.com` was also re-run and again
+returns **403 for real repos and invented controls alike** — an independent
+replication of `T239` in a second industry.
+
+### T247 — 🔴 A 128× STAR INFLATION FROM A SECONDARY ROUNDUP, THE LARGEST THIS KB HAS MEASURED
+
+`aowang-ai/awesome-finance-agents` was served to me by a search summary as
+*"listed at 14828 stars."* Measured: **116★** (CC0-1.0, created 2026-10-11,
+pushed 2026-12-11, 45 forks). **A 128× overstatement.** `T228` recorded a 13×
+inflation in a quoted census; this is an order of magnitude worse and it attaches
+to a *specific repo*, which is how a roundup number becomes a KB entity. Two more
+in the same batch:
+
+- `hcengineering/platform` reported as *"fully open-source under the Apache
+  License 2.0"* — it is **EPL-2.0**.
+- `apache/ofbiz` recommended as *"a leading candidate"* — it is **archived**
+  (`T248`).
+
+⇒ **Three material errors in one batch of roundup results. Never write a star
+count, a licence or a recommendation from a summary.**
+
+### T248 — 🔴 A DEAD REPOSITORY WHOSE FORWARDING ADDRESS IS **ALSO** DEAD
+
+`apache/ofbiz`: **804★, `archived = True`, last push 2020-04-27**, branch `trunk`.
+Its own repo description reads:
+
+> *"Apache OFBiz - Main development has moved to the ofbiz-frameworks repository."*
+
+| Handle | `ls-remote` |
+| --- | --- |
+| `apache/ofbiz-frameworks` (**as written in the description**) | **`rc=128` — does not exist** |
+| `apache/ofbiz-framework` (singular) | **`rc=0`** — 1,182★, Apache-2.0, `trunk`, pushed 2026-12-11 |
+
+⇒ **The pointer inside the archived repo is itself broken by one character, and
+a 2026 roundup still recommends the archived handle.** Three ways to get OFBiz
+wrong in a row: the dead repo, the dead redirect, and the stale recommendation.
+📌 **Follow a redirect written in prose with `ls-remote`, never by typing it.**
+
+### T249 — 🔧 AN INHERITED ACT COUNT IS NOT REPRODUCIBLE AND IS RETIRED
+
+`legal` pass 36 recorded `european-union/union/acts` as *"the AI Act consolidated
++ 44.631 acts in force"*. Measured in `manifest.json` on 2026-12-11:
+
+- `european-union/union/acts` → **`acts: 10070`**, `coverage: "10070 acts, 10627 dated versions from 1001-01-01 to 2026-11-02"`, `record_to: 2026-11-03`
+- **`44631` appears nowhere in the file**, and **no corpus of the 1,117 has that act count** (largest: `romania/national/acts` at **539,414**; sum across all corpora **1,129,790**)
+
+⇒ **Carry 10,070 with its read date. I did not reconcile the origin of 44,631 and
+I am not guessing at one.** What *did* reproduce exactly: **1,117 corpora**,
+confirming `legal` `36-P3` in a second industry.
+
+### T250 — 🟢 `raw.githubusercontent.com` IS A WORKING CONTENT CHANNEL FOR REPOS NOT ATTACHED TO THE SESSION
+
+`gh api repos/{owner}/{repo}/...` is refused for repositories outside the
+session's scope, which has limited every previous pass to metadata. **`raw.githubusercontent.com`
+returns HTTP 200 for them.** This pass read, with no repo attached: 14 `LICENSE`
+files, `manifest.json` (1,781,271 B), two `README.md` indexes, and **all 64 DORA
+articles** (193,375 B). 📌 **Fleet-wide asset — it is what made `T240`–`T244`
+possible at all.** Probe order: `LICENSE`, `LICENSE.txt`, `LICENSE.md`,
+`LICENCE`, `COPYING`, `LICENSE-MIT`, `LICENSE-APACHE`, then the package manifest
+(the pass-19 correction still applies).
+
+## 32. The delegated layer: the duty whose content is not in the document you can read (pass 32, 2026-12-11)
+
+**Two independent nominations converged on this plane** — `legal` `3036-R2`
+naming this industry for the annex trap, and this KB's own `3031-G7` naming the
+eIDAS2 implementing acts as the highest-value unread target. Both are now closed,
+and the plane turned out to be one thing, not two: **in financial services the
+first level of law states who is bound and by when, and the second level states
+what they must actually do.**
+
+### 32.1 🥇🥇🥇 THE LAW OF THIS PLANE: THE OBLIGATION AND ITS CONTENT ARE IN DIFFERENT DOCUMENTS, AND ONLY ONE OF THEM IS OPEN
+
+`T240` and `T241` are the measurements. The statement is this: **DORA is 64
+readable articles, ten of which delegate their content to nine Commission acts
+that no open corpus holds.** You can read every word of DORA and not know a single
+technical requirement it imposes.
+
+For an engagement this inverts the usual research order. **Reading the regulation
+is the cheap part and it is not the deliverable.** The deliverable is the mapping
+from each delegating article to the delegated act that fills it, with the version
+and date of that act — and that mapping is what no tool produces (`32.5`).
+
+### 32.2 🥇🥇 EIDAS2'S CLOCKS ARE ANCHORED IN IMPLEMENTING ACTS, AND THE FIRST DEADLINE IS **THIRTEEN DAYS** FROM THIS PASS
+
+Closing `3031-G7`, which pass 31 named as the next pass's highest-value target.
+The anchoring is structural and it is the plane in miniature:
+
+| Duty | Anchor | Date |
+| --- | --- | --- |
+| Member States must issue a wallet (Art. 5a(1)) | **24 months from entry into force of the implementing acts under Art. 5a(23) and 5c(6)** | **2026-12-24** |
+| Private relying parties must accept it (Art. 5f(2)) | **36 months** from the same anchor | **2027-12-24** |
+
+The five implementing acts entered into force on **2024-12-24** (the twentieth
+day after publication), which is what sets both dates. 🔴 **The deadline is not
+written in the Regulation; it is computed from an act the Regulation points at** —
+and **Art. 5f(2) exempts microenterprises and small enterprises** as defined in
+Commission Recommendation 2003/361/EC, which is a third document again.
+
+⚠️ **Two secondary sources disagree on the 2026 amendments**: one cites
+**Implementing Regulation (EU) 2026/1731** of 15 July 2026 (amending four of the
+five acts as regards applicable standards), another **(EU) 2026/1730** (registration
+certificates), both in force 2026-08-11. **Neither is verifiable from here
+(`3032-G1`) and the corpus holds neither.** The dates above do not move with the
+later acts, because they run from the first five — but **"the standards were
+amended four months ago and we cannot read the amendment" is the exact failure
+mode of this plane.**
+
+📌 **Public bodies (Art. 5f(1)) remain genuinely unresolved in the sources: one
+says the duty applies from the moment wallets become available in a Member State,
+another dates it 2024-05-20. I could not settle it and am recording it as open.**
+
+### 32.3 🥇🥇 THE LEGISLATOR HAS ALREADY CONCEDED THE PLANE, IN A RECITAL, AND THE FLEET WAS NOT CARRYING IT
+
+**Regulation (EU) 2026/1744 — the "Digital Omnibus on AI" — published in the OJ
+2026-07-24 and in force 2026-07-27 — postponed the AI Act's core high-risk
+obligations**:
+
+| Obligation | Was | Now |
+| --- | --- | --- |
+| **Annex III** standalone high-risk | 2026-08-02 | **2027-12-02** (+16 months) |
+| **Annex I** embedded high-risk | 2027-08-02 | **2028-08-02** (+12 months) |
+| national regulatory sandboxes | — | 2027-08-02 |
+| two new prohibitions; legacy GenAI content marking | — | 2026-12-02 |
+| **Art. 50 transparency, the prohibitions, GPAI duties** | — | **NOT postponed** |
+
+🥇 **The reason given in the recital is the plane itself: the delayed
+availability of standards, common specifications and guidance, and the delayed
+establishment of national competent authorities.** The second level was not
+ready, **so the first level's deadline moved.**
+
+🔴 **This matters to the fleet beyond this industry.** `legal` pass 36 ran the AI
+Act art. 6 / Annex III plane on the same calendar day as this pass and stated the
+Annex III high-risk duty without recording that it had been deferred by sixteen
+months. **Any KB still presenting 2026-08-02 as the Annex III date is presenting
+a date that was changed five months ago.** And the instrument that would have
+caught it is the one `T240` describes: the amending regulation is not in the
+corpus either. ⚠️ **All of this is from secondary sources — nine of them
+agreeing closely, which is not the same as the OJ. `3032-G1`.**
+
+### 32.4 🔴 TWO HANDLES SERVED AS FULL GITHUB REPOSITORY PAGES DO NOT EXIST — THIRD INDUSTRY CONFIRMING
+
+The search engine returned, with titles in the form *"GitHub - owner/repo:
+<description> · GitHub"*, complete with descriptions of their features:
+
+- `sebastianfoerste/dora-third-party-register-and-resilience-workbench`
+- `ANewSmurf/DORA---Registre-des-Tiers`
+
+**Both: `ls-remote rc=128`, `search/repositories` `NO_RESULT`.** Three invented
+controls behaved identically. **They have every appearance of a finding and they
+are not repositories.** Written here as backticked text and **never as links**,
+exactly as the handoff instructed. ⚠️ **Note the contrast with `T245`: those two
+fail the *existence* channel; `awesome-agentic-commerce-latam` fails only the
+*metadata* channel and is real. The channels are not interchangeable in either
+direction.**
+
+### 32.5 🥇 THE UNMEASURABILITY CLAUSE, NOW **5 FOR 5** ACROSS INDUSTRIES: NOTHING TRACKS AN AMENDMENT TO A DELEGATED ACT
+
+`legal` measured `statute amendment tracking` = **0 repos** and made the clause
+mandatory. The financial analogue, measured today with two invented controls at 0:
+
+| Query | Repos |
+| --- | ---: |
+| `regulatory technical standards tracking` | **1** |
+| `delegated act tracking` | **4** |
+| `regulatory technical standards` | 21 |
+| `ICT third party register` | 10 |
+| `ICT risk register DORA` | 6 |
+| `operational resilience testing` | 22 |
+| `EUDI wallet relying party` | 11 |
+| two invented controls | **0** |
+
+⇒ **The duty to notice that the document carrying your obligation has changed is
+unimplemented in open source, in a fifth consecutive industry.** Everything
+measured **detects** or **validates** a current state; nothing **watches** the
+instrument. **Keep the clause mandatory.**
+
+### 32.6 🔴 DISCOVERY: `dora` IS A FOUR-WAY COLLISION, AND I NAMED THE WRONG CAUSES BEFORE READING THE ROWS
+
+Noise series **#75–#80**. `dora` = **18,113 repos**, and the head is not what I
+sealed in the envelope:
+
+| # | Query | Total | What the head actually is |
+| --- | --- | ---: | --- |
+| **#75** | `dora` | **18,113** | `intuitem/ciso-assistant-community` (4,753★ GRC); **`dora-rs/dora` — "Dataflow-Oriented Robotic Architecture" middleware (4,139★)**; **`doramart/DoraCMS` — a Chinese CMS (3,554★)**; `apache/devlake` + `middlewarehq/middleware` (DevOps DORA metrics) |
+| **#76** | `dora metrics` | 574 | DevOps delivery metrics — a clean, separable sense |
+| **#77** | `DORA compliance` | 388 | the only query where the EU regulation leads, and it leads with an AGPL repo (`T244`) |
+| **#78** | `regulatory technical standards` | 21 | genuinely on-plane, tiny |
+| **#79** | `ICT third party register` | 10 | genuinely on-plane, tiny |
+| **#80** | `RTS tracking` | 109 | **RTSP video streams, stock tickers, satellite tracking, an IPTV playlist. Zero regulatory.** `RTS` is dead as a token |
+
+🔴 **I predicted (`32-P3`) that DevOps "DORA metrics" would dominate and named
+"Dora the Explorer" as the secondary mine. The DevOps half is right; Dora the
+Explorer does not appear at all; and the two causes that actually dominate the
+head — robotics middleware and a Chinese CMS — I never considered.** That is the
+*same shape* as `legal` `#72` (right term, wrong cause) and I am scoring my own
+prediction **PARTIAL**, not a hit. 📌 **Naming a plausible cause is not reading
+the rows. `dora` is unusable as a discovery token at any star threshold.**
+
+### 32.7 🥇 THE REGIONAL INVERSION `32-P7` PREDICTED IS REAL: EMEA HOLDS THE INSTRUMENT, APAC HOLDS THE RUNNING IMPLEMENTATION
+
+Ranking a region by "does it have a regulation" picks the wrong winner for an
+engagement, exactly as `legal` `3036-R3` found for freshness:
+
+- **EMEA has the binding instrument and not the implementation.** eIDAS2's wallet
+  duty binds in **13 days** (2026-12-24) and the index position carried in this KB
+  is that **no Member State has a *certified* wallet** as of 2026-11-30 — while
+  DORA's nine RTS are in force and its 19 CTPPs are designated. The AI Act's own
+  high-risk clock was then pushed 16 months **because the standards were late**
+  (`32.3`).
+- **APAC has implementation running without a single instrument.** Singapore's
+  MAS published the SAFR white paper on runtime governance for AI agents and
+  **required key institutions to run AI-assisted red-teaming from 2026-07-01** —
+  a live operational duty. **South Korea passed a binding risk-based AI statute in
+  January 2026.** Japan issued a second AI Basic Plan covering agentic safeguards.
+
+⇒ **For a readiness engagement EMEA is the richer market and APAC is the better
+reference.** The thing a European bank needs in the next thirteen days — a
+relying party that actually works — has been running in Singapore under
+supervisory expectation for five months. **Sell the EMEA deadline; cite the APAC
+implementation.**
+
+### 32.8 Sealed-envelope score — 4 HIT, 2 PARTIAL/SPLIT, 2 FAIL, and the two failures again taught the most
+
+Scored in `agents/trending.md` this pass. The envelope is
+`compose/predictions_pass32.md`, **4,757 B / `sha256 11205673ad9f`**, sealed
+`2026-12-11T19:36:37Z` **before the first search** and left byte-verifiable.
+
+📌 **The inherited rule — at least two predictions must be able to fail against
+something already measured — is kept and it paid again.** `32-P1` failed against
+the substrate and produced `T240`, the headline. `32-P6` failed against my own
+measurement of this repo and produced a real drift fix. **A prediction that
+cannot fail is a decoration.**
