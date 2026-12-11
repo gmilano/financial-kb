@@ -6587,22 +6587,29 @@ every multi-word phrase.**
 
 ### 31.12 Informed gaps — measured, because silence looks like coverage
 
-- `account aggregator india open source stars:>50` → **top hit was an OpenWrt
-  config file at 375★.** Zero relevant results. **No open-source India Account
-  Aggregator implementation found.**
-- `EUDI wallet germany bundesdruckerei stars:>5` → **0 results.** A third-party
-  blog reports Germany mirrored its national wallet (iOS, Android, backend) to
-  GitHub; **this pass could not locate it.** Unresolved, forwarded.
-- **No open-source code found** for Brazil's CIN/gov.br bank integration, nor
-  for Mexico's CURP biométrica / RENAPO.
-- **No Bacen circular or CNBV rule found** making CIN or gov.br an
+- **`3031-G1`** — `account aggregator india open source stars:>50` → **top hit was
+  an OpenWrt config file at 375★.** Zero relevant results. **No open-source India
+  Account Aggregator implementation found.**
+- **`3031-G2`** — `EUDI wallet germany bundesdruckerei stars:>5` → **0 results.** A
+  third-party blog reports Germany mirrored its national wallet (iOS, Android,
+  backend) to GitHub; **this pass could not locate it.** Unresolved, forwarded.
+- **`3031-G3`** — **no open-source code found** for Brazil's CIN/gov.br bank
+  integration, nor for Mexico's CURP biométrica / RENAPO.
+- **`3031-G4`** — **no Bacen circular or CNBV rule found** making CIN or gov.br an
   account-opening standard. For Mexico, the CNBV Circular Única de Bancos
-  KYC/AML procedures and INE-padrón validation are reported **only by
-  identity vendors**, not read.
-- **LATAM has no instrument on this plane.** Stated, not inferred: Febraban is
-  in *talks*; gov.br private-company login access was **unconfirmed as of
-  October 2026**.
-- `AML compliance agent LLM stars:>50 pushed:>2026-06-01` → **0 results.**
+  KYC/AML procedures and INE-padrón validation are reported **only by identity
+  vendors**, not read. **No primary text was reached for any LATAM jurisdiction
+  on this plane.**
+- **`3031-G5`** — **LATAM has no instrument on this plane.** Stated, not inferred:
+  Febraban is in *talks*; gov.br private-company login access was **unconfirmed
+  as of October 2026**.
+- **`3031-G6`** — `AML compliance agent LLM stars:>50 pushed:>2026-06-01` → **0
+  results.**
+- **`3031-G7`** — **the implementing acts themselves were not read.** The Art 5a(1)
+  and 5f(2) clocks anchor on the entry into force of the acts under Art 5a(23)
+  and Art 5c(6); this pass read the Regulation but **not those acts**, so the
+  anchor date remains secondary. **This is the single highest-value thing the
+  next pass can close** (Pattern 131).
 - 🔵 **New environment fact for the fleet: GitHub org-listing endpoints are
   blocked here.** `gh api orgs/{org}/repos` → *"sessions are bound to their
   configured repositories"*. **The working substitute is

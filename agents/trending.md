@@ -123,7 +123,7 @@ KB's first measured 1.0×: `mdoc` 698 → 698** — a single token cannot be spl
 so quoting is a no-op. 📌 **Where a domain has a one-word term of art, use it as
 the discovery key: `mdoc` outperformed every multi-word phrase on this plane.**
 
-**Informed gaps, measured:** `account aggregator india open source stars:>50` →
+**Informed gaps, measured — registered as `3031-G1`…`3031-G7` in `intel/trends.md` §31.12:** `account aggregator india open source stars:>50` →
 top hit was an **OpenWrt config file at 375★**, zero relevant results, **no
 open-source India Account Aggregator implementation found**;
 `AML compliance agent LLM stars:>50 pushed:>2026-06-01` → **0**;
