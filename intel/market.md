@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1711,6 +1711,63 @@ Pattern 136's amendment watcher applies to the catalogue's own versions.
 July 2026 (AWS, Google Cloud, Microsoft, Oracle). Do not merge the two lists in
 a client deck.
 
+
+#### The reserve-and-redemption duty — North America (pass 33, 2026-12-12)
+
+🔴 **All US primary sources were unreadable this pass** — `www.fdic.gov`,
+`www.occ.gov` and `www.federalreserve.gov` are policy-blocked at the proxy
+(`3033-G1` / `T253`). Everything below is law-firm and trade-press secondary.
+
+**The duty, as reported.** The GENIUS Act's implementing rules are arriving late
+and in pieces:
+
+| Instrument | Status as measured | The number |
+| --- | --- | --- |
+| **OCC final rule** | final | **redemption must not exceed two business days** following the request |
+| **FDIC final rule** (bank-issued payment stablecoins) | **approved 2026-12-10**, effective **2027-01-18** | same **two-business-day** cap; reserves must **at all times at least match** stablecoins in circulation |
+| **Federal Reserve** | **two rulemaking packages PROPOSED** (Sept 2026), comment open | reserve assets limited to **US Treasuries of 93 days or less** maturity |
+
+⚠️ **The statutory rulemaking deadline was 2026-07-18 and was missed.** One
+source stated that as of 2026-10-28 only the OCC rule was final; the FDIC rule
+was approved **two days before this pass**. Both statements are true in
+sequence — recorded in `33.11` rather than reconciled into a single date.
+
+**Why North America is the only buildable jurisdiction right now.** The US is
+the only one of the eight censused jurisdictions where reserve evidence is
+**machine-readable from a public filing**. `ReserveLedger`
+([`ranajahanzaib/genius-act-stablecoin-attestation-reconciler`](https://github.com/ranajahanzaib/genius-act-stablecoin-attestation-reconciler),
+**MIT**, 3★, pushed **2026-12-11**) ingests **SEC Form N-MFP** for the **Circle
+Reserve Fund series `S000077205`, registrant CIK `0000844779`**, storing
+hash-addressed immutable source artefacts. ⇒ 📌 **An N-MFP filing is a
+structured dataset; a MiCA reserve report and an HKMA attestation are PDFs
+addressed to a regulator. The US accidentally created the only reserve-evidence
+API on earth, by routing issuer reserves through a registered money-market
+fund.**
+
+**Market structure (secondary, `3033-G9`).** Total supply ~**$310-316bn**;
+**Tether ~59%**, **Circle ~24%** — **~83% in two issuers**. Bank-side movement
+is tokenised deposits rather than stablecoins: **BNY Mellon** launched a
+tokenised deposit service in Q1 2026, and the **ABA Community Bankers Council**
+argued in a January 2026 letter that yield-bearing stablecoins would drain
+community-bank deposits.
+
+**Cross-border hook.** An **EBA-NYDFS memorandum of understanding (June 2026)**
+covers supervisory cooperation over significant stablecoin issuers under MiCA
+Art. 117 — **the only operational NA/EMEA bridge on this plane.**
+
+**Adoption context.** Deloitte (March 2026): **47%** of financial-services
+companies consider their strategy highly prepared for AI adoption. **FINOS** is
+running a *Common Controls for AI Services* initiative with **Citi, Morgan
+Stanley and Bank of America** — a vendor-neutral controls catalogue, and the
+natural place a reserve-controls contribution would land.
+
+**Opportunity, placed.** Build the **N-MFP reserve-evidence pipeline** — it is
+the only jurisdiction where the input exists as data. The deliverable is not an
+audit opinion; it is a reconciliation that keeps scope and as-of dates explicit
+and returns `NOT_COMPARABLE` rather than a number. **`ReserveLedger` has the
+architecture and explicitly does NOT yet implement Circle/Tether report
+extraction, blockchain indexing, regulatory evaluation or report generation** —
+four named, bounded gaps in an MIT repo pushed yesterday.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3590,6 +3647,72 @@ the thing with a date on it.** ⚠️ **Do not promise "certified" wallets: the 
 position this KB carries is no certified wallet in any Member State as of
 2026-11-30, and Art. 5f acceptance attaches to certification, not delivery.**
 
+
+#### The reserve-and-redemption duty — EMEA (pass 33, 2026-12-12)
+
+🔴 **`eba.europa.eu`, `esma.europa.eu`, `eur-lex.europa.eu`,
+`www.bankofengland.co.uk` and `www.fca.org.uk` are all policy-blocked
+(`T253`), and no MiCA primary-text git mirror exists (`T254`).** EMEA is the
+region this pass could least verify, which is the opposite of its usual
+position.
+
+**🥇 The measured headline: MiCA created two token classes and one has no
+takers.** As of **2026-09-01**: **39 EMTs issued** under MiCA, **0 ARTs
+authorised** — and **36 of the 39** came from electronic money institutions
+rather than banks. ⇒ 📌 **The asset-referenced token, the class MiCA spends most
+of its text on, is empty two years in. A studio pitching ART compliance is
+pitching into a market of zero.**
+
+**Supervision has a named first subject.** The **EBA classified USDC (Circle
+Internet Financial Europe SAS) as the first significant e-money token**
+(press release **2026-10-14**); **dual EBA/national supervision began
+2026-11-12**. Significant EMTs from EMIs are supervised jointly, with the EBA
+holding **liquidity and own funds**. The EBA has separately **consulted on a
+methodology for setting fines**, and in its MiCA-review response called existing
+issuer requirements broadly appropriate while urging changes for
+**third-country multi-issuer schemes**.
+
+**The duty's form.** Redemption is a **standard, not a number**: *"at any moment
+and at par value"*, generally free of charge, with Art. 50 prohibiting interest.
+A reserve deposit floor of **30%** is attributed to **Art. 54** by secondary
+sources. 🔴 **And one commentary states plainly that proof of reserves is NOT a
+MiCA requirement, and that for a non-significant EMT neither monthly reserve
+disclosure nor a periodic reserve audit is either.** If that holds, **MiCA's
+transparency duty is weaker than the US one it is usually compared against** —
+flagged as secondary and unverified.
+
+**🥇🥇 The UK is the sharpest object on this plane.** Policy statements from the
+**Bank of England and FCA, June 2026**, split the regime:
+
+| | FCA regime (non-systemic) | BoE regime (systemic, after HMT recognition) |
+| --- | --- | --- |
+| **Redemption** | **end of the next business day** | **within 24 hours** |
+| **Backing** | statutory trust over backing assets (PS26/10) | statutory trust + **30% unremunerated central-bank deposits** (cut from 40%), 70% short-term gilts |
+| **Size control** | — | **£40bn issuance guardrail** per systemic coin (replacing holding limits) |
+
+KYC is completed **before** the redemption clock starts. The Code of Practice
+was to be finalised **by end-2026** (feedback closed 2026-09-22).
+
+⇒ 🥇 **The same sterling token owes 24 hours or one business day depending on a
+Treasury recognition decision taken AFTER it is issued. The issuer cannot know
+its own SLA at build time** — so the redemption engine must be built for the
+stricter number and prove it, which is an architecture requirement, not a
+compliance document.
+
+**Supply, measured.** Thin and compromised. The only MiCA-specific artefact is
+[`AAH20/mica-stablecoin-reserve-auditor`](https://github.com/AAH20/mica-stablecoin-reserve-auditor)
+(0★) and **its Apache-2.0 is modified in the §8 liability clause** (`T259`) —
+**do not adopt it without a licence review**. The only UK artefact is
+[`coinbase-policy/UK_stablecoin_tbill_model`](https://github.com/coinbase-policy/UK_stablecoin_tbill_model)
+(0★, **no licence file**), an issuer's policy model of gilt capacity, not
+reusable code. **Qivalis** — ten European banks, formed December 2025 — is
+building a euro stablecoin and has published nothing open.
+
+**Opportunity, placed.** The **dual-SLA redemption engine**: one queue that
+provably meets 24 hours while reporting against next-business-day, with the
+statutory-trust segregation evidenced per request. Nobody has built it, the
+requirement is published, and **the 30%/70% split makes the liquidity model
+arithmetic rather than judgement.**
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5414,6 +5537,75 @@ under supervisory expectation for five months.
 ⚠️ **All of the above is consultancy and trade press. No primary regulator text
 was reachable from this environment (`3032-G5`).**
 
+
+#### The reserve-and-redemption duty — APAC (pass 33, 2026-12-12)
+
+🔴 **`www.hkma.gov.hk` and `www.mas.gov.sg` are policy-blocked (`T253`), so the
+HKMA supervision guideline was not read (`3033-G5`).** The HKMA PDF was the one
+primary document this pass actively tried to open and failed on.
+
+**🥇 Hong Kong is the only jurisdiction on earth where this duty has both a
+licence holder and an attestation obligation.**
+
+| Element | As measured (secondary) |
+| --- | --- |
+| Instrument | **Stablecoins Ordinance, Cap. 656**, gazetted 2025-05-30, **commenced 2025-08-01**, administered by the HKMA |
+| Licences | **two entities licensed**, reported by the HKMA on **2026-04-10** |
+| Capital | **HKD 25m** minimum paid-up |
+| Reserves | **Schedule 2** requirements; managed per stablecoin type, **segregated** from issuer assets; HKMA guidance states a **purely unbacked model cannot satisfy the licensing criteria** |
+| Attestation | the supervision guideline covers **independent attestation and audit of reserve assets** |
+| Redemption | at par, *"without unreasonable conditions or fees and **as soon as practicable**"* — **a standard, not a number** |
+
+⇒ 📌 **HK is where the attestation pipeline has a NAMED BUYER.** Two licensees,
+a published attestation duty, and separate guideline sections on redemption and
+distribution. **EMEA has the most text and zero ARTs; HK has less text and two
+live licensees.**
+
+**Singapore is a genuine indeterminacy, not a gap.** MAS opened a consultation
+on **2026-09-01** proposing Payment Services Act amendments; it **closed
+2026-10-16** with **no implementation date**. Redemption must be fulfilled
+*"within a timeframe **to be specified by MAS**"*; reserve assets must be
+denominated in the **peg currency**; issuers must safeguard reserves pending
+redemption; and MAS is **proposing to ban stablecoin yield** and weighing
+recognition of **foreign-regulated** stablecoins. ⚠️ **`3033-G4`: the number
+does not exist yet. That is different from "I could not find it", and a later
+pass must not record it as a measurement failure.**
+
+**Japan and Korea.** Japan: the only finding is a route for **foreign
+stablecoins distributed domestically through registered intermediaries**; **no
+reserve or redemption rule located** (`3033-G2`). Korea: the **Basic Act on the
+Development of Artificial Intelligence**, in force **January 2026** — the
+region's first comprehensive binding AI statute, risk-based — which binds AI,
+not stablecoin reserves, and is the AI-side instrument a studio will meet first.
+
+**Adjacent AI duties that DO bite in this region.** **MAS requires key financial
+institutions to run AI-assisted red-teaming on critical internet-facing systems
+from 2026-07-01.** **APRA** asked banks, insurers and super trustees to
+strengthen **board oversight of AI risk** (Q2 2026). ⇒ **APAC regulates the AI
+and leaves the token's redemption timing open — the exact inverse of the US.**
+
+**🥇 Supply: APAC holds the plane's largest live permissive codebase.**
+[`binance/zkmerkle-proof-of-solvency`](https://github.com/binance/zkmerkle-proof-of-solvency)
+— **MIT** (1,064 B, content-verified), **204★**, pushed **2026-11-23** — is the
+most-starred *reusable* artefact on the plane and a complete zk-SNARK solvency
+prover. [`okx/proof-of-reserves`](https://github.com/okx/proof-of-reserves)
+(**MIT**, 78★, pushed **2026-12-08**) is actively maintained.
+[`nobitex/sigmab`](https://github.com/nobitex/sigmab) (68★) carries **no licence
+file**. ⇒ **This confirms `33-P5` and `32.7`'s inversion for a second plane:
+EMEA holds the instrument, APAC holds the running implementation.**
+
+**Adoption context.** Money20/20 Asia 2026: **61.2%** of organisations have
+adopted AI/ML, **3.5%** have not begun exploring. APAC leads globally in wealth
+and asset management AI; among APAC AI leaders generative-AI adoption is
+expected to rise **43% -> 75%** and agentic **11% -> 22%** over three years.
+Assurance lags: **54%** of APAC firms have an established AI assurance
+programme against **59%** globally.
+
+**Opportunity, placed.** Wrap `binance/zkmerkle-proof-of-solvency` as the
+**prover** and sell the **HKMA attestation wrapper** around it: the
+cryptographic half is MIT and done; the half that is missing everywhere is
+mapping a prover's output onto an *independent attestation* an auditor will sign
+and a regulator will accept.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7138,6 +7330,70 @@ pillars — use it for positioning, and note that several regional adoption figu
 come from vendor marketing (Akurateco, SoFi, Finnosummit) and are directional
 only.**
 
+
+#### The reserve-and-redemption duty — LATAM (pass 33, 2026-12-12)
+
+🔴 **`www.bcb.gov.br` is policy-blocked (`T253`).** Brazilian normative text was
+not read; `normativos.bcb.gov.br` appeared in search results but the host is
+blocked at the proxy.
+
+**🥇🥇 The finding that defines this region on this plane: LATAM has the
+heaviest stablecoin USE on earth and imposes NO issuer reserve duty at all.**
+
+Brazil's framework, as reported:
+
+| Instrument | Effect |
+| --- | --- |
+| **Resolutions 517, 519, 520, 521** (10 Nov 2025) | mandatory **VASP authorisation** regime |
+| **Res. 520**, effective **2026-02-02** | governance, risk management, cybersecurity, customer protection, **asset segregation** |
+| **Res. 521** | treats international payments, **fiat-pegged stablecoins** and **self-custody transfers** as **FOREIGN-EXCHANGE operations** |
+| Reporting | detailed virtual-asset **FX reporting from May 2026**; **self-custody wallet holders must be identified** |
+| Separately | the BCB **barred virtual assets** from certain regulated cross-border payment services (eFX) |
+
+⇒ 📌 **Brazil did not regulate the issuer's balance sheet. It regulated the
+FX perimeter and the counterparty's identity.** There is no reserve composition
+rule, no redemption deadline and no attestation duty to implement — so the
+`33.2` attestation pipeline **has no Brazilian buyer**, and the buildable duty is
+**FX classification and reporting**. The BCB's stated motivation was scams and
+money laundering, after public consultation and concern about stablecoin
+dominance in Brazilian flows.
+
+**The rest of the region.**
+
+| Country | Status as measured | Conflict? |
+| --- | --- | --- |
+| **Mexico** | still under the **2018 Fintech Law** (CNBV + Banxico); a stablecoin-specific framework is **proposed, not enacted** | sources split on "moving towards" vs "if enacted" — printed in `33.11` |
+| **Argentina** | **CNV registration mandatory for all VASPs**; FX controls apply; **central bank authorisation** for significant monthly volumes | — |
+| **Colombia** | 🔴 **sources directly contradict**: "converging on a FATF-aligned VASP regime with Chile and Peru" vs **"no dedicated VASP licensing framework"** | **unresolved**, `33.11` |
+
+**Utilisation, which is where the region actually leads.** Stablecoins are
+**more than 60% of Argentina's crypto volume**. Mexico is the world's largest
+single remittance corridor — **USD 61.8bn** inbound in 2025, down **4.5-4.6%**
+year on year, the largest fall since 2009 — and **Bitso settled roughly 10% of
+US-Mexico remittances on stablecoin infrastructure in 2024**. Growth is reported
+in **non-US corridors**: Guatemala, Honduras and El Salvador posted double-digit
+gains, plus intra-LATAM flows. AI adoption in financial services: **Mexico 60%
+-> 77%** in a year (Finnovista Fintech Radar), **Colombia 66%** (2025).
+**Evident's AI Index ranks 20 major Latin American banks** on transparency,
+leadership, innovation and talent.
+
+**🔴 Supply: one artefact, and it is archived.** The only LATAM-origin repository
+located on this plane is
+[`solanabr/solana-stablecoin-standard`](https://github.com/solanabr/solana-stablecoin-standard)
+— **MIT**, 10★, **ARCHIVED**, last push **2026-03-23**. It is a **token
+standard**: neither a payment rail nor a reserve tool. ⇒ **This falsified half of
+`33-P7`, which predicted LATAM would supply rail code.** It supplied neither
+rails nor reserves, and then stopped. 📌 **The region with the highest
+stablecoin utilisation on earth has one archived MIT repo on the duty.**
+
+**Opportunity, placed — and it is NOT the attestation pipeline.** Build the
+**Res. 521 FX-classification and reporting layer**: decide whether a given
+transfer is an FX operation, identify the self-custody counterparty, and file
+the detailed report that became due in **May 2026**. That duty is live, dated,
+unserved by any open code, and it is the only stablecoin obligation in the region
+that actually exists. **Selling a reserve-attestation dossier into Brazil sells a
+compliance Brazilian law does not require** — the same error `legal` pass 37
+found when an Annex III dossier was aimed at a private law firm.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -8986,6 +9242,82 @@ environment's host allow-list is a value with an expiry date.**
 Conversely `raw.githubusercontent.com` (200) and `apache.org` (200) are open, and
 the first is what made this pass's primary-text work possible (`T250`).
 
+
+#### The reserve-and-redemption duty — Global / cross-region (pass 33, 2026-12-12)
+
+**🥇🥇🥇 The cross-region law of this plane: one duty, two layers, 340x the
+attention, the same licence.** Measured over the 60-repo census (`33.2` /
+`T252`):
+
+| | Attestation layer (private auditor oracle) | Proof-of-reserves layer (public cryptographic oracle) |
+| --- | ---: | ---: |
+| repos | 8 | 18 |
+| **star mass** | **5** | **1,701** |
+| median stars | 0.0 | 29.5 |
+| byte-verified permissive | **50%** | **56%** |
+
+⇒ 📌 **A publishable oracle does not decide whether code is permissively
+licensed. It decides whether code is ADOPTED.** The layer that carries the
+regulated duty is **MIT and ignored**; the layer that carries a cryptographic
+party trick has two and a half orders of magnitude more attention. **This
+restates this KB's Trend 30 and should propagate to every industry in the
+fleet.**
+
+**Why a single product cannot serve two regions.** The duty's **FORM** differs,
+not just its deadline:
+
+| Region | What the duty IS | What you can therefore build |
+| --- | --- | --- |
+| **North America** | a **number** (2 business days) + reserves matching at all times, with evidence in a **structured SEC filing** | a reserve-evidence **pipeline** |
+| **EMEA** | a **standard** ("at any moment"), split by a post-issuance systemic designation (24h vs next BD) | a **dual-SLA redemption engine** |
+| **APAC** | a **standard** ("as soon as practicable") + an **independent attestation** duty with two live licensees | an **attestation wrapper** over an existing prover |
+| **LATAM** | **no issuer duty at all** — an **FX perimeter** and a counterparty-identification duty | an **FX classification and reporting** layer |
+
+🔴 **Four regions, four different deliverables, from one regulatory concept.
+This is the clearest instance this KB has measured of why a "global stablecoin
+compliance product" is not a product.**
+
+**Market structure (secondary, `3033-G9`).** Total stablecoin supply
+~**$310-316bn**, with **Tether ~59%** and **Circle ~24%** — **~83% in two
+issuers**. Forecasts diverge widely (Mordor ~$0.33tn in 2026 to ~$1.16tn by
+2031; Citi base case ~$1.9tn by 2030) and should not be quoted as a single
+number. 🥇 **The volume story is not stablecoins:** tokenised **bank deposits**
+are reported at ~**$4tn transferred annually** against ~**$400bn** of stablecoin
+payments in 2025 (McKinsey via secondary) — **a 10x gap in the opposite
+direction from the attention.**
+
+**The agentic layer, and what it means for this plane.** Agent payment
+standards now in the field: **MCP** (Anthropic), **ACP** (OpenAI/Stripe), **UCP**
+and **AP2** (Google). Circle reports a Strategic Treasurer finding that **22%**
+of companies use agentic AI in some form, with payment-initiating activity a
+small fraction of that. 🔴 **No open-source agentic treasury or reserve-monitoring
+project was located** despite a targeted search — vendor marketing only. ⇒
+**The agent-shaped half of this duty (continuous reserve monitoring against a
+published rule) has no open supply, in any region.**
+
+**Industry baseline (CCAF, 2026-04-28, 628 institutions across 151
+jurisdictions — the most rigorous source this pass touched).** **81%** of
+financial-services firms are adopting AI at some level, **40%** reporting
+advanced adoption; **four of the top five use cases are back-office**; **55%**
+find the value of AI deployment hard to measure; top risks are **data privacy
+(73%)** and model hallucination. **Fintechs lead incumbents on agentic AI, 57%
+vs 45%**, and **the industry is ahead of its regulators** — which on this plane
+is measurable rather than rhetorical: see `33.3`, where six of eight
+jurisdictions have not put a number on the duty.
+
+**The one operational cross-border instrument.** The **EBA-NYDFS MoU (June
+2026)** on supervisory cooperation over significant stablecoin issuers, under
+MiCA Art. 117. **It is the only NA/EMEA bridge on this plane**, and it pairs with
+USDC being simultaneously the first significant EMT in the EU and a
+US-regulated issuer's product.
+
+**Opportunity, placed.** Sell the **jurisdiction-shaped reserve-evidence
+layer**, not a compliance suite: one ingestion per region (N-MFP in the US, a
+PDF attestation in HK, an FX report in Brazil, a dual-SLA proof in the UK)
+behind one reconciliation core that refuses to compare mismatched scopes. 📌
+**The reconciliation core is the reusable asset and the only part a client
+cannot buy — `ReserveLedger` shows the shape in MIT and leaves four named
+subsystems unimplemented.**
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -10129,3 +10461,24 @@ measured `30NN-Gn` form.
 | **`3032-G8`** | **`intuitem`'s `enterprise/LICENSE.md` was not read.** The AGPL-plus-commercial split is established from the root file's own words (`T244`); the commercial terms themselves are unmeasured, so "not adoptable" rests on the AGPL half | **OPEN** |
 | **`3032-G9`** | **The origin of the retired 44,631 EU act count is unexplained** (`T249`). The current figure is 10,070. I did not reconcile the two and did not guess | **OPEN — low value, recorded for honesty** |
 | **`3031-G7`** | *(inherited)* the implementing acts anchoring the Art 5a/5f clocks | ✅ **CLOSED this pass** — `32.2` gives both anchors, both dates and the small-enterprise exemption. ⚠️ **Partially**: the 2026 amending acts remain unverifiable and the Art. 5f(1) public-body date is genuinely unresolved in the sources |
+
+### Gap register — pass 33 additions (2026-12-12)
+
+Appended, not renumbered — the drift recorded by pass 32 (this register's last
+block before pass 32 was `pass 27`) is left exactly as it was found. These are
+`financial`'s own ids in this KB's measured `30NN-Gn` form, and each is defined
+once here and once in `intel/trends.md` `33.11`.
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3033-G1`** | **No primary regulatory text on this plane is readable from this session.** 12 of 12 regulator hosts policy-blocked at the proxy (`T253`): EBA, ESMA, EUR-Lex, HKMA, FDIC, OCC, Federal Reserve, BoE, FCA, MAS, BCB. **Every regulatory claim in pass 33 is secondary-source.** Generalises `3032-G1` from the EU to the world | **OPEN — structural. Do not burn a sweep re-probing** |
+| **`3033-G2`** | **Japan**: no stablecoin reserve or redemption rule located. Only finding is a distribution route for foreign stablecoins via registered intermediaries | **OPEN** |
+| **`3033-G3`** | **UAE**: escrow-style custody and monthly public disclosure are attested; **redemption timing not located** | **OPEN** |
+| **`3033-G4`** | **Singapore's redemption timeframe does not yet exist** — MAS consultation closed 2026-10-16 with no number and no implementation date. **A real indeterminacy, NOT a measurement failure.** Re-check after MAS responds | **OPEN — dated trigger** |
+| **`3033-G5`** | **The HKMA supervision guideline was not read** (host blocked). Attestation cadence, who signs it and whether it is published are unmeasured — and HK is the jurisdiction with live licensees, so this is the highest-value blocked document on the plane | **OPEN — nominated** |
+| **`3033-G6`** | **MEA: no product and no regulatory layer again.** Consistent with `3032-G4` and `legal` `3036-G3`, now many passes running | **OPEN — nth consecutive** |
+| **`3033-G7`** | **The cause of `OpenBB-finance/OpenBB`'s invisibility to `search/repositories` is unmeasured** (`T257`). Rename redirect, indexing lag, opt-out and moderation are indistinguishable from here. **Do not propagate a guess** | **OPEN** |
+| **`3033-G8`** | **No repository was EXECUTED — eighth consecutive pass.** `ElementsProject/reserves` (CC0, 7,049 B licence, Bitcoin PoR) is the cheapest candidate; running one prover against a fixture would convert this KB's licence metrology into a capability claim | **OPEN — 8th consecutive, nominated** |
+| **`3033-G9`** | **Market sizing is vendor/secondary** (~$310-316bn, ~83% Tether+Circle). The sources agree only because they share a DefiLlama snapshot. **Do not put a single number in a client deck** | **OPEN** |
+| **`3033-G10`** | **`3032-G7` is NOT closed.** Germany's national wallet repos were nominated by pass 32 as "cheap and high value"; this pass ran a different plane. Still open, still cheap | **OPEN — inherited, carried forward** |
+| **`3032-G1`** | *(inherited)* EU primary hosts blocked | **SUPERSEDED by `3033-G1`**, which measured the blocked set globally instead of assuming it |

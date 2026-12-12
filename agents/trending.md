@@ -1,13 +1,97 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-12 (pass 33)
+
+**Plane: the stablecoin reserve-and-redemption duty** — agents for the
+obligation to back a payment token and honour redemption at par. New this week
+on this plane, all verified by **`git ls-remote`** with **three invented
+controls at `total_count = 0`**, licences read by bytes over
+`raw.githubusercontent.com`.
+
+🔴 **`curl -sI https://github.com/<slug>` returned 403 on 33 of 33 repositories
+this pass, including repos that certainly exist.** That channel is inoperative
+here and was replaced by `git ls-remote` (32 LIVE / 1 DEAD). See `33.7`.
+
+| Repo | Licence (measured) | Stars | Created / pushed | Why it is new |
+| --- | --- | ---: | --- | --- |
+| [`ranajahanzaib/genius-act-stablecoin-attestation-reconciler`](https://github.com/ranajahanzaib/genius-act-stablecoin-attestation-reconciler) | **MIT** | **3** | pushed **2026-12-11** | **The first open artefact that reconciles reserve DISCLOSURES rather than proving on-chain balances.** Ingests SEC Form N-MFP for Circle Reserve Fund `S000077205` (CIK `0000844779`); hash-addressed immutable sources; `NOT_COMPARABLE` instead of a guess |
+| [`stellar-compliance-kit/compliance-primitives`](https://github.com/stellar-compliance-kit/compliance-primitives) | **MIT** | 0 | pushed 2026-11-27 | Compliance primitives on a payment-native chain — the LATAM/remittance-adjacent corner of the plane |
+| [`AAH20/mica-stablecoin-reserve-auditor`](https://github.com/AAH20/mica-stablecoin-reserve-auditor) | 🔴 **Apache-2.0 MODIFIED** | 0 | pushed 2026-10-01 | The **only** MiCA-specific reserve auditor. **§8 liability clause altered** — `consequential` -> `exemplary`. Do not adopt without review |
+| [`nbilbeny/veracia-attestation-schema`](https://github.com/nbilbeny/veracia-attestation-schema) | **MIT** | 0 | pushed 2026-04-18 | A schema for attestations, which is the artefact the attestation layer is missing |
+| [`okx/proof-of-reserves`](https://github.com/okx/proof-of-reserves) | **MIT** | 78 | pushed **2026-12-08** | Actively maintained, and the only exchange PoR published as a reusable tool |
+
+### Findings index — pass 33
+
+Defined once each here; the full argument is in `intel/trends.md` `## 33`.
+
+| id | ticket | Headline |
+| --- | --- | --- |
+| `3033-R1` | `T251` | 🥇🥇🥇 **The fingerprint recipe is two recipes under one published name** — closes pass 28's open defect |
+| `3033-R2` | `T252` | 🥇🥇🥇 **340x the stars, the same licence** — Trend 30 predicts adoption, not grant |
+| `3033-R3` | `T253` | 🔴🔴 **12 of 12** regulator hosts policy-blocked |
+| `3033-R4` | `T254` | 🔴 **No MiCA/GENIUS git mirror exists** — the mirror channel is instrument-specific |
+| `3033-R5` | `T255` | 🥇🥇 The duty is **a number in 2 of 8** jurisdictions; the UK has **two numbers for one token** |
+| `3033-R6` | `T256` | 🔴🔴 `curl -I github.com` is **403 x 33** — zero information |
+| `3033-R7` | `T257` | 🔴🔴 **A search-built census cannot measure its own blind spot** (4 of 12 live repos invisible) |
+| `3033-R8` | `T258` | 🔴 `hyperledger/besu` **moved**; **OpenBB rebranded** and now targets MCP servers |
+| `3033-R9` | `T259` | 🔴🔴 **Modified Apache-2.0** in the §8 liability clause — second industry confirming the pattern |
+| `3033-R10` | `T260` | 🥇 **`"redemption at par"` = 0 repositories** — legal and engineering vocabulary do not intersect |
+| `3033-R11` | `T261` | Badge-vs-bytes **3 of 60**; **eleventh cause of `NOASSERTION`** (a dual-licence selector file) |
+| `3033-R12` | `T262` | **39 EMTs, 0 ARTs** authorised under MiCA |
+| `3033-R13` | `T263` | 🥇 Permissive **45.0%**, no-grant **46.7%** — "crypto is permissive by default" is false |
+| `3033-R14` | `T264` | 🔧 Quoted-vs-unquoted inflation here is **1.18x**, not unbounded — `T218` is vocabulary-specific |
+
+### Sealed-envelope score — pass 33
+
+Envelope `compose/predictions_pass33.md`, **6,463 B / `sha256 fee455f29f86`**,
+sealed **`2026-12-12T08:36:56Z`** before the first WebSearch and left
+byte-verifiable.
+
+**2 HIT · 3 SPLIT · 3 FAIL — and all three point estimates missed.**
+
+| id | Result | Measured against prediction |
+| --- | --- | --- |
+| `33-P1` | 🔴 **FAIL** | `"proof of reserves"` = **251** vs **55 ± 13** |
+| `33-P2` | 🔴 **FAIL** | permissive **45.0%** vs **60% ± 14pp** — outside the band **by 1.0pp** |
+| `33-P3` | 🔴 **FAIL** | **2** day-count jurisdictions vs **4 ± 1** |
+| `33-P4` | 🟡 SPLIT | >= 5 permissive PoR repos ✅ (10); "zero permissive attestation repos" ❌ (4 exist, **5 stars between them**) |
+| `33-P5` | 🟢 **HIT** | EMEA holds the strictest instrument; APAC holds the largest live permissive codebase |
+| `33-P6` | 🟡 SPLIT | The head **is** an exchange artefact **and** **is** an implementation — my wording joined two claims with "i.e." and they came apart |
+| `33-P7` | 🟡 SPLIT | Brazil imposes **no reserve duty at all** ✅ (stronger than predicted); LATAM supplied **neither** rails nor reserves — one **archived** token standard ❌ |
+| `33-P8` | 🟢 **HIT** | `poloniex/tools-go-merkle-verify`: `ls-remote` DEAD + search 422 |
+
+🥇🥇🥇 **THREE POINT ESTIMATES, THREE MISSES, AND THAT IS THE INSTRUMENT
+WORKING.** `legal` pass 37 scored 8/8 and called it a **failure of the
+instrument**, prescribing **three point estimates with `Y/X <= 0,25` and no
+re-run of an inherited probe**. The prescription was followed verbatim and every
+point estimate failed. Each miss paid:
+
+- **`33-P1`** (4.6x low) sent me looking for the cause and produced `T264`,
+  which corrects `T218`'s inflation law.
+- **`33-P2`** (1.0pp outside) **killed "crypto is permissive by default"** and
+  landed the plane next to pass 31's identity-plane number. **A hit at 46.0%
+  would have confirmed a false belief.**
+- **`33-P3`** produced the most sellable fact in the pass: **the UK's two
+  redemption deadlines for one token**, decided by a recognition that happens
+  after issuance.
+
+📌 **And because the inherited licence probe was EXECUTED rather than predicted —
+exactly as `legal` pass 37 prescribed — `T251` was found.** Had the invariants
+been written as a prediction, they would have scored "hit" on the byte lengths
+and the two-recipe split would have stayed invisible for a fourth pass.
+
+⚠️ **Rule for the next envelope: one claim per id.** `33-P6` is unscoreable
+because it joined "is not an implementation" to "is an exchange artefact" with
+"i.e.", and the two halves resolved in opposite directions.
 
 ## 2026-12-11 (pass 32)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Vertical Platforms — Financial Services
@@ -2293,3 +2293,73 @@ emits business events to Kafka or any JMS broker. An agent layer on Fineract doe
 not need to be invasive: subscribe to the event stream, never patch the core.
 That keeps the Apache-2.0 fork boundary clean and is the same predicate-boundary
 discipline Pattern 128 established for identity.
+
+## Pass 33 (2026-12-12) — the customisable surface for the reserve duty is an issuer's own contract suite, and the "Odoo" of this plane is published by the issuer
+
+**Plane: the stablecoin reserve-and-redemption duty.** The question this page
+always asks: **what real, customisable platform does a studio put AI on top
+of?** On this plane the answer is unusual, and it is the fourth distinct shape
+this page has recorded.
+
+### The platform layer, verified 2026-12-12
+
+| Platform | Repo / home | Licence (measured) | What it is | Customisable? |
+|---|---|---|---|---|
+| **USDC contract suite** | https://github.com/circlefin/stablecoin-evm | **Apache-2.0 CANONICAL** (-> 9,984 B / `2fe6060f4405`) | The **actual issuance, minting, blacklisting and upgrade contracts** behind USDC, published by Circle | ✅ **Yes, and this is the finding** — the issuer of the EU's first designated significant EMT ships its token platform permissively |
+| **Apache Fineract** | https://github.com/apache/fineract | **Apache-2.0** | Core banking: accounts, ledger, clients, loans. 2,719★, pushed **2026-12-11** | ✅ The settlement surface a redemption engine must debit |
+| **Hyperledger Fabric** | https://github.com/hyperledger/fabric | **Apache-2.0** | Permissioned ledger, 16,798★ | ✅ Where **tokenised deposits** actually live — ~$4tn/yr transferred vs ~$400bn stablecoin payments |
+| **Daml / Canton** | https://github.com/digital-asset/daml | **Apache-2.0** | Smart-contract language for institutional settlement, 922★, pushed **2026-12-12** | ✅ Three independent Canton artefacts appeared in this plane's census |
+| **Besu** | https://github.com/besu-eth/besu | **Apache-2.0 CANONICAL** | EVM client for a permissioned issuance chain, 1,875★ | ✅ 🔴 **Moved out of the `hyperledger` org — correct the old row** |
+| **ReserveLedger** | https://github.com/ranajahanzaib/genius-act-stablecoin-attestation-reconciler | **MIT** | Reserve-disclosure reconciler: Next.js dashboard + Axum API + Rust CLI, SEC N-MFP ingestion | ⚠️ **Yes but early** — four named subsystems explicitly unimplemented |
+| **MiCA reserve auditor** | https://github.com/AAH20/mica-stablecoin-reserve-auditor | 🔴 **Apache-2.0 MODIFIED** (§8) | The only MiCA-specific reserve auditor / JIT liquidity stress tester | 🔴 **Not without legal review** — see `T259` |
+
+### 🔴 The layer rule, because it decides the engagement
+
+This page has now recorded four distinct answers to "what do you customise?",
+and this plane gives the fourth:
+
+1. **A platform exists and is permissive** (pass 31's identity layer, in part)
+2. **A platform exists and is published by a COURT** (`legal` pass 37's `ef-cms`)
+3. **The customisable surface is a spreadsheet, not a platform** (pass 32's register of information)
+4. 🥇 **The customisable surface is the REGULATED PARTY'S OWN PRODUCT** — here,
+   `circlefin/stablecoin-evm`. **The issuer open-sourced the thing it is
+   regulated on.**
+
+⇒ 📌 **Verdict for this plane, and it is the SEVENTH verdict this page carries:
+the platform problem is solved and the EVIDENCE problem is not.** Token
+issuance, core banking, permissioned ledgers and the cryptographic prover are
+all Apache-2.0 or MIT, mature, and actively pushed. **What has no platform is
+the reconciliation between a reserve disclosure and a regulatory rule** — and
+that layer's entire open supply is four MIT repos holding **five stars between
+them** (`T252`).
+
+### What AI goes on top
+
+🔴 **Not the prover.** The zk-SNARK solvency proof is deterministic
+cryptography; a probabilistic component there adds risk and nothing else — the
+same conclusion this page reached for PQC in pass 28.
+
+✅ **The agent-shaped work is EVIDENCE RECONCILIATION, and it is unserved in
+every region:**
+
+1. **Read a disclosure nobody standardised.** Circle and Tether publish on
+   different cadences and scopes; SEC Form N-MFP reports *fund* holdings, not
+   issuer-level liabilities; an HKMA attestation is a PDF addressed to a
+   regulator. **Classifying and aligning these is search-and-judgement work over
+   unstructured sources — agent-shaped.**
+2. **Decide applicability.** Whether a rule even binds a given token depends on
+   designation decisions taken *after* issuance (HM Treasury systemic
+   recognition; EBA significance). **An applicability engine is the deliverable
+   `ReserveLedger` names and does not implement.**
+3. **Refuse to answer.** The hardest requirement is negative: return
+   `NOT_COMPARABLE` when scopes or as-of dates do not match, instead of a
+   number. 📌 **This is the one place where the open artefact is ahead of the
+   vendors** — `ReserveLedger`'s core invariant is *"no financial conclusion
+   without reconciliation, no regulatory finding without applicability, no
+   finding without evidence."*
+
+🔵 **Recorded, not endorsed:** no open-source agentic treasury or
+reserve-monitoring project was located despite a targeted search — the entire
+"AI agents + stablecoin treasury" literature this pass found is vendor
+marketing (`33.12`). **The agent-shaped half of this duty has no open supply in
+any region, which is the clearest build-not-fork signal on the page.**

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Financial Services AI — Current Trends
@@ -7102,3 +7102,456 @@ something already measured — is kept and it paid again.** `32-P1` failed again
 the substrate and produced `T240`, the headline. `32-P6` failed against my own
 measurement of this repo and produced a real drift fix. **A prediction that
 cannot fail is a decoration.**
+
+## 33. The stablecoin reserve-and-redemption plane: the duty is a standard almost everywhere and a number in two places (pass 33, 2026-12-12)
+
+**Plane: the obligation to back a payment token with reserves and to honour
+redemption at par.** Chosen by this pass, because **pass 32 left no nomination**
+(measured: no "next pass" plane nomination exists in `intel/trends.md` or
+`agents/trending.md` for pass 33). Verified virgin before opening: `GENIUS` 0
+hits, `proof of reserve` 0, `tokenised/tokenized deposit` 0, `CCD2` 0 across all
+nine files; `MiCA` appeared 19 times but never as a plane. `## 17` had already
+burned open finance and `## 25` the crypto travel rule — **this duty is neither**
+(the travel rule binds a transfer's counterparty data; this binds an issuer's
+balance sheet and a holder's exit).
+
+Envelope: `compose/predictions_pass33.md`, **6,463 B / `sha256 fee455f29f86`**,
+sealed `2026-12-12T08:36:56Z` before the first search. Scored in `33.12`.
+
+### Findings index — pass 33
+
+Every id defined exactly once, because pass 37 of `legal` found six holes in its
+own series by auditing before committing and this is the cheap fix.
+
+| id | ticket | What it establishes |
+| --- | --- | --- |
+| `3033-R1` | `T251` | The licence-fingerprint recipe is **two recipes under one published name** — pass 28's open defect closed |
+| `3033-R2` | `T252` | The two layers of one duty differ **340x in stars and ~0 in licence** — Trend 30 restated |
+| `3033-R3` | `T253` | **12 of 12** financial-regulator primary hosts are policy-blocked |
+| `3033-R4` | `T254` | **No MiCA or GENIUS primary-text git mirror exists** — the mirror channel is instrument-specific |
+| `3033-R5` | `T255` | The redemption duty is a **number of days in 2 of 8** jurisdictions and a standard in the rest |
+| `3033-R6` | `T256` | `curl -I github.com/...` returns **403 on 33 of 33** repos — the channel carries zero information |
+| `3033-R7` | `T257` | `search/repositories` misses **4 of 12** live hand-named repos, and a search-built census **cannot measure its own blind spot** |
+| `3033-R8` | `T258` | `hyperledger/besu` has **moved**; OpenBB has **rebranded** and now targets MCP servers |
+| `3033-R9` | `T259` | A **modified Apache-2.0** on the plane's only MiCA auditor, altered in **§8 liability** |
+| `3033-R10` | `T260` | `"redemption at par"` returns **zero repositories** — legal and engineering vocabulary do not intersect |
+| `3033-R11` | `T261` | Badge-vs-bytes disagreement **3 of 60**, and an **eleventh cause of `NOASSERTION`** |
+| `3033-R12` | `T262` | **39 EMTs, 0 ARTs** authorised under MiCA — one of the regulation's two classes has no takers |
+| `3033-R13` | `T263` | Byte-verified permissive share **45.0%**, no-grant **46.7%** — "crypto is permissive by default" is false |
+| `3033-R14` | `T264` | Quoted-vs-unquoted search inflation on this plane is **1.18x**, not unbounded — `T218` is vocabulary-specific |
+
+### 33.1 🥇🥇🥇 `3033-R1` / `T251` — THE FINGERPRINT RECIPE IS **TWO** RECIPES UNDER ONE PUBLISHED NAME, AND THAT IS WHY PASS 28 COULD NOT REPRODUCE IT
+
+Pass 28 recorded an open defect: *"this KB's own fingerprint column reproduces
+under none of ~90 recipe/digest combinations despite exact byte matches."* **It
+is closed, and the answer is that the KB is using two different recipes and
+publishing one name for both.**
+
+`agents/top.md:2730` publishes the recipe as
+`tr -d '[:space:]' | sha256sum | cut -c1-12`. Measured against primary source
+(`apache.org/licenses/LICENSE-2.0.txt`, HTTP 200, 11,358 B raw):
+
+| Normalisation | Bytes | Published recipe (strip all whitespace) | **Plain `sha256` of the slice** | KB's published constant |
+| --- | ---: | --- | --- | --- |
+| Apache canonical (`TERMS AND CONDITIONS` -> `END OF...`, marker excluded) | **9,984** | `c3268f7aaefe` | **`2fe6060f4405`** | **`2fe6060f4405`** ✅ |
+| Apache collapsed (above, then `' '.join(split())`) | **9,028** | `c3268f7aaefe` | **`efc42672d5e2`** | **`efc42672d5e2`** ✅ |
+
+🔴 **The published recipe gives the SAME hash for both rows — necessarily, since
+collapsing whitespace cannot change a string that has had all whitespace
+removed.** So the published recipe **cannot** have produced two different
+constants, and `T242`'s two-constant finding is unreproducible under the recipe
+printed beside it.
+
+**But the MIT column reproduces under the published recipe exactly.**
+`sbom-tool/sbom-tools` is carried in this KB as *"**MIT** 1,067 B
+`9765b95d7725`"*. Measured this pass: **1,067 B**, strip-all-whitespace
+`9765b95d7725` ✅, plain `sha256` `b94d24cbb394` ✗.
+
+⇒ 📌 **The Apache constants were made with plain `sha256`; the MIT column was
+made with the whitespace-stripping recipe; both are published under the same
+sentence.** A later pass that picks one recipe and applies it to the whole table
+will "discover" that half the table is corrupt. **It is not corrupt — it is
+heterogeneous, and the heterogeneity was invisible because only one recipe was
+ever written down.**
+
+🔬 **The Apache canonical invariant then held 4 of 4 this pass**, across four
+distinct raw sizes — `apache.org` primary (11,358 B), `OpenBB-finance/OpenBB`
+(11,476 B), `besu-eth/besu` (11,357 B), `circlefin/stablecoin-evm` (11,357 B) —
+all normalising to **9,984 B / `2fe6060f4405`**. 📌 **And two files of
+*identical* raw length (11,357 B) gave *different* strip-hashes
+(`a049d520f910` vs `ddacef491153`) while both normalised to the canonical
+constant** — the difference is in the Appendix, outside the operative terms,
+which is exactly what the canonical extraction is supposed to ignore. **The
+extraction is correct; the length statistic is not a licence test.**
+
+### 33.2 🥇🥇🥇 `3033-R2` / `T252` — THE SAME DUTY, TWO LAYERS: **340x THE STARS, THE SAME LICENCE.** TREND 30 PREDICTS ADOPTION, NOT GRANT
+
+This is the pass's headline and it rewrites this KB's central thesis rather than
+confirming it.
+
+**Trend 30** says permissive supply follows a **publishable oracle** —
+correctness decided outside the institution, the deciding artefact freely
+publishable, a fixture small enough to commit. This plane splits that cleanly,
+which is why it was chosen: the **reserve-attestation** layer's oracle is a
+*private auditor's opinion*; the **on-chain proof-of-reserves** layer's oracle is
+a *cryptographic check anyone can run*. The envelope predicted zero permissive
+repos on the private-oracle layer and >= 5 on the public one.
+
+Measured over the 60-repo census:
+
+| | Attestation layer (private oracle) | Proof-of-reserves layer (public oracle) | Ratio |
+| --- | ---: | ---: | ---: |
+| repos | 8 | 18 | — |
+| **star mass** | **5** | **1,701** | **340x** |
+| max stars | **3** | **509** | 170x |
+| median stars | **0.0** | **29.5** | — |
+| repos >= 10 stars | **0** | **12** | — |
+| **byte-verified permissive** | **4/8 = 50%** | **10/18 = 56%** | **1.1x** |
+
+🥇 **The licence is not the discriminator. Attention is.** The permissive share
+of the two layers is statistically indistinguishable (50% vs 56%); the star mass
+differs by **two and a half orders of magnitude**.
+
+⇒ 📌 **RESTATEMENT, AND IT SHOULD PROPAGATE TO EVERY INDUSTRY IN THE FLEET:
+a publishable oracle does not decide whether code is PERMISSIVELY LICENSED. It
+decides whether code is ADOPTED.** The private-oracle layer here is not
+unlicensed — it is **MIT and ignored**. Four permissive attestation repos exist
+and their combined star count is five.
+
+🔴 **Why this matters commercially, and it inverts the obvious read:** the
+engagement is *not* "fork the popular thing". The popular thing (`509★`,
+`421★`, `169★`) is an exchange publishing **its own** balance sheet — see
+`33.6`. The duty a regulated issuer actually owes has **MIT code at zero
+stars**, written in the last eight months, and nobody has integrated it.
+
+### 33.3 🥇🥇 `3033-R5` / `T255` — THE REDEMPTION DUTY IS A **NUMBER** IN TWO JURISDICTIONS AND A **STANDARD** IN THE OTHER SIX
+
+The envelope predicted 4 of 8 censused jurisdictions would express redemption as
+a number of days (`33-P3`, point estimate 4 ± 1). **Measured: 2.** The miss is
+the finding.
+
+| Jurisdiction | Redemption obligation as measured | A number of days? |
+| --- | --- | :---: |
+| **US** | **two business days** following the request (OCC final rule; FDIC final rule approved **2026-12-10**, effective **2027-01-18**) | ✅ **2 BD** |
+| **UK** | **two different numbers for the same token**: end of the **next business day** (FCA regime) or within **24 hours** (BoE systemic regime), KYC completed before the clock starts | ✅ **1 BD / 24h** |
+| **EU (MiCA)** | redeemable *"at any moment and at par value"*, generally free of charge; Art. 50 forbids interest | ❌ standard |
+| **Hong Kong** | redeem at par *"without unreasonable conditions or fees and as soon as practicable"* | ❌ standard |
+| **Singapore** | *"within a timeframe to be specified by MAS"* — consultation opened 2026-09-01, closed 2026-10-16, **no number set** | ❌ **not yet a number** |
+| **Brazil** | **no issuer reserve or redemption duty at all** — Res. 517/519/520/521 build a VASP licensing and **FX** perimeter | ❌ no duty |
+| **Japan** | not located this pass (`3033-G2`) | ❓ unmeasured |
+| **UAE** | escrow-style custody + **monthly** public disclosure; no redemption timing located (`3033-G3`) | ❌ no timing found |
+
+⇒ 🥇 **The UK is the sharpest object on the plane: the same sterling token has a
+24-hour deadline or a next-business-day deadline depending on whether HM
+Treasury has recognised it as systemic** — and recognition is a *political act
+taken after issuance*. **An issuer cannot know its own redemption SLA at build
+time.** That is an engineering requirement masquerading as a regulatory
+classification, and it is the single most sellable fact in this pass.
+
+📌 **Consequence for the fleet's "a date is not a durable fact" law (Trend 17):
+a DEADLINE is not a durable fact either, and for a different reason — not
+because it moves, but because WHICH deadline applies to you moves.**
+
+### 33.4 🔴🔴 `3033-R3` / `T253` — **TWELVE OF TWELVE** FINANCIAL-REGULATOR PRIMARY HOSTS ARE POLICY-BLOCKED. EVERY REGULATORY CLAIM IN THIS PASS IS SECONDARY
+
+`3032-G1` recorded EUR-Lex, EBA, ESMA and two Commission hosts as policy-blocked
+and called it *"structural, not fixable from here"*. **This pass measured the
+blocked set globally instead of assuming it, and it is total.**
+
+One `curl` sweep, 12 hosts, **all 12 returned `rc=56` with the proxy reporting
+`connect_rejected, HTTP 403 (this session's network settings don't allow this
+host)`**:
+
+`eba.europa.eu` · `www.eba.europa.eu` · `eur-lex.europa.eu` ·
+`www.hkma.gov.hk` · `www.fdic.gov` · `www.occ.gov` ·
+`www.bankofengland.co.uk` · `www.fca.org.uk` · `www.mas.gov.sg` ·
+`www.bcb.gov.br` · `www.federalreserve.gov` · `esma.europa.eu`
+
+📌 **It is a POLICY block, not unavailability** — the proxy says so explicitly,
+and `www.apache.org` and `raw.githubusercontent.com` answered 200 in the same
+session minutes apart. ⇒ **`3032-G1` generalises from "the EU hosts" to "the
+financial-regulator hosts", and the correct inference is about this session's
+network policy, not about the regulators.**
+
+🔴 **Therefore: every date, percentage and quoted phrase in `33.3`, `33.10` and
+every regional block this pass is SECONDARY-SOURCE.** Law-firm alerts, regulator
+press-release summaries and trade press. **Where sources disagreed I printed the
+disagreement (`33.11`) rather than choosing.** Do not let a later pass promote
+any of it to "primary text read".
+
+### 33.5 🔴 `3033-R4` / `T254` — THE GIT-MIRROR ESCAPE HATCH **DOES NOT EXIST** FOR FINANCIAL REGULATION
+
+`legal` pass 37 established that when EUR-Lex is blocked, primary legal text can
+still arrive over `raw.githubusercontent.com` from a git mirror
+(`SafeLegalAI/eu-ai-act-structured`, 9/9 on the AI Act). **The obvious move was
+to do the same for MiCA. It is not available.**
+
+Four searches (`MiCA regulation text`, `"Regulation (EU) 2023/1114"`,
+`GENIUS Act text`, `eu-regulation markdown crypto-assets`) returned, in total,
+**one** candidate corpus: `himanshikohli19/MiCA-Regulations-EU-2023-21114`,
+**0★, no licence file, and a typo in its own citation** — the CELEX number is
+2023/**1114**, the repo says **21114**. The only other MiCA-named hit is the
+reserve auditor of `33.9`, which is code and not a corpus.
+
+⇒ 📌 **The mirror channel is INSTRUMENT-SPECIFIC, not a general escape hatch.**
+The EU AI Act has a structured mirror because a community formed around
+compliance tooling for it; MiCA does not. **A later pass must not infer "legal
+found a mirror, therefore a mirror exists" — that inference is now measured
+false in `financial`.**
+
+### 33.6 🥇🥇 `3033-R13` / `T263` — "CRYPTO IS PERMISSIVE BY DEFAULT" IS FALSE, AND THE HEAD OF THE PLANE IS SELF-ATTESTATION
+
+Census: **60 repositories**, deduplicated across five quoted queries, licence
+**byte-verified** over `raw.githubusercontent.com` (8 filename spellings x 2
+branches), classified by content and not by badge.
+
+| Class (byte-verified) | n | share |
+| --- | ---: | ---: |
+| **NO LICENCE FILE SERVED** | **28** | **46.7%** |
+| **PERMISSIVE** (MIT / Apache-2.0 / BSD / CC0 / dual) | **27** | **45.0%** |
+| REVIEW (Apache-2.0 modified, or unclassified) | 4 | 6.7% |
+| WEAK-COPYLEFT (MPL-2.0) | 1 | 1.7% |
+
+The envelope predicted **60% ± 14pp** on the explicit reasoning that
+"crypto-adjacent code is MIT/Apache by default", and set it up to fail against
+pass 31's measurement of **71% no-usable-grant** on the identity plane.
+**Measured 45.0% — outside the band, and much nearer pass 31's number than my
+own prior.** ⇒ 🔴 **The assumption dies. Nearly half of this plane serves no
+licence file at all.**
+
+🥇 **And the by-stars head explains why.** Top 10 for `"proof of reserves"`:
+
+| ★ | Repo | Licence (badge) | What it actually is |
+| ---: | --- | --- | --- |
+| 509 | [`BitgetLimited/proof-of-reserves`](https://github.com/BitgetLimited/proof-of-reserves) | **none** | Bitget publishing **its own** reserves |
+| 421 | [`gateio/proof-of-reserves`](https://github.com/gateio/proof-of-reserves) | GPL-3.0, **ARCHIVED** | Gate.io publishing its own |
+| 204 | [`binance/zkmerkle-proof-of-solvency`](https://github.com/binance/zkmerkle-proof-of-solvency) | **MIT** | **Reusable** zk-SNARK solvency prover |
+| 169 | [`BingX-API/BingX-proof-of-reserves`](https://github.com/BingX-API/BingX-proof-of-reserves) | **none** | BingX publishing its own |
+| 99 | [`summa-dev/summa-solvency`](https://github.com/summa-dev/summa-solvency) | Apache badge, **MIT file** | **Reusable** Halo2 solvency protocol |
+| 78 | [`okx/proof-of-reserves`](https://github.com/okx/proof-of-reserves) | **MIT** | OKX's, but published as a tool |
+| 68 | [`nobitex/sigmab`](https://github.com/nobitex/sigmab) | **none** | Private PoR (Iranian exchange) |
+| 50 | [`ElementsProject/reserves`](https://github.com/ElementsProject/reserves) | **CC0-1.0** | **Reusable** Bitcoin PoR tool |
+| 41 | [`mexcmerkle/mexc-merkle-proof-of-reserves`](https://github.com/mexcmerkle/mexc-merkle-proof-of-reserves) | **none** | MEXC publishing its own |
+| 35 | [`BitMEX/proof-of-reserves-liabilities`](https://github.com/BitMEX/proof-of-reserves-liabilities) | NOASSERTION | BitMEX's PoR/PoL tooling |
+
+⇒ 📌 **6 of the top 10 carry no usable grant, and 5 of the top 10 are a single
+exchange's own balance-sheet dump — publication artefacts, not libraries.**
+**The plane's star mass measures how many exchanges were pressured into
+transparency after 2022, not how much reusable supply exists.** The reusable
+subset of the head is three repos: `binance/zkmerkle`, `summa-solvency`,
+`ElementsProject/reserves`.
+
+### 33.7 🔴🔴 `3033-R6` / `T256` — `curl -I https://github.com/...` RETURNED **403 ON 33 OF 33** REPOS. THE INSTRUCTION TO VERIFY URLS THAT WAY IS INOPERATIVE HERE
+
+This pass's own operating instructions say *"Verify every URL before writing it
+(`curl -sI`). A 404 is not a finding."* **Executed literally, that instruction
+produces garbage in this session.**
+
+Measured: 33 GitHub repository URLs, `curl -sI`, **every single one returned
+HTTP 403** — including `apache/fineract`, `hyperledger/fabric` and
+`TauricResearch/TradingAgents`, which are among the most certainly-existing
+repositories in the industry. The agent proxy blocks `github.com` HTML
+uniformly.
+
+🔴 **Both possible readings of a 403 are wrong:** treat it as failure and you
+discard every real repo; treat "not 404" as success and you accept every
+invented one. **The channel carries zero bits about existence.**
+
+✅ **What actually works, measured the same minute on the same 33 URLs:**
+
+| Channel | Result |
+| --- | --- |
+| `curl -sI https://github.com/<slug>` | **403 x 33** — zero information |
+| **`git ls-remote`** | **32 LIVE / 1 DEAD** — discriminates |
+| **`raw.githubusercontent.com`** | served a licence file for every repo that has one |
+| **`search/repositories`** | works, but see `33.8` for its blind spot |
+
+📌 **This reproduces `legal` pass 37's law ("only three channels work on a
+foreign repo") and adds the fourth as a measured NEGATIVE.** Any future pass
+told to verify with `curl -sI` should substitute `git ls-remote` and say why.
+
+### 33.8 🔴🔴 `3033-R7` / `T257` — A CENSUS BUILT FROM `search/repositories` **CANNOT MEASURE ITS OWN BLIND SPOT**
+
+`T245` recorded a fourth verification state: a live repository that
+`search/repositories` cannot see. **This pass measured how big that hole is, and
+then noticed why the measurement is normally impossible.**
+
+Twelve repositories were named from prior knowledge (not from search) and
+queried with the `repo:` qualifier. **Four returned HTTP 422 *"the listed users
+and repositories cannot be searched either because the resources do not exist or
+you do not have permission to view them"* — and all four are LIVE:**
+
+| Repo | `repo:` search | `ls-remote` | `raw` README | Reality |
+| --- | --- | --- | --- | --- |
+| `OpenBB-finance/OpenBB` | **422** | **LIVE** | **200** | Exists; this KB carries it at **75,600★** |
+| `hyperledger/besu` | **422** | **LIVE** | **200** | **Moved** — see `33.9` |
+| `paxosglobal/pax-contracts` | **422** | **LIVE** | 404 | Exists, no README on `main` |
+| `centrehq/centre-tokens` | **422** | **LIVE** | 404 | Exists, no README on `main` |
+
+🔴 **And a broad search for `OpenBB finance terminal` does not return OpenBB at
+all** — the top hit is `samlazs/libre-terminal` at 58★. A ~75k-star project is
+absent from its own most obvious query.
+
+⇒ 🥇🥇 **THE METHODOLOGICAL POINT, WHICH IS LARGER THAN THE DEFECT: all 60 repos
+in this pass's census came FROM `search/repositories`, so by construction 60 of
+60 are search-visible. The blind spot is invisible to any census that uses
+search as its sampling frame — it can only be found by naming repos from outside
+the frame.** This KB's censuses are all search-built. **The 45.0% permissive
+share in `33.6` is a share of the search-visible population, and that
+qualification now belongs on every census this KB has published.**
+
+⚠️ **The CAUSE of the invisibility is NOT measured** (`3033-G7`). Rename
+redirects, indexing lag, an opt-out and a moderation flag would all look
+identical from here. **Do not repeat a guess about it as if it were measured.**
+Note also that `git ls-remote` **follows GitHub's rename redirects**, so
+`ls-remote = LIVE` proves *a* repository answers at that path, **not** that the
+path is current.
+
+### 33.9 🔴 `3033-R8` / `T258` + `3033-R9` / `T259` — TWO CORRECTIONS TO STANDING ROWS, AND A MODIFIED APACHE IN THE ONE PLACE IT MATTERS MOST
+
+**(a) `hyperledger/besu` has left the Hyperledger organisation.** The live
+indexed repository is **[`besu-eth/besu`](https://github.com/besu-eth/besu)**,
+1,875★, Apache-2.0 **canonical** (11,357 B -> 9,984 B / `2fe6060f4405`). The old
+path still answers `ls-remote` via redirect, which is precisely the trap `33.8`
+warns about.
+
+**(b) OpenBB has been repositioned, and the KB's one-line description is now
+wrong.** `agents/top.md` carries it as *"the de facto open market-data access
+layer"*. Its README on the **`develop`** default branch (not `main`) now reads
+**"Open Data Platform by OpenBB (ODP)"**, a *"connect once, consume everywhere"*
+integration layer whose named surfaces include **"MCP servers for AI agents"**.
+Licence re-verified **Apache-2.0 canonical**. ⇒ **It has moved from "where you
+get market data" to "how an agent reaches any licensed data source" — which
+makes it more relevant to this KB, not less, and the row should say so.**
+
+**(c) 🔴🔴 The plane's ONLY MiCA-specific reserve auditor ships a MODIFIED
+Apache-2.0, and the alteration is in the liability clause.**
+[`AAH20/mica-stablecoin-reserve-auditor`](https://github.com/AAH20/mica-stablecoin-reserve-auditor)
+badges **Apache-2.0**; its `LICENSE` is **10,121 B raw**, normalises to
+**9,932 B** against the canonical **9,984 B**, and fails both inherited
+constants. Word-diff against `apache.org` primary gives **three sites, 1,401 ->
+1,394 words**:
+
+| Site | Primary Apache-2.0 | This file | Effect |
+| --- | --- | --- | --- |
+| **§8 Limitation of Liability** | "special, incidental, or **consequential** damages" | "special, incidental, or **exemplary** damages" | 🔴 **`consequential` damages are NO LONGER EXCLUDED** |
+| §4 Redistribution | "...work (an example is provided in the Appendix below)." | "...work." | Appendix/NOTICE pointer removed |
+| (minor) | — | inserted `use,` | wording |
+
+⇒ 🥇 **Consequential damages — lost profits, business interruption — is the
+exposure category that matters in financial services, and it is the one the
+alteration re-admits.** A studio that adopts this repo for a MiCA reserve-audit
+engagement inherits liability that genuine Apache-2.0 excludes, **while the
+GitHub badge says Apache-2.0 and an SPDX scanner agrees.**
+
+📌 **SECOND INDUSTRY CONFIRMING A PATTERN THAT IS NOW WORTH A FLEET LAW.**
+`legal` pass 37 found `ThomasMoreAI/legal-skills-open` altered in **§4(d)
+attribution** and **§9 warranty** and observed that *"the two altered clauses
+are exactly the two a consultancy's legal review reads before adopting."* Here
+the altered clauses are **§4 attribution** and **§8 liability**. ⇒ **Across two
+industries and two unrelated repos, the altered clauses are the
+commercially load-bearing ones and never the boilerplate.** ⚠️ **As in `legal`:
+the WHAT and the WHERE are measured; the ORIGIN and the INTENT are not.**
+
+### 33.10 🥇 `3033-R10` / `T260` + `3033-R14` / `T264` — THE DUTY'S OWN LEGAL PHRASE RETURNS **ZERO** REPOSITORIES, AND `T218`'s INFLATION IS VOCABULARY-SPECIFIC
+
+Discovery probe, quoted phrases, `search/repositories`, with **three invented
+controls**:
+
+| Query | `total_count` | On-domain? |
+| --- | ---: | --- |
+| `"proof of reserves"` | **251** | yes — the engineering term |
+| `"proof of solvency"` | 46 | yes |
+| `"reserve attestation"` | 14 | yes |
+| `"payment stablecoin"` | 8 | yes — the US statutory term |
+| `"reserve composition"` | **2** | **no — 0 of 2** (a CV repo and an IMF data exercise) |
+| `"attestation reconciler"` | 1 | yes (the repo of `33.2`) |
+| **`"redemption at par"`** | **0** | **the duty's own legal phrase has NO code** |
+| `"frobnicated reserve attestation"` *(control)* | **0** | ✅ |
+| `"quantumreserve parlay"` *(control)* | **0** | ✅ |
+| `"zxqvw stablecoin"` *(control)* | **0** | ✅ |
+
+✅ **Invented controls 0/0/0 — the channel is sound and the zeros are real.**
+
+🥇 **`"redemption at par"` = 0.** The phrase that *names the obligation* — the
+one every one of the eight jurisdictions in `33.3` writes into its rulebook —
+matches **no repository on GitHub**. Meanwhile the engineering phrase for one
+narrow technique matches 251. ⇒ 📌 **This KB's Trend 13 ("discovery debt is
+vocabulary-shaped") gets its sharpest instance yet: the legal vocabulary and the
+engineering vocabulary of the same duty DO NOT INTERSECT AT ALL.** A studio
+searching the way a lawyer talks finds nothing and concludes there is no supply;
+a studio searching the way a cryptographer talks finds 251 repos and concludes
+the duty is solved. **Both are wrong, and `33.2` says why.**
+
+🔧 **`T264` corrects `T218`.** `T218` found that unquoted multi-word GitHub
+search *"inflates up to infinitely"*. On this plane the inflation is
+**251 -> 297 = 1.18x**. ⇒ **The inflation factor is a property of the
+vocabulary, not of the search engine.** `T218`'s blacklist should record which
+query classes it was measured on; "always quote" remains correct advice, but
+"unquoted is useless" is not true here.
+
+### 33.11 Conflicts printed unresolved, and informed gaps
+
+Printed rather than chosen, per this KB's standing rule:
+
+| Conflict | Source A | Source B | My handling |
+| --- | --- | --- | --- |
+| **Colombia VASP status** | converging on a FATF-aligned VASP regime with Chile and Peru | **no dedicated VASP licensing framework** | **Unresolved.** B is the more specific claim; neither verified against the Superintendencia Financiera |
+| **UK policy-statement date** | Skadden: "over the course of **June 2025**" | BoE, FCA PS26/10, PwC: **June 2026** | **Almost certainly a typo in A**, but recorded, not silently corrected |
+| **US rule finality** | "as of 2026-10-28 only the OCC rule is final" | FDIC final rule approved **2026-12-10** | **Both true in sequence** — the statutory deadline was 2026-07-18 and was missed |
+| **Mexico stablecoin framework** | "moving towards a stablecoin-specific framework" | "**if enacted**, would add a local-currency regime" | **Not enacted.** Treated as proposal |
+
+**Informed gaps — written down because silence looks exactly like coverage:**
+
+| id | Gap |
+| --- | --- |
+| **`3033-G1`** | **All primary regulatory text on this plane is unreadable from here** (`T253`, 12/12 hosts). Every regulatory claim this pass is secondary. **Structural; do not burn a sweep re-probing** |
+| **`3033-G2`** | **Japan**: no reserve or redemption rule located. Only finding is a route for foreign stablecoins via registered intermediaries |
+| **`3033-G3`** | **UAE**: escrow custody + monthly disclosure attested, **redemption timing not located** |
+| **`3033-G4`** | **Singapore**: the redemption timeframe is **genuinely unset** (MAS consultation closed 2026-10-16). This is a real indeterminacy, not a measurement failure — the distinction matters |
+| **`3033-G5`** | **HKMA's supervision guideline was not read** — `www.hkma.gov.hk` is DNS/policy-blocked. Paragraph numbers and the attestation cadence are unmeasured |
+| **`3033-G6`** | **MEA: no product layer, nth consecutive pass.** Consistent with `3032-G4` and `legal` `3036-G3` |
+| **`3033-G7`** | **The cause of `OpenBB`'s search invisibility is unmeasured** (`T257`). Rename, lag, opt-out and moderation are indistinguishable from here |
+| **`3033-G8`** | **No repository was EXECUTED — eighth consecutive pass.** Licences, metadata and READMEs were measured; not one prover was run. `ElementsProject/reserves` is the cheapest candidate and `3032-G8`'s successor |
+| **`3033-G9`** | **The market figures (~$310-316B total, ~83% Tether+Circle) are vendor/secondary** and mutually consistent only because they share a DefiLlama snapshot |
+| **`3033-G10`** | **`3032-G7` NOT closed** — Germany's national wallet repos were nominated by pass 32 as "cheap and high value" and this pass ran a different plane. It remains open and still cheap |
+
+### 33.12 Sealed-envelope score — **2 HIT, 3 SPLIT, 3 FAIL**, and all three point estimates missed
+
+Envelope `compose/predictions_pass33.md`, **6,463 B / `sha256 fee455f29f86`**,
+sealed `2026-12-12T08:36:56Z` before the first search, left byte-verifiable.
+
+| id | Prediction | Result | Measured |
+| --- | --- | --- | --- |
+| `33-P1` | `"proof of reserves"` total = **55 ± 13** | 🔴 **FAIL** | **251** — 4.6x the point, far outside [42,68] |
+| `33-P2` | permissive share = **60% ± 14pp** | 🔴 **FAIL** | **45.0%** — outside [46,74] **by 1.0pp** |
+| `33-P3` | day-count jurisdictions = **4 ± 1** | 🔴 **FAIL** | **2** — outside [3,5] |
+| `33-P4` | 0 permissive attestation repos **and** >= 5 permissive PoR repos | 🟡 **SPLIT** | second half **HIT** (10); first half **FAILED** — 4 permissive attestation repos exist, with **5 stars between them** |
+| `33-P5` | EMEA holds the strictest instrument, NA/APAC the running code | 🟢 **HIT** | BoE: 30% unremunerated central-bank deposits, £40bn cap, 24h redemption; largest live permissive codebase `binance/zkmerkle` 204★ |
+| `33-P6` | the by-stars head is **not** an implementation; it is an exchange artefact | 🟡 **SPLIT** | It **is** an exchange artefact (Bitget) **and** it **is** an implementation. **My own wording conflated two claims** |
+| `33-P7` | Brazil has zero reserve-duty implementations; LATAM supplies **rails** | 🟡 **SPLIT** | First half **HIT** and stronger than predicted — Brazil imposes **no reserve duty at all**. Second half **WRONG**: LATAM's one artefact is `solanabr/solana-stablecoin-standard`, MIT, 10★, **ARCHIVED** — a token standard, neither rail nor reserve |
+| `33-P8` | >= 1 repo offered by a source will not exist | 🟢 **HIT** | `poloniex/tools-go-merkle-verify` — `ls-remote` **DEAD(rc=128)** + `repo:` search **422**. Both channels negative |
+
+🥇🥇🥇 **THE SCORE IS THE INSTRUMENT WORKING.** `legal` pass 37 recorded 8/8 as
+a **failure** of the envelope — predictions that cannot fail are decorations —
+and prescribed **three point estimates with `Y/X <= 0,25` and no re-run of an
+inherited probe**. That prescription was followed, and **all three point
+estimates missed.** Each miss produced a finding that the corresponding hit
+would not have:
+
+- **`33-P1`'s miss** produced `T264` — I went looking for why I was 4.6x low and
+  found that `T218`'s inflation law is vocabulary-specific.
+- **`33-P2`'s 1.0pp miss** killed "crypto is permissive by default" and pulled
+  the plane's permissive share next to pass 31's identity-plane number. **A hit
+  at 46.0% would have confirmed a false belief.**
+- **`33-P3`'s miss** produced the pass's most sellable fact: the UK's two
+  deadlines for one token (`33.3`).
+
+📌 **And the inherited probe was EXECUTED, NOT PREDICTED — which is how `T251`
+was found.** Had the licence invariants been written as predictions, the
+reproduction would have been scored "hit" on the lengths and the recipe split
+would have stayed invisible for a fourth pass.
+
+⚠️ **`33-P6` is a lesson about envelope WRITING, not about the plane: a
+prediction containing two claims joined by "i.e." cannot be scored, because the
+two halves came apart.** Next pass: one claim per id.

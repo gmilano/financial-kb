@@ -1,13 +1,111 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-12 (pass 33)
+
+**Substrate and licence movement on the reserve-and-redemption plane.** Verified
+by **`git ls-remote`** + `search/repositories`, licence content read over
+`raw.githubusercontent.com` and classified **by content, not badge**
+(`T251`-`T261`).
+
+🔴 **Channel correction that changes how every row in this file should be
+re-verified: `curl -sI https://github.com/<slug>` returned HTTP 403 on 33 of 33
+repositories** — including `apache/fineract` and `hyperledger/fabric`. The
+channel carries **zero bits** about existence (`T256`). Use `git ls-remote`.
+
+| Repo | Licence (measured) | Stars | Branch | Last push | Movement |
+| --- | --- | ---: | --- | --- | --- |
+| [`besu-eth/besu`](https://github.com/besu-eth/besu) | **Apache-2.0 CANONICAL** (11,357 B -> 9,984 B / `2fe6060f4405`) | **1,875** | `main` | 2026-12 | 🔴 **MOVED — `hyperledger/besu` has left the Hyperledger org.** The old path still answers `ls-remote` **via redirect**, which is exactly why `ls-remote = LIVE` does not prove a path is current |
+| [`OpenBB-finance/OpenBB`](https://github.com/OpenBB-finance/OpenBB) | **Apache-2.0 CANONICAL** (11,476 B -> 9,984 B) | ⚠️ **unverifiable** | **`develop`** | — | 🔴 **REBRANDED to "Open Data Platform by OpenBB (ODP)"**, now positioned as a "connect once, consume everywhere" layer serving **"MCP servers for AI agents"**. **Default branch is `develop`, not `main`**, and the repo is **invisible to `search/repositories`** |
+| [`circlefin/stablecoin-evm`](https://github.com/circlefin/stablecoin-evm) | **Apache-2.0 CANONICAL** (11,357 B -> 9,984 B) | **815** | `master` | 2026-08-12 | **The actual USDC contract suite** — the issuer-side substrate of the whole plane, and permissive. Licence on `master`, not `main` |
+| [`binance/zkmerkle-proof-of-solvency`](https://github.com/binance/zkmerkle-proof-of-solvency) | **MIT** 1,064 B | **204** | `main` | 2026-11-23 | The plane's largest **reusable** codebase; APAC-origin. Confirms `32.7`'s inversion on a second plane |
+| [`ElementsProject/reserves`](https://github.com/ElementsProject/reserves) | **CC0-1.0** 7,049 B | 50 | `master` | 2023-10-25 | **CC0 is the most permissive grant on the plane** — a public-domain dedication, no attribution condition at all |
+| [`bbuenz/provisions`](https://github.com/bbuenz/provisions) | **MIT by content** — badge `NOASSERTION` | 14 | — | 2016-01-10 | **Badge-vs-bytes FALSE NEGATIVE.** Reference implementation of the *Provisions* paper: the academic origin of this entire layer, discarded by any badge-only filter |
+| [`bitcoindevkit/bdk-reserves`](https://github.com/bitcoindevkit/bdk-reserves) | **Apache-2.0 OR MIT at your option** (693 B **selector** file) — badge `NOASSERTION` | 20 | `main` | 2026-10-13 | 🥇 **ELEVENTH CAUSE OF `NOASSERTION`, and it is maximally permissive**: the `LICENSE` file is not a licence, it is a **choice between two** |
+| [`gateio/proof-of-reserves`](https://github.com/gateio/proof-of-reserves) | GPL-3.0 | 421 | — | 2026-07-16 | ⚠️ **ARCHIVED and copyleft.** Second most-starred artefact on the plane and adoptable by nobody |
+| [`solanabr/solana-stablecoin-standard`](https://github.com/solanabr/solana-stablecoin-standard) | **MIT** | 10 | — | **2026-03-23** | ⚠️ **ARCHIVED.** The **only** LATAM-origin artefact located on this plane — a token standard, not a rail, not a reserve tool |
+| `poloniex/tools-go-merkle-verify` | — | — | — | — | 🔴 **DOES NOT EXIST.** Offered by a search summary as a real Go verifier; `ls-remote` **DEAD (rc=128)** and `repo:` search **HTTP 422**. Both channels negative |
+
+### 🥇🥇🥇 `T251` — the licence-fingerprint recipe this file has been citing is **two** recipes
+
+Pass 28 left an open defect: the fingerprint column *"reproduces under none of
+~90 recipe/digest combinations despite exact byte matches."* **Closed.**
+
+Measured against `apache.org/licenses/LICENSE-2.0.txt` (HTTP 200, 11,358 B):
+
+| Normalisation | Bytes | Published recipe (`tr -d '[:space:]'`) | **Plain `sha256`** | KB constant |
+| --- | ---: | --- | --- | --- |
+| Apache canonical | **9,984** | `c3268f7aaefe` | **`2fe6060f4405`** ✅ | `2fe6060f4405` |
+| Apache collapsed | **9,028** | `c3268f7aaefe` | **`efc42672d5e2`** ✅ | `efc42672d5e2` |
+
+🔴 **The published recipe gives one hash for both rows** — stripping all
+whitespace makes the collapse step a no-op — **so it cannot have produced
+`T242`'s two constants.** They were made with **plain `sha256` of the normalised
+slice**.
+
+✅ **But the MIT column in `agents/top.md` reproduces under the published recipe
+exactly**: `sbom-tool/sbom-tools` is carried as *"MIT 1,067 B `9765b95d7725`"*
+and measures **1,067 B / `9765b95d7725`** under strip-all-whitespace
+(plain `sha256` gives `b94d24cbb394`).
+
+⇒ 📌 **Two functions, one published sentence.** A later pass that picks one
+recipe and sweeps the whole table will conclude half of it is corrupt. **It is
+not corrupt — it is heterogeneous, and nobody wrote down which column used
+which.** 🔬 **Apache canonical invariant: 4 of 4 this pass across four raw sizes
+(11,357 / 11,358 / 11,476 B).** And two files of **identical** 11,357 B raw
+length produced **different** strip-hashes while both normalised to the
+canonical constant — the difference sits in the Appendix, outside the operative
+terms. **Length is not a licence test.**
+
+### 🔴🔴 `T257` — this file's census method has a blind spot it cannot see
+
+Twelve repositories named from prior knowledge (**not** from search) were
+queried with `repo:`. **Four returned HTTP 422 and all four are LIVE:**
+`OpenBB-finance/OpenBB` (~75k★), `hyperledger/besu`,
+`paxosglobal/pax-contracts`, `centrehq/centre-tokens`. A broad search for
+`OpenBB finance terminal` **does not return OpenBB at all** — the top hit is
+`samlazs/libre-terminal` at 58★.
+
+⇒ 🥇🥇 **Every census in this file was built from `search/repositories`, so by
+construction 100% of every census is search-visible. The blind spot is
+structurally invisible to the sampling frame** and can only be found by naming
+repos from outside it. **The 45.0% permissive share published this pass is a
+share of the search-visible population**, and that qualification belongs on
+every census this KB has ever printed. ⚠️ **The CAUSE is unmeasured
+(`3033-G7`) — rename, indexing lag, opt-out and moderation are
+indistinguishable from here.**
+
+### Discovery probe — invented controls 0/0/0, and the duty's own phrase returns nothing
+
+| Query | `total_count` |
+| --- | ---: |
+| `"proof of reserves"` | **251** |
+| `"proof of solvency"` | 46 |
+| `"reserve attestation"` | 14 |
+| `"payment stablecoin"` | 8 |
+| `"reserve composition"` | **2** — **0 of 2 on-domain** (a CV repo, an IMF data exercise) |
+| **`"redemption at par"`** | **0** |
+| `"frobnicated reserve attestation"` *(control)* | **0** ✅ |
+| `"quantumreserve parlay"` *(control)* | **0** ✅ |
+| `"zxqvw stablecoin"` *(control)* | **0** ✅ |
+
+🥇 **`"redemption at par"` — the phrase every one of the eight jurisdictions
+writes into its rulebook — matches NO repository.** The engineering phrase for
+one narrow technique matches 251. **The legal vocabulary and the engineering
+vocabulary of the same duty do not intersect at all** (`T260`), which is the
+sharpest instance yet of this KB's Trend 13.
+
+🔧 **`T264` corrects `T218`:** unquoted-vs-quoted inflation here is
+**297 / 251 = 1.18x**, not unbounded. **The inflation factor is a property of the
+vocabulary, not of the search engine.**
 
 ## 2026-12-11 (pass 32)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Composition Patterns — Financial Services
@@ -6607,3 +6607,252 @@ standing authorisation that every participant must support.
 mandate and emits the fiscal document, with the mandate's scope auditable.
 ⚠️ **Belvo's Open Finance MCP layer is commercial, not open source** — name it as
 a buy option, never as a fork.
+
+## Pattern 138 — The N-MFP reserve-evidence pipeline, which only the US makes possible (North America)
+
+**Why here and nowhere else.** The US is the only one of eight censused
+jurisdictions where reserve evidence exists as a **structured public filing**
+rather than a PDF addressed to a regulator (`33.3`). Circle's reserves sit in a
+registered money-market fund, so they surface in **SEC Form N-MFP**.
+
+**Wiring.**
+
+1. **Ingest.** Fork [`ranajahanzaib/genius-act-stablecoin-attestation-reconciler`](https://github.com/ranajahanzaib/genius-act-stablecoin-attestation-reconciler)
+   (**MIT**, 3★, pushed 2026-12-11). Its N-MFP adapter already discovers and
+   parses **Circle Reserve Fund series `S000077205`, registrant CIK
+   `0000844779`**, and stores **hash-addressed immutable source artefacts** with
+   manifests. Keep that storage model — it is the audit trail.
+2. **Arithmetic.** Keep its `Money` type (signed ten-thousandths in `i128`).
+   **Do not substitute a float.** A reserve shortfall measured in floats is not
+   evidence.
+3. **Settle against the ledger.** Reconcile fund holdings to issued supply using
+   [`apache/fineract`](https://github.com/apache/fineract) (**Apache-2.0**,
+   2,719★) as the account/ledger surface, and on-chain supply read from
+   [`circlefin/stablecoin-evm`](https://github.com/circlefin/stablecoin-evm)
+   (**Apache-2.0 canonical**, 815★) — the real USDC contract suite, so `totalSupply`
+   semantics come from the issuer's own code rather than a block explorer.
+4. **Build the four missing subsystems.** The repo states plainly that
+   **Circle/Tether report extraction, blockchain indexing, regulatory
+   evaluation and report generation are NOT implemented.** Those four are the
+   engagement; the skeleton is free.
+5. **Agent boundary.** Put the LLM on *report extraction* and *applicability*
+   only. The comparison itself must stay deterministic and must be able to
+   return `NOT_COMPARABLE`.
+
+**What you sell.** A two-business-day redemption attestation that survives an
+examiner asking "as of when, and against which scope?" — the OCC cap and the
+FDIC rule (approved 2026-12-10, effective **2027-01-18**) both bite on that
+number.
+
+## Pattern 139 — The dual-SLA redemption engine (EMEA)
+
+**The requirement nobody has built, and it is an architecture problem, not a
+compliance document.** The same sterling token owes **24 hours** (BoE systemic
+regime) or **end of the next business day** (FCA regime) depending on whether HM
+Treasury has recognised it as systemic — **a decision taken after issuance**
+(`33.3`). The issuer cannot know its own SLA at build time.
+
+**Wiring.**
+
+1. **Build for the stricter number and prove the looser one.** One redemption
+   queue with a **24-hour** internal deadline, emitting evidence against both
+   clocks so the same engine satisfies either designation without a migration.
+2. **Start the clock correctly.** The FCA adjusted timelines so **KYC completes
+   before the redemption period begins** — so the engine needs two timestamps
+   (`request_received`, `cdd_complete`) and must report against the second. Most
+   implementations will have one and be wrong.
+3. **Evidence the trust.** Both regimes impose a **statutory trust** over
+   backing assets (FCA PS26/10; BoE confirmed). Per-request segregation
+   evidence, not a month-end reconciliation.
+4. **Model the backing split as arithmetic.** BoE: **30% unremunerated
+   central-bank deposits** (reduced from 40%), **70% short-term gilts**, plus a
+   temporary **£40bn per-coin issuance guardrail**. That is a deterministic
+   liquidity model — build it as a constraint solver, not a dashboard.
+5. **Substrate.** [`besu-eth/besu`](https://github.com/besu-eth/besu)
+   (**Apache-2.0 canonical**, 1,875★) for a permissioned issuance chain — note
+   this has **moved out of the `hyperledger` org**.
+
+🔴 **Do not reuse `AAH20/mica-stablecoin-reserve-auditor` without a licence
+review**: its Apache-2.0 is modified in **§8**, re-admitting **consequential
+damages** (`T259`). For a MiCA engagement that is the exposure category that
+matters.
+
+## Pattern 140 — The attestation wrapper over an MIT prover, sold where the licences already exist (APAC)
+
+**Why Hong Kong.** It is the only jurisdiction on the plane with **licences
+actually granted** (two entities, HKMA, 2026-04-10) **and** a published
+**independent attestation and audit** duty on reserve assets. The buyer is
+named.
+
+**Wiring.**
+
+1. **Take the prover as given.** [`binance/zkmerkle-proof-of-solvency`](https://github.com/binance/zkmerkle-proof-of-solvency)
+   (**MIT**, 1,064 B licence, 204★, pushed 2026-11-23) is a complete zk-SNARK
+   solvency prover. **Do not reimplement it** — the cryptographic half of this
+   duty is finished and permissive.
+2. **Alternative prover** if Halo2/Solidity verification fits better:
+   [`summa-dev/summa-solvency`](https://github.com/summa-dev/summa-solvency)
+   (**MIT file**, badge says Apache-2.0 — cite the file, not the badge).
+3. **Build the wrapper, which is the whole deliverable.** Map prover output onto
+   an **attestation an auditor will sign**: reserve asset classes per Schedule 2,
+   segregation from issuer assets, per-stablecoin-type management, and the
+   as-of-date discipline from Pattern 138.
+4. **Honour the standard, not a number.** HK redemption is *"as soon as
+   practicable"*, so the engine must evidence **promptness** rather than hit a
+   deadline — a materially different report. Singapore's number **does not exist
+   yet** (MAS consultation closed 2026-10-16, `3033-G4`), so do not hard-code
+   one; make it configuration.
+5. **Reserve currency constraint.** MAS's proposal requires reserves in the
+   **peg currency** — model currency-of-peg as a first-class field, because the
+   HK/SG split will force it.
+
+⚠️ **`www.hkma.gov.hk` is policy-blocked from this session** (`3033-G5`), so the
+guideline's paragraph numbers and attestation cadence are **unmeasured**. Read
+the guideline before quoting a frequency to a client.
+
+## Pattern 141 — The Res. 521 FX-classification layer, which is the only live stablecoin duty in the region (LATAM)
+
+🔴 **Start by not selling the wrong thing.** Brazil's Resolutions 517/519/520/521
+impose **no issuer reserve duty, no redemption deadline and no attestation
+obligation** (`33.3`). **Selling a reserve-attestation dossier into Brazil sells
+a compliance Brazilian law does not require** — the same error `legal` pass 37
+caught when an EU Annex III dossier was aimed at a private law firm.
+
+**What is actually due.** Res. 521 treats international payments, **fiat-pegged
+stablecoins** and **self-custody transfers** as **foreign-exchange operations**;
+detailed virtual-asset FX **reporting began May 2026**; **self-custody wallet
+holders must be identified**. Res. 520 (effective **2026-02-02**) adds
+governance, risk, cybersecurity, customer protection and **asset segregation**.
+
+**Wiring.**
+
+1. **Classifier.** Decide per transfer whether it is an FX operation under Res.
+   521. This is the agent-shaped component: the inputs are counterparty,
+   corridor, instrument and custody model, and the rule is prose.
+2. **Counterparty identification.** Attach identity to self-custody
+   counterparties — reuse the identity-plane substrate from pass 31 rather than
+   rebuilding it.
+3. **Reporting.** Emit the detailed FX report. Treat the schema as versioned
+   external input; `www.bcb.gov.br` is **policy-blocked from here**
+   (`3033-G1`), so the normative text must be read on the client side.
+4. **Segregation evidence** under Res. 520, which *is* reusable from Pattern
+   138's trail.
+5. 🔴 **Do not build on [`solanabr/solana-stablecoin-standard`](https://github.com/solanabr/solana-stablecoin-standard)**
+   (**MIT**, 10★) — it is the only LATAM-origin artefact on the plane and it is
+   **ARCHIVED** since 2026-03-23.
+
+**Why the region is worth it anyway.** Stablecoins are **>60% of Argentina's
+crypto volume**; **Bitso settled ~10% of US-Mexico remittances** on stablecoin
+rails in 2024; Mexico is the largest single remittance corridor on earth
+(USD 61.8bn in 2025). **The highest utilisation on earth, with one archived MIT
+repo on the duty.**
+
+## Pattern 142 — The licence-recipe audit, which this KB needed for five passes (Global)
+
+**The problem.** Pass 28 recorded that this KB's fingerprint column *"reproduces
+under none of ~90 recipe/digest combinations despite exact byte matches"* and the
+defect stayed open for five passes. **The cause is that two recipes are in use
+under one published name** (`T251`).
+
+**The recipe, executable. Run it; do not reimplement it.**
+
+```
+# 1. canonical Apache slice: strip \r, cut TERMS AND CONDITIONS -> END OF ...,
+#    EXCLUDING the 27-byte marker
+# 2. two fingerprints of that slice, because this KB uses BOTH:
+#      plain      : sha256(slice)[:12]                  -> Apache constants
+#      stripped   : sha256(re.sub(r'\s+','',slice))[:12] -> the MIT column
+# 3. collapsed variant: ' '.join(slice.split()) then the same two
+```
+
+| Normalisation | Bytes | Plain `sha256` | Strip-all-whitespace |
+|---|---:|---|---|
+| Apache canonical | **9,984** | **`2fe6060f4405`** ✅ constant | `c3268f7aaefe` |
+| Apache collapsed | **9,028** | **`efc42672d5e2`** ✅ constant | `c3268f7aaefe` |
+| MIT (`sbom-tool/sbom-tools`) | 1,067 raw | `b94d24cbb394` | **`9765b95d7725`** ✅ constant |
+
+**Decision rule.** Canonical match -> *Apache-2.0 canonical*. Canonical fails but
+collapsed matches -> *verbatim grant, non-canonical wrapping* (**not** a modified
+licence). Both fail -> **word-diff against `apache.org` primary** and name the
+clause. That last step is what located the §8 alteration in `T259`, and it is
+the only step that distinguishes a re-wrapped licence from an altered one.
+
+📌 **Verified 4 of 4 this pass** across raw sizes 11,357 / 11,358 / 11,476 B.
+**Two files of identical 11,357 B length gave different strip-hashes while both
+normalised to the canonical constant** — the Appendix differs, the operative
+terms do not. **Byte-length is not a licence test, in either direction.**
+
+## Pattern 143 — The two-channel repository verification harness, replacing an instruction that does not work (Global)
+
+**Why.** This KB's operating instructions say to verify repository URLs with
+`curl -sI`. **Measured this pass: HTTP 403 on 33 of 33 repositories**, including
+`apache/fineract` and `hyperledger/fabric` (`T256`). The channel carries **zero
+bits**: treat 403 as failure and you discard every real repo; treat "not 404" as
+success and you accept every invented one.
+
+**The harness.**
+
+| Channel | Use it for | Measured this pass |
+|---|---|---|
+| **`git ls-remote https://github.com/<slug>`** | existence | **32 LIVE / 1 DEAD** — discriminates |
+| **`raw.githubusercontent.com/<slug>/<branch>/<file>`** | licence **content**, 8 spellings x 2 branches | served every licence that exists |
+| **`search/repositories` with `repo:<slug>`** | stars, push date, archived flag | ⚠️ **missed 4 of 12** live hand-named repos |
+| `curl -sI https://github.com/<slug>` | **nothing** | 🔴 403 x 33 |
+
+**Four verification states, and the fourth is the dangerous one.**
+
+1. `ls-remote` LIVE + search visible -> **exists**
+2. `ls-remote` DEAD + search 422 -> **does not exist** (e.g. `poloniex/tools-go-merkle-verify`)
+3. `ls-remote` LIVE + search 422 -> **exists but is invisible to search**
+   (`OpenBB-finance/OpenBB`, `hyperledger/besu`) — and `ls-remote` **follows
+   rename redirects**, so this state often means **MOVED**
+4. search visible + no licence file served -> **exists, no grant** (46.7% of
+   this plane)
+
+🥇🥇 **The methodological warning that belongs in every census:** all 60 repos in
+this pass's census came **from** `search/repositories`, so 60 of 60 are
+search-visible **by construction**. **A search-built census cannot measure its
+own blind spot** — it is only findable by naming repos from outside the sampling
+frame. Always report a census share as *"of the search-visible population"*.
+
+**Invented controls are mandatory.** Three nonsense phrases
+(`"frobnicated reserve attestation"`, `"quantumreserve parlay"`,
+`"zxqvw stablecoin"`) returned **0/0/0**, which is what licenses the plane's real
+zeros — above all `"redemption at par"` **= 0 repositories** (`T260`).
+
+## Pattern 144 — The applicability engine: one reconciliation core, four regional adapters (Global)
+
+**The law this pass measured.** One regulatory concept produces **four
+different deliverables**, because the duty's **FORM** differs by region, not just
+its deadline (`33.2`, `intel/market.md`):
+
+| Region | The duty IS | Adapter |
+|---|---|---|
+| **North America** | a **number** (2 business days) + a **structured SEC filing** | N-MFP ingestion (Pattern 138) |
+| **EMEA** | a **standard**, split by post-issuance systemic designation | dual-SLA engine (Pattern 139) |
+| **APAC** | a **standard** + an **independent attestation** duty | attestation wrapper (Pattern 140) |
+| **LATAM** | **no issuer duty** — an **FX perimeter** | FX classifier (Pattern 141) |
+
+⇒ 🔴 **A "global stablecoin compliance product" is not a product.** Sell the
+**reconciliation core** — the part a client cannot buy — and one adapter per
+engagement.
+
+**The core's three invariants**, taken from the only open artefact that gets
+them right:
+
+1. **No financial conclusion without reconciliation.** Scopes and as-of dates
+   must match or the answer is `NOT_COMPARABLE`.
+2. **No regulatory finding without applicability.** Whether a rule binds a token
+   depends on designations made **after** issuance (HM Treasury systemic
+   recognition; EBA significance — USDC designated the EU's first significant
+   EMT on 2026-10-14, dual supervision from 2026-11-12). **The applicability
+   check is a first-class component, not a config flag.**
+3. **No finding without evidence.** Hash-addressed immutable sources; honest
+   empty states (`NOT_CONFIGURED`) instead of placeholder figures.
+
+🥇 **Why this is a build and not a fork.** The attestation layer's entire open
+supply is **four permissive repos with five stars between them**, against
+**1,701** on the cryptographic layer beside it — **at the same permissive share
+(50% vs 56%)**. The licence is not the obstacle and the code is not the
+obstacle. **Nobody has integrated it**, in any region, and **no open-source
+agentic reserve-monitoring project exists at all** (`33.12`).

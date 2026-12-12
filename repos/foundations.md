@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Foundational Repositories — Financial Services
@@ -3434,3 +3434,66 @@ is refused (`T250`). That is how every licence file, the `manifest.json`
 probe as the content channel of record;** `gh api search/repositories` stays the
 metadata channel, and `git ls-remote` the existence channel — and see `T245`,
 because those two channels **disagree** on at least one live repo.
+
+## Pass 33 (2026-12-12) — the reserve-and-redemption substrate: the issuer's own contract is permissive and the auditor's tool is not
+
+**Plane: the duty to back a payment token with reserves and honour redemption at
+par.** Full argument in `intel/trends.md` `## 33`. Licences **byte-verified** by
+content over `raw.githubusercontent.com` (8 filename spellings x 2 branches),
+**not** read off the badge — this pass measured a **3-in-60** badge-vs-bytes
+disagreement rate with errors in **both** directions (`T261`).
+
+🔴 **Verification-channel correction, and it applies to every row in this
+file.** `curl -sI https://github.com/<slug>` returned **HTTP 403 on 33 of 33**
+repositories, including `apache/fineract`. **It cannot verify anything here.**
+The discriminating channels are **`git ls-remote`** (32 LIVE / 1 DEAD this pass)
+and **`raw.githubusercontent.com`**. See `33.7` / `T256`.
+
+### The foundational layer for this plane, verified 2026-12-12
+
+| Repo | Licence (measured) | Stars | Branch | Last push | Why it is foundational |
+|---|---|---|---|---|---|
+| https://github.com/circlefin/stablecoin-evm | **Apache-2.0 CANONICAL** (11,357 B -> **9,984 B / `2fe6060f4405`**) | **815** | `master` | 2026-08-12 | 🥇 **The actual USDC contract suite — the issuer-side substrate of the entire plane, published permissively by the issuer that the EBA just designated the EU's first significant EMT.** Start here for any token-side work; note the licence lives on `master` |
+| https://github.com/binance/zkmerkle-proof-of-solvency | **MIT** 1,064 B (content-verified 2/3 markers) | **204** | `main` | 2026-11-23 | **The plane's largest live reusable codebase**: a complete zk-SNARK solvency prover for a centralised exchange. The cryptographic half of the duty, finished and permissive |
+| https://github.com/summa-dev/summa-solvency | **MIT** file (`LICENSE-MIT@master`, 1,137 B) — badge says Apache-2.0 | 99 | `master` | 2024-08-26 | Halo2 zk proof-of-solvency: Rust prover + Solidity verifier contracts. **Licence splits by file and the badge reports one half** — a `T261` case |
+| https://github.com/ElementsProject/reserves | **CC0-1.0** 7,049 B | 50 | `master` | 2023-10-25 | Blockstream's Bitcoin proof-of-reserves tool. **CC0 is a public-domain dedication — the most permissive grant on the plane, with no attribution condition at all.** Cheapest repo to actually EXECUTE (`3033-G8`) |
+| https://github.com/bbuenz/provisions | **MIT by content** — badge `NOASSERTION` | 14 | — | 2016-01-10 | Reference implementation of the **Provisions** privacy-preserving proof-of-solvency paper — **the academic origin of this whole layer**. 🔴 **A badge-only filter discards it** |
+| https://github.com/bitcoindevkit/bdk-reserves | **Apache-2.0 OR MIT at your option** (693 B selector) — badge `NOASSERTION` | 20 | `main` | 2026-10-13 | Proof-of-reserves for the Bitcoin Dev Kit, and an **eleventh cause of `NOASSERTION`**: the file is a **choice between two permissive licences**, i.e. maximally permissive, the opposite of unlicensed |
+| https://github.com/apache/fineract | **Apache-2.0** | **2,719** | — | **2026-12-11** | The core-banking substrate a reserve/redemption engine has to settle against. Actively developed (push the day before this pass) |
+| https://github.com/besu-eth/besu | **Apache-2.0 CANONICAL** (11,357 B -> 9,984 B) | **1,875** | `main` | 2026-12 | 🔴 **CORRECTION: `hyperledger/besu` has MOVED out of the Hyperledger org.** The EVM client for a permissioned issuance chain |
+| https://github.com/hyperledger/fabric | **Apache-2.0** | **16,798** | — | **2026-12-11** | Permissioned-ledger substrate for tokenised-deposit work — where the bank-side volume actually is (~$4tn/yr transferred vs ~$400bn stablecoin payments) |
+| https://github.com/digital-asset/daml | **Apache-2.0** | 922 | — | **2026-12-12** | The Canton/Daml contract language. A **three-repo Canton cluster** showed up in this plane's census (`Rocky-exchange/Canton-Assurance-Layer` Apache-2.0, `Moonsong-Labs/canton-apps`, `Jatinp26/Canton_Stablecoin_ref`) — the institutional corner of the plane |
+
+### Licence metrology — the Apache recipe was wrong in the file that publishes it
+
+🥇🥇🥇 **`T251` closes pass 28's open defect.** The recipe published at
+`agents/top.md:2730` (`tr -d '[:space:]' | sha256sum | cut -c1-12`) **cannot**
+reproduce `T242`'s two Apache constants, because stripping all whitespace makes
+the collapse step a no-op and both constants collapse to `c3268f7aaefe`. The
+Apache constants were produced by **plain `sha256` of the normalised slice**
+(`2fe6060f4405` canonical, `efc42672d5e2` collapsed — both reproduced against
+`apache.org` primary this pass). **The MIT column reproduces under the published
+recipe instead** (`sbom-tool/sbom-tools`, 1,067 B / `9765b95d7725`, exact).
+
+⇒ 📌 **Two functions under one published sentence. Do not "fix" either column;
+record which recipe each uses.** 🔬 **Apache canonical invariant now 4 of 4
+across raw sizes 11,357 / 11,358 / 11,476 B**, and two files of identical
+11,357 B length gave different strip-hashes while both normalising to the
+canonical constant — **the Appendix differs, the operative terms do not.
+Byte-length is not a licence test** (this KB already knew that from pass 31's
+eleven-length Apache finding; now the positive case is nailed too).
+
+### Probe-path note — the one repo on this plane whose licence is a trap
+
+[`AAH20/mica-stablecoin-reserve-auditor`](https://github.com/AAH20/mica-stablecoin-reserve-auditor)
+badges **Apache-2.0** and is **not** Apache-2.0: 10,121 B raw, normalising to
+**9,932 B** against the canonical 9,984 B. Word-diff against primary gives three
+sites, and the load-bearing one is **§8 Limitation of Liability**, where
+*"consequential"* has become *"exemplary"* — **so consequential damages are no
+longer excluded.** §4 also loses its Appendix/NOTICE pointer.
+
+📌 **Second industry confirming:** `legal` pass 37 found the same shape on a
+different repo (§4(d) attribution + §9 warranty). **Across two industries the
+altered clauses are the commercially load-bearing ones and never the
+boilerplate.** ⚠️ **Measured: the what and the where. Not measured: the origin
+or the intent.**

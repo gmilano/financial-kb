@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -3077,3 +3077,101 @@ engagement the licence is permissive in every case: this tier is buildable.**
 above), and **two of the top four by stars are stale or unlicensed.** `T32`
 confirmed again: never sort this table by stars without reading the two columns
 to the right.
+
+## Pass 33 (2026-12-12) — the reserve-and-redemption plane: the duty's own layer is MIT and has five stars between four repos
+
+**Plane: the obligation to back a payment token with reserves and honour
+redemption at par.** Verified virgin before opening (`GENIUS` 0 prior hits,
+`proof of reserve` 0, `tokenised deposit` 0). Full reasoning in
+`intel/trends.md` `## 33`; envelope `compose/predictions_pass33.md`
+(**6,463 B / `sha256 fee455f29f86`**).
+
+🔴 **READ THIS BEFORE READING THE TABLES — the verification channels changed and
+one of them is now useless.** This pass measured all four (`33.7` / `T256`):
+
+| Channel | Verdict this pass |
+| --- | --- |
+| `curl -sI https://github.com/<slug>` | 🔴 **403 on 33 of 33 repos, including `apache/fineract`. ZERO information. Do not use it** |
+| **`git ls-remote`** | ✅ **32 LIVE / 1 DEAD** — the discriminating channel |
+| **`raw.githubusercontent.com`** | ✅ served a licence file for every repo that has one |
+| `search/repositories` | ⚠️ works, but **missed 4 of 12** live hand-named repos (`33.8` / `T257`) |
+
+🔬 **Licence column method.** Bytes + fingerprint read from
+`raw.githubusercontent.com` over 8 filename spellings x 2 branches, classified
+**by content, not by badge**. 🔴 **The fingerprint recipe published at line 2730
+of this file is one of TWO recipes this KB has been using under a single name**
+— see `33.1` / `T251`. **Apache constants reproduce under plain `sha256` of the
+normalised slice (9,984 B / `2fe6060f4405`); the MIT column in this file
+reproduces under the whitespace-stripping recipe.** Both are correct; they are
+not the same function. The Apache canonical invariant held **4 of 4** this pass.
+
+### The plane's agent tier, verified 2026-12-12
+
+**Only one artefact on this plane is agent-shaped, and it was pushed the day
+before this pass.** Everything else is a prover or a publication dump.
+
+| Agent | Repo | License (measured) | Stars | Last push | What it is |
+|---|---|---|---|---|---|
+| **ReserveLedger** | https://github.com/ranajahanzaib/genius-act-stablecoin-attestation-reconciler | **MIT** (content-verified) | 3 | **2026-12-11** | Evidence-first reserve-disclosure reconciler. Ingests **SEC Form N-MFP** for the Circle Reserve Fund (series `S000077205`, CIK `0000844779`), stores hash-addressed immutable source artefacts, refuses to compare mismatched scopes (`NOT_COMPARABLE` / `NOT_EVALUATED`), fixed-scale `i128` decimal arithmetic, **no binary floating point**. Next.js dashboard + Axum API + Rust CLI |
+| `zkmerkle-proof-of-solvency` | https://github.com/binance/zkmerkle-proof-of-solvency | **MIT** 1,064 B | **204** | 2026-11-23 | The plane's largest live **reusable** codebase: complete zk-SNARK solvency prover for a centralised exchange. APAC-origin |
+| `summa-solvency` | https://github.com/summa-dev/summa-solvency | **MIT** file (`LICENSE-MIT@master`, 1,137 B) — **badge says Apache-2.0** | 99 | 2024-08-26 | Halo2-based zk proof-of-solvency protocol: Rust prover + Solidity contracts. **Licence splits by file; the badge reports one half** |
+| `proof-of-reserves` (OKX) | https://github.com/okx/proof-of-reserves | **MIT** | 78 | **2026-12-08** | An exchange's PoR published as a tool rather than a dump — the only one of the self-attesting set that is actually reusable |
+| `reserves` | https://github.com/ElementsProject/reserves | **CC0-1.0** 7,049 B | 50 | 2023-10-25 | Bitcoin proof-of-reserves tool (Blockstream). **CC0 = public-domain dedication, the most permissive grant on the plane.** Cheapest candidate to actually EXECUTE (`3033-G8`) |
+| `provisions` | https://github.com/bbuenz/provisions | **MIT** (content-verified) — **badge says `NOASSERTION`** | 14 | 2016-01-10 | Reference implementation of the *Provisions* privacy-preserving proof-of-solvency paper — the academic origin of the whole layer. **Badge-vs-bytes false negative** |
+| `bdk-reserves` | https://github.com/bitcoindevkit/bdk-reserves | **Apache-2.0 OR MIT at your option** (693 B pointer file) — **badge says `NOASSERTION`** | 20 | 2026-10-13 | Proof-of-reserves for the Bitcoin Dev Kit. **An eleventh cause of `NOASSERTION`: a dual-licence SELECTOR file, which means maximally permissive, not unlicensed** |
+| `mica-stablecoin-reserve-auditor` | https://github.com/AAH20/mica-stablecoin-reserve-auditor | 🔴 **Apache-2.0 MODIFIED** (10,121 B; §8 altered) | 0 | 2026-10-01 | The plane's **only** MiCA-specific reserve auditor / JIT liquidity stress tester. **DO NOT ADOPT WITHOUT LEGAL REVIEW** — see below |
+
+🔴🔴 **The §8 alteration, located by word-diff against `apache.org` primary
+(`33.9` / `T259`).** Primary Apache-2.0 §8 excludes *"special, incidental, or
+**consequential** damages"*; this file excludes *"special, incidental, or
+**exemplary** damages"*. ⇒ **Consequential damages — lost profits, business
+interruption — are no longer excluded.** §4 also loses its Appendix/NOTICE
+pointer. **The badge says Apache-2.0 and an SPDX scanner agrees.** This is the
+**second industry** in which the altered clauses turned out to be exactly the
+commercially load-bearing ones (`legal` pass 37 found §4(d) + §9 on a different
+repo). ⚠️ **The WHAT and WHERE are measured; the ORIGIN and INTENT are not.**
+
+### Declared-but-not-filed, and dead — recorded to save the next pass the search
+
+| Artefact | What a source claimed | What both channels measured | Verdict |
+|---|---|---|---|
+| `poloniex/tools-go-merkle-verify` | offered by a search summary as a Go merkle-sum-tree verifier | **`ls-remote` DEAD (rc=128)** + **`repo:` search HTTP 422** | 🔴 **DOES NOT EXIST.** Both channels negative. Scores `33-P8` |
+| https://github.com/olalonde/liability-proof | "a ruby gem released under **MIT** license" | **LIVE**, but **no licence file over 8 spellings x 2 branches**; last push **2014-03-24**; badge `none`; **1★** | ⚠️ **The MIT claim is GEM METADATA, not a repository grant.** Unusable as evidence |
+| `BitgetLimited/proof-of-reserves` (509★) | the plane's most-starred repo | **no licence file served** | ⚠️ Bitget publishing **its own** balance sheet. Not supply |
+| `gateio/proof-of-reserves` (421★) | second most-starred | GPL-3.0 and **ARCHIVED** | ⚠️ Copyleft **and** dead |
+
+📌 **6 of the top 10 by stars on this plane carry no usable grant, and 5 of the
+top 10 are one exchange's own reserve dump.** The plane's star mass measures how
+many exchanges were pressured into transparency after 2022 — **not** how much
+reusable supply exists.
+
+### General-purpose financial agents — the standing table, re-verified 2026-12-12
+
+| Agent | Repo | License | Stars | Last push | What it is |
+|---|---|---|---|---|---|
+| TradingAgents | https://github.com/TauricResearch/TradingAgents | **Apache-2.0** | **126,121** | **2026-12-12** | Multi-agent LLM trading framework simulating a trading firm's roles. **Still the largest financial agent repo in open source; +2,728★ since pass 32's 123,393** |
+| FinGPT | https://github.com/AI4Finance-Foundation/FinGPT | **MIT** | 21,798 | 2026-12-10 | Finance-focused LLM framework over real-time financial data feeds |
+| FinRobot | https://github.com/AI4Finance-Foundation/FinRobot | **Apache-2.0** | 8,565 | 2026-12-08 | Agent platform for financial analysis workflows beyond a single LLM |
+| ai-financial-agent | https://github.com/virattt/ai-financial-agent | ⚠️ `NOASSERTION` | 2,047 | **2025-08-19** | Proof-of-concept investment-research agent. **No push in ~16 months — stalled, and the star count hides it** (this KB's Trend 9 / Trend 16) |
+| Open Data Platform by OpenBB | https://github.com/OpenBB-finance/OpenBB | **Apache-2.0 CANONICAL** (11,476 B -> 9,984 B / `2fe6060f4405`) | ⚠️ **unverifiable this pass** | — | 🔴 **TWO CORRECTIONS.** (1) **Rebranded**: no longer "the de facto open market-data access layer" but *"Open Data Platform by OpenBB (ODP)"*, a "connect once, consume everywhere" integration layer whose named surfaces include **"MCP servers for AI agents"**. (2) **Default branch is `develop`, not `main`**, and the repo is **invisible to `search/repositories`** (`33.8`), so the 75,600★ carried in the table above could not be re-confirmed |
+
+⇒ 📌 **OpenBB's repositioning makes it MORE relevant to this KB, not less: it
+has moved from "where you get market data" to "how an agent reaches any
+licensed data source", which is the integration layer every pattern in
+`compose/patterns.md` assumes exists.**
+
+### What this means for a studio engagement
+
+🥇 **The duty's own layer is MIT and nobody is using it.** Four permissive
+attestation repos exist on this plane and have **five stars between them**,
+while the cryptographic layer beside them holds **1,701** (`33.2` / `T252`).
+**The permissive share of the two layers is the same (50% vs 56%) — the
+difference is entirely attention.**
+
+⇒ **The engagement is not "fork the popular thing".** The popular thing is an
+exchange's own balance-sheet dump. The deliverable is the **reconciliation
+core**: scope-aware, as-of-dated, refusing to compare what is not comparable,
+with one ingestion adapter per region because **the duty's FORM differs by
+region** (a number in NA, a split standard in EMEA, an attestation in APAC, an
+FX report in LATAM — see `intel/market.md`). **`ReserveLedger` shows that shape
+in MIT and leaves four named subsystems unimplemented.**
