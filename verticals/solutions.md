@@ -2363,3 +2363,41 @@ reserve-monitoring project was located despite a targeted search — the entire
 "AI agents + stablecoin treasury" literature this pass found is vendor
 marketing (`33.12`). **The agent-shaped half of this duty has no open supply in
 any region, which is the clearest build-not-fork signal on the page.**
+
+## Pass 34 (2026-12-12) — the platforms the scored person's duties attach to: one is Apache and customisable, the biggest is AGPL, and the most-starred has no licence file
+
+Real, self-hostable systems that can carry explanation / contest / portability
+work on top — the Odoo-for-this-plane question. All `git ls-remote` ALIVE
+2026-12-12; licences read **by content** over the **measured** default branch.
+
+| Platform | Repo | License (measured) | Stars | Last push | Branch | What you would customise on it |
+| --- | --- | --- | ---: | --- | --- | --- |
+| **Apache Fineract** | https://github.com/apache/fineract | Apache-2.0 *(badge; see caveat)* | **2,721** | 2026-12-11 | **`develop`** | The core-banking substrate: loan products, decisions and the record the duty is *about*. The reasons pipeline of `Pattern 145` bolts onto its decision events |
+| **Mifos X web app** | https://github.com/openMF/web-app | **MPL-2.0** (file-level copyleft) | 407 | **2026-12-12** | **`dev`** | The customer- and officer-facing surface. MPL is file-level, so **your new files stay yours** — the practical middle ground between Apache and AGPL |
+| **Ethyca Fides** | https://github.com/ethyca/fides | **Apache-2.0** (11,357 B, `c71d239df917`) | 484 | 2026-08-06 | `main` | 🥇 **The portability/subject-rights platform to actually build on**: data mapping, consent, request orchestration. Customise the connectors for a bank's core and you have an art. 20 service |
+| **Data Transfer Project** | https://github.com/dtinit/data-transfer-project | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | **3,624** | 2026-12-08 | `master` | The adapter framework for provider-to-provider export. Write a financial adapter; the transport is done |
+| **Ory Keto** | https://github.com/ory/keto | **Apache-2.0** | **5,428** | 2026-09-04 | `master` | Permission decisions as a service — the substrate a consent dashboard needs to answer *who may see this account* |
+| **Open Bank Project** | https://github.com/OpenBankProject/OBP-API | 🔴 **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) | **1,744** | 2026-12-11 | **`develop`** | The most complete open-banking API platform in existence — **and the licence decision has to be made before the architecture one** |
+
+🔴 **Three caveats that change procurement, each measured rather than assumed:**
+
+1. **`apache/fineract` serves no licence file at 7 root spellings on `develop`**,
+   although `README.md` serves from the same branch over the same channel (the
+   control was run **before** the claim). Its badge reads Apache-2.0 and pass 33
+   verified the project independently, so this is a **provenance gap, not a
+   licence problem** — but a client's automated scan will flag it, and you should
+   know that before they do (`3034-G3`).
+2. **`OpenBankProject/OBP-API` is AGPL-3.0.** It is the best platform on this
+   list by coverage and the worst by licence for a Globant deliverable: network
+   copyleft reaches a hosted service. **Position it as a buy/host decision the
+   client makes, never as a fork inside a client's proprietary stack.**
+3. **`pluggyai/meu-pluggy` (237★) carries no licence file at 10 spellings.** It is
+   the most-starred LATAM open-finance consumer app and it is **not vendorable at
+   any price** until its author adds a grant. ⚠️ **Not contacted — an action
+   toward the outside world needs the user's approval.**
+
+🔵 **And the platform trap this pass added to the catalogue: the census will
+offer you `ethyca/fidesops` (49★, Apache-2.0) instead of `ethyca/fides` (484★).**
+The first is the archived predecessor, **dead since 2022-11-30**; the second is
+the live product and **never appears in the phrase census at all** (`34.10`).
+**On this plane the push date is not metadata, it is the finding.**

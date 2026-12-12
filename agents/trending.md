@@ -9,6 +9,69 @@ updated: 2026-12-12
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-12 (pass 34)
+
+**Plane: the three duties owed to a person who was scored** — explain, contest,
+port. Agents for the *duty*, not for the model. Verified by **`git ls-remote`**
+(30 of 30 ALIVE, controls 2 real / 2 invented run **before** any verdict), with
+**three invented census controls at `total_count = 0`**, licences read by
+content over `raw.githubusercontent.com`.
+
+🔴🔴 **CHANNEL ALARM, and it is worse than pass 33's.** Pass 33 recorded
+`curl -sI https://github.com/<slug>` as **403 on 33 of 33** — useless but
+honest. **This hour the same command returns `HTTP/1.1 200 Connection
+Established` for a repository that DOES NOT EXIST.** That 200 is the proxy's
+`CONNECT` response, not GitHub's. ⇒ **Following the standing instruction to
+verify URLs with `curl -sI` would now actively manufacture false positives.**
+Use `git ls-remote --exit-code <url>` (**without `-h`**) — see `34.8`.
+
+🔴🔴🔴 **AND A NEW CLASS OF BAD ROW, which this file should treat as a standing
+hazard: the repository that passes every automated check and is EMPTY.**
+`abhis-s/xai-eu-right-to-explanation` — **Apache-2.0, pushed 2026-12-07, the
+only licensed hit for `"right to explanation"`** — is an unfilled course
+scaffold: 19 `[...]` placeholders in its README, 17 notebook code cells with
+**zero outputs**, `df = pd.read_csv('your_dataset.csv')`. Licence real, liveness
+real, freshness real, name exact, **content absent.** The only channel that
+caught it was `git clone` and reading the files (`34.5`). **Three greps are the
+guard: bracketed placeholders in the README, zero notebook outputs, and whether
+any file mentions the duty the repo is named after.**
+
+**New on this plane this week, all content-verified:**
+
+| Agent | Repo | License (measured) | Stars | Last push | What changed |
+|---|---|---|---|---|---|
+| **DSAR Warden** | https://github.com/MrLouisWright/dsar-warden | **MIT** (1,068 B) | 2 | 2026-11-04 | Subject-access-request tracker — new entrant on the format side |
+| **Laravel GDPR DSAR** | https://github.com/jeffersongoncalves/laravel-gdpr-dsar | **MIT** (1,083 B) | 2 | **2026-12-01** | Active; drop-in art. 20 handling for an existing app |
+| **MoJ SAR worker** | https://github.com/ministryofjustice/hmpps-subject-access-request-worker | **MIT** (1,098 B) | 1 | **2026-12-11** | 🥇 A government service's async SAR half, **pushed the day before this pass** |
+| **MoJ SAR api** | https://github.com/ministryofjustice/hmpps-subject-access-request-api | **MIT** (1,098 B) | 1 | **2026-12-08** | Same service, API half |
+| **pdpp** | https://github.com/PDP-Connect/pdpp | **Apache-2.0** (11,357 B) | 16 | **2026-12-12** | Pushed **the day of this pass** |
+| **BankMCP** | https://github.com/noskillish/bankmcp | **MIT** (1,065 B) | **347** | 2026-12-02 | The largest permissive agent-shaped artefact near the plane |
+| **Adverse Action Notice Copilot** | https://github.com/mehtavishwa30/adverse-action-notice-copilot | **MIT** (1,098 B) | **0** | 2026-10-08 | 3,363 LOC, zero stars — the explanation duty's whole agent tier, visible in one row |
+
+📌 **Trend of the week, measured not asserted: the explanation duty's agent tier
+is three solo repos with TWO STARS between them, while the export duty's tier is
+eight permissive live repos with 4,132 — and the two duties are articles 22 and
+20 of the SAME REGULATION** (`34.1`, `34.2`). `"contest automated decision"`
+returns **zero** repositories.
+
+### Sealed-envelope score — pass 34: **4 HIT, 4 SPLIT, 3 FAIL**
+
+Envelope `compose/predictions_pass34.md`, **10,936 B**,
+**`sha256₁₂ 37282ad82e3a`**, sealed **2026-12-12T20:36:26Z** before the first
+`WebSearch` and re-verified byte-identical afterwards. Full table in
+`intel/trends.md` `34.16`.
+
+🥇🥇 **The two predictions built to be mutually exclusive did their job:
+`34-P2` (the recipient law holds) FAILED and `34-P3` (the judgment law wins)
+HIT. One failure was guaranteed before any evidence existed and declared in
+advance — and the guaranteed failure is this pass's headline.** Also failed:
+`34-P8` (the invented-handle streak **broke**, 8 of 8 search-named repos exist,
+and the only invented handles were **mine**) and `34-P11` (repository execution
+is **not permitted** in this environment). 🥇 **The immeasurability clause
+`34-P9` pays for the seventh consecutive industry: 10 of 10 primary hosts
+refused.** **Three failures and four splits is a good score; an envelope that
+cannot fail is a decoration.**
+
 ## 2026-12-12 (pass 33)
 
 **Plane: the stablecoin reserve-and-redemption duty** — agents for the

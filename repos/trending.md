@@ -9,6 +9,67 @@ updated: 2026-12-12
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-12 (pass 34)
+
+**Substrate and licence movement on the scored-person plane** (explanation,
+contest, portability). Verified by **`git ls-remote --exit-code`** without `-h`
+— **30 of 30 ALIVE**, with 2 real / 2 invented controls run **before** any
+verdict — plus `search/repositories` with three invented controls at
+`total_count = 0`. Licences read over `raw.githubusercontent.com` and classified
+**by content, not badge**, over 10 filename spellings × the **measured** default
+branch (`T265`–`T278`).
+
+🔴🔴 **Channel correction that supersedes pass 33's.** Pass 33 recorded
+`curl -sI https://github.com/<slug>` at **403 on 33 of 33** and called it
+inoperative. **This hour it returns `200 Connection Established` for an invented
+repository** — the proxy's `CONNECT` line. **A 403 looked like failure; a 200
+looks like confirmation.** Every row in this file should be re-verified with
+`git ls-remote`, never `curl -sI` (`34.8`).
+
+🔴🔴🔴 **Licence-metrology correction every pass of this fleet must apply:
+`GPL-3.0` contains the string "GNU Affero General Public License" THREE TIMES**,
+because §13 is titled *"Use with the GNU Affero General Public License"*. ⇒
+**Any classifier testing for `"gnu affero"` anywhere in the text labels every
+GPL-3.0 repository as AGPL-3.0.** It mislabelled
+`rogelioamancisidor/reject_inference` in this very pass, against GitHub's
+correct badge, and was caught **before publication** (`34.6`). Fixes:
+**classify on the licence's title block** and **corroborate with bytes** —
+**GPL-3.0 = 35,149 B**, **AGPL-3.0 = 34,520 / 34,523 B**. ⚠️ **Note those two
+AGPL figures: same licence, same text, 3 bytes apart. Publish the function, not
+the figure.**
+
+🥇 **New `NOASSERTION` cause, the 13th for the fleet: the licence BY REFERENCE.**
+`swicg/activitypub-data-portability` (25★) ships a **165-byte** `LICENSE.md`
+whose entire content is a sentence pointing at the W3C Software and Document
+License. **No grant is in the repository.** For vendoring this is worse than no
+file at all, because it passes every automated scan. ⇒ **Gate any licence file
+under ~400 bytes for human reading** (`34.7`).
+
+**Repos that moved on this plane, measured this hour:**
+
+| Repo | License (measured) | Stars | Last push | Branch | Note |
+| --- | --- | ---: | --- | --- | --- |
+| https://github.com/dtinit/data-transfer-project | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | **3,624** | 2026-12-08 | `master` | The plane's head — **and not a financial project** |
+| https://github.com/OpenBankProject/OBP-API | 🔴 **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) | **1,744** | **2026-12-11** | **`develop`** | Active; the biggest open-banking codebase on Earth is **network copyleft** |
+| https://github.com/apache/fineract | Apache-2.0 *(badge)* | **2,721** | **2026-12-11** | **`develop`** | ⚠️ **no licence file at 7 root spellings**, while `README.md` serves from the same branch (`3034-G3`) |
+| https://github.com/ory/keto | **Apache-2.0** | **5,428** | 2026-09-04 | `master` | Consent/permission decisions as a service |
+| https://github.com/ethyca/fides | **Apache-2.0** (11,357 B, `c71d239df917`) | 484 | 2026-08-06 | `main` | 🔴 **The live successor the phrase census NEVER RETURNS** |
+| https://github.com/ethyca/fidesops | Apache-2.0 (11,356 B) | 49 | **2022-11-30** | `main` | 🔴 **What the census returns instead — four years dead** (`34.10`) |
+| https://github.com/openMF/web-app | **MPL-2.0** | 407 | **2026-12-12** | **`dev`** | Pushed today; a **fourth** default-branch spelling on one plane |
+| https://github.com/PDP-Connect/pdpp | **Apache-2.0** (11,357 B) | 16 | **2026-12-12** | `main` | Pushed today |
+| https://github.com/rogelioamancisidor/reject_inference | **GPL-3.0** (35,149 B, `3972dc9744f6`) | 9 | 2021-10-25 | `main` | The repo that broke the naive classifier |
+| https://github.com/pluggyai/meu-pluggy | 🔴 **no licence, 10 spellings** | 237 | 2025-12-03 | `main` | Most-starred LATAM open-finance app, **no grant** |
+
+📌 **Default branches measured on ONE plane in ONE hour: `main`, `master`,
+`develop`, `dev`.** A reader who assumes `main` sees nothing for OBP-API,
+fineract, data-transfer-project or the Mifos web app.
+
+🔵 **`NO-ROW` is not a blind spot.** Three `search/repositories` queries returned
+no row this pass; all three were names **I had guessed**, and `git ls-remote`
+confirms **none of the three repositories exists**. `NO-ROW` was correct 3 of 3.
+`3033-G7` is **reframed, not confirmed** — `OpenBB` stays a single anomaly
+(`34.9`).
+
 ## 2026-12-12 (pass 33)
 
 **Substrate and licence movement on the reserve-and-redemption plane.** Verified

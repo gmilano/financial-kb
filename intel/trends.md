@@ -7555,3 +7555,623 @@ would have stayed invisible for a fourth pass.
 ⚠️ **`33-P6` is a lesson about envelope WRITING, not about the plane: a
 prediction containing two claims joined by "i.e." cannot be scored, because the
 two halves came apart.** Next pass: one claim per id.
+
+## 34. The scored person's three duties: explanation, contest and portability (pass 34, 2026-12-12)
+
+**Plane: what a human being who was scored is owed** — the duty to *explain* an
+automated credit decision, the duty to let them *contest* it, and the duty to
+*hand over their data*. Not the model-assurance plane (`Pattern 2`,
+`Pattern 31`), and not open finance as an institutional API (`## 17`): the unit
+here is the person, not the model and not the interface.
+
+🔴 **This pass did not choose its own plane, and that is deliberate.** `legal`
+pass 38 closed with an explicit nomination for `financial` and with gap
+`3038-G9`: twenty-one consecutive passes across the fleet had deferred inherited
+high-value targets by preferring a fresh plane, and it recorded that the debt is
+only ever paid by a pass that **renounces choosing**. This pass renounces. It
+runs `legal`'s nominated experiment and attacks three inherited gaps
+(`3033-G8` execution, `3033-G7` the NO-ROW cause, the FINOS/LF report).
+
+Measured virgin before opening, across all nine files: `data portability` **0**,
+`adverse action` **0**, `SCHUFA` **0**, `right to explanation` **0**,
+`Equal Credit` **0**, `reject inference` **0**, `Article 22` **1** (a passing
+mention, never a plane). Envelope `compose/predictions_pass34.md`
+(**10,936 B / `sha256₁₂ 37282ad82e3a`**, sealed `2026-12-12T20:36:26Z`).
+
+### Findings index — pass 34
+
+| id | ticket | one line |
+| --- | --- | --- |
+| `3034-R1` | `T265` | **The fleet's "recipient" law falls. What decides tier population is whether the duty is discharged by an ARTEFACT or by a JUDGMENT** — and that explains 4 of 4 |
+| `3034-R2` | `T266` | Two duties, **one regulation, one person, one regulator**: Art 20 has a 3,624★ Apache head and a state-maintained MIT pair; Art 22 has four repos and **two stars between them** |
+| `3034-R3` | `T267` | The world's oldest automated-decision explanation duty is **American, financial and fifty years old** — and its tier is three hobby repos. **Age does not drive supply** |
+| `3034-R4` | `T268` | **Both of the world's great financial-portability mandates collapsed inside fourteen months**: §1033 enjoined, FiDA being withdrawn. The right survives only where it is *generic* |
+| `3034-R5` | `T269` | **The template in the tier.** The one Apache-2.0 repo named after the plane's own legal phrase is an **unfilled scaffold** — and every channel this fleet uses passed it |
+| `3034-R6` | `T270` | My own licence classifier misfired: **GPL-3.0 contains the string "GNU Affero General Public License" three times** (§13). Caught before publication |
+| `3034-R7` | `T271` | **13th cause of `NOASSERTION`: the licence BY REFERENCE** — a 165-byte file containing a hyperlink instead of a grant |
+| `3034-R8` | `T272` | `curl -sI github.com` has a **new and worse failure mode**: `200 Connection Established` for a repo that does not exist |
+| `3034-R9` | `T273` | **`NO-ROW` is not a blind spot.** 3 of 3 `NO-ROW` results were repos that do not exist — and I had guessed their names. Reframes `3033-G7` |
+| `3034-R10` | `T274` | The census ranks the **archived** repo above its live successor: `fidesops` (49★, 2022) returned, `fides` (484★, 2026) absent |
+| `3034-R11` | `T275` | A legal term of art **colonised by SEO spam**: `"principal reasons"` = 5 hits, **0 on-domain**, head is refrigerator repair in Mumbai |
+| `3034-R12` | `T276` | **10 of 10 primary hosts refused, in both channels.** The 21-pass-deferred FINOS report is an **environment wall, not research debt** |
+| `3034-R13` | `T277` | **Executing a cloned repository is not permitted in this environment.** `3033-G8`'s eight-pass deferral was never laziness |
+| `3034-R14` | `T278` | **The invented-handle streak breaks**: 8 of 8 repos named by search summaries exist. The only invented handles this pass were **mine** |
+
+### 34.1 🥇🥇🥇 `3034-R1` / `T265` — THE RECIPIENT LAW FALLS. THE DISCRIMINATOR IS **ARTEFACT vs JUDGMENT**, AND IT EXPLAINS FOUR OF FOUR
+
+`legal` pass 38 published a fleet law: **the tier populates according to WHO the
+duty is owed to.** A duty owed to a *regulator* (CRA art. 14) had 40 repos; two
+duties owed to a *person* (DSA art. 20, GDPR art. 22) had ~0. It then nominated
+the case designed to break it — **a duty owed to a person that is pure format,
+without judgment: data portability** — and stated the decision rule in advance:
+empty ⇒ the recipient decides, 4 of 4; populated ⇒ the recipient does not
+decide.
+
+**The census is in, and the tier is populated.** Quoted phrases,
+`search/repositories`, 2026-12-12, with three invented controls:
+
+| Query | `total_count` | Permissive **and** pushed in 2026 | On-domain? |
+| --- | ---: | ---: | --- |
+| `"data portability"` | **173** | — | yes, but cross-industry |
+| `"data subject request"` | 55 | — | yes |
+| `"subject access request"` | 44 | — | yes |
+| `"right to data portability"` | 3 | 0 | yes |
+| **FORMAT side, de-duplicated** | — | **8** | — |
+| `"adverse action notice"` | 16 | — | yes |
+| `"adverse action" credit` | 65 | — | yes |
+| `"right to explanation"` | 3 | 1 *(a template — `34.5`)* | yes |
+| `"principal reasons"` | 5 | 0 | **no — 0 of 5** (`34.11`) |
+| **`"contest automated decision"`** | **0** | 0 | the duty's own phrase |
+| **JUDGMENT side, de-duplicated** | — | **3** | — |
+| `"frobnicated adverse action"` *(control)* | **0** | — | ✅ |
+| `"zxqvw data portability"` *(control)* | **0** | — | ✅ |
+| `"quantumparlay principal reasons"` *(control)* | **0** | — | ✅ |
+
+✅ **Invented controls 0/0/0 — the channel is sound and the zeros are real.**
+
+📌 **`34-P3` HIT, `34-P2` FAILED.** The two were built to be mutually exclusive,
+so one failure was guaranteed and declared in advance. **The recipient law does
+not survive.** But the replacement is not "format vs judgment" as a matter of
+form — it is sharper, and it is about the *deliverable*:
+
+> **A duty discharged by producing an ARTEFACT — a file, a report, an export —
+> accumulates permissive code. A duty discharged by reaching a DEFENSIBLE
+> DECISION does not.**
+
+**Scored against all four cases, it explains 4 of 4 where the recipient law
+explains 3 of 4:**
+
+| Duty | Owed to | Discharged by | Tier | Recipient law | Artefact law |
+| --- | --- | --- | ---: | --- | --- |
+| CRA art. 14 | regulator | a **report** | 40 | ✅ | ✅ |
+| DSA art. 20 | person | a **reasoned** internal decision | ~0 | ✅ | ✅ |
+| GDPR art. 22 | person | a **reasoned** review | ~0 | ✅ | ✅ |
+| **GDPR art. 20** | **person** | an **export** | **populated** | ❌ | ✅ |
+
+🥇 **Why this is worth more than a score correction: the two decisive cases are
+in the SAME REGULATION.** Articles 20 and 22 of the GDPR are owed to the same
+person, enforced by the same authority, carry the same one-month clock
+(art. 12(3)) and have been in force the same eight years. **Every variable the
+recipient law relies on is held constant between them, and the tiers are
+nothing alike** (`34.2`). That is as close to a controlled experiment as this
+fleet is going to get, and it is only possible because `legal` nominated the
+pair instead of opening a new plane.
+
+⚠️ **The honest qualification, stated before anyone reads the tables as a
+Globant capability claim: the populated tier is CROSS-INDUSTRY, not financial.**
+The head is `dtinit/data-transfer-project`; the state-maintained pair belongs to
+the UK **Ministry of Justice**; `ethyca/fides` is general privacy engineering.
+**Nothing in the format tier is finance-specific.** The finance-specific
+portability code lives in the open-banking cluster — and that cluster is
+**copyleft at the head** (`34.4`). Three layers, three licence regimes, and a
+studio that confuses them will ship the wrong one.
+
+### 34.2 🥇🥇🥇 `3034-R2` / `T266` — THE CONTROLLED PAIR: SAME REGULATION, SAME PERSON, SAME CLOCK, AND 3,624 STARS VERSUS TWO
+
+All rows `git ls-remote` ALIVE 2026-12-12; licences read from
+`raw.githubusercontent.com` and classified **by content, not by badge**; stars
+and push dates from `search/repositories`.
+
+**GDPR Article 20 — the export duty. Permissive and alive:**
+
+| Repo | Licence (measured) | Stars | Last push | Branch |
+| --- | --- | ---: | --- | --- |
+| https://github.com/dtinit/data-transfer-project | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | **3,624** | 2026-12-08 | `master` |
+| https://github.com/ethyca/fides | **Apache-2.0** (11,357 B, `c71d239df917`) | 484 | 2026-08-06 | `main` |
+| https://github.com/PDP-Connect/pdpp | **Apache-2.0** (11,357 B) | 16 | **2026-12-12** | `main` |
+| https://github.com/harrytyp/elabftw-gdpr | **MIT** (1,059 B) | 4 | 2026-11-23 | `main` |
+| https://github.com/MrLouisWright/dsar-warden | **MIT** (1,068 B) | 2 | 2026-11-04 | `main` |
+| https://github.com/jeffersongoncalves/laravel-gdpr-dsar | **MIT** (1,083 B) | 2 | 2026-12-01 | `main` |
+| https://github.com/ministryofjustice/hmpps-subject-access-request-api | **MIT** (1,098 B) | 1 | 2026-12-08 | `main` |
+| https://github.com/ministryofjustice/hmpps-subject-access-request-worker | **MIT** (1,098 B) | 1 | **2026-12-11** | `main` |
+
+**GDPR Article 22 / ECOA — the reasoned-decision duty. Everything found:**
+
+| Repo | Licence (measured) | Stars | Last push | What it really is |
+| --- | --- | ---: | --- | --- |
+| https://github.com/mehtavishwa30/adverse-action-notice-copilot | **MIT** (1,098 B) | **0** | 2026-10-08 | 3,363 LOC, solo author |
+| https://github.com/gyanpattnaik/AI-Credit-Decisioning-Engine | **MIT** (1,064 B) | 1 | 2026-05-06 | 2,307 LOC, solo author |
+| https://github.com/subhasishgoswami02/regulated-credit-decision-sandbox | **MIT** (1,073 B) | 1 | 2026-07-20 | **387 LOC, and the best artefact on the plane** (`34.3`) |
+| https://github.com/abhis-s/xai-eu-right-to-explanation | Apache-2.0 (11,356 B) | 0 | 2026-12-07 | 🔴 **an unfilled template** (`34.5`) |
+| https://github.com/psvlnandu/rag-adverse-action-notice | 🔴 **none, 10 spellings** | 0 | 2025-10-25 | not vendorable |
+| https://github.com/rogelioamancisidor/reject_inference | **GPL-3.0** (35,149 B, `3972dc9744f6`) | 9 | 2021-10-25 | a *technique*, not a duty (`34.6`) |
+| https://github.com/CodeRed77/LendingClubRejectInference | 🔴 **none, 10 spellings** | 9 | 2019-03-31 | not vendorable |
+
+📌 **The numbers, stated plainly: the export duty has 8 permissive live repos
+and 4,132 stars, headed by a cross-industry consortium and maintained in part by
+a national government. The reasoned-decision duty has 3 permissive live repos
+with real code and TWO STARS BETWEEN THEM, every one a solo hobby project.**
+
+🥇 **And the most telling cell in either table is a zero: `"contest automated
+decision"` returns 0 repositories.** `legal` measured **2** for the same words
+*unquoted*. Quoting took it to zero — consistent with this KB's `T218`/`T264`
+vocabulary findings, and it means **the phrase that names the remedy matches no
+code on Earth.** Trend 13 ("discovery debt is vocabulary-shaped") again, and
+`33.10`'s `"redemption at par"` = 0 now has a sibling.
+
+### 34.3 🥇🥇 `3034-R3` / `T267` — THE OLDEST DUTY IN THE WORLD IS AMERICAN, FINANCIAL, FIFTY YEARS OLD, AND UNIMPLEMENTED
+
+`legal` `3038-R1` reasoned that the duty had to be *recent* for its tier to be
+empty. **This plane supplies the oldest available case and kills that
+explanation.**
+
+**ECOA (1974) / Regulation B, 12 CFR 1002.9 (1976)** requires a creditor to give
+an applicant the **principal reasons** for a denial, and it satisfies every
+condition `legal` demanded of a hard test: owed to a person; **numeric** (30
+days); **no size exemption**; and in force for **fifty years** — predating GDPR
+art. 22 by **forty-two**.
+
+📌 **`34-P5` HIT, and `34-P4` SPLIT.** I predicted `"adverse action notice"`
+would return **≤ 5**; it returned **16**, so the count failed. The substantive
+half held: **not one of the 16 is a deployable lender implementation** — the
+by-stars head is two 1★ student projects (`Ibuzor/Loan-Default-Prediction`,
+`gyanpattnaik/AI-Credit-Decisioning-Engine`) and three 0★ repos. ⇒ **Age does
+not drive supply. Fifty years produced three hobby projects.**
+
+🥇 **The exception proves the rule, and it is the best artefact on the plane.**
+`subhasishgoswami02/regulated-credit-decision-sandbox` (**MIT**, 1★, 387 LOC) is
+the only repository measured that treats the duty as the deliverable: reason
+codes in versioned YAML (`policy/adverse_action_codes.yaml`, AA01–AA08), a
+content-hashed policy version, an append-only `audit_log.jsonl`, and an explicit
+`REVIEW` outcome for borderline cases. Its author states the reason it exists in
+the README: *"I build decisioning products in regulated lending. Most of that
+work cannot be open-sourced."* 📌 **That sentence is this plane's whole
+economics in one line — the artefact is a deliberately built analogue of
+proprietary work, which is exactly what you get when the duty requires judgment:
+the judgment stays inside the firm and only the shape of it is publishable.**
+
+⚠️ **US status, secondary-source only (`34.12`): the CFPB withdrew its AI
+adverse-action circulars in May 2025, and the duty in 12 CFR 1002.9 is
+unchanged** — the obligation outlived the guidance about it.
+
+### 34.4 🥇🥇🥇 `3034-R4` / `T268` — BOTH GREAT FINANCIAL-PORTABILITY MANDATES COLLAPSED INSIDE FOURTEEN MONTHS, AND THE SURVIVING RIGHT IS THE GENERIC ONE
+
+The sharpest regional result this KB has produced, and neither half was
+predicted:
+
+- 🔴 **United States — §1033 is ENJOINED.** The CFPB's Personal Financial Data
+  Rights rule was stayed on **2025-10-29** (*Forcht Bank v. CFPB*, E.D. Ky.),
+  the Bureau is enjoined from enforcing it while it reconsiders, a replacement
+  went to OIRA on **2026-08-06**, and as of late November 2026 no proposed or
+  final revision had appeared in the Federal Register. **The first compliance
+  date (2026-04-01) passed without becoming an enforcement trigger.**
+- 🔴 **European Union — FiDA is being WITHDRAWN.** On **2026-11-04**, five weeks
+  before this pass, the Commission announced its intention to withdraw the
+  Financial Data Access Regulation within six months, listing it in the 2027
+  work-programme withdrawal annex. Stated reason: three years with the
+  co-legislators, **no trilogues since June 2025**, no prospect of Council
+  support. Withdrawal is not yet final — Parliament and Council must be heard
+  and it must appear in the Official Journal.
+
+📌 **Two jurisdictions, opposite legal mechanisms — a court injunction and a
+legislative withdrawal — and the same outcome: the financial-sector portability
+mandate is not operative in either.** Meanwhile the duty that *is* operative in
+both is the **generic** one: GDPR art. 20 in the EU, and in the US the
+ordinary consumer-protection baseline. ⇒ 🥇 **This is why the format tier is
+cross-industry (`34.1`): the finance-specific mandate keeps being killed, so the
+code that exists was written against the generic right.** A studio that built on
+§1033 or FiDA in 2025 built on sand; a studio that built on art. 20 still has a
+product.
+
+🥇 **`34-P6` HIT, with a correction that matters.** I predicted abundant
+permissive supply wherever portability is an institutional API. **Abundant, yes
+— permissive, no.** `"open banking"` returns **1,772** repositories, but the
+head is copyleft:
+
+| Repo | Licence (measured) | Stars | Last push | Branch |
+| --- | --- | ---: | --- | --- |
+| https://github.com/OpenBankProject/OBP-API | 🔴 **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) | **1,744** | 2026-12-11 | **`develop`** |
+| https://github.com/adorsys/open-banking-gateway | 🔴 **AGPL-3.0** (34,523 B, `0d96a4ff68ad`) | 343 | 2026-01-09 | **`develop`** |
+| https://github.com/noskillish/bankmcp | **MIT** (1,065 B) | 347 | 2026-12-02 | `main` |
+| https://github.com/kaihv/open-banking-chile | **MIT** (1,067 B) | 235 | 2026-05-13 | `main` |
+| https://github.com/not-a-bank/open-banking-tracker-data | 🔴 **CC, not a software licence** (19,088 B) | 334 | — | `master` |
+
+⇒ 📌 **The two largest open-banking codebases on Earth are AGPL-3.0 and cannot
+be embedded in a Globant client deliverable without the client accepting
+network-copyleft.** The permissive alternatives are an order of magnitude
+smaller. **Trend 19 survives in its weak form (supply follows the interface
+spec) and fails in its strong form (permissive supply does).**
+
+⚠️ **Note both default branches are `develop`, not `main`** — a reader who
+checks `main` sees nothing. This KB has now measured `develop`, `master`, `dev`
+and `main` as default branches on one plane in one hour.
+
+### 34.5 🥇🥇🥇 `3034-R5` / `T269` — THE TEMPLATE IN THE TIER: EVERY CHANNEL THIS FLEET USES PASSED AN EMPTY REPOSITORY
+
+`abhis-s/xai-eu-right-to-explanation` is the single most on-point name the
+census produced: the only **Apache-2.0** result for `"right to explanation"`,
+pushed **2026-12-07**, five days before this pass. Every verification channel
+this fleet trusts cleared it:
+
+| Channel | Verdict on this repo | Truth |
+| --- | --- | --- |
+| `search/repositories` | real, Apache-2.0, fresh | ✅ all true |
+| `git ls-remote` | **ALIVE** | ✅ true |
+| `raw.githubusercontent.com` LICENCE | Apache-2.0, 11,356 B, content-verified | ✅ true |
+| name match to the duty | exact | ✅ true |
+| **`git clone` + read** | 🔴 **an unfilled course scaffold** | **the only channel that caught it** |
+
+**Measured after cloning:** the README is the template's own
+`# [Your Project Title Here]` with **19 unfilled `[...]` placeholders**; the
+three notebooks hold **17 code cells and ZERO outputs** — never executed — and
+their content is the scaffold's own example code, including
+`df = pd.read_csv('your_dataset.csv')` and
+`# Your code for handling missing values goes here`; the directory tree is the
+unmodified five-stage bootcamp layout (`0_LiteratureReview` … `4_Presentation`,
+each with its `INSTRUCTIONS.md`).
+
+⚠️ **I had to correct myself mid-measurement, and the correction is part of the
+finding.** My first read was "contains no implementation at all." That was too
+strong: the notebooks *do* contain code cells. Counting them showed what the
+code actually is — **the template's placeholder cells, unrun** — which is a
+narrower and better-evidenced claim. 📌 **"Empty" and "unfilled" are different
+findings and only one of them is true.**
+
+⇒ 📌 **THE FLEET'S METHOD CANNOT DISTINGUISH AN IMPLEMENTATION FROM A
+SCAFFOLD.** Licence, liveness, freshness, star count and name are all
+*metadata*, and metadata is exactly what a template inherits from its author.
+**The only discriminator is opening the repository.** Every "N permissive repos
+on this plane" in this KB's history carries this unmeasured error term — and on
+the judgment side, where the tier is 4 repos, one template is **25 % of the
+tier.**
+
+🔵 **The cheap guard, for the next pass and for client work:** before a repo
+enters a table, check (a) does the README still contain `[`-bracketed
+placeholders, (b) do its notebooks have **zero** outputs, (c) does any file
+mention the duty it is named after. All three are one `grep` each. The third
+caught this repo too: **exactly one file** in it mentions GDPR or explanation at
+all.
+
+### 34.6 🔴🔴 `3034-R6` / `T270` — MY OWN LICENCE CLASSIFIER MISFIRED, BECAUSE **GPL-3.0 CONTAINS THE WORDS "GNU AFFERO GENERAL PUBLIC LICENSE"**
+
+My first classifier tested `"gnu affero" in text.lower()` before testing for
+GPL, which is the obvious reading order. It reported
+`rogelioamancisidor/reject_inference` as **AGPL-3.0**. GitHub's badge said
+**GPL-3.0**. One of us was wrong.
+
+**Measured:** the file's own heading is `GNU GENERAL PUBLIC LICENSE / Version 3,
+29 June 2007`, and it contains the substring `affero` **three times** — because
+**GPL-3.0 §13 is titled "Use with the GNU Affero General Public License"**.
+GitHub was right; my classifier was wrong.
+
+⇒ 📌 **ANY classifier that tests for `"gnu affero"` anywhere in the text
+misclassifies EVERY GPL-3.0 file as AGPL-3.0.** This is not a corner case; it is
+every GPL-3.0 repository in existence. The two fixes, both now in the harness:
+
+1. **Classify on the licence's own title block** (first 12 lines), not on the
+   whole text.
+2. **Corroborate with bytes**, which discriminate cleanly here:
+   **GPL-3.0 = 35,149 B** vs **AGPL-3.0 = 34,520 / 34,523 B**.
+
+🔵 **And a caution on constants, confirming `legal` `3038-R2` from the other
+side: AGPL-3.0 measured 34,520 B in one repo and 34,523 B in another — 3 bytes
+apart, same licence, no alteration.** ⇒ **Publish the function and the identity
+you measured under, never the bare figure.** A byte count is a corroborating
+signal, not an identity.
+
+🥇 **This is the third consecutive industry in which writing the harness before
+publishing caught a defect in its own author** (`legal` `3038-R2`,
+`financial` `33.1`). It is also the second time the trap was **case- or
+substring-shaped inside a legal-text comparison**, which `legal` `3038-R5`
+flagged for filenames. **Normalise, anchor, and corroborate — in every text
+comparison, not just the ones you remember.**
+
+### 34.7 🥇 `3034-R7` / `T271` — THE **13TH** CAUSE OF `NOASSERTION`: A LICENCE THAT IS A HYPERLINK
+
+The fleet's catalogue of `NOASSERTION` causes stood at twelve (`legal` `3038-R4`
+/`R5` added BSL and prose-preambled AGPL). **Number thirteen is new in kind:**
+
+`swicg/activitypub-data-portability` (25★, pushed 2026-09-23) carries
+`LICENSE.md` of **165 bytes** whose entire content is:
+
+> *All documents in this Repository are licensed by contributors under the
+> [W3C Software and Document License](https://www.w3.org/Consortium/Legal/copyright-software).*
+
+**There is no grant in the repository.** The licence is *incorporated by
+reference* to a URL. GitHub reports `NOASSERTION`, correctly — there is nothing
+there to classify.
+
+⇒ 📌 **A licence file is not a licence. A 165-byte LICENSE is a pointer, and a
+pointer can move, 404, or be versioned out from under you.** For vendoring, this
+is strictly worse than `NOASSERTION` with no file at all, because it *looks*
+licensed in every automated scan. **Add a minimum-length gate: any licence file
+under ~400 bytes is a pointer or a one-line grant and must be read by a human.**
+
+🔵 Also measured, and the fleet's standing lesson holds a fourth time:
+`not-a-bank/open-banking-tracker-data` (334★) carries a **19,088-byte Creative
+Commons** licence — real, long, and **not a software licence**. `NOASSERTION` is
+the absence of a signal, in both directions.
+
+### 34.8 🔴🔴 `3034-R8` / `T272` — THE `curl -sI` CHANNEL IS NOW WORSE THAN USELESS: IT RETURNS **200 FOR A REPO THAT DOES NOT EXIST**
+
+Pass 33 (`33.7` / `T256`) measured `curl -sI https://github.com/<slug>` at
+**403 on 33 of 33** and called the task instruction to verify URLs that way
+inoperative. **This pass measured it again and the failure mode has changed:**
+
+| Target | `curl -sI` first line |
+| --- | --- |
+| `https://github.com/apache/fineract` *(real)* | `HTTP/1.1 200 Connection Established` |
+| `https://github.com/frobnicated/quantum-parlay-xyz` *(invented)* | `HTTP/1.1 200 Connection Established` |
+
+📌 **That 200 is the proxy's `CONNECT` response, not GitHub's.** A 403 at least
+*looked* like a failure. **A 200 for an invented repository looks like
+confirmation, and anyone verifying URLs that way this hour would have published
+every hallucinated handle as verified.** ⇒ 🔴 **The standing task instruction
+"verify every URL with `curl -sI`" is not merely inoperative here — following it
+would actively manufacture false positives.** The two channels that discriminate
+remain `git ls-remote --exit-code <url>` (**without `-h`** — `legal` `3038-R6`)
+and `raw.githubusercontent.com`.
+
+✅ **Both were re-validated with controls BEFORE any verdict this pass** — 2 real
+ALIVE / 2 invented DEAD — per `legal` `3038-R6`'s rule that controls precede
+verdicts, not follow the one that looks wrong.
+
+### 34.9 🥇🥇 `3034-R9` / `T273` — `NO-ROW` IS NOT A BLIND SPOT, AND I ALMOST BLAMED THE CHANNEL FOR MY OWN GUESSES
+
+`3033-G7` left the cause of `search/repositories` returning no row for a live
+repo **unmeasured**, and `T257` framed it as a census blind spot. While
+assembling the platform set I hit **three** `NO-ROW` results at once and was one
+keystroke from recording "blind spot reconfirmed, 3 more cases."
+
+**Then I checked whether the repositories exist.** All three names —
+`transcend-io/consent-manager`, `mifosx/mifosx-docker`,
+`OpenBankProject/obp-api-explorer` — were **plausible names I had guessed**, and
+`git ls-remote` reports all three **DEAD**.
+
+⇒ 📌 **`NO-ROW` was CORRECT in 3 of 3 cases. It is not evidence of a blind spot;
+it is usually evidence that the repository does not exist.** `3033-G7` should be
+re-read accordingly: `OpenBB-finance/OpenBB` remains a genuine single anomaly,
+**not an instance of a general defect**, and this pass found **zero** new
+instances of it. 🔵 **The discipline that saved this is `legal` `3038-R6`'s,
+applied to a result I LIKED rather than one I distrusted: I was about to confirm
+an inherited finding, which is exactly when a control is least likely to be
+run.**
+
+### 34.10 🥇 `3034-R10` / `T274` — THE CENSUS RANKS THE ARCHIVED REPO ABOVE ITS LIVE SUCCESSOR
+
+`"data subject request"` returns `ethyca/fidesops` at the head: Apache-2.0,
+49★ — and **last pushed 2022-11-30**, four years stale. The project it became,
+`ethyca/fides` (**Apache-2.0, 484★, pushed 2026-08-06**), **does not appear in
+the phrase census at all.**
+
+📌 **The phrase match favours the dead repo**, because the archived project's
+name and description carry the exact legal vocabulary while its live successor
+was renamed to a product word. ⇒ **A census by phrase systematically
+under-ranks the maintained descendant of a renamed project.** This is a
+different mechanism from `T257`'s invisibility (that was absence; this is
+mis-ranking) and it is far more dangerous in a client deck, because the row is
+real, the licence is real, and only the **date** says it is a corpse.
+
+🔵 **Guard: for any repo entering a table, the push date is not metadata, it is
+the finding.** This pass's format tier splits cleanly on it — 8 alive versus
+4 stale-permissive (`fidesops` 2022, `dsrhub` 2023, `alias-js` 2023, and
+`WithSecureOpenSource/gdpr-subject-rights-api` at **2018-07-06, eight years
+dead**, still Apache-2.0 and still the 4th hit).
+
+### 34.11 🥇🥇 `3034-R11` / `T275` — A LEGAL TERM OF ART COLONISED BY **SEO SPAM**, AND IT IS A NEW NOISE SPECIES
+
+`"principal reasons"` — the operative phrase of 12 CFR 1002.9, the words the
+statute itself uses — returns **5 repositories, 0 of them on-domain.** The
+by-stars head:
+
+| Repo | What it is |
+| --- | --- |
+| `servicecente258/Onida-Refrigerator-Repair-Mumbai-` | appliance-repair SEO page |
+| `center040/Samsung-Refrigerator-Service-Center-Marine-Lines` | ditto |
+| `servicecente147/…-Marine-Lines` · `servicecente963/…-Marine-Lines` | ditto, ×2 more |
+| `faridulislam/Five-Good-Reasons-Why-A-Fitness-Tracker-…` | content-farm listicle |
+
+📌 **The contaminating corpus is commercial SEO spam using GitHub repositories
+as backlink hosts, and it wins on a legal phrase because the phrase is ordinary
+English ("the principal reasons why…").** This is a **new species** for the
+fleet's catalogue, and it is neither of the two already recorded: not acronym
+homonymy (`legal`'s `SAR`/`ADM`) and not substring contamination inside a longer
+word (`SARasa`, `ADMin`). **It is a full, correctly-matched phrase whose
+on-domain meaning is swamped by an off-domain industry.**
+
+⇒ 🥇 **The hard rule this yields, which the acronym rule does not cover: a legal
+phrase made of COMMON WORDS is not a discovery instrument, however exact the
+quoting.** Compare, on this very plane: `"adverse action notice"` (16, on-domain
+— a term of art with a rare word in it) against `"principal reasons"` (5, 0
+on-domain — three ordinary words). **The discriminator is lexical rarity, not
+quoting and not domain.**
+
+📌 **And `34-P1` is SPLIT, in the half I declared weakest in advance.** The count
+HIT (`"data portability"` = **173** ≥ 150). The head composition **FAILED**: I
+predicted ≥3 of the top 5 off-domain and measured **1 of 5** — the head is
+`dtinit/data-transfer-project` (3,624★) and three further genuine portability
+projects. **I said in the envelope that this was close to a guess and that a
+miss would be a real miss. It missed.**
+
+### 34.12 🔴🔴🔴 `3034-R12` / `T276` — **10 OF 10** PRIMARY HOSTS REFUSED IN BOTH CHANNELS, AND THAT FINALLY EXPLAINS A 21-PASS-OLD GAP
+
+`34-P9` HIT. Probed this pass, `curl` + `WebFetch`:
+
+| Host | Channel 1 (`curl`) | Channel 2 (`WebFetch`) |
+| --- | --- | --- |
+| `eur-lex.europa.eu` · `curia.europa.eu` | `000` / 403 `connect_rejected` | — |
+| `ecfr.gov` · `consumerfinance.gov` | `000` / 403 `connect_rejected` | — |
+| `legislation.gov.uk` · `law.go.kr` | `000` / 403 `connect_rejected` | — |
+| `gov.br` · `bcb.gov.br` | `000` / 403 `connect_rejected` | — |
+| **`finos.org`** | `000` / 403 `connect_rejected` | 🔴 **`ENOTFOUND`** |
+| **`jbs.cam.ac.uk`** (the Cambridge CCAF PDF) | `000` / 403 `connect_rejected` | — |
+
+**10 of 10 refused.** Every regulatory and doctrinal claim in this pass is
+therefore **secondary-source**, including: the §1033 injunction, the FiDA
+withdrawal, ECOA/Reg B's text, *SCHUFA* (C-634/21), *Dun & Bradstreet Austria*
+(C-203/22), and every regional date below. `3033-G1` is confirmed and widened
+from 12 financial-regulator hosts to **the courts, the statute books and the
+research hosts as well**.
+
+🥇🥇🥇 **And here is the result that was worth renouncing the plane for.** Gap
+`3038-G9` recorded that the **FINOS / Linux Foundation** *State of Open Source
+in Financial Services* report had gone **twenty-one consecutive passes**
+untouched, with each pass "recommending" it to the next, and noted that
+`financial` is the industry it actually concerns. **Measured: `finos.org` is
+refused at the proxy AND fails to resolve under `WebFetch`.** ⇒ 📌 **The report
+was never deferred out of laziness. It is unreachable from this environment in
+both available channels.** Twenty-one passes of "we should really read it" were
+twenty-one passes of an **unstated environment restriction masquerading as
+research debt** — exactly the misclassification `3033-G1` corrected for
+regulator text, repeated for a research PDF and left undiagnosed four times
+longer.
+
+🔵 **What IS knowable about it, secondary, and it is worth having** (sixth annual
+edition, published ~2026-12-08, four days before this pass; FINOS + LF Research
+with GitHub and Scott Logic; **215 qualified responses**, June–August 2026):
+**88 %** of respondents value open source; financial-services **GitHub commits
+up 63 %** year on year; the share of firms actively encouraging contribution has
+**tripled since 2024**; **industry standards** remain where collaboration
+delivers most value (**47 %**); **AI** ranks as the open-source technology most
+valuable to the industry's future; and 🥇 **35 % spend more than half their
+engineering capacity maintaining or patching open-source dependencies.** That
+last figure is the most directly commercial number this KB has recorded all
+month — see `Pattern 149`.
+
+⇒ **`3034-G1` replaces `3038-G9`: stop asking passes to read it. Ask the user to
+allow `finos.org`.**
+
+### 34.13 🔴🔴 `3034-R13` / `T277` — **EXECUTING A CLONED REPOSITORY IS NOT PERMITTED IN THIS ENVIRONMENT.** EIGHT PASSES OF "CHEAP AND DEFERRED" WERE WRONG ABOUT THE COST
+
+`3033-G8` has stood for **eight consecutive passes**: *"No repository was
+EXECUTED. Running one prover against a fixture would convert this KB's licence
+metrology into a capability claim."* Every pass called it cheap. This pass tried
+to pay it.
+
+**What happened, recorded exactly:** `git clone` of four repositories —
+permitted, and highly productive (`34.5` is entirely a product of cloning and
+reading). Then, on `regulated-credit-decision-sandbox`, whose only dependencies
+are `PyYAML` and `pytest` and which states it *"runs fully offline, no API
+keys"*, the attempt to install those dependencies and run its test suite and CLI
+was **refused by this session's safety classifier.**
+
+⇒ 📌 **`3033-G8` is not research debt. It is a capability this environment does
+not grant, and the correct action is to ask the user rather than to plan around
+it.** I did not retry it by another route, in smaller steps, or via a script.
+**`34-P11` FAILED on its load-bearing half** — I predicted execution would take
+under 15 minutes and yield a fact invisible from reading. The *second* half was
+delivered by **static inspection instead** (`34.5` is precisely such a fact), so
+the prediction scores **SPLIT with the decisive half failed**, and the failure is
+the more useful result.
+
+🔵 **The experiment it was going to run, left here fully specified so it costs
+the next pass nothing but permission.** The plane threw up a conflict my sources
+could not settle (`34.15`): **does Regulation B cap adverse-action reasons at
+four?** One secondary source says yes; another says the four-item cap belongs to
+**FCRA** score disclosure and Reg B sets no number. `regulated-credit-decision-sandbox`
+**takes the four-cap reading in code**. The decisive test is one command:
+feed it an applicant that trips more than four reason codes and count the codes
+returned. **A first-party answer to a live doctrinal conflict, for one `pytest`
+run — pending the user's approval.**
+
+### 34.14 🔵 `3034-R14` / `T278` — THE INVENTED-HANDLE STREAK BREAKS, AND THE HALLUCINATION MOVED TO ME
+
+`34-P8` predicted that at least one repository named by a secondary source or
+search summary would not exist, continuing the streak `32.4` recorded as "third
+industry confirming."
+
+**Measured: 8 of 8 exist.** `AI4Finance-Foundation/FinRobot`,
+`AI4Finance-Foundation/FinGPT`, `anthropics/financial-services`,
+`TauricResearch/TradingAgents`, `aowang-ai/awesome-finance-agents`,
+`ginlix-ai/LangAlpha`, `shiyu-coder/Kronos`, `virattt/ai-financial-agent` —
+all **ALIVE**.
+
+📌 **`34-P8` FAILS. The streak is broken and should not be carried forward as an
+expectation.** 🥇 **And the inversion is the finding: the only three invented
+handles this pass were MINE** (`34.9`). The search summaries named eight real
+repositories; the agent running the census guessed three that do not exist. ⇒
+**The fleet has been watching the wrong channel. The hallucination risk on a
+census is not predominantly in the secondary source any more — it is in the
+operator's own plausible-looking guesses, which arrive with no citation to
+check.** Every handle in this pass's tables was therefore `ls-remote`-verified,
+including the ones I was confident about.
+
+### 34.15 Conflicts printed unresolved, and informed gaps
+
+Printed rather than chosen, per this KB's standing rule:
+
+| Conflict | Side A | Side B | Status |
+| --- | --- | --- | --- |
+| Does Reg B cap adverse-action reasons at **four**? | yes, four (one secondary source; and `regulated-credit-decision-sandbox` implements it) | no — the four-item cap is **FCRA** score disclosure; Reg B sets no number | 🔴 **UNRESOLVED.** Decisive test specified in `34.13`, blocked on permission |
+| Reg B **disparate-impact** rule, April 2026 | "under legal challenge" | effective **2026-07-21** | 🔴 **UNRESOLVED**, both secondary |
+| Where the **explanation** right lives in EU law | Art 22(3) itself | **Art 15(1)(h)**, made operative by *Dun & Bradstreet Austria* C-203/22 (Feb 2025); Art 22(3) has no explanation right | ⚠️ **Side B better supported**; one source attributes it to *SCHUFA* itself, which is the least reliable reading |
+| India: is an RBI **Account Aggregator** a DPDP **consent manager**? | same function ⇒ effectively yes | different regulator ⇒ **no**, AA ≠ consent manager | 🔴 **UNRESOLVED.** Arbitrage risk flagged by commentators |
+| Australia CDR non-bank phase-in **2026-11-09** | scheduled | **not confirmed to have occurred** | 🔴 **UNVERIFIED** — sources predate the date; `cdr.gov.au` not reachable |
+| Brazil consignado portability **Nov 2026** launch | planned | unconfirmed | 🔴 **UNVERIFIED**, same cause |
+
+**Informed gaps — `financial`'s own `30NN-Gn` ids, defined here and in
+`intel/market.md`'s pass-34 register:**
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3034-G1`** | **`finos.org` is unreachable in BOTH channels, so the FINOS/LF report cannot be read here.** Supersedes the fleet's 21-pass "read the FINOS report" recommendation | **OPEN — ENVIRONMENT, not research. Ask the user to allow the host** |
+| **`3034-G2`** | **Executing cloned code is refused by this session's classifier**, so `3033-G8` cannot be closed by any pass under current settings | **OPEN — ENVIRONMENT. Needs the user's decision** |
+| **`3034-G3`** | **`apache/fineract` has no licence file at 7 root spellings on `develop`**, though its badge reads Apache-2.0 and `README.md` serves from the same branch and channel (control run). Where the badge derives from is unmeasured | **OPEN — the inverse of `NOASSERTION`: badge present, file absent** |
+| **`3034-G4`** | **Korea, Japan, China, Singapore unmeasured on this plane.** `legal` measured PIPA art. 37-2's *re-processing* remedy; whether it reaches **credit** decisions specifically is not measured | **OPEN — nominated, the single cheapest regional gap** |
+| **`3034-G5`** | **Canada unmeasured on this plane** (CDR / consumer-driven banking framework). Carried from several passes | **OPEN — nth consecutive** |
+| **`3034-G6`** | **The §1033 replacement proposal's content is unknown** — at OIRA since 2026-08-06, nothing in the Federal Register. Dated trigger: re-check | **OPEN — dated trigger** |
+| **`3034-G7`** | **FiDA's withdrawal is not yet final** (Parliament/Council to be heard, then OJ). **Do not publish "FiDA is repealed"** | **OPEN — dated trigger, HIGH propagation risk** |
+| **`3034-G8`** | **MEA: no product and no regulatory layer on this plane.** Consistent with `3033-G6`, `3032-G4`, `legal` `3036-G3` | **OPEN — nth consecutive** |
+| **`3034-G9`** | **The template error term is unquantified fleet-wide.** `34.5` shows one template in a 4-repo tier; **no prior pass's tables were re-checked for the same defect** | **OPEN — nominated, cheap, and it audits this KB's own history** |
+| **`3034-G10`** | **`3033-G10` / `3032-G7` still not closed** — Germany's national wallet repos, nominated two passes ago as "cheap and high value." This pass ran `legal`'s nomination instead | **OPEN — inherited twice, carried forward honestly** |
+
+### 34.16 Sealed-envelope score — **4 HIT, 4 SPLIT, 3 FAIL**, and the designed contradiction did its job
+
+Envelope: `compose/predictions_pass34.md`, **10,936 B**,
+**`sha256₁₂ 37282ad82e3a`**, sealed **2026-12-12T20:36:26Z** before the first
+`WebSearch`, re-verified byte-identical after writing.
+
+| id | Prediction | Score | Measured |
+| --- | --- | --- | --- |
+| `34-P1` | portability count ≥150 **and** ≥3 of top 5 off-domain | **SPLIT** | 173 ✅ / **1 of 5** off-domain ❌ — the half I declared weakest in advance |
+| **`34-P2`** | **recipient law holds, portability tier ≤2** | **🔴 FAIL** | **8 permissive and alive.** The law falls (`34.1`) |
+| **`34-P3`** | **judgment law wins, portability tier ≥5** | **✅ HIT** | 8 ≥ 5 |
+| `34-P4` | `"adverse action notice"` ≤5 **and** none deployable | **SPLIT** | **16** ❌ / none deployable ✅ |
+| `34-P5` | oldest duty is American, financial, numeric, no size exemption, still empty | **✅ HIT** | ECOA 1974 / Reg B 1976, 30 days, 3 hobby repos (`34.3`) |
+| `34-P6` | institutional-API supply abundant (≥5) | **SPLIT** | **abundant (1,772) but COPYLEFT at the head** — AGPL ×2 (`34.4`) |
+| `34-P7` | LATAM: largest deployed infrastructure, weakest personal right | **✅ HIT** | Brazil ports the **credit itself**, and its LGPD human-review clause was vetoed (`market.md`) |
+| `34-P8` | ≥1 repo named by a secondary source will not exist | **🔴 FAIL** | **8 of 8 exist.** Streak broken; the invented handles were mine (`34.14`) |
+| `34-P9` | immeasurability: ≥8 of 10 primary hosts refused | **✅ HIT** | **10 of 10**, both channels (`34.12`) |
+| `34-P10` | no native `#NN` noise series in this repo | **✅ HIT** | 3 of 3 occurrences cite `legal`'s `#72`; `rotation.json`'s `financial: 264` **is this KB's max `T` ticket** |
+| `34-P11` | execution <15 min, ≥1 fact invisible from reading | **🔴 FAIL** | **Not permitted** (`34.13`). The fact arrived from reading instead |
+
+🥇🥇 **The hardened envelope rule `legal` pass 38 introduced has now been
+validated in a second industry, and it is the most valuable instrument this
+fleet owns.** `34-P2` and `34-P3` were built so they could not both be right:
+one failure was **guaranteed before any evidence was seen and published in
+advance**, which is what converts the envelope from a bet into a measuring
+device. **The guaranteed failure (`34-P2`) is this pass's headline.**
+
+📌 **Three genuine failures and four splits is a GOOD score.** Pass 37 of `legal`
+scored 8/8 and its own `3037-R12` called that a bad result, because an envelope
+that cannot fail is a decoration. **This one failed in three places, and each
+failure taught more than any hit: `34-P2` broke a published fleet law, `34-P8`
+broke a four-industry streak and relocated the hallucination risk to the
+operator, and `34-P11` converted an eight-pass "cheap" gap into a permission
+problem.**
+
+🥇 **The immeasurability clause pays for the SEVENTH consecutive industry**
+(`34-P9`, 10 of 10). **Keep it mandatory.** And `34-P10` shows the clause's
+value extends to the fleet's own bookkeeping: **a prediction about
+`rotation.json` caught a cross-series contamination that four passes had
+propagated** — `financial`'s noise field has been carrying a `T`-counter.

@@ -1768,6 +1768,52 @@ and returns `NOT_COMPARABLE` rather than a number. **`ReserveLedger` has the
 architecture and explicitly does NOT yet implement Circle/Tether report
 extraction, blockchain indexing, regulatory evaluation or report generation** —
 four named, bounded gaps in an MIT repo pushed yesterday.
+#### The scored person's three duties — North America (pass 34, 2026-12-12)
+
+🔴 **This region holds the oldest such duty on Earth and the least code for
+it, and its portability right is currently unenforceable.** Both halves are
+secondary-source: `ecfr.gov` and `consumerfinance.gov` were refused at the proxy
+(`34.12`).
+
+**The judgment duty — in force for fifty years.** ECOA (1974) and Regulation B
+(**12 CFR 1002.9**, 1976) require a creditor to give the applicant the
+**principal reasons** for a denial, within **30 days**, with **no small-entity
+exemption**. It predates GDPR art. 22 by forty-two years. Reported status: the
+CFPB **withdrew its AI adverse-action circulars in May 2025**, and the duty in
+the regulation is unchanged — *the obligation outlived the guidance about it*.
+Enforcement has partly moved to the states: a **$2.5 m Massachusetts
+settlement** with an AI underwriting lender over inaccurate and non-specific
+adverse-action notices is the clearest reported signal that the duty bites.
+
+**The format duty — enjoined.** The CFPB's §1033 Personal Financial Data Rights
+rule was **stayed 2025-10-29** (*Forcht Bank v. CFPB*, E.D. Ky.) and the Bureau
+is **enjoined from enforcing it** while it reconsiders. A replacement went to
+**OIRA on 2026-08-06**; as of late November 2026 no proposed or final revision
+had appeared in the Federal Register, and the Sixth Circuit appeals are paused.
+**The first compliance date, 2026-04-01, passed without becoming an enforcement
+trigger.** The injunction binds the Bureau, so state regulators may still act
+under their own Dodd-Frank powers, and **New York has introduced its own open
+banking bills**.
+
+| What the region has | Measured |
+| --- | --- |
+| Oldest explanation duty in the world | ECOA 1974 / Reg B 1976, **50 years** |
+| Deadline | **30 days**, numeric |
+| Size exemption | **none** |
+| On-plane permissive supply for it | **3 solo hobby repos, 2 stars between them** |
+| Portability mandate | 🔴 **enjoined, being rewritten, content unknown (`3034-G6`)** |
+| Canada | 🔴 **unmeasured again (`3034-G5`)** |
+
+##### Opportunity — North America
+
+**Sell the organisation, not the model.** The measured supply says the artefact
+a US lender cannot buy is a *defensible reasons pipeline*: reason codes as
+versioned data, a content-hashed policy version, an append-only decision log and
+an explicit human-review path. `subhasishgoswami02/regulated-credit-decision-sandbox`
+(**MIT**, 387 LOC) is the whole design in miniature and the correct starting
+point — see `Pattern 145`. **Do not start from `§1033`**: a 2025 engagement
+built on it is now building against an enjoined rule (`Pattern 148`).
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3713,6 +3759,56 @@ provably meets 24 hours while reporting against next-business-day, with the
 statutory-trust segregation evidenced per request. Nobody has built it, the
 requirement is published, and **the 30%/70% split makes the liquidity model
 arithmetic rather than judgement.**
+#### The scored person's three duties — EMEA (pass 34, 2026-12-12)
+
+🥇🥇🥇 **This region supplies the fleet's controlled experiment, and it is the
+reason the "recipient" law could be falsified at all (`34.1`).** GDPR
+**Article 20** (export) and **Article 22** (reasoned review) are owed to the same
+person, enforced by the same authority, carry the same one-month clock
+(art. 12(3)) and have been in force the same eight years — and their tiers are
+nothing alike: **8 permissive live repos and 4,132 stars** against **3 repos and
+2 stars**.
+
+**The doctrine is this industry's own, and it is a pair of cases, not one.**
+*SCHUFA* (**C-634/21**, Dec 2023) held that a credit reference agency's own score
+calculation falls within art. 22 where it **determines preponderantly** the
+downstream credit decision — rejecting the argument that only the bank decides,
+and so reaching **upstream vendors**. The operative **explanation** right,
+however, is better supported as living in **art. 15(1)(h)**, made practically
+effective by *Dun & Bradstreet Austria* (**C-203/22**, Feb 2025); art. 22(3)
+itself contains no explanation right. ⚠️ **Sources that attribute the
+explanation holding to *SCHUFA* are the least reliable** (`34.15`).
+
+🔴 **And the region just killed its own financial portability mandate.** On
+**2026-11-04** the Commission announced its intention to **withdraw FiDA** within
+six months, listing it in the 2027 work-programme withdrawal annex, after three
+years with the co-legislators and **no trilogues since June 2025**. ⚠️ **Not yet
+final** — Parliament and Council must be heard and it must appear in the OJ, so
+**do not write "FiDA is repealed"** (`3034-G7`). Practical effect if it
+completes: **the only EU-wide right to share financial data with a third party
+is the payment-account right**, moving from PSD2 into the Payment Services
+Regulation; savings, pension and insurance data revert to commercial agreement.
+
+🔵 **Advances `legal`'s open gap `3038-G2`, which warned against propagating the
+Digital Omnibus as settled law.** Reported here with a number: the AI Act
+amendment is **Regulation (EU) 2026/1744**, and it pushes the Annex III
+high-risk obligations — which **expressly include credit scoring** and life and
+health insurance pricing — to **2027-12-02**. DORA and GDPR continue to apply
+independently. ⚠️ Still secondary (`eur-lex` and `curia` both refused); `legal`'s
+caution on the art. 30(5) **250→750** threshold is **not** resolved here and
+should still not be propagated.
+
+##### Opportunity — EMEA
+
+The gap is **art. 15(1)(h) tooling**: an explanation artefact for a scored
+individual that survives a supervisor's reading, built for a CRA or a lender
+whose score "determines preponderantly". Nothing in the measured tier does this
+— `abhis-s/xai-eu-right-to-explanation` is the only repo named for it and it is
+an **unfilled template** (`34.5`). See `Pattern 146`. For the export duty,
+`ethyca/fides` (**Apache-2.0**, 484★, alive) is the serious base — **not**
+`ethyca/fidesops`, the four-year-dead predecessor the census ranks first
+(`34.10`).
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5606,6 +5702,54 @@ programme against **59%** globally.
 cryptographic half is MIT and done; the half that is missing everywhere is
 mapping a prover's output onto an *independent attestation* an auditor will sign
 and a regulator will accept.
+#### The scored person's three duties — APAC (pass 34, 2026-12-12)
+
+🥇🥇 **APAC is the inverse of EMEA: it built the infrastructure and never granted
+the right.** Where the EU has an eight-year-old personal portability right and
+just withdrew its sector mandate, this region has running national data-sharing
+rails and, in its largest market, **no express portability right at all**.
+
+**Australia — the most mature regime, and it is being narrowed.** The Consumer
+Data Right began with the major banks in 2020 and energy in 2022. Reported for
+2026: **non-bank lenders' product data from July 2026**, with consumer data
+sharing **phased in from 2026-11-09** by provider size. But the 2025 reform
+**shrank** the scope — removing sharing duties for niche products (asset finance,
+consumer leases, reverse mortgages, margin loans, foreign-currency amounts) and
+cutting retention from **7 years to 2** — while adding **BNPL**. Scale: a
+reported **1.2 m active users**. 🔴 **And the most quotable admission on the
+plane is the regulator's own: the ACCC's Ian Oppermann is reported as saying
+screen scraping "can still be easier" than complying with the CDR Rules.**
+*Action initiation* (write access) remains a later stage. ⚠️ Whether the
+2026-11-09 phase-in actually commenced is **unverified** (`34.15`).
+
+**India — the largest rails, and no right.** The DPDP **consent manager**
+provisions are reported effective **2026-11-13**, with the user-facing right
+under s. 6(7) commencing **May 2027**. 🔴 **The DPDP Act contains no express
+data-portability right**; commentators reach for the Schedule 1 Part B
+illustrations as a rough analogue. Meanwhile the RBI's **Account Aggregator**
+framework already moves financial data at scale. ⚠️ **Whether an AA *is* a DPDP
+consent manager is unresolved** (`34.15`), and commentators flag the obvious
+arbitrage: an entity that cannot clear RBI's entry bar may register as a consent
+manager instead and route financial information through the DPDP channel.
+
+**The rest, measured thinly and said so.** Korea introduced the region's first
+comprehensive binding AI statute in **January 2026**; `legal` `3038` measured
+PIPA **art. 37-2**'s remedy as **re-processing** rather than "intervene" — the
+only remedy in the world with a defined final state — but **whether it reaches
+credit decisions specifically is unmeasured (`3034-G4`)**. Singapore's MAS
+required AI-assisted red teaming of critical internet-facing systems from
+**2026-07-01**. The Philippines has a proposed AI Regulation Act with a National
+AI Commission. **Japan, China and Hong Kong: nothing located on this plane.**
+
+##### Opportunity — APAC
+
+**Sell the consent and eligibility layer, not the pipe.** The rails exist and
+are regulator-run; the unserved work is the **consent-manager/AA reconciliation**
+a firm needs when the same data flows under two rulebooks with two regulators
+(`Pattern 147`). Australia's own regulator says screen scraping is easier than
+compliance — **that gap is the engagement**: making the compliant path cheaper
+than the non-compliant one.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7394,6 +7538,67 @@ unserved by any open code, and it is the only stablecoin obligation in the regio
 that actually exists. **Selling a reserve-attestation dossier into Brazil sells a
 compliance Brazilian law does not require** — the same error `legal` pass 37
 found when an Annex III dossier was aimed at a private law firm.
+#### The scored person's three duties — LATAM (pass 34, 2026-12-12)
+
+🥇🥇🥇 **The region with the weakest personal right has built the most advanced
+portability on Earth — and it is the only one that moves the OBLIGATION rather
+than the record.** `34-P7` predicted exactly this inversion and it HIT.
+
+**Brazil — portability of the credit itself.** Open Finance Brasil is five years
+old, and in **February 2026** it went beyond data: **credit portability for
+unsecured personal loans went live 2026-02-02**, after a pilot from early
+November 2025, with **27 institutions** — banks, fintechs and cooperatives —
+enabled. Reported rule: **Resolução Conjunta nº 15/2025**. The request is made
+in the app of the *destination* institution, consent under Open Finance is the
+load-bearing step, and **cancellation is possible only before settlement
+begins**. Reported next phases: federal public-sector *consignado* testing from
+**August 2026** and public launch in **November 2026**, which requires
+integration with **Serpro and Dataprev** to check the eligible payroll margin;
+real-estate credit later, undated. ⚠️ The November launch is **unverified**
+(`34.15`) — `bcb.gov.br` and `gov.br` were both refused (`34.12`). Reported
+benchmark: **20–25 days** for the same move outside Open Finance.
+
+📌 **Every other regime measured this pass moves DATA so the customer can shop.
+Brazil moves the LOAN.** §1033, FiDA, CDR and the Account Aggregator framework
+all port records; Brazil ports the contract. **That is a categorical difference
+and it is the single most commercially significant regional fact in this pass.**
+
+🔴 **And the personal right behind it is the weakest of the four regions.**
+`legal` `3038` measured it: LGPD **art. 20** grants review of automated
+decisions, but the words **"by a natural person" were VETOED and the Congress
+upheld the veto on 2019-10-02** — so in Brazil **the review may lawfully be
+performed by another machine**. The veto's stated reasons were the cost to
+business models, **especially startups**, and harm to **credit risk analysis**.
+⇒ **The country that ports credit fastest is the country that owes the least
+explanation for refusing it.**
+
+**Mexico — the duty exists and the regulator is being sued for not writing the
+rules.** This closes `legal`'s four-pass-old `3038-G7` for this domain.
+**Ley Fintech art. 76** (2018) obliges banks and fintechs to share data over
+standardised APIs, distinguishing open, aggregated and transactional data, with
+**art. 77** clearing the bank-secrecy objection in advance. Delivered: **open
+data rules only** (CNBV, 2020) plus **four aggregated-data APIs** authorised by
+Banxico in 2021–22. 🔴 **The transactional-data rules do not exist. The statutory
+24-month deadline expired in March 2020 — more than six years overdue** — and in
+**January 2026 a group of entrepreneurs filed an *amparo*** against the CNBV,
+Banxico and the SHCP over the omission. The CNBV announced an intended
+comprehensive review at Fintech México Festival 2026, undated.
+
+Adoption context, secondary: **Mexico 60 % → 77 %** AI adoption year on year;
+**Colombia 66 %** (2025); fintech took **61 %** of 2025 LATAM venture investment.
+
+##### Opportunity — LATAM
+
+**Two completely different sales.** In **Brazil**, the asset is the
+*destination-side* journey — eligibility, margin checks against Serpro/Dataprev,
+and the pre-settlement cancellation window — and the permissive supply is real
+but small and MIT (`Pattern 149`). In **Mexico**, the opportunity is the
+**transactional-data API that the law requires and the regulator has not
+specified**: anyone who builds against art. 76's categories now is building the
+reference implementation for a rule that is six years late and under litigation.
+⚠️ **Price the regulatory risk explicitly** — this is the one market measured
+where the duty's *content* is being decided in court.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -9318,6 +9523,58 @@ behind one reconciliation core that refuses to compare mismatched scopes. 📌
 **The reconciliation core is the reusable asset and the only part a client
 cannot buy — `ReserveLedger` shows the shape in MIT and leaves four named
 subsystems unimplemented.**
+#### The scored person's three duties — Global / cross-region (pass 34, 2026-12-12)
+
+🥇🥇🥇 **The law this pass replaces a published fleet law with:**
+
+> **A duty discharged by producing an ARTEFACT — a file, a report, an export —
+> accumulates permissive open-source code. A duty discharged by reaching a
+> DEFENSIBLE DECISION does not.**
+
+It explains **4 of 4** cases where `legal` `3038-R1`'s "recipient" law explains
+3 of 4, and the two decisive cases sit in the **same regulation** (`34.1`).
+**Commercial consequence: when a client's duty requires judgment, the
+deliverable is an organisation — policy, reviewers, logs — and open source
+supplies only the skeleton. When it requires an artefact, buy the artefact.**
+
+🔴 **The licence stratification, which decides what Globant may actually ship.
+Three layers, three regimes, and they are easy to confuse:**
+
+| Layer | Head repo | Licence (measured) | Vendorable? |
+| --- | --- | --- | --- |
+| Generic privacy / portability | `dtinit/data-transfer-project` (3,624★), `ethyca/fides` (484★) | **Apache-2.0** | ✅ yes |
+| Finance-specific open banking | `OpenBankProject/OBP-API` (1,744★), `adorsys/open-banking-gateway` (343★) | 🔴 **AGPL-3.0** | ❌ **not without network-copyleft** |
+| The modelling technique layer | `rogelioamancisidor/reject_inference` (9★) | **GPL-3.0** | ❌ |
+| The judgment duty itself | three solo repos, 2★ total | **MIT** | ✅ but there is nothing there |
+
+📌 **The permissive tier is cross-industry and the finance-specific tier is
+copyleft.** A studio that reads "1,772 open-banking repositories" as available
+supply will reach for AGPL code; a studio that reads "8 permissive portability
+repos" as financial tooling will ship a justice-ministry SAR service to a bank.
+
+**What the industry says about its own open-source position**, FINOS / LF
+Research, sixth annual edition published ~2026-12-08, **215 qualified
+responses** (June–August 2026), secondary because `finos.org` is unreachable
+here (`3034-G1`): **88 %** value open source; financial-services **GitHub
+commits up 63 %** year on year; firms encouraging contribution **tripled since
+2024**; **industry standards** deliver the most collaborative value (**47 %**);
+**AI** is rated the most valuable technology for the industry's future; and
+🥇 **35 % spend more than half their engineering capacity maintaining or patching
+open-source dependencies.**
+
+##### Opportunity — Global / cross-region
+
+🥇 **The 35 % figure is the most directly sellable number in this KB this month,
+and it is not an AI engagement.** A third of financial firms report spending the
+majority of engineering capacity on dependency maintenance. **That is a managed
+open-source-maintenance offer** — upgrade pipelines, licence provenance, patch
+triage — and this pass supplies the evidence base for the licence half of it:
+`34.5` (metadata cannot tell an implementation from a template), `34.6`
+(GPL-3.0 misclassified as AGPL by the obvious test), `34.7` (a 165-byte licence
+that is a hyperlink), `34.10` (the census ranks a four-year-dead repo first).
+**Four distinct ways an automated dependency inventory is wrong, each measured
+on one plane in one hour.** See `Pattern 150`.
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -10482,3 +10739,29 @@ once here and once in `intel/trends.md` `33.11`.
 | **`3033-G9`** | **Market sizing is vendor/secondary** (~$310-316bn, ~83% Tether+Circle). The sources agree only because they share a DefiLlama snapshot. **Do not put a single number in a client deck** | **OPEN** |
 | **`3033-G10`** | **`3032-G7` is NOT closed.** Germany's national wallet repos were nominated by pass 32 as "cheap and high value"; this pass ran a different plane. Still open, still cheap | **OPEN — inherited, carried forward** |
 | **`3032-G1`** | *(inherited)* EU primary hosts blocked | **SUPERSEDED by `3033-G1`**, which measured the blocked set globally instead of assuming it |
+
+### Gap register — pass 34 additions (2026-12-12)
+
+Appended, not renumbered, per this register's standing convention. These are
+`financial`'s own ids in this KB's measured `30NN-Gn` form, and each is defined
+once here and once in `intel/trends.md` `34.15`.
+
+🔴 **Two of them are a new kind for this register: they are ENVIRONMENT
+restrictions, not research debt, and no future pass can close them by working
+harder.** `3033-G1` made that distinction for regulator text; `3034-G1` and
+`3034-G2` extend it to a research PDF and to code execution. **Stop assigning
+them as tasks; raise them as settings.**
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3034-G1`** | **`finos.org` is unreachable in BOTH channels** (`curl` 403 `connect_rejected`, `WebFetch` `ENOTFOUND`), so the FINOS/LF *State of Open Source in Financial Services* report cannot be read primary here. **This explains why the fleet deferred it for 21 consecutive passes** — it was never laziness. Supersedes `legal` `3038-G9` | **OPEN — ENVIRONMENT. Ask the user to allow the host** |
+| **`3034-G2`** | **Executing cloned third-party code is refused by this session's safety classifier.** `3033-G8` ("no repository was EXECUTED", 8 consecutive passes, called "cheap" each time) **cannot be closed by any pass under current settings.** The decisive one-command experiment is fully specified in `34.13` | **OPEN — ENVIRONMENT. Needs the user's decision** |
+| **`3034-G3`** | **`apache/fineract` serves no licence file at 7 root spellings on `develop`**, though its badge reads Apache-2.0 and `README.md` serves from the same branch over the same channel (control run before the claim). Where the badge derives from is unmeasured | **OPEN — the inverse of `NOASSERTION`: badge present, file absent** |
+| **`3034-G4`** | **Korea, Japan, China, Singapore and Hong Kong unmeasured on this plane.** Specifically: whether PIPA art. 37-2's *re-processing* remedy reaches **credit** decisions | **OPEN — nominated, cheapest regional gap** |
+| **`3034-G5`** | **Canada unmeasured on this plane** (consumer-driven banking framework) | **OPEN — nth consecutive** |
+| **`3034-G6`** | **The §1033 replacement's content is unknown.** At OIRA since 2026-08-06, nothing in the Federal Register as of late Nov 2026 | **OPEN — dated trigger** |
+| **`3034-G7`** | **FiDA's withdrawal is NOT final** — Parliament and Council must be heard, then OJ publication. 🔴 **Do not publish "FiDA is repealed"** | **OPEN — dated trigger, HIGH propagation risk** |
+| **`3034-G8`** | **MEA: no product and no regulatory layer on this plane**, consistent with `3033-G6` and `3032-G4` | **OPEN — nth consecutive** |
+| **`3034-G9`** | **The template error term is unquantified fleet-wide.** `34.5` found one unfilled scaffold inside a four-repo tier (**25 %**); **no prior pass's tables have been re-checked for it.** The guard is three greps | **OPEN — nominated, cheap, and it audits this KB's own history** |
+| **`3034-G10`** | **`3033-G10` / `3032-G7` still open** — Germany's national wallet repos, nominated two passes ago. This pass ran `legal`'s nomination instead, and says so rather than quietly dropping it | **OPEN — inherited twice, carried forward** |
+| **`3033-G7`** | *(inherited)* cause of `search/repositories` `NO-ROW` unmeasured | ⚠️ **REFRAMED by `34.9`, not closed.** 3 of 3 `NO-ROW` results this pass were repos that **do not exist**, so `NO-ROW` is not evidence of a blind spot. `OpenBB` remains a genuine single anomaly |

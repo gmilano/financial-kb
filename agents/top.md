@@ -3175,3 +3175,60 @@ with one ingestion adapter per region because **the duty's FORM differs by
 region** (a number in NA, a split standard in EMEA, an attestation in APAC, an
 FX report in LATAM — see `intel/market.md`). **`ReserveLedger` shows that shape
 in MIT and leaves four named subsystems unimplemented.**
+
+## Pass 34 (2026-12-12) — the scored person's duties: the explanation tier is three solo repos with two stars, and one of the four is an empty template
+
+**Plane: what a person who was scored is owed** — explanation, contest,
+portability. Verified virgin before opening (`adverse action` 0,
+`data portability` 0, `SCHUFA` 0, `right to explanation` 0, `Equal Credit` 0).
+Full reasoning in `intel/trends.md` `## 34`; envelope
+`compose/predictions_pass34.md` (**10,936 B / `sha256₁₂ 37282ad82e3a`**).
+
+🔴 **READ THIS BEFORE READING THE TABLES — two things changed and one of them
+will manufacture false positives.**
+
+| Channel | Verdict this pass |
+| --- | --- |
+| `curl -sI https://github.com/<slug>` | 🔴🔴 **WORSE THAN PASS 33.** Returns `200 Connection Established` for an **invented** repo — that is the proxy's `CONNECT` line, not GitHub's. **A 403 looked like failure; a 200 looks like confirmation. Do not use it** (`34.8`) |
+| **`git ls-remote --exit-code <url>`** (no `-h`) | ✅ **30 of 30 ALIVE**, validated with 2 real / 2 invented controls **before** any verdict |
+| **`raw.githubusercontent.com`** | ✅ served a licence for every repo that has one; re-controlled before the one negative claim made from it |
+| `search/repositories` | ✅ sound (3 invented controls 0/0/0). ⚠️ but it **ranks a 4-year-dead repo above its live successor** (`34.10`) |
+| 🔴 **`git clone` + read the files** | **THE ONLY CHANNEL THAT CAUGHT AN EMPTY REPOSITORY** (`34.5`). Every other channel passed it |
+
+🔬 **Licence column method.** Read from `raw.githubusercontent.com` over 10
+filename spellings × the **measured** default branch, classified **by content,
+not by badge**. ⚠️ **Default branches measured on this one plane: `main`,
+`master`, `develop` AND `dev`.** 🔴 **And the classifier itself was wrong first
+time: `GPL-3.0` contains the string "GNU Affero General Public License" three
+times (§13), so testing for `"gnu affero"` anywhere misclassifies every GPL-3.0
+file as AGPL** (`34.6`). Classify on the **title block**; corroborate with bytes
+(**GPL-3.0 = 35,149 B**, **AGPL-3.0 = 34,520/34,523 B**).
+
+### The plane's agent tier, verified 2026-12-12
+
+**The duty to explain a credit refusal has three real permissive agents, with
+two GitHub stars between them, and every one is a solo project.** That is the
+finding, not a shortage of searching — `"contest automated decision"` returns
+**zero** repositories.
+
+| Agent | Repo | License (measured) | Stars | Last push | What it is |
+|---|---|---|---|---|---|
+| **Regulated Credit Decision Sandbox** | https://github.com/subhasishgoswami02/regulated-credit-decision-sandbox | **MIT** (1,073 B) | 1 | 2026-07-20 | 🥇 **The best artefact on the plane.** 387 LOC of policy-as-code: ECOA/Reg B reason codes in versioned YAML (`AA01`–`AA08`), content-hashed policy version, append-only `audit_log.jsonl`, explicit `REVIEW` outcome for borderline cases. Author: *"I build decisioning products in regulated lending. Most of that work cannot be open-sourced"* |
+| **Adverse Action Notice Copilot** | https://github.com/mehtavishwa30/adverse-action-notice-copilot | **MIT** (1,098 B) | **0** | 2026-10-08 | 3,363 LOC. Drafts the §1002.9 notice from a decision record. Solo author, zero stars |
+| **AI Credit Decisioning Engine** | https://github.com/gyanpattnaik/AI-Credit-Decisioning-Engine | **MIT** (1,064 B) | 1 | 2026-05-06 | 2,307 LOC. Scoring plus reason-code emission; the by-stars head of `"adverse action notice"` and still a student-scale project |
+| **DSAR Warden** | https://github.com/MrLouisWright/dsar-warden | **MIT** (1,068 B) | 2 | 2026-11-04 | Subject-access-request tracker — the **format** side, where the code actually is |
+| **Laravel GDPR DSAR** | https://github.com/jeffersongoncalves/laravel-gdpr-dsar | **MIT** (1,083 B) | 2 | 2026-12-01 | Drop-in subject-request handling for a Laravel app; the cheapest way to bolt art. 20 onto an existing product |
+| **BankMCP** | https://github.com/noskillish/bankmcp | **MIT** (1,065 B) | **347** | 2026-12-02 | MCP server exposing banking data to an agent — the largest **permissive** agent-shaped artefact anywhere near this plane |
+| **Pluggy MCP Server** | https://github.com/brunopedrazza/pluggy-mcp-server | **MIT** (1,070 B) | 7 | 2026-08-27 | MCP over Open Finance Brasil via Pluggy — LATAM's portability rails as agent tools |
+| **Open Finance BR MCP** | https://github.com/brunovicco/openfinance-br-mcp | **MIT** (1,067 B) | 4 | 2026-07-17 | Same rails, independent implementation |
+
+🔴 **Excluded from the tier, and why — these are the rows a careless pass would
+have published:**
+
+| Repo | Why excluded |
+| --- | --- |
+| https://github.com/abhis-s/xai-eu-right-to-explanation | **Apache-2.0, pushed 2026-12-07, the only licensed hit for the plane's own legal phrase — and an UNFILLED COURSE TEMPLATE.** 19 `[...]` placeholders in the README, 17 notebook code cells with **zero outputs**, `df = pd.read_csv('your_dataset.csv')`, five-stage bootcamp tree intact. **Licence, liveness, freshness and name were all real and all misleading** (`34.5`) |
+| https://github.com/psvlnandu/rag-adverse-action-notice | 🔴 **no licence file at 10 spellings** — not vendorable |
+| https://github.com/CodeRed77/LendingClubRejectInference | no licence file; last push **2019-03-31** |
+| https://github.com/rogelioamancisidor/reject_inference | **GPL-3.0** (35,149 B, `sha256₁₂ 3972dc9744f6`) — and *reject inference* is a modelling **technique**, not the duty |
+| https://github.com/swicg/activitypub-data-portability | licence is a **165-byte hyperlink** to the W3C licence — the 13th cause of `NOASSERTION` (`34.7`) |

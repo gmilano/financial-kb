@@ -6856,3 +6856,251 @@ supply is **four permissive repos with five stars between them**, against
 (50% vs 56%)**. The licence is not the obstacle and the code is not the
 obstacle. **Nobody has integrated it**, in any region, and **no open-source
 agentic reserve-monitoring project exists at all** (`33.12`).
+
+## Pattern 145 — The defensible reasons pipeline: the duty as the deliverable (North America)
+
+**Duty:** ECOA / Regulation B **12 CFR 1002.9** — give the applicant the
+**principal reasons** for a denial, within **30 days**, no size exemption, in
+force **fifty years**.
+
+**Why this is a pattern and not a model project.** The measured supply for this
+duty is **three solo repos with two stars between them** (`34.2`), while the
+export duty next door has 4,132. The artefact-vs-judgment law (`34.1`) says why:
+**a duty discharged by a defensible decision cannot be bought, so it must be
+assembled.** The engagement is organisational, and the code is the skeleton.
+
+**Wiring, concretely:**
+
+1. **Start from** https://github.com/subhasishgoswami02/regulated-credit-decision-sandbox
+   (**MIT**, 387 LOC). Take its four design decisions wholesale, because they
+   are the duty's actual shape: reason codes as **versioned YAML**
+   (`policy/adverse_action_codes.yaml`, `AA01`–`AA08`); a **content-hashed
+   policy version** on every decision; an **append-only** `audit_log.jsonl`; and
+   an explicit **`REVIEW`** outcome distinct from approve/decline.
+2. **Attach it to the decision events of** https://github.com/apache/fineract
+   (Apache-2.0) so the reason record is produced by the same transaction that
+   produces the decision — never reconstructed afterwards. A reason assembled
+   later is a narrative, not a record.
+3. **Generate the notice** with https://github.com/mehtavishwa30/adverse-action-notice-copilot
+   (**MIT**, 3,363 LOC) — **with the model outside the decision path.** It
+   renders the notice from the stored reason codes; it does not choose them.
+   This is `Pattern 10`'s discipline applied to the explanation duty.
+4. **Do not** reach for https://github.com/rogelioamancisidor/reject_inference
+   (**GPL-3.0**) for this: reject inference is a *modelling technique* and the
+   licence is copyleft.
+
+**Written refusals** — state these in the SOW, because they are what the
+regulator asks about:
+
+- the notice **will not** say "did not meet internal standards" or "scored below
+  threshold"; secondary sources agree Reg B rejects both.
+- 🔴 **Open conflict, do not resolve it silently: whether Reg B caps the reasons
+  at FOUR is unsettled** (one source says yes, another says the four-item cap is
+  **FCRA** score disclosure and Reg B sets no number). The sandbox implements the
+  **four-cap** reading. **Make the cap a configuration value, flag it to
+  counsel, and record which reading the client chose** (`34.15`, `3034-G2`).
+- the CFPB **withdrew its AI adverse-action circulars in May 2025** and the duty
+  in the regulation is unchanged. **Do not let a client treat the withdrawal as
+  relief**; a **$2.5 m Massachusetts settlement** over non-specific notices is
+  the reported counter-example.
+
+## Pattern 146 — The Article 15(1)(h) explanation artefact, for a score that "determines preponderantly" (EMEA)
+
+**Duty:** GDPR **art. 15(1)(h)**, made operative by *Dun & Bradstreet Austria*
+(**C-203/22**, Feb 2025) — art. 22(3) itself contains no explanation right. And
+*SCHUFA* (**C-634/21**, Dec 2023) puts the **credit reference agency** in scope
+where its score **determines preponderantly** the lender's decision.
+
+**Why it is open:** the only repository on Earth named for this right,
+https://github.com/abhis-s/xai-eu-right-to-explanation (Apache-2.0, pushed
+2026-12-07), is an **unfilled template** (`34.5`). The tier is empty and the
+duty is eight years old.
+
+**Wiring:**
+
+1. **Scope test first, in code, not in prose.** *SCHUFA*'s trigger is
+   *preponderant determination*. Implement it as a measured statistic over
+   historical decisions — the rate at which the score's recommendation equals
+   the final decision. **A CRA that cannot produce this number cannot know
+   whether it is in scope.** This is the reusable core; everything else is
+   presentation.
+2. **Explanation store** on https://github.com/ethyca/fides (Apache-2.0, 484★):
+   it already models data subjects, requests and fulfilment. Add the explanation
+   as a first-class request type beside access and erasure.
+3. **Deliver the explanation as an artefact, because artefacts are what the
+   format tier proves get built** (`34.1`): a per-decision, per-person document
+   with the factors, their direction, the policy version and the contest route.
+4. **Authorisation** via https://github.com/ory/keto (Apache-2.0) so a CRA can
+   serve an explanation to the data subject without exposing the lender's file.
+
+**Written refusals:**
+
+- **not** an XAI dashboard. SHAP values for a model are not an explanation owed
+  to a person; the artefact is addressed to the applicant and must stand alone.
+- 🔴 **do not cite the explanation right to *SCHUFA***. Sources that do are the
+  least reliable; cite **C-203/22** and **art. 15(1)(h)** (`34.15`).
+- ⚠️ **the Annex III high-risk clock moved.** Reported: **Regulation (EU)
+  2026/1744** pushes the AI Act's high-risk obligations — expressly including
+  **credit scoring** — to **2027-12-02**. **Sell art. 15(1)(h) (in force now),
+  not AI Act readiness (in force 2027).** All secondary: `eur-lex` and `curia`
+  are unreachable here (`34.12`).
+
+## Pattern 147 — The two-rulebook consent reconciler (APAC)
+
+**Problem, measured:** in India the **same financial data** can move under the
+RBI's **Account Aggregator** framework or under the **DPDP consent-manager**
+regime (reported effective **2026-11-13**, user right under s. 6(7) from **May
+2027**), with **two regulators and no settled answer** on whether an AA *is* a
+consent manager (`34.15`). Commentators flag the arbitrage openly. Australia's
+CDR has the opposite problem: a working regime whose own regulator is reported
+to say **screen scraping "can still be easier" than complying**.
+
+**Wiring:**
+
+1. **One consent ledger, two adapters.** Model consent once —
+   purpose, scope, expiry, revocation — then adapt outward. Reuse
+   https://github.com/ory/keto (Apache-2.0) for the decision layer, and the
+   MCP-shaped rails for retrieval: https://github.com/brunopedrazza/pluggy-mcp-server
+   (MIT) is the closest working reference for *"regulated rail behind an agent
+   tool"*, even though it is LATAM.
+2. **Make the compliant path cheaper than scraping.** That is the entire
+   Australian opportunity and it is a latency-and-DX problem, not a legal one:
+   cache product data, pre-warm consent, and measure time-to-first-byte against
+   the scraper the client is replacing.
+3. **Record which rulebook each flow ran under, per request.** When the
+   AA/consent-manager question is settled, the client needs to re-label history,
+   not rebuild it.
+
+**Written refusals:**
+
+- **do not** promise an Indian portability *right*. 🔴 **The DPDP Act contains no
+  express data-portability right** — the Schedule 1 Part B illustrations are an
+  analogue, not a right. Sell the **rails**, not the right.
+- **do not** assume CDR scope is growing. The 2025 reform **removed** niche
+  products and cut retention from **7 years to 2**, while adding BNPL.
+- ⚠️ **two dates are unverified**: the CDR non-bank phase-in
+  (**2026-11-09**) and whether it commenced (`34.15`).
+
+## Pattern 148 — The portability layer that outlives its own mandate (Global)
+
+🔴 **The lesson first, because it is expensive: both great financial-portability
+mandates collapsed inside fourteen months.** US **§1033 is enjoined**
+(*Forcht Bank v. CFPB*, stay 2025-10-29; replacement at OIRA since 2026-08-06;
+nothing in the Federal Register). EU **FiDA is being withdrawn** (announced
+2026-11-04). **A 2025 engagement built on either is now building against
+nothing** (`34.4`).
+
+**The pattern: build against the GENERIC right, adapt to the sectoral one.**
+This is why the permissive supply is cross-industry (`34.1`) — the code that
+survived was written against GDPR art. 20, not against a financial mandate.
+
+**Wiring:**
+
+1. **Core:** https://github.com/dtinit/data-transfer-project (**Apache-2.0**,
+   3,624★, pushed 2026-12-08) for transport and adapters. Write the *financial*
+   adapter; inherit the rest.
+2. **Request lifecycle:** https://github.com/ethyca/fides (**Apache-2.0**, 484★).
+   🔴 **Not `ethyca/fidesops`**, which the census ranks first and which has been
+   **dead since 2022-11-30** (`34.10`).
+3. **Reference implementation of a duty done properly:**
+   https://github.com/ministryofjustice/hmpps-subject-access-request-api and
+   https://github.com/ministryofjustice/hmpps-subject-access-request-worker
+   (**MIT**, pushed 2026-12-08 / **2026-12-11**). A national government's own
+   SAR service, split API/worker — **read it before designing yours.**
+4. **Retrofit path for an existing product:**
+   https://github.com/jeffersongoncalves/laravel-gdpr-dsar (**MIT**) or
+   https://github.com/harrytyp/elabftw-gdpr (**MIT**) — both are the realistic
+   "bolt art. 20 onto what we already ship" shape.
+5. 🔴 **Keep the open-banking layer at arm's length.**
+   https://github.com/OpenBankProject/OBP-API and
+   https://github.com/adorsys/open-banking-gateway are **AGPL-3.0**. Permissive
+   alternatives exist but are an order of magnitude smaller
+   (`kaihv/open-banking-chile`, MIT, 235★).
+
+**Written refusals:**
+
+- **do not** write "FiDA is repealed." The withdrawal is **not final** —
+  Parliament and Council must be heard, then OJ publication (`3034-G7`).
+- **do not** quote a §1033 compliance date. The content of the replacement is
+  **unknown** (`3034-G6`).
+- **do** say which right each deliverable is built against, in writing. On this
+  plane that sentence is the difference between an asset and a write-off.
+
+## Pattern 149 — The Brazilian destination desk: the only regime that ports the obligation (LATAM)
+
+🥇 **Measured distinction: every other regime moves DATA so the customer can
+shop. Brazil moves the LOAN.** Credit portability for unsecured personal loans
+went live **2026-02-02** with **27 institutions** (reported rule: **Resolução
+Conjunta nº 15/2025**), against **20–25 days** for the same move outside Open
+Finance.
+
+**Where the money is: the request is made in the app of the *destination*
+institution.** Whoever owns that journey wins the loan. That is the engagement.
+
+**Wiring:**
+
+1. **Rails:** https://github.com/brunovicco/openfinance-br-mcp (**MIT**) or
+   https://github.com/brunopedrazza/pluggy-mcp-server (**MIT**) for consented
+   retrieval; https://github.com/zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain
+   (**MIT**, stale 2023 — treat as a schema reference, not a dependency) for the
+   domain model.
+2. **Eligibility and margin:** the *consignado* phase requires integration with
+   **Serpro and Dataprev** to check the eligible payroll margin. ⚠️ Reported
+   public launch **November 2026, unverified** (`34.15`). **Build the margin
+   check as a pluggable oracle** so the integration can land late without
+   reshaping the product.
+3. **The cancellation window is a product feature, not a footnote:**
+   cancellation is possible **only before settlement begins**. Model the state
+   machine around that boundary and show it to the customer.
+4. 🔴 **Do not depend on** https://github.com/pluggyai/meu-pluggy (237★) — **no
+   licence file at 10 spellings.** Use the licensed MCP servers above.
+
+**Written refusals:**
+
+- **do not** sell a human-review guarantee in Brazil on the strength of LGPD
+  art. 20. **"By a natural person" was vetoed and the veto was upheld
+  2019-10-02** — review may lawfully be done by another machine. The veto's
+  stated reasons were startup business models and **credit risk analysis**
+  itself (`market.md`, LATAM).
+- **Mexico is the opposite sale.** **Ley Fintech art. 76** (2018) mandates
+  standardised APIs; only **open-data** rules exist (CNBV 2020) plus four
+  aggregated-data APIs (Banxico 2021–22); **the transactional rules are more
+  than six years past their statutory deadline and an *amparo* was filed in
+  January 2026** against CNBV, Banxico and SHCP over the omission. **Build
+  against art. 76's categories to own the reference implementation — and price
+  the regulatory risk explicitly, because the duty's content is in court.**
+
+## Pattern 150 — The dependency inventory that knows the four ways it is wrong (Global)
+
+**The demand side, from the industry's own survey** (FINOS / LF Research, sixth
+edition, ~2026-12-08, **215 qualified responses**, secondary because
+`finos.org` is unreachable here): 🥇 **35 % of respondents spend more than half
+their engineering capacity maintaining or patching open-source dependencies.**
+**That is a managed-maintenance offer, and it is not an AI engagement.**
+
+**The supply side: this pass measured four distinct ways an automated inventory
+is wrong, all on one plane in one hour.** Build the auditor so it detects each:
+
+| Failure | Detector | Evidence |
+| --- | --- | --- |
+| **The empty repository** — licence, liveness, freshness and name all real, **no content** | README still has `[`-bracketed placeholders; notebooks have **zero outputs**; **no file mentions the duty the repo is named after** | `34.5` — `abhis-s/xai-eu-right-to-explanation`, Apache-2.0, 5 days old |
+| **GPL-3.0 reported as AGPL-3.0** | classify on the **title block**, not substring presence; corroborate with bytes (**GPL 35,149 B** vs **AGPL 34,520/34,523 B**) | `34.6` — **GPL-3.0 §13 contains "GNU Affero General Public License"** |
+| **The licence by reference** | gate any licence file **under ~400 bytes** for human reading | `34.7` — a **165-byte** `LICENSE.md` that is a hyperlink |
+| **The dead repo ranked above its live successor** | treat **push date** as a finding, not metadata; resolve renames | `34.10` — `fidesops` (2022) returned, `fides` (2026) absent |
+
+**Wiring:** run the four detectors over the client's SBOM; join to
+`git ls-remote --exit-code` for liveness (**never `curl -sI`** — it returns
+`200 Connection Established` for repositories that do not exist, `34.8`) and to
+`raw.githubusercontent.com` over **10 filename spellings × the measured default
+branch** (`main`, `master`, `develop` **and** `dev` all occurred here). Ship the
+**function and the identity measured under**, never a bare byte count — the same
+licence measured 34,520 B and 34,523 B in two repositories this hour.
+
+**Written refusals:**
+
+- **do not** report a licence from GitHub's badge alone; and **do not** report
+  `NOASSERTION` as "unlicensed". It is the **absence of a signal** and hides both
+  the best cases (dual MIT/Apache) and the worst (BSL, CC, a hyperlink).
+- **do not** promise execution-based verification from this environment:
+  **running cloned code is refused by this session's safety classifier**
+  (`3034-G2`). The auditor above is deliberately **static** for that reason.

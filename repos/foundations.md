@@ -3497,3 +3497,51 @@ different repo (§4(d) attribution + §9 warranty). **Across two industries the
 altered clauses are the commercially load-bearing ones and never the
 boilerplate.** ⚠️ **Measured: the what and the where. Not measured: the origin
 or the intent.**
+
+## Pass 34 (2026-12-12) — the portability foundations are Apache and cross-industry; the open-banking foundations are AGPL
+
+The plane's foundational layer splits **three ways by licence**, and the split
+is the thing to carry into a client conversation (`34.1`, `34.4`). All rows
+`git ls-remote` ALIVE 2026-12-12, licences read by content from
+`raw.githubusercontent.com` over the **measured** default branch.
+
+### Layer 1 — generic portability / subject-rights. Permissive, and this is where the code is
+
+| Repo | License (measured) | Stars | Last push | Branch | Why it is foundational |
+| --- | --- | ---: | --- | --- | --- |
+| https://github.com/dtinit/data-transfer-project | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | **3,624** | 2026-12-08 | `master` | The Data Transfer Initiative's portability framework — adapters between providers. **The head of the whole plane, and it is not a financial project** |
+| https://github.com/ethyca/fides | **Apache-2.0** (11,357 B, `c71d239df917`) | 484 | 2026-08-06 | `main` | Privacy-engineering platform: data mapping, consent, subject-request orchestration. **The serious base for an art. 20 build** |
+| https://github.com/PDP-Connect/pdpp | **Apache-2.0** (11,357 B) | 16 | **2026-12-12** | `main` | Personal-data-portability protocol work; pushed the day of this pass |
+| https://github.com/ministryofjustice/hmpps-subject-access-request-api | **MIT** (1,098 B) | 1 | 2026-12-08 | `main` | 🥇 **A national government's own SAR implementation, MIT, maintained this week.** A state publishing its duty-discharge code is the strongest single data point for `34.1` |
+| https://github.com/ministryofjustice/hmpps-subject-access-request-worker | **MIT** (1,098 B) | 1 | **2026-12-11** | `main` | The async half of the same service |
+| https://github.com/harrytyp/elabftw-gdpr | **MIT** (1,059 B) | 4 | 2026-11-23 | `main` | Export/erasure tooling bolted onto an existing platform — the realistic retrofit shape |
+
+🔴 **Permissive but DEAD — real licences, real stars, and corpses. The census
+ranks three of these above live alternatives:**
+
+| Repo | License | Stars | Last push | Note |
+| --- | --- | ---: | --- | --- |
+| https://github.com/ethyca/fidesops | Apache-2.0 (11,356 B) | 49 | **2022-11-30** | **The head of `"data subject request"` — and four years dead.** Its live successor `ethyca/fides` **does not appear in the phrase census at all** (`34.10`) |
+| https://github.com/open-privacy/dsrhub | Apache-2.0 (11,356 B) | 19 | 2023-05-05 | subject-request hub, abandoned |
+| https://github.com/WithSecureOpenSource/gdpr-subject-rights-api | Apache-2.0 (11,356 B) | 9 | **2018-07-06** | **eight years dead and still the 4th hit** |
+| https://github.com/progressive-identity/alias-js | Apache-2.0 (11,356 B) | 21 | 2023-03-08 | personal-data broker client |
+
+### Layer 2 — finance-specific open banking. Abundant, and copyleft at the head
+
+| Repo | License (measured) | Stars | Last push | Branch | Vendorable? |
+| --- | --- | ---: | --- | --- | --- |
+| https://github.com/OpenBankProject/OBP-API | 🔴 **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) | **1,744** | 2026-12-11 | **`develop`** | ❌ network copyleft |
+| https://github.com/adorsys/open-banking-gateway | 🔴 **AGPL-3.0** (34,523 B, `0d96a4ff68ad`) | 343 | 2026-01-09 | **`develop`** | ❌ network copyleft |
+| https://github.com/kaihv/open-banking-chile | **MIT** (1,067 B) | 235 | 2026-05-13 | `main` | ✅ **the largest permissive LATAM-specific base** |
+| https://github.com/sujiyer/kyc-api-framework | **MIT** (1,083 B) | 1 | 2026-09-19 | `main` | ✅ small |
+| https://github.com/zdzcode-projects/ZDZCode.OpenFinanceBrasil.Domain | **MIT** (1,063 B) | 6 | 2023-08-01 | `main` | ✅ but stale — Open Finance Brasil domain model |
+| https://github.com/not-a-bank/open-banking-tracker-data | 🔴 **CC, not a software licence** (19,088 B) | 334 | — | `master` | ❌ data, not code |
+| https://github.com/pluggyai/meu-pluggy | 🔴 **no licence at 10 spellings** | 237 | 2025-12-03 | `main` | ❌ **the most-starred LATAM open-finance consumer app carries no grant** |
+
+### Layer 3 — the core banking substrate these duties attach to
+
+| Repo | License | Stars | Last push | Branch | Note |
+| --- | --- | ---: | --- | --- | --- |
+| https://github.com/apache/fineract | Apache-2.0 *(badge)* | **2,721** | 2026-12-11 | **`develop`** | ⚠️ **No licence file served at 7 root spellings on `develop`**, although `README.md` serves from the same branch over the same channel (control run first). Badge present, file absent — `3034-G3` |
+| https://github.com/openMF/web-app | **MPL-2.0** | 407 | **2026-12-12** | **`dev`** | Mifos X web client; a **fourth** default-branch spelling on one plane |
+| https://github.com/ory/keto | **Apache-2.0** | **5,428** | 2026-09-04 | `master` | Permission/consent decisions as a service — the authorisation substrate a consent dashboard needs |
