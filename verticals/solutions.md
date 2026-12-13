@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Vertical Platforms — Financial Services
@@ -2401,3 +2401,37 @@ offer you `ethyca/fidesops` (49★, Apache-2.0) instead of `ethyca/fides` (484�
 The first is the archived predecessor, **dead since 2022-11-30**; the second is
 the live product and **never appears in the phrase census at all** (`34.10`).
 **On this plane the push date is not metadata, it is the finding.**
+
+## Pass 35 (2026-12-13) — the mandated-interface platforms: what a regulator publishes IS the vertical platform
+
+The Odoo-for-ERP / OpenMRS-for-health pattern has an unusual form on this plane.
+**The customisable base system is published by the regulator or its standards
+body**, not by a community or a vendor, because the schema is compulsory
+(`trends.md` `35.1`–`35.3`). That changes the build-on calculus: the platform is
+guaranteed to match the law, guaranteed to be the one the client is audited
+against — and **its licence was chosen by a government, which is why it varies
+so wildly.**
+
+| Platform | Repo | License (measured) | Stars | Region fit | Customise with AI on top of… |
+|---|---|---|---|---|---|
+| **CDR Mock Solutions** (data holder + recipient + register + auth server) | https://github.com/ConsumerDataRight/mock-data-holder | **MIT** (1,081 B) | 20 (+16/+28/+8) | **APAC** (Australia) | 🥇 A complete, runnable CDR ecosystem under MIT. Build consent UX, data-quality agents and conformance reporting against it **offline, before the client's API exists**. |
+| **Open Bank Project** | https://github.com/OpenBankProject/OBP-API | **AGPL-3.0** | **1,744** | **Global / EMEA** | The most complete open banking core (XS2A, PSD2, Open Finance). ⚠️ **AGPL: usable for a client's own platform, not inside a closed Globant product.** |
+| **OBIE Functional Conformance Tool** | https://github.com/OpenBankingUK/conformance-suite | **MIT** (1,068 B) | 24 | **EMEA** (UK) | 601 files / 73.6 MB. Wrap it as the test oracle for a UK migration; add agents that read its reports and open the defects. |
+| **WSO2 Financial Services Accelerator** | https://github.com/wso2/financial-services-accelerator | **Apache-2.0** | 25 | **Global** | A vendor accelerator you may actually ship. Pairs with `docker-open-banking` and `kubernetes-open-banking`, both Apache-2.0. |
+| **adorsys XS2A stack** | https://github.com/adorsys/xs2a | **AGPL-3.0** | 154 | **EMEA** | Berlin Group NextGenPSD2 reference. ✅ Its `xs2a-connector-examples` is **Apache-2.0** — the permissive door into the same stack. |
+| **Apache Fineract** | https://github.com/apache/fineract | **Apache-2.0** | — | **Global / LATAM / APAC** | The core-banking base this KB has cited 21 times. On this plane it is what sits *behind* the open-banking façade. |
+| **Brazil Open Finance estate** | https://github.com/OpenBanking-Brasil/mock-api | **none** | 91 | **LATAM** | 🔴 **Reference only — no grant.** For buildable Brazilian work use `aws-samples/openbanking-brazilian-auth-samples` (**MIT-0**, 145 ★). |
+
+🔴 **The build-not-fork signal on this plane is a licence signal, and it points
+in three different directions at once.** Australia: fork the regulator. UK: fork
+the tools, read the specs. Brazil: **do not fork the regulator — fork AWS's
+samples instead.** North America: there is nothing to fork, because the mandate
+is enjoined (`trends.md` `35.9`), so the only substantial artefact is
+`Mastercard/open-banking-us-openapi` (**Apache-2.0**, 64 ★, pushed 2026-12-03).
+
+📌 **Why this is the clearest platform page in this KB:** on every other plane
+the question "will the regulator accept this?" is a judgement call. Here the
+platform **ships the conformance suite**, so the answer is a test result. 🎯
+**That is also the answer to the measurement problem in `35.13` — 76 % of large
+institutions cannot measure the value of their AI deployments, and a conformance
+pass is a number you can put in a statement of work.**

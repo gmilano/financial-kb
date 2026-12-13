@@ -1,13 +1,69 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-13 (pass 35)
+
+**Substrate and licence movement on the account-switching / open-banking-access
+plane.** Licences read by **cloning the repository and hashing the file**, not
+from API metadata — which mattered twice this pass (`35.3`, `35.7`).
+
+🥇🥇 **The regulators are the publishers, and they do not agree on licensing.**
+Three national open-banking standards bodies, one duty, one schema family,
+**three different answers**:
+
+| Publisher | Repos in tier | Stars | Licence policy, measured |
+|---|---|---|---|
+| `ConsumerDataStandardsAustralia` + `ConsumerDataRight` | **18** | 513 + 86 | 🟢 **MIT across the estate** — mock data holder, mock recipient, mock register, authorisation server, standards-testing, JS/Java holder SDKs |
+| `OpenBankingUK` | **11** | 294 | ⚠️ **SPLIT** — `conformance-suite`, `directory-api-specs`, `read-write-api-docs-pub`, `conformance-dcr` are MIT; `read-write-api-specs` (110 ★, the org's biggest) and the ISO code sets carry **no licence** |
+| `OpenBanking-Brasil` | **13** | 483 | 🔴 **ESSENTIALLY UNLICENSED** — only `fin_search` and `suporte` are MIT; `areadesenvolvedor` (181 ★), `mock-api` (91 ★), `specs-seguranca` (70 ★), `openapi`, `conformance`, `mqd-client` have **no `LICENSE` file at all** |
+
+🔴 **Verified by content, not metadata: `OpenBanking-Brasil/conformance` is
+2,037 files and 2.66 MB and contains no `LICENSE` or `COPYING`.** ⇒ 🎯 **The
+largest open-finance deployment on Earth publishes the estate that implements it
+with no grant Globant can build on.** Use the third-party permissive stack
+instead: `aws-samples/openbanking-brazilian-auth-samples` (**MIT-0**, 145 ★),
+`ranierimazili/o2b2-auth-server` (MIT), `knuppe/openbankingbr` (MIT),
+`skalena/openbankingBR` (Apache-2.0).
+
+**New or newly measured on this plane:**
+
+| Repo | License (measured) | Stars | Last push | Note |
+|---|---|---|---|---|
+| https://github.com/OpenBankingUK/conformance-suite | **MIT** (`LICENSE.md`, 1,068 B) | 24 | **2026-12-10** | 601 files / 73.6 MB. 🥇 File opens `Copyright 2019 Open Banking Limited` with **no MIT header** — normalised grant is byte-identical to canonical MIT (`35.7`) |
+| https://github.com/ConsumerDataRight/mock-data-holder | **MIT** (1,081 B) | 20 | 2026-10-15 | 511 files / 5.65 MB; a runnable CDR data holder |
+| https://github.com/ConsumerDataRight/mock-register | **MIT** | 28 | 2026-10-15 | The register half of the same stack |
+| https://github.com/ConsumerDataRight/authorisation-server | **MIT** | 8 | 2026-10-15 | OpenID + **FAPI 1.0 Advanced** compliant IdP |
+| https://github.com/OpenBanking-Brasil/conformance | **none** | 5 | **2026-12-11** | 2,037 files, pushed two days before this pass, **unlicensed** |
+| https://github.com/aws-samples/openbanking-brazilian-auth-samples | **MIT-0** | 145 | 2023-06-24 | The most permissive licence on the plane; Brazil auth flows |
+| https://github.com/Mastercard/open-banking-us-openapi | **Apache-2.0** | 64 | **2026-12-03** | US open-banking OpenAPI spec + generated test suite |
+| https://github.com/wso2/financial-services-accelerator | **Apache-2.0** | 25 | 2026-11-12 | Vendor accelerator; the Apache head of the plane |
+| https://github.com/finlabsuk/open-banking-connector | **MIT** | 45 | **2026-12-09** | Absorbs per-bank differences across UK Open Banking APIs |
+| https://github.com/kaihv/open-banking-chile | **MIT** | 235 | 2026-05-13 | 🌏 Chilean bank scrapers — **LATAM's largest permissive repo on the plane, and it exists because Chile had no mandate** |
+| https://github.com/adorsys/xs2a | **AGPL-3.0** | 154 | 2026-07-20 | Berlin Group NextGenPSD2 reference; **copyleft** |
+| https://github.com/OpenBankProject/OBP-API | **AGPL-3.0** | **1,744** | **2026-12-11** | The head of the whole plane — 27.7 % of its stars, and **not shippable in a closed product** |
+
+📊 **Tier arithmetic, 85 repos / 6,292 stars:** permissive **48 repos but only
+28.1 % of stars**; copyleft **10 repos and 47.6 %**; **no usable grant 27 repos
+and 24.2 %**. ⇒ 🥇 **By count this is a permissive plane; by mass it is a
+copyleft one.** `legal` pass 39 nominated "add stars to your last census before
+restating its conclusion" — **it inverts the answer here.**
+
+🔬 **MIT fingerprint recovered, 3/3** (`35.7`): strip `\r`, drop `^copyright` /
+`^mit license$` / blank lines, collapse whitespace ⇒ **1,020 B /
+`sha256₁₂ fe2a9817987f`** across raw sizes 1,068 / 1,068 / 1,081 and **two
+different file layouts**. BSD-3-Clause control: **1,462 B / `e9ef24f1ef3b`**,
+distinct. 📌 **The variable the fleet's published recipe never named is the
+COPYRIGHT LINE — every MIT file differs there, so a whole-file digest is
+guaranteed to vary while the grant is identical.** The fleet's published
+`559 B / 06902386a1d4` does **not** reproduce here; this constant does.
 
 ## 2026-12-12 (pass 34)
 

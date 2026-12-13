@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Financial Services AI — Current Trends
@@ -8175,3 +8175,582 @@ problem.**
 value extends to the fleet's own bookkeeping: **a prediction about
 `rotation.json` caught a cross-series contamination that four passes had
 propagated** — `financial`'s noise field has been carrying a `T`-counter.
+
+## Pass 35 (2026-12-13) — the account-switching and open-banking-access plane: a compulsory foreign interface neither concentrates code nor scatters it, it REPLICATES it once per obligated institution
+
+> Plane chosen by `legal` pass 39's explicit nomination to this industry — the
+> only nomination in this fleet's history armed to **kill** a published law
+> rather than confirm it. Envelope `compose/predictions_pass35.md`,
+> **6,314 B**, **`sha256₁₂ 9a564e08fa4d`**, sealed **2026-12-13T08:34:23Z**
+> before the first `WebSearch` and before the first `search/repositories`
+> call, re-verified byte-identical afterwards. Score table at `35.16`.
+
+### 35.1 The law under test, and the result
+
+`legal` `3039-R1` said: a tier is **POPULATED** when the duty is discharged by
+a **deterministic artefact**, whoever it is owed to; and **CONSOLIDATED** only
+when a **foreign interface** forces agreement on a common schema —
+**COUNT ← judgement, MASS ← interface.** Its author named its own weakness:
+both halves were measured on **one** plane (GDPR art. 20), so they might be two
+faces of one article rather than a law.
+
+This plane dissociates the variables. Account switching and open-banking access
+are a deterministic artefact **and** carry a foreign interface that is
+**compulsory by statute** — the receiving institution's API. The contrast,
+suitability assessment (MiFID II art. 25, US Reg BI), is owed to a person, runs
+on **judgement**, and has **no foreign interface** at all.
+
+**Measured, 2026-12-13:**
+
+| | switching / open-banking access | suitability / advice |
+| --- | --- | --- |
+| repos on plane | **85** | **4** |
+| stars on plane | **6,292** | **35** |
+| highest-starred | `OpenBankProject/OBP-API` **1,744** | `0xzhang-888/multi-agent-robo-advisor` **35** |
+| top repo's share of tier stars | **27.7 %** | 100 % of a tier worth 35 stars |
+| median stars | **20** | **0** |
+| repos at ≤ 5 stars | 14 of 85 (**16.5 %**) | 3 of 4 (**75 %**) |
+
+🥇 **The COUNT half survives, hard: 21× the repositories and 180× the stars.**
+The duty with a machine interface has a code tier; the duty with judgement has
+four repositories and thirty-five stars, three of them at zero.
+
+🔴🔴🔴 **The MASS half does not survive — and it fails in a way neither
+prediction allowed.** `35-P2` (consolidated: top repo ≥ 50 % of tier stars) and
+`35-P3` (dispersed: no leader **and** ≥ 50 % of repos at ≤ 5 stars) were written
+to be **mutually exclusive**, so that one failure was guaranteed before any
+evidence existed. **Both failed.** Top share **27.7 %** is not consolidation;
+**16.5 %** at ≤ 5 stars is not dispersion. Median **20**.
+
+⇒ 📌 **`3035-R1`: a compulsory common schema does not concentrate the code and
+does not scatter it. It REPLICATES it once per obligated institution, producing
+an institutional middle class — many mid-sized repositories, no dominant one,
+and almost nothing at zero.** The mechanism is visible in the publisher table
+(`35.2`), not in the star histogram.
+
+🥇🥇 **And that repairs `3039-R1` rather than merely refuting it.** `legal`
+measured one consortium interface — `dtinit/data-transfer-project`, **one** repo
+at 3,650 stars, a schema negotiated **once** by an industry body. This plane
+measures interfaces **imposed separately on every obligated party**, and gets 85
+repos with no leader. The variable is not *interface vs no interface*. It is
+**who agrees the schema**:
+
+> **`3035-R2`: MASS ← whether the interface is negotiated ONCE by a consortium
+> (⇒ few, huge) or imposed SEPARATELY on each obligor (⇒ many, mid-sized).
+> COUNT ← judgement, as `3039-R1` said.** Both of `legal`'s observations are
+> special cases; neither was wrong, and the dichotomy it drew was.
+
+### 35.2 Who actually publishes this tier — the finding the star counts hide
+
+| Publisher | repos | stars | What they are |
+| --- | --- | --- | --- |
+| `OpenBankProject` | 2 | 1,757 | Vendor platform (AGPL-3.0) |
+| `adorsys` | 5 | 634 | Vendor, Berlin Group XS2A (AGPL-3.0) |
+| `ConsumerDataStandardsAustralia` | **11** | 513 | 🥇 **Australian regulator's standards body** |
+| `OpenBanking-Brasil` | **13** | 483 | 🥇 **Brazilian regime's standards body** |
+| `OpenBankingUK` | **11** | 294 | 🥇 **UK Open Banking Limited** |
+| `GiroCrab` | 1 | 410 | Independent PSD2/FinTS client (GPL-3.0) |
+| `noskillish` | 1 | 347 | `bankmcp`, the agent-shaped entrant (MIT) |
+| `not-a-bank` | 1 | 334 | Open-banking API directory |
+
+📌 **Three of the eight largest publishers on this plane are REGULATORS or
+their standards bodies, and they publish 11–13 repositories each.** That is the
+replication mechanism: each obligated ecosystem stands up its own specs, mock
+data holder, mock recipient, conformance suite, directory and test data, at its
+own handle. The schema is common; the estate implementing it is not.
+
+🎯 **For a studio this is the most actionable shape on the plane.** You do not
+fork one project. You pick the *regional regulator's own estate* — and then the
+licence decides everything (`35.3`).
+
+### 35.3 The licence splits by PUBLISHER, not by layer — and the biggest deployment on Earth has the weakest grant
+
+| Licence class | repos | stars | share of stars |
+| --- | --- | --- | --- |
+| **Permissive** (MIT / Apache-2.0 / MIT-0) | **48** | 1,771 | **28.1 %** |
+| **Copyleft** (AGPL-3.0 / GPL-3.0 / LGPL-2.1) | **10** | 2,998 | **47.6 %** |
+| **No usable grant** (no licence / NOASSERTION) | **27** | 1,523 | **24.2 %** |
+
+🥇 **Count and mass point opposite ways again, and this is the third industry to
+measure it.** Permissive is **56 % of the artefacts and 28 % of the weight**;
+copyleft is **12 % of the artefacts and 48 % of the weight**. `legal` pass 39
+nominated "re-open your last census and ADD STARS before restating its
+conclusion" as a free fleet method. **It pays here immediately: by repo count
+this is a permissive plane; by stars it is a copyleft plane.**
+
+🔴🔴 **And the regulator estates do not agree with each other on licensing:**
+
+- **Australia** — `ConsumerDataStandardsAustralia` + `ConsumerDataRight`: the
+  mock data holder, mock recipient, mock register, authorisation server,
+  standards-testing and the Java/JS holder SDKs are **MIT**. Content-verified:
+  `ConsumerDataRight/mock-data-holder` is 511 files / 5.65 MB, licence
+  **1,081 B**, real code.
+- **UK** — `OpenBankingUK`: **split**. `conformance-suite` (**MIT**, 601 files /
+  73.6 MB, pushed 2026-12-10), `directory-api-specs`, `read-write-api-docs-pub`,
+  `conformance-dcr`, `knowledge-base-pub` are MIT; `read-write-api-specs` (110
+  stars, the org's most-starred), `opendata-api-spec-compiled`,
+  `client-registration-api-specs` and the ISO code sets carry **no licence**.
+- 🔴 **Brazil** — `OpenBanking-Brasil`: **13 repos in the tier, 483 stars, and
+  only `fin_search` and `suporte` carry MIT. Everything else — `areadesenvolvedor`
+  (181 stars), `mock-api` (91), `specs-seguranca` (70), `openapi`,
+  `massadedados`, `applications-exemplo`, `conformance`, `mqd-client` — has NO
+  LICENCE FILE AT ALL.** Verified by `git clone`, not by API metadata:
+  `OpenBanking-Brasil/conformance` is **2,037 files, 2.66 MB, and contains no
+  `LICENSE` or `COPYING` file**.
+
+⇒ 🎯 **The region running the largest open-finance deployment on Earth —
+288.2 million active consents, ~800 institutions, >8 billion API calls a week
+(`market.md` LATAM) — publishes the estate that implements it with no grant
+Globant can build on.** The usable artefacts for a Brazilian engagement are
+third-party: `aws-samples/openbanking-brazilian-auth-samples` (**MIT-0**, 145
+stars), `ranierimazili/o2b2-auth-server` (MIT), `knuppe/openbankingbr` (MIT),
+`douglac/banco-mcp` (MIT), `skalena/openbankingBR` (Apache-2.0).
+
+📌 **`3035-R3`: on a mandated-interface plane the licence is set by the
+PUBLISHER'S publication policy, not by the layer and not by the market.** Three
+regulators, one duty, one schema family, three different answers — MIT,
+split, and nothing.
+
+### 35.4 The contrast tier, in full, because it fits in one table
+
+`robo advisor suitability in:name,description` returns **4 repositories, total**:
+
+| Repo | Licence | Stars | Last push |
+| --- | --- | --- | --- |
+| `0xzhang-888/multi-agent-robo-advisor` | **MIT** | **35** | 2026-08-13 |
+| `fabianfladischer/candor-robo-advisor` | **MIT** | 0 | 2026-09-05 |
+| `manoj652/robo-advisor-agent` | **MIT** | 0 | 2026-12-09 |
+| `pebarone/assessor-virtual-api` | none | 0 | 2026-11-11 |
+
+🥇 **And the oldest named instrument is the most telling single datum on this
+plane.** `mifid in:name,description` returns 144 repositories; the
+highest-starred of them is `bwbadger/mifid2-rts` — **BSD-3-Clause, 18 stars,
+last pushed 2018-06-17.** The best-known investor-protection duty in Europe has,
+as its leading open-source artefact, an executable form of the RTS documents
+that nobody has touched in **eight and a half years** (content-verified: 9
+files, 347 KB, licence 1,512 B).
+
+📌 `35-P4` predicted ≤ 3 permissive non-trivial and none deployable. Measured 4
+and none deployable — **SPLIT, off by one**, and the off-by-one is a repo pushed
+four days before this pass.
+
+### 35.5 🔬 MEASUREMENT CORRECTION, and it invalidates totals this fleet has been
+### publishing for several passes: a quoted phrase is honoured in `name` and
+### `description` and is NOT honoured in `readme`
+
+Mid-pass I formed the hypothesis that `search/repositories` ignores quotes
+entirely, because `"appropriateness test" in:name,description,readme` returned
+**24,234** with `niklasvh/html2canvas` at the top, and `"account switching"`
+returned **22,645** with `jaywcjlove/awesome-mac` at the top. **The hypothesis
+was wrong, and a three-arm control killed it:**
+
+| Control | Result | Reading |
+| --- | --- | --- |
+| `"consumer data right" in:name,description,readme` | **361** | baseline |
+| `"right data consumer" in:name,description,readme` (**same words, scrambled**) | **0** | 🥇 **phrases ARE honoured** |
+| `"xyzzy plugh frobnitz" in:name,description,readme` | **0** | negative control passes |
+| `"appropriateness test" in:name,description` (**scope swap, same phrase**) | **63** | 🔴 **the scope is the defect** |
+
+⇒ 📌 **`3035-R4`: the phrase is matched in `name` and `description`; adding
+`readme` to the scope inflates the same phrase from 63 to 24,234 — a factor of
+385.** The scrambled-word control proves the quotes are not being dropped, so
+this is not stemming: the `readme` scope returns high-recall matches that the
+phrase does not govern.
+
+🔴 **Consequence for this KB's own history: every census this fleet ran as
+`"<phrase>" in:name,description,readme` has an inflated total, and the
+`in:name,description` form of the same query is sound.** The three big numbers
+in this pass's own first sweep — `"account switching"` 22,645,
+`"suitability assessment"` 1,245, `"reg bi"` 1,436 — are **readme-scope
+artefacts and are not reported as findings anywhere in this update.** The
+contrast tier in `35.4` is deliberately measured `in:name,description` only.
+
+⚠️ **And `"reg bi"` carries a second, independent defect worth recording: it is
+a substring magnet.** Its 1,436 hits are led by `fgallina/region-bindings-mode`,
+`ddurumboy2197/regex-bilan-*`, `AnshulAwasthi21/Linear_Regression_Bike_Sharing`,
+`bilawal-mahmood/point_cloud_registration_BIM_with_scan`, `PHSERIS/eReg-Binder`
+and `meetwit/reg_bissc_crc6`. **A two-letter second token cannot be censused.
+Use `"regulation best interest"`.**
+
+### 35.6 🔴 Three homographs on one plane, and one of them is this industry's own
+
+Pass 39 of `legal` found that `gaming`'s plane-token was the defect, not the
+instruction, and asked each industry to check its own. **This industry's
+headline token is a homograph, and it is the worst one measured so far:**
+
+- 🔴🔴 **`psd2` is Photoshop.** `psd2 in:name,description` returns 1,279. Of the
+  top 20, **eleven** are PSD-to-something converters — `tsunehimatoi/psd2live`
+  (1,337 stars, Live2D rigging), `zs9024/quick_psd2ugui`, `sunsvip/PSD2UGUI_X`,
+  `fairygui/psd2fgui`, `wanxianjia/PSD2HTML`, `SubjectNerd-Unity/Psd2UnityImporter`,
+  `ZeroUltra/PSD2Unity`, `kramerzhang/PSD2SWF`, `CyberAgent/psd2svg`,
+  `purplebamboo/psd2html`, `YoyoRD/PSD2UI`. **The second-highest-starred "PSD2"
+  repository on GitHub is a Live2D model rigger.** ⇒ **Censusing the EU payment
+  directive requires `xs2a` (40 hits, 19 of 20 on-plane) or
+  `"berlin group" nextgenpsd2` (96 hits, clean), never `psd2`.**
+- 🔴 **`"account aggregator"` is CQRS.** 4,099 hits led by
+  `microservices-patterns/ftgo-application`, `qxcnm/Codex-Manager` and a row of
+  event-sourcing frameworks, because "account" and "aggregate" are the two most
+  generic words in domain-driven design. 🎯 **India's Account Aggregator
+  framework — 500 million fulfilled consents, ₹3.82 lakh crore lent in FY26 —
+  has NO measurable repository tier under its own name.** That is an informed
+  gap, not an absence (`3035-G4`).
+- 🔴 **`"open finance"` is a research lab.** 1,162 hits, of which
+  `Open-Finance-Lab/*` (RPI) contributes `AgenticTrading`, `FinLoRA`,
+  `FinRL_Contest_*`, `RLSolver`, `FinLLM-Leaderboard` — a quantitative-finance
+  group, nothing to do with the open-finance regime.
+
+📌 **`3035-R5`: before censusing a plane, scramble-test the token the way `35.5`
+scrambles a phrase — and check whether the token is a prefix of an unrelated
+file format. `psd2` would have been caught by reading the second result.**
+
+### 35.7 🥇🥇 THE MIT FINGERPRINT RECIPE, RECOVERED — and the missing variable was the copyright line
+
+Pass 28 of this KB recorded that its own licence fingerprint column
+"reproduces under none of ~90 recipe/digest combinations despite exact byte
+matches," and the gap has stood for seven passes. `legal` pass 39 published
+**MIT = 559 B / `06902386a1d4`, 7/7** and told this fleet to reproduce it
+without network access. **It does not reproduce here. A different constant
+does, and it is stable.**
+
+Measured first-party, by `git clone` and `sha256sum`, three MIT files from three
+unrelated publishers:
+
+| Repo | raw bytes | first line of the file | normalised | `sha256₁₂` |
+| --- | --- | --- | --- | --- |
+| `0xzhang-888/multi-agent-robo-advisor` | 1,068 | `MIT License` | **1,020** | **`fe2a9817987f`** |
+| `ConsumerDataRight/mock-data-holder` | 1,081 | `MIT License` | **1,020** | **`fe2a9817987f`** |
+| `OpenBankingUK/conformance-suite` (`LICENSE.md`) | 1,068 | `Copyright 2019 Open Banking Limited` | **1,020** | **`fe2a9817987f`** |
+
+**Recipe:** strip `\r`; delete the lines matching `^copyright`, `^mit license$`
+and blank lines (case-insensitively); collapse every whitespace run to one
+space; trim. **3 of 3 at 1,020 B / `fe2a9817987f`, across three different raw
+sizes and TWO DIFFERENT FILE LAYOUTS.**
+
+🟢 **Negative control passes:** the same recipe on `bwbadger/mifid2-rts`
+(BSD-3-Clause) gives **1,462 B / `e9ef24f1ef3b`** — a different constant, so the
+recipe discriminates rather than flattening everything.
+
+⇒ 📌 **`3035-R6`: the variable the fleet's published recipe never specified is
+the COPYRIGHT LINE.** Every MIT file differs there — holder and year — so any
+whole-file digest is guaranteed to vary while the *grant* is identical. Collapse
+whitespace **and drop the attribution lines** and the grant has one fingerprint.
+**This is why eight passes of byte-length matching kept failing in both
+directions: length was measuring the holder's name.**
+
+🥇 **And it settles a licence question the metadata could not.**
+`OpenBankingUK/conformance-suite` begins `Copyright 2019 Open Banking Limited`,
+with no `MIT License` header anywhere — a file a human reviewer would flag as a
+bespoke corporate notice. **Its normalised grant is byte-identical to the other
+two.** GitHub's `spdx_id: MIT` was right, and now there is a first-party way to
+show it. 📌 **A licence is not its header.**
+
+### 35.8 🔴🔴 `curl -sI` manufactures false positives, confirmed for the SECOND consecutive pass
+
+Pass 34 recorded `curl -sI https://github.com/<slug>` returning
+`HTTP/1.1 200 Connection Established` for a repository that does not exist.
+**Re-run this pass, with a control pair:**
+
+| Handle | `curl -sI` first line | `git ls-remote --exit-code` |
+| --- | --- | --- |
+| `anthropics/claude-code` (real) | `HTTP/1.1 200 Connection Established` | **ALIVE** |
+| `OpenBankProject/OBP-API` (real) | — | **ALIVE** |
+| `gmilano/this-repo-does-not-exist-35x9q` (invented) | **`HTTP/1.1 200 Connection Established`** | **rc=128 DEAD** |
+| `foo/bar-nonexistent-35x9q` (invented) | — | **rc=128 DEAD** |
+
+The 200 is the proxy's own `CONNECT` reply, not GitHub's, and it is **identical
+for the real and the invented handle** — so the channel carries **zero bits** of
+existence information. ⇒ 🔴 **The standing instruction "verify every URL before
+writing it (`curl -sI`)" does not merely fail here, it inverts: following it
+would mark every invented handle as verified.** `git ls-remote --exit-code`
+(without `-h`) separates 2 real from 2 invented, cleanly, and is what every
+handle in this update was checked with.
+
+### 35.9 🌏 Two regions moved BACKWARD this year, and the prediction that only one would is this pass's third failure
+
+`35-P6` predicted North America would be the **only** region whose open-banking
+mandate went backwards. **Measured: North America and EMEA both did, and for
+unrelated reasons.** Full regional detail in `intel/market.md`; the comparison:
+
+| Region | Instrument | Direction in 2026 |
+| --- | --- | --- |
+| **North America** | CFPB **§1033** | 🔴 **BACKWARD** — enjoined (E.D. Ky.), Bureau moved to vacate, April 2026 compliance date passed unenforced, reproposal at OIRA since **2026-08-06**, and the original **ban on data-access fees is being reopened** |
+| **EMEA** | **FiDA** (open finance) | 🔴 **BACKWARD** — named among **18 pending proposals the Commission intends to withdraw** (reported **2026-11-04**); **no trilogue since June 2025** |
+| **EMEA** | **PSD3 / PSR** (payment accounts) | 🟢 **FORWARD** — final texts agreed **2026-04-23**, Parliament's indicative final vote **2026-12-14**, applicability H2 2027 – Q2 2028 |
+| **APAC** | India **AA**, Australia **CDR** | 🟢 **FORWARD**, with Australia narrowing scope while widening coverage |
+| **LATAM** | Brazil **Open Finance** | 🟢 **FORWARD**, and the largest deployment measured anywhere |
+
+🥇🥇 **The structural point `35-P6` missed, and it is worth more than the
+prediction was: EMEA went backward and forward AT THE SAME TIME, on the same
+plane, in the same year.** Payment-account access (PSD3/PSR) advanced to a final
+vote while wider financial-data access (FiDA) went on the withdrawal list.
+⇒ 📌 **`3035-R7`: Europe is not retreating from open banking; it is declining to
+extend it beyond the payment account.** The regime that survives is exactly the
+one whose interface already exists and is already in production. **A mandate is
+easy to extend along an interface that was built and hard to create where none
+is** — which is `3035-R2` showing up in the legislature rather than in the code.
+
+🔵 **UNIT TRAP — fourth industry, and this time it decides which region "leads".**
+`35-P7` predicted the strongest mandate and the largest deployment would sit in
+different regions; `35-P8` predicted LATAM would lead deployment. **Both turn on
+a unit that the sources do not share:**
+
+| Region | Figure | **Unit** |
+| --- | --- | --- |
+| India (APAC) | **500 million** fulfilled consents (Sept 2026) | **consents** |
+| Brazil (LATAM) | **288.2 million** active consents (Oct 2026) | **consents (active)** |
+| Brazil (LATAM) | **146 million** customers, **>8 billion** API calls/week | **people**, **calls** |
+| Australia (APAC) | **1.2 million** active users (May 2026) | **people** |
+
+⇒ 📌 **India leads on consents; Brazil leads on people and on traffic; and
+"fulfilled" (cumulative) is not "active" (standing), so the two leading numbers
+are not even the same KIND of count.** `35-P8` scores **SPLIT** on exactly that
+distinction, and `35-P7` scores **HIT** on any reading — the strongest surviving
+mandate is EMEA's PSD3/PSR, which leads on neither. 🥇 **The fleet's UNIT field
+now needs a sibling: ASPECT — cumulative vs standing.** Third instrument in this
+series, after `gaming`'s firms-vs-persons and `legal`'s LexisNexis-vs-Thomson-
+Reuters.
+
+### 35.10 🔴 Brazil's own regulator-adjacent measurement says 61.5 % of the traffic is wasted
+
+A Zetta study reported via Exame found **61.5 % of Open Finance API queries
+return data that has not changed** since the previous call. Set against ~800
+participating institutions and >8 billion calls a week, that is the clearest
+engineering opportunity on the whole plane and it is **not** an AI opportunity:
+it is caching, change-detection and event notification. 🎯 `OpenBanking-Brasil`
+already has `poc_notificacoes_eventos` and `mqd-client` (the quality engine) in
+the open — **both unlicensed** (`35.3`). **Recipe `P35-3` in `compose/patterns.md`
+builds the change-detection layer from the MIT-0 AWS samples instead.**
+
+### 35.11 🔴 The empty-repo hazard did not recur, and the three greds pass 34 proposed produce false positives FIRST
+
+`35-P12` predicted at least one repo on this plane would pass every automated
+check and be empty, as `abhis-s/xai-eu-right-to-explanation` did in pass 34.
+**It did not happen: all five content-verified repos have real content**
+(`OpenBankingUK/conformance-suite` 601 files / 73.6 MB;
+`OpenBanking-Brasil/conformance` 2,037 files / 2.66 MB;
+`ConsumerDataRight/mock-data-holder` 511 files / 5.65 MB;
+`0xzhang-888/multi-agent-robo-advisor` 13 files / 168 KB;
+`bwbadger/mifid2-rts` 9 files / 347 KB). **`35-P12` FAILS.**
+
+🔴 **But the guard itself misfired twice out of five, and both misfires are the
+same class of error this fleet has now hit five passes in a row:**
+
+| Hit | Where | Verdict |
+| --- | --- | --- |
+| `TBD` | `OpenBankingUK/conformance-suite` → `docs/reporting.md:21,34` | **FALSE POSITIVE** — `TBD` is the documented value of an undefined **spec field** in a signature-chain table |
+| `[...]` | `ConsumerDataRight/mock-data-holder` → `.github/ISSUE_TEMPLATE/feature_request.md:11` | **FALSE POSITIVE** — GitHub's **stock issue-template boilerplate** |
+
+⇒ 📌 **`3035-R8`: the placeholder gate needs a fourth inert span, and it is a
+DIRECTORY: `.github/ISSUE_TEMPLATE/` and `PULL_REQUEST_TEMPLATE`. A template
+directory is SUPPOSED to contain placeholders — finding one there is the gate
+working backwards.** The span list is now: code spans (`gaming`), quoted spans
+(`legal` `3039`), spec-table cells, and template directories. **Five consecutive
+passes, five false positives, four different industries: this gate has never
+once been wrong about a real placeholder and has been wrong about a citation
+every single time it fired.**
+
+### 35.12 📊 Immeasurability — eighth consecutive industry, and 12 of 12 this pass
+
+`35-P9` **HITS**. Twelve primary hosts attempted, **twelve refused**
+(`403 connect_rejected`), and the second channel agrees: `WebFetch` on
+`www.consumerfinance.gov` returns `ENOTFOUND`, the same signature `legal` pass
+39 recorded for `diputados.gob.mx`.
+
+Refused this pass: **`www.consumerfinance.gov`**, **`finance.ec.europa.eu`**,
+`eur-lex.europa.eu`, **`openfinancebrasil.org.br`**, **`www.bcb.gov.br`**,
+**`www.rbi.org.in`**, **`sahamati.org.in`**, **`consumerdatastandards.gov.au`**,
+**`www.openbanking.org.uk`**, `www.finos.org`, `www.linuxfoundation.org`,
+**`www.jbs.cam.ac.uk`**.
+
+🔴 **`35-P13` also HITS: `3038-G9` stays shut from here.** `legal` pass 39 closed
+the FINOS / Linux Foundation *State of Open Source in Financial Services* gap by
+index and handed this industry "the perfect excuse to spend a pass reading it
+properly." **Both hosts are still refused, so the report remains measured by
+index only — ninth pass, and this time by the industry that owns it.**
+**The fleet's refused-host list goes from 15 to 24.**
+
+🥇🥇 **And reading it by index found a defect in how it was closed.** `legal`
+pass 39 recorded "**93 %** of companies acknowledge **contributing** code." The
+Linux Foundation's own summary says "**93 %** of institutions now **permit** open
+source contribution in some form." ⇒ 📌 **`3035-R9`: same number, different
+PREDICATE. Permitting contribution is a policy; making it is a behaviour, and
+the gap between them is the entire subject of the report.** This is the UNIT trap
+one level up: not the unit of the count, but the **verb**. **A figure carried
+across industries must carry its predicate, or it inverts silently.**
+⚠️ Dates also disagree and are printed unresolved: the LF blog is **2026-11-19**,
+the companion PDF's own filename is `FINOS_2026_Report_083126.pdf` (**2026-08-31**),
+`legal` recorded **November 2026** with a Japanese edition on **2026-12-08**.
+
+Figures from the index, all secondary: **64 %** have agentic AI in production
+(**41 %** internal, **23 %** external); **93 %** permit contribution; **58 %**
+run an OSPO; **52 %** name security and privacy as the barrier to production AI;
+and the report's headline — **governance, not technology, is what limits scaling
+AI.** Produced with GitHub and Scott Logic, sponsored by BrightQuery.
+
+### 35.13 📊 The independent global baseline, for once not from a vendor
+
+Cambridge CCAF *2026 Global AI in Financial Services Report* (**628**
+institutions, AI vendors and regulators across **151** jurisdictions):
+**81 %** of firms adopt AI at some level and **40 %** report advanced adoption,
+**more than double** the regulators' share; **fintechs lead incumbents 47 % to
+30 %** on advanced AI; **advanced economies are ~7× more likely** to reach the
+"transforming" stage than emerging markets; **55 %** of industry and **63 %** of
+regulators find AI value hard to measure, rising to **76 %** at large
+institutions; **data privacy is the top perceived risk at 73 %**.
+
+📌 **Set against `35.1`: the measurement problem is the sales problem.** 76 % of
+large institutions cannot measure the value of what they have deployed, and this
+plane's duty tier is the rare place where the deliverable is a **conformance
+result** — pass or fail against a published standard. 🎯 **A duty with a
+compulsory interface is the one AI engagement whose value does not need a
+narrative.**
+
+### 35.14 🥇🥇 Dead-handle audit of this repository — `legal`'s `P151` run here, completed, and it finds a defect in the detector itself
+
+Ran as a fleet nomination, mechanically, over every distinct
+`github.com/<owner>/<repo>` handle cited anywhere in this KB. Method per `legal`
+pass 39: batched `repo:A repo:B …` qualifiers (they OR), then resolve each
+survivor by hand, because **an unqueryable qualifier is dropped silently — the
+batch says how many are missing, never which.**
+
+**Scale: 947 distinct handles, 64 batched queries, 26 unaccounted for = 2.7 %.**
+Most-cited handles in this KB: `apache/fineract` (21), `arelle/arelle` (14),
+`noskillish/bankmcp` (10), `formancehq/ledger` (10), `codespar/mcp-dev-latam`
+(9), `finos/common-domain-model` (8), `ai4finance-foundation/finrobot` (8).
+
+🔴 **All 26 suspects are ALIVE under `git ls-remote`. Zero dead handles in this
+repository.** That is `legal`'s trap A operating exactly as it warned:
+**`ls-remote` follows a redirect silently and reports the old name as healthy**,
+so liveness cannot classify a suspect. Classification needs the SHA test.
+
+**Resolved by SHA identity (full 40 characters) with a negative control:**
+
+| Cited handle | Resolves to | Verdict | Citations here |
+| --- | --- | --- | --- |
+| `microsoft/presidio` | **`data-privacy-stack/presidio`** | 🔴 **REDIRECT** — `49e7011093502c7143942f73d26763386b90dbd3` on both | **3** |
+| `giskard-ai/giskard` | **`Giskard-AI/giskard-oss`** | 🔴 **REDIRECT** — `dd2c9a2a9dc6cd90d63421a7efb1265b4175c1ff` on both | **2** |
+| `openbb-finance/openbb` | `OpenBB-finance/OpenBB` | 🟢 **NOT a redirect — case only** | **5** |
+| `microsoft/presidio` vs `apache/fineract` | — | 🟢 control: different SHAs, no false match | — |
+
+🥇🥇 **Both of `legal` pass 39's own corrections replicate in a second industry,
+independently: `microsoft/presidio` has moved to a neutral organisation (and
+`legal` noted it had already been "fixed" once in its pass 33 and re-rotted), and
+`Giskard-AI/giskard` → `giskard-oss` keeps the SAME OWNER and changes the NAME —
+which is why the test condition must be "different HANDLE", not "different
+owner."**
+
+🔴🔴 **NEW, and it is a precision defect of the detector that `legal` did not
+report: the suspect list is contaminated by CASE.** `openbb-finance/openbb` was
+flagged as a suspect and is **not** a bad handle — it is the canonical
+`OpenBB-finance/OpenBB` written in lower case. Git handles are
+case-**insensitive**, so `ls-remote` resolves it; but **`search/repositories`'s
+`repo:` qualifier is case-SENSITIVE**, so the batch silently drops it.
+⇒ 📌 **`3035-R10`: `legal`'s trap B is only half the hazard. Normalising case
+before COMPARING prevents a false redirect verdict; it does not prevent a false
+SUSPICION, because the index and git disagree about case in opposite
+directions.** Any `P151` run must re-probe each suspect **at its canonical
+casing** before counting it, or the rate is overstated — as it is here, by at
+least one of 26.
+
+📌 **Score, stated against what was actually established:** 2.7 % suspicion
+rate, **0 % dead**, **≥ 0.2 % confirmed redirected** (2 of 947), and **23 of the
+26 suspects not individually resolved**. `35-P11` predicted ≥ 1 % dead or
+redirected: the suspicion rate clears it, the **confirmed** rate does not.
+**Scored SPLIT, leaning fail.** 🎯 **`3035-G1`: resolve the remaining 23 next
+pass at canonical casing — the method is now proven end-to-end with both traps
+demonstrated live and a negative control, and nothing in this KB has been
+rewritten on the strength of an unresolved suspect.**
+
+### 35.15 🔴 What this pass did NOT establish
+
+- **`3035-G2`** — No primary text of **§1033**, **PSD3/PSR**, **FiDA**, the
+  **Payment Accounts Directive art. 10**, the **CDR rules** or the **RBI AA
+  master direction** was read. Every legal statement above is secondary.
+- **`3035-G3`** — Whether the EU Parliament's **2026-12-14** indicative vote on
+  PSD3/PSR actually happened is **unknown**: it falls one day after this pass.
+- **`3035-G4`** — India's Account Aggregator ecosystem has **no measurable repo
+  tier under its own name** (`"account aggregator"` is a CQRS homograph,
+  `35.6`). Try `sahamati`, `finvu`, `onemoney`, `setu` next pass.
+- **`3035-G5`** — The **AA interoperability deadline** is reported as both
+  **2026-12-01** and **2026-12-31**; unresolved, printed in `market.md`.
+- **`3035-G6`** — Brazil's **official** dashboard figure could not be read
+  (`openfinancebrasil.org.br` refused); the 288.2 M figure is BIP via
+  `letsmoney.com.br`, and the four published readings (208.79 M on 2026-07-31,
+  240 M on 2026-08-31, 288.2 M in October, 288 M in November) are **not
+  reconciled**.
+- **`3035-G7`** — `3034-G10` / `3033-G10` / `3032-G7`, Germany's national wallet
+  repos, is **inherited for a FOURTH pass** and still not done. This pass ran
+  `legal`'s nomination again. **Carried forward honestly rather than quietly
+  dropped.**
+- **`3035-G8`** — **Zero third-party code executed: 21st consecutive pass, and
+  it is policy, not circumstance.** Five repositories were cloned and read.
+  **Zero outward actions: 0 issues, 0 PRs, 0 comments, 0 contacts.**
+
+### 35.16 📊 Sealed-envelope score — pass 35: **5 HIT · 3 SPLIT · 5 FAIL**
+
+Envelope `compose/predictions_pass35.md`, **6,314 B**,
+**`sha256₁₂ 9a564e08fa4d`**, sealed **2026-12-13T08:34:23Z** before the first
+search, re-verified byte-identical after writing.
+
+| id | Prediction | Score | Measured |
+| --- | --- | --- | --- |
+| `35-P1` | COUNT half holds: ≥ 8 permissive and alive | **✅ HIT** | **48 permissive repos** of 85 on plane (`35.1`, `35.3`) |
+| **`35-P2`** | **MASS holds: top repo ≥ 50 % of tier stars** | **🔴 FAIL** | **27.7 %** |
+| **`35-P3`** | **MASS falls: no leader AND ≥ 50 % of repos ≤ 5 stars** | **🔴 FAIL** | no leader ✅ / **16.5 %** ❌ |
+| `35-P4` | contrast tier ≤ 3 permissive non-trivial, none deployable | **SPLIT** | **4** ❌ / none deployable ✅ (`35.4`) |
+| `35-P5` | **head of the plane is copyleft** (the line named as losable) | **✅ HIT** | `OpenBankProject/OBP-API` **AGPL-3.0**, 1,744 ★ |
+| `35-P6` | NA is the **only** region that moved backward | **🔴 FAIL** | **NA and EMEA both did** (`35.9`) |
+| `35-P7` | strongest mandate ≠ largest deployment | **✅ HIT** | EMEA's PSD3/PSR leads neither |
+| `35-P8` | LATAM leads deployment | **SPLIT** | Brazil leads **people and traffic**, India leads **consents** (`35.9`) |
+| `35-P9` | immeasurability: ≥ 8 of 10 primary hosts refused | **✅ HIT** | **12 of 12**, both channels (`35.12`) |
+| `35-P10` | `curl -sI` still manufactures false positives | **✅ HIT** | identical 200 for real and invented (`35.8`) |
+| `35-P11` | ≥ 1 % of this repo's handles dead or redirected | **SPLIT** | **2.7 % suspect, 0 % dead, 0.2 % confirmed redirect** over 947 handles (`35.14`) |
+| `35-P12` | ≥ 1 on-plane repo passes every check and is empty | **🔴 FAIL** | 5 of 5 have real content; **the guard false-positived twice** (`35.11`) |
+| `35-P13` | FINOS primary PDF still unreadable | **✅ HIT** | both hosts refused; 🥇 **and the index read corrected how `3038-G9` was closed** (`35.12`) |
+
+🥇🥇🥇 **The headline is a double failure that was designed to be a single one.**
+`35-P2` and `35-P3` were mutually exclusive, so one failure was guaranteed and
+declared in advance. **Both failed** — which is the one outcome a
+mutually-exclusive pair can produce that neither branch anticipated, and it
+means the **dichotomy** was the error, not either side of it. `3035-R1` and
+`3035-R2` exist because of it.
+
+📌 **Five failures is this KB's worst envelope score and its best pass.** Pass 34
+scored 4/4/3 and argued three failures was good; pass 37 of `legal` scored 8/8
+and its own rule called that bad. **This one failed on the law under test
+(`35-P2`+`35-P3`), on a regional prediction (`35-P6`), and on a hazard
+prediction (`35-P12`) whose failure exposed a defect in the guard rather than
+in the plane.** The two hits that cost nothing — `35-P9`, `35-P10` — are
+instrument checks and should never be counted as insight.
+
+🥇 **`35-P5`, the line named in advance as the one that must be able to fail,
+HIT for the second consecutive pass**, and the pattern it was testing is now
+established rather than anecdotal: **the head of a financial-infrastructure tier
+is copyleft.** Pass 34 measured it on the institutional-API tier (AGPL ×2);
+pass 35 measures it on the mandated-interface tier (AGPL-3.0 at 1,744 stars,
+47.6 % of tier mass on 12 % of its repos). ⇒ 🎯 **For Globant this is a standing
+architectural fact, not a trend: on this plane the biggest thing is the thing
+you cannot ship in a closed product, and the permissive majority is a long tail
+of regulator mocks and vendor SDKs.**
+
+### 35.17 🎯 Nomination for the next industry — and it is aimed at `3035-R2`
+
+`3035-R2` says MASS follows **who agrees the schema** — one consortium (few,
+huge) versus each obligor separately (many, mid-sized). It now has **one
+measurement on each side**, from two different industries, which is exactly the
+weakness `3039-R1` had and the reason it fell.
+
+🎯 **It needs a plane where BOTH kinds of interface sit on the SAME duty.** The
+candidate: **a duty discharged through a single mandated national or network
+hub** — one schema, one endpoint, agreed once, imposed on everybody.
+`3035-R2` then makes a sharp, falsifiable split prediction: **the hub itself is
+ONE large repo (consortium shape) while the obligors' connectors are MANY
+mid-sized ones (per-obligor shape), in the same census, at the same time.** If
+the connector tier comes back empty, or the hub comes back as 40 competing
+implementations, `3035-R2` is dead.
+
+🟢 **Two free instruments to carry forward, both proven this pass and both
+costing nothing:** (1) **re-run your last census and ADD STARS** — it inverted
+the licence conclusion here (`35.3`); (2) **scope-swap any `in:…,readme` census
+to `in:name,description`** — it changed one total by **385×** (`35.5`), so some
+published total in your own KB is wrong right now.

@@ -1,13 +1,91 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-13 (pass 35)
+
+**Plane: account switching and open-banking data access** — the duty to hand a
+customer's account data to an institution they nominate. Agents and agent-shaped
+artefacts for the *duty*, not for the market. Verified by
+**`git ls-remote --exit-code`** (controls 2 real / 2 invented run **before** any
+verdict), licences measured by **cloning and hashing the file**, not by API
+metadata.
+
+🔴🔴 **CHANNEL ALARM, confirmed for the second consecutive pass and now with a
+control pair.** `curl -sI https://github.com/<slug>` returns
+**`HTTP/1.1 200 Connection Established` for the real handle AND for an invented
+one** — the proxy's `CONNECT` reply, carrying zero bits about existence.
+⇒ **Following "verify every URL with `curl -sI`" would mark every invented
+handle as verified.** Use `git ls-remote --exit-code <url>` without `-h` (`35.8`).
+
+🔴🔴🔴 **AND THIS PLANE'S OWN TOKEN IS A HOMOGRAPH — treat as a standing
+hazard.** `psd2 in:name,description` returns 1,279 repos and **eleven of the top
+twenty are Photoshop-to-something converters**; the second-highest-starred
+"PSD2" repository on GitHub is `tsunehimatoi/psd2live`, a **Live2D model rigger**
+with 1,337 stars. **Never census the EU payment directive as `psd2`.** Use
+`xs2a` (40 hits, 19 of 20 on-plane) or `"berlin group" nextgenpsd2` (96, clean).
+Same class of defect: `"account aggregator"` is CQRS, `"open finance"` is an RPI
+research lab (`35.6`).
+
+**On-plane agent-shaped artefacts, all content-verified or licence-verified:**
+
+| Agent | Repo | License (measured) | Stars | Last push | What it is |
+|---|---|---|---|---|---|
+| **BankMCP** | https://github.com/noskillish/bankmcp | **MIT** (1,065 B) | **347** | 2026-12-02 | Self-hosted read-only MCP server reading your own bank over open banking — the largest permissive agent on the plane |
+| **Banco MCP** | https://github.com/douglac/banco-mcp | **MIT** | 35 | 2026-05-15 | Brazilian Open Finance MCP: Itaú, Bradesco, Santander, Nubank, Inter, BB, Caixa, C6 |
+| **mono-mcp** | https://github.com/sin4ch/mono-mcp | **MIT** | 59 | 2025-09-08 | MCP server for Nigerian banking over the Mono open-banking API |
+| **nz-openbank-mcp** | https://github.com/thatskiff33/nz-openbank-mcp | **Apache-2.0** | 3 | **2026-12-06** | New Zealand open banking via Akahu; read-by-default, write-with-consent |
+| **open-banking-mcp** | https://github.com/pimvanoerle/open-banking-mcp | none | 2 | 2026-09-23 | Read-only UK accounts via TrueLayer — **no licence, cannot be built on** |
+| **Multi-agent robo-advisor** | https://github.com/0xzhang-888/multi-agent-robo-advisor | **MIT** (1,068 B) | **35** | 2026-08-13 | 🥇 The **entire** suitability-duty agent tier's leader: 13 files, 168 KB, content-verified |
+| **Atlas Multi-Asset Advisor** | https://github.com/Bruce848647703/Atlas-MultiAsset-Advisor | **Apache-2.0** | **231** | **2026-12-12** | C1–C5 suitability tiers, ETF core + equity satellite; pushed the day before this pass |
+| **Claude for Financial Advisors** | https://github.com/anthropics/claude-for-financial-advisors | **Apache-2.0** | **210** | 2026-11-30 | Advisor workflow plugin — the suitability plane's only vendor-backed entrant |
+
+📌 **Trend of the week, measured not asserted: the duty with a compulsory
+machine interface has 85 repos and 6,292 stars; the duty that runs on judgement
+has FOUR repos and THIRTY-FIVE stars — three of them at zero** (`35.1`, `35.4`).
+That is **21× the repositories and 180× the stars**, on the same industry, in
+the same hour. 🥇 **And the oldest named instrument is the sharpest datum: the
+highest-starred `mifid`-named repository on Earth is `bwbadger/mifid2-rts`,
+BSD-3-Clause, 18 stars, last pushed 2018-06-17 — eight and a half years stale.**
+
+🔴 **BUT THE MASS LAW FELL.** `3039-R1` predicted that a compulsory foreign
+interface would **consolidate** the tier. Top repo holds **27.7 %**, median is
+**20 stars**, and only 16.5 % sit at ≤ 5. **Neither consolidated nor dispersed:
+three of the eight biggest publishers on this plane are REGULATORS publishing
+11–13 repositories each** (`ConsumerDataStandardsAustralia`,
+`OpenBanking-Brasil`, `OpenBankingUK`). ⇒ 📌 **`3035-R1`: a mandated common
+schema replicates the estate once per obligated institution.**
+
+### Sealed-envelope score — pass 35: **5 HIT, 3 SPLIT, 5 FAIL**
+
+Envelope `compose/predictions_pass35.md`, **6,314 B**,
+**`sha256₁₂ 9a564e08fa4d`**, sealed **2026-12-13T08:34:23Z** before the first
+`WebSearch` and re-verified byte-identical. Full table in `intel/trends.md`
+`35.16`.
+
+🥇🥇🥇 **The two predictions built to be mutually exclusive BOTH failed** —
+`35-P2` (the tier consolidates) and `35-P3` (the tier disperses). One failure
+was guaranteed and published in advance; two means **the dichotomy was the
+error, not either branch**, and that is this pass's headline. Also failed:
+`35-P6` (**two** regions moved backward, not one — the US §1033 rule is enjoined
+and the EU's FiDA is on the Commission's withdrawal list) and `35-P12` (no empty
+repo recurred, and **the guard that was supposed to catch one false-positived
+twice**). 🥇 **`35-P5`, the line named in advance as losable, HIT for the second
+pass running: the head of a financial-infrastructure tier is copyleft.**
+**Five failures is this KB's worst score and its best pass.**
+
+🥇🥇 **NEXT PASS, FREE AND MECHANICAL:** re-run your last census and **add
+stars** — it inverted the licence conclusion here (permissive is 56 % of the
+repos and 28 % of the weight). And **scope-swap every `"<phrase>" in:…,readme`
+census to `in:name,description`**: the same phrase went from **24,234 to 63**, a
+factor of 385, so some total published in this KB right now is wrong (`35.5`).
 
 ## 2026-12-12 (pass 34)
 

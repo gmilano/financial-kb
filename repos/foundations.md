@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Foundational Repositories — Financial Services
@@ -3545,3 +3545,90 @@ ranks three of these above live alternatives:**
 | https://github.com/apache/fineract | Apache-2.0 *(badge)* | **2,721** | 2026-12-11 | **`develop`** | ⚠️ **No licence file served at 7 root spellings on `develop`**, although `README.md` serves from the same branch over the same channel (control run first). Badge present, file absent — `3034-G3` |
 | https://github.com/openMF/web-app | **MPL-2.0** | 407 | **2026-12-12** | **`dev`** | Mifos X web client; a **fourth** default-branch spelling on one plane |
 | https://github.com/ory/keto | **Apache-2.0** | **5,428** | 2026-09-04 | `master` | Permission/consent decisions as a service — the authorisation substrate a consent dashboard needs |
+
+## Pass 35 (2026-12-13) — the regulator estates: foundational repos for an open-banking engagement
+
+On a mandated-interface plane the foundation is not a community library — it is
+**the regional regulator's own published estate**, and the licence is set by that
+regulator's publication policy rather than by the layer (`trends.md` `35.3`).
+Three bodies, three answers. All licences below measured by cloning and hashing
+the file; all handles verified with `git ls-remote --exit-code`.
+
+### 🟢 Australia — MIT across the estate, and the only region you can fork wholesale
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| https://github.com/ConsumerDataStandardsAustralia/standards | NOASSERTION | **343** | 2025-12-18 | The standards workspace itself — the CDR schema |
+| https://github.com/ConsumerDataRight/mock-data-holder | **MIT** (1,081 B) | 20 | 2026-10-15 | 🥇 Runnable data holder, 511 files / 5.65 MB — **content-verified** |
+| https://github.com/ConsumerDataRight/mock-data-recipient | **MIT** | 16 | 2026-10-15 | The recipient half |
+| https://github.com/ConsumerDataRight/mock-register | **MIT** | 28 | 2026-10-15 | The register, so the trust model is testable offline |
+| https://github.com/ConsumerDataRight/authorisation-server | **MIT** | 8 | 2026-10-15 | OpenID + **FAPI 1.0 Advanced** IdP |
+| https://github.com/ConsumerDataStandardsAustralia/standards-testing | **MIT** | 5 | 2026-08-28 | Conformance test-case definitions |
+| https://github.com/ConsumerDataStandardsAustralia/mock-data-holder-java | **MIT** | 13 | 2025-02-28 | Java artefacts for the same standard |
+| https://github.com/ConsumerDataStandardsAustralia/js-holder-sdk | **MIT** | 0 | 2025-09-21 | Middleware for the boilerplate |
+
+🎯 **An Australian CDR engagement can be stood up end-to-end from MIT code
+before the client's API is available at all** — holder, recipient, register and
+IdP are all published and all permissive. **This is the strongest build-on
+position of any region on this plane.**
+
+### ⚠️ United Kingdom — split estate; read the licence per repository
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| https://github.com/OpenBankingUK/conformance-suite | **MIT** (1,068 B) | 24 | **2026-12-10** | 🥇 The functional conformance tool: 601 files / 73.6 MB, actively pushed |
+| https://github.com/OpenBankingUK/directory-api-specs | **MIT** | 24 | 2026-10-02 | Directory API specs |
+| https://github.com/OpenBankingUK/read-write-api-docs-pub | **MIT** | 20 | 2026-12-06 | Standards documentation for the R/W API |
+| https://github.com/OpenBankingUK/conformance-dcr | **MIT** | 2 | 2026-05-20 | Dynamic client registration conformance |
+| https://github.com/OpenBankingUK/read-write-api-specs | **none** | **110** | 2026-10-20 | 🔴 The org's **most-starred** repo and it carries **no grant** |
+
+📌 **The UK's licence boundary runs between the TOOLS and the SPECS: the things
+that execute are MIT, the things that define are unlicensed.** Plan around it —
+you may ship the conformance tool and must treat the spec text as reference only.
+
+### 🔴 Brazil — the largest deployment on Earth, essentially unlicensed
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| https://github.com/OpenBanking-Brasil/areadesenvolvedor | **none** | **181** | 2023-02-27 | The developer area — the regime's front door |
+| https://github.com/OpenBanking-Brasil/mock-api | **none** | 91 | 2024-01-09 | Auto-built Docker mock API |
+| https://github.com/OpenBanking-Brasil/specs-seguranca | **none** | 70 | 2024-04-30 | The security working group's specifications |
+| https://github.com/OpenBanking-Brasil/conformance | **none** | 5 | **2026-12-11** | 🔴 2,037 files, 2.66 MB, pushed two days before this pass, **no `LICENSE` file — verified by clone, not metadata** |
+| https://github.com/OpenBanking-Brasil/mqd-client | **none** | 5 | 2026-11-19 | The data-quality engine |
+| https://github.com/OpenBanking-Brasil/fin_search | **MIT** | 8 | 2026-03-03 | ✅ One of only two MIT repos in the org |
+
+🟢 **So for Brazil, build on the third-party permissive stack instead:**
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| https://github.com/aws-samples/openbanking-brazilian-auth-samples | **MIT-0** | **145** | 2023-06-24 | 🥇 The most permissive licence on the plane — Brazil auth flows, no attribution required |
+| https://github.com/ranierimazili/o2b2-auth-server | **MIT** | 10 | 2024-05-29 | An open Open Banking Brasil auth server |
+| https://github.com/knuppe/openbankingbr | **MIT** | 18 | 2022-06-23 | Extracts the regime's public data |
+| https://github.com/skalena/openbankingBR | **Apache-2.0** | 5 | 2020-09-24 | Technology and reference material |
+
+### 🇪🇺 EMEA — the PSD2/XS2A substrate is real and it is COPYLEFT
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| https://github.com/OpenBankProject/OBP-API | **AGPL-3.0** | **1,744** | **2026-12-11** | 🥇 The head of the whole plane (27.7 % of its stars) — **and not shippable inside a closed product** |
+| https://github.com/adorsys/xs2a | **AGPL-3.0** | 154 | 2026-07-20 | Berlin Group NextGenPSD2 reference implementation |
+| https://github.com/adorsys/open-banking-gateway | **AGPL-3.0** | 342 | 2026-01-09 | Adapters and connectors across bank APIs |
+| https://github.com/adorsys/xs2a-connector-examples | **Apache-2.0** | 17 | 2025-03-27 | ✅ The **permissive** piece of the adorsys stack |
+| https://github.com/petafuel/styx | **Apache-2.0** | 22 | 2023-06-13 | ✅ Apache XS2A client implementing NextGenPSD2 |
+| https://github.com/finlabsuk/open-banking-connector | **MIT** | 45 | **2026-12-09** | ✅ Absorbs per-bank differences, UK APIs, actively maintained |
+| https://github.com/wso2/financial-services-accelerator | **Apache-2.0** | 25 | 2026-11-12 | ✅ Vendor accelerator, Apache throughout |
+| https://github.com/enablebanking/open_banking_eidas_broker | **Apache-2.0** | 21 | 2026-10-22 | ✅ eIDAS certificate signing for PSD2 calls |
+| https://github.com/GDNext-GmbH/Open-Banking-Ukraine | **Apache-2.0** | 38 | 2024-01-04 | ✅ Ukraine's open-banking work |
+
+⚠️ **Licence trap to plan around: the two biggest EMEA substrates
+(`OBP-API` 1,744 ★ AGPL-3.0, `open-banking-gateway` 342 ★ AGPL-3.0) carry
+47.6 % of the plane's stars on 12 % of its repositories.** The permissive route
+through EMEA exists — `styx`, `xs2a-connector-examples`,
+`open-banking-connector`, `financial-services-accelerator`,
+`open_banking_eidas_broker` — but it is **smaller, and you have to choose it
+deliberately.**
+
+🔴 **North America has no regulator estate on this plane at all**, because the
+mandate is enjoined (`trends.md` `35.9`). The usable artefacts are vendor-published:
+`Mastercard/open-banking-us-openapi` (**Apache-2.0**, 64 ★, pushed 2026-12-03)
+is the only substantial one found.

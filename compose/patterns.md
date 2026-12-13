@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Composition Patterns — Financial Services
@@ -7104,3 +7104,131 @@ licence measured 34,520 B and 34,523 B in two repositories this hour.
 - **do not** promise execution-based verification from this environment:
   **running cloned code is refused by this session's safety classifier**
   (`3034-G2`). The auditor above is deliberately **static** for that reason.
+
+## Pass 35 (2026-12-13) — recipes on the account-switching / open-banking-access plane
+
+Every repo named below was verified alive this pass with
+`git ls-remote --exit-code` and its licence read from the cloned file. **`curl -sI`
+was not used and must not be: it returns an identical `200 Connection
+Established` for a real and an invented handle** (`trends.md` `35.8`). Licence
+rule unchanged: where a recipe must ship inside a closed deliverable, every
+component is **MIT / Apache-2.0 / BSD / MIT-0**.
+
+### Recipe `P35-1` — CDR data-holder conformance harness with an agentic defect triage (APAC / Australia)
+
+**The one place on this plane you can build the whole thing from MIT code
+before the client's API exists.**
+
+| Layer | Component | Licence |
+|---|---|---|
+| Data holder under test | `ConsumerDataRight/mock-data-holder` | MIT |
+| Consuming client | `ConsumerDataRight/mock-data-recipient` | MIT |
+| Trust / registry | `ConsumerDataRight/mock-register` | MIT |
+| Identity (FAPI 1.0 Advanced) | `ConsumerDataRight/authorisation-server` | MIT |
+| Test corpus | `ConsumerDataStandardsAustralia/standards-testing` | MIT |
+| Schema of record | `ConsumerDataStandardsAustralia/standards` | NOASSERTION (reference) |
+| Agent layer | `noskillish/bankmcp` as the read-only MCP surface | MIT |
+
+**Wiring.** 1) Stand up `mock-register`, then `mock-data-holder` and
+`authorisation-server` registered against it; 2) drive it with
+`mock-data-recipient` so both sides of the consent handshake are yours;
+3) load the `standards-testing` case definitions as the expected-results corpus;
+4) point `bankmcp` at the mock holder — **the agent now reads a CDR-shaped
+account over MCP with no live bank and no real customer data**; 5) the agent's
+job is **defect triage**: for each failing case definition, read the holder's
+response, classify the deviation against the `standards` schema, and emit a
+conformance-report entry. 🎯 **Deliverable is a conformance result, not a demo** —
+which is the one financial-AI engagement whose value needs no narrative
+(`trends.md` `35.13`).
+
+### Recipe `P35-2` — PSD2/XS2A multi-bank connector with a permissive-only path (EMEA)
+
+**Built specifically to avoid the plane's AGPL head.** `OpenBankProject/OBP-API`
+(1,744 ★) and `adorsys/xs2a` (154 ★) are the natural choices and are
+**AGPL-3.0**; this recipe reaches the same capability under permissive terms.
+
+| Layer | Component | Licence |
+|---|---|---|
+| Bank-difference absorption (UK) | `finlabsuk/open-banking-connector` | **MIT** |
+| NextGenPSD2 client (EU) | `petafuel/styx` | **Apache-2.0** |
+| XS2A connector reference | `adorsys/xs2a-connector-examples` | **Apache-2.0** |
+| eIDAS request signing | `enablebanking/open_banking_eidas_broker` | **Apache-2.0** |
+| JWS for OB message integrity | `TBCBank/TBC.OpenBanking.Jws` | **MIT** |
+| Conformance oracle | `OpenBankingUK/conformance-suite` | **MIT** |
+| Spec of record | `OpenBankingUK/read-write-api-specs` | 🔴 **none — reference only** |
+
+**Wiring.** `styx` or `open-banking-connector` holds the per-ASPSP quirks;
+`open_banking_eidas_broker` signs with the QWAC/QSEAL so the call is admissible;
+`TBC.OpenBanking.Jws` covers detached-signature verification; every build runs
+`conformance-suite` in CI as the gate. ⚠️ **Read `read-write-api-specs` and
+`External_Internal_CodeSets` as documentation only — they carry no grant
+(`35.3`).** 🔴 **Scope note: PSD3/PSR final texts were agreed 2026-04-23 and the
+Parliament's indicative final vote is 2026-12-14, one day after this pass, with
+applicability H2 2027 – Q2 2028. Build against PSD2 today and treat PSD3 as a
+migration, not a target** (`3035-G3`).
+
+### Recipe `P35-3` — Brazil Open Finance change-detection layer (LATAM)
+
+🎯 **Targets the largest measured waste on the plane: a Zetta study reported via
+Exame found 61.5 % of Open Finance API queries return data that has not
+changed**, against ~800 participating institutions and >8 billion API calls a
+week (`intel/market.md` LATAM). **This is not an AI problem — it is caching,
+change detection and event notification — and that is exactly why it sells.**
+
+| Layer | Component | Licence |
+|---|---|---|
+| Auth flows (Brazil profile) | `aws-samples/openbanking-brazilian-auth-samples` | **MIT-0** |
+| Auth server | `ranierimazili/o2b2-auth-server` | **MIT** |
+| Public-data extraction | `knuppe/openbankingbr` | **MIT** |
+| Reference architecture | `aws-samples/openbanking-brazilian-reference-architecture` | **MIT-0** |
+| Agent surface | `douglac/banco-mcp` (Itaú, Bradesco, Santander, Nubank, Inter, BB, Caixa, C6) | **MIT** |
+| Ledger for the deltas | `formancehq/ledger` | (already in this KB) |
+
+**Wiring.** 1) `openbanking-brazilian-auth-samples` + `o2b2-auth-server` for the
+Brazil-profile consent and mTLS handshake; 2) hash each resource response and
+store `(consent_id, resource, sha256, fetched_at)`; 3) **serve from cache and
+re-fetch only on a changed hash — the 61.5 % figure is your baseline saving and
+your success metric**; 4) write only the *deltas* into `formancehq/ledger`;
+5) `banco-mcp` gives the agent a multi-bank read surface over the cache, not
+over the bank. 🔴 **Do NOT build on `OpenBanking-Brasil/*`: 13 repos, 483 stars,
+and `conformance` alone is 2,037 files — all with no `LICENSE` file, verified by
+clone** (`35.3`). Use them to read the spec and nothing else.
+
+### Recipe `P35-4` — the suitability agent, which has no substrate and therefore IS the deliverable
+
+On the judgement side of this plane there are **four repositories and
+thirty-five stars** (`trends.md` `35.4`), so there is nothing to stand on.
+That inverts the recipe: the agent is not a layer on a platform, it is the whole
+artefact, and the engagement is about **evidence**, not integration.
+
+| Layer | Component | Licence |
+|---|---|---|
+| Suitability reference logic | `0xzhang-888/multi-agent-robo-advisor` | **MIT** |
+| Tiering model (C1–C5) | `Bruce848647703/Atlas-MultiAsset-Advisor` | **Apache-2.0** |
+| Advisor workflow scaffold | `anthropics/claude-for-financial-advisors` | **Apache-2.0** |
+| Deterministic rebalancing checks | `manoj652/robo-advisor-agent` | **MIT** |
+| Rule-based control arm | `fabianfladischer/candor-robo-advisor` | **MIT** |
+| RTS as executable reference | `bwbadger/mifid2-rts` | **BSD-3-Clause** ⚠️ last pushed **2018-06-17** |
+
+**Wiring.** `candor-robo-advisor` is the **deterministic control arm**: run it
+beside the LLM path on the same client profile and diff the recommendations —
+that diff is the explainability artefact a regulator will ask for.
+`Atlas-MultiAsset-Advisor` supplies the C1–C5 risk tiering;
+`multi-agent-robo-advisor` supplies the suitability→portfolio→compliance chain;
+`robo-advisor-agent` supplies concentration and ESG gates as **code, not
+prompt**. ⚠️ **`mifid2-rts` is eight and a half years stale — treat it as a
+historical reading of the RTS and re-derive from current text.** 📌 **The pattern
+to sell here is the control arm, because `55 %` of industry and `76 %` of large
+institutions cannot measure AI value (`35.13`) and a deterministic diff is a
+measurement.**
+
+### 🔴 Two anti-patterns this pass measured, not guessed
+
+1. **Do not census or scaffold this plane from the token `psd2`.** 1,279 hits,
+   eleven of the top twenty are Photoshop converters, and the second-biggest is
+   a **Live2D model rigger** at 1,337 stars (`35.6`). Use `xs2a` or
+   `"berlin group" nextgenpsd2`.
+2. **Do not treat an unlicensed regulator repo as public domain.** 27 of the 85
+   repos on this plane (24.2 % of its stars) carry **no grant**, including the
+   most-starred repo in the UK regulator's org and almost the whole Brazilian
+   estate. **"Published by a government on GitHub" is not a licence.**

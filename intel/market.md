@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1813,6 +1813,51 @@ an explicit human-review path. `subhasishgoswami02/regulated-credit-decision-san
 (**MIT**, 387 LOC) is the whole design in miniature and the correct starting
 point — see `Pattern 145`. **Do not start from `§1033`**: a 2025 engagement
 built on it is now building against an enjoined rule (`Pattern 148`).
+
+
+#### Pass 35 (2026-12-13) — open banking: the mandate went BACKWARD, and the binding constraint is a court order
+
+🔴🔴 **North America is the only region on this plane with no regulator estate on
+GitHub, because it currently has no enforceable mandate.** CFPB **§1033**
+(Dodd-Frank personal financial data rights):
+
+- **Enjoined.** A federal court (**Eastern District of Kentucky**) barred the
+  Bureau from enforcing the rule while it reconsiders.
+- **The Bureau moved against its own rule**, filing in **May 2025** to vacate it
+  as unlawful. ⚠️ Sources disagree on whether a court has actually **vacated**
+  it or only enjoined it pending reconsideration — **printed unresolved**
+  (`3035-G2`).
+- **The April 2026 compliance date passed with no enforcement.**
+- **A reproposal has been at OIRA since 2026-08-06** and, as of this pass, no
+  revised rule has been published.
+- 🥇 **The substantive reversal to watch is the fee question:** the reproposal is
+  reported to **undo the original ban on banks charging for data access.** A
+  per-call price on open-banking data changes the unit economics of every
+  aggregation product built in the US.
+
+📌 **Consequence for engagement planning: in the US the data-access right is a
+commercial negotiation, not a compliance deadline.** There is no conformance
+suite to pass and no regulator schema to implement. The only substantial
+permissive artefact found is **`Mastercard/open-banking-us-openapi`**
+(Apache-2.0, 64 ★, pushed **2026-12-03**) — a vendor's OpenAPI spec with a
+generated test suite. ⇒ 🎯 **Sell the US as an interoperability-and-cost problem
+(which aggregator, at what per-call price, with what fallback), not as a
+regulatory-readiness problem.**
+
+**Wider AI-in-finance context for the region.** The federal posture is
+deregulatory — **EO 14405** on integrating fintech innovation into regulatory
+frameworks, and commentators expect deregulation to gain momentum through 2026;
+there is **no sector-specific AI rule**, so existing financial law is being
+applied to AI instead. **94 %** of surveyed respondents expect AI adoption to
+rise in 2026 while auditable returns remain elusive (BRG). Evident's AI index
+ranks **JPMorganChase, Capital One and Royal Bank of Canada** as the leading
+banks on AI adoption. **FINOS** is the vendor-neutral venue where the controls
+are being written (`intel/trends.md` `35.12`).
+
+⚠️ **All of the above is secondary.** `www.consumerfinance.gov` is refused by
+this session's network policy on **both** channels (`curl` 403
+`connect_rejected`, `WebFetch` `ENOTFOUND`), so no primary text of §1033, the
+injunction or the reproposal was read (`3035-G2`, `35.12`).
 
 ### EMEA
 
@@ -3809,6 +3854,68 @@ an **unfilled template** (`34.5`). See `Pattern 146`. For the export duty,
 `ethyca/fidesops`, the four-year-dead predecessor the census ranks first
 (`34.10`).
 
+
+#### Pass 35 (2026-12-13) — open banking: Europe advanced and retreated on the SAME plane in the same year
+
+🥇🥇 **This is the most important regional structure this pass measured, and it
+falsified the pass's own prediction.** `35-P6` said North America would be the
+*only* region to move backward. EMEA moved **both** ways at once, on one plane:
+
+| Instrument | Scope | Direction in 2026 |
+|---|---|---|
+| **PSD3 + PSR** | **Payment** accounts (open banking) | 🟢 **FORWARD** — final texts agreed **2026-04-23**; Parliament's indicative final vote **2026-12-14**; market applicability **H2 2027 – Q2 2028** |
+| **FiDA** | **All** financial data (open finance) | 🔴 **BACKWARD** — named among **18 pending proposals the Commission intends to withdraw**, reported **2026-11-04**; **no trilogue since June 2025** |
+
+⚠️ The FiDA picture is contested and is printed that way: a **Cypriot Council
+presidency non-paper of 2026-04-06** tried to unblock the file, and some trackers
+still describe it as "in trilogue" or "temporarily halted" rather than withdrawn.
+**The Commission's own withdrawal notice is the authoritative check and could not
+be read — `finance.ec.europa.eu` and `eur-lex.europa.eu` are both refused**
+(`3035-G2`).
+
+⇒ 📌 **`3035-R7`: Europe is not retreating from open banking; it is declining to
+extend it beyond the payment account.** The regime that survived is precisely the
+one whose interface **already exists and is already in production**; the one that
+would have required a new interface across insurance, pensions, investments and
+credit is the one being dropped. 🥇 **That is this pass's structural law
+(`3035-R2` — mass follows who agrees the schema) appearing in the LEGISLATURE
+rather than in the code: a mandate is cheap to extend along an interface that
+was built and expensive to create where none is.**
+
+**What this means for a European engagement, concretely.** Build against **PSD2
+today**; treat **PSD3/PSR as a migration with a 2027–2028 horizon**, not a
+target; and **do not price open-finance (non-payment) data access into a 2027
+roadmap** — the instrument that would have compelled it is on a withdrawal list.
+
+**The substrate, and its licence trap.** EMEA has the plane's deepest code and
+its heaviest copyleft: `OpenBankProject/OBP-API` (**AGPL-3.0**, **1,744 ★**,
+pushed 2026-12-11) is the head of the entire plane at **27.7 %** of its stars,
+and `adorsys/open-banking-gateway` (342 ★) and `adorsys/xs2a` (154 ★) are also
+AGPL-3.0. **Copyleft holds 47.6 % of the plane's stars on 12 % of its
+repositories.** The permissive route exists and must be chosen deliberately —
+`petafuel/styx` (Apache-2.0), `adorsys/xs2a-connector-examples` (Apache-2.0),
+`finlabsuk/open-banking-connector` (MIT, pushed 2026-12-09),
+`wso2/financial-services-accelerator` (Apache-2.0),
+`enablebanking/open_banking_eidas_broker` (Apache-2.0). Recipe `P35-2` in
+`compose/patterns.md` is built entirely from that permissive set.
+
+⚠️ **UK licence boundary, measured:** `OpenBankingUK` publishes **11 repos / 294
+stars**, and the split runs between tools and specs — `conformance-suite` (MIT,
+601 files / 73.6 MB, pushed **2026-12-10**), `directory-api-specs`,
+`read-write-api-docs-pub` and `conformance-dcr` are **MIT**, while
+`read-write-api-specs` — **the org's most-starred repo at 110 ★** — and the ISO
+code sets carry **no licence**. **The things that execute are MIT; the things
+that define are not.**
+
+**Wider AI-in-finance context.** The EU AI Act's **Annex III high-risk
+obligations are deferred to 2027-12-02** by the Digital Omnibus — the second
+consecutive pass in which this KB has had to move that date. **67 %** of EMEA
+banks plan to launch customer-facing generative AI in 2026 (Celent via AWS);
+**40 %** of firms report advanced AI adoption, more than double the regulators'
+share, and **data privacy is the top perceived risk at 73 %** (CCAF). Deloitte's
+EMEA model-risk work puts fraud detection and customer experience as the leading
+use cases with governance gaps persisting.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5750,6 +5857,68 @@ a firm needs when the same data flows under two rulebooks with two regulators
 compliance — **that gap is the engagement**: making the compliant path cheaper
 than the non-compliant one.
 
+
+#### Pass 35 (2026-12-13) — open banking: APAC leads on CONSENTS and the leader's code tier is invisible
+
+🥇 **India is the volume leader on this plane by the consent measure, and it has
+essentially no open-source estate under its own name.**
+
+**India — Account Aggregator (AA):**
+- **500 million fulfilled consents** as of **September 2026** (Sahamati, 5th AA
+  Foundation Day).
+- **AA-enabled lending ₹3.82 lakh crore across 3.68 crore loans in FY26**; banks
+  were **47.3 %** of AA-enabled lending by value in **H2 FY26**.
+- **Sahamati recognised by the RBI as a Self-Regulatory Organisation** for the AA
+  network in **June 2026** — the governance step this fleet's dead-handle work
+  elsewhere identifies as the signal an architecture committee asks for.
+- **Interoperability mandated** in the RBI's Statement on Developmental and
+  Regulatory Policies of **2026-10-07**. ⚠️ **The deadline is reported as both
+  2026-12-01 and 2026-12-31 — printed unresolved (`3035-G5`), and note that one
+  of the two has already passed as of this pass.**
+- 🔴 **`3035-G4`: the AA ecosystem has NO measurable repository tier under its
+  own name.** `"account aggregator" in:name,description,readme` returns 4,099
+  hits led by `microservices-patterns/ftgo-application` and a row of CQRS /
+  event-sourcing frameworks, because "account" and "aggregate" are the two most
+  generic words in domain-driven design (`intel/trends.md` `35.6`). **Next pass,
+  census `sahamati`, `finvu`, `onemoney`, `setu` instead.** This is an informed
+  gap, not an absence.
+
+**Australia — Consumer Data Right (CDR):** the region's open-source leader and
+the plane's best licence position.
+- 🟢 **`ConsumerDataStandardsAustralia` + `ConsumerDataRight` publish 18 repos,
+  ~600 stars, MIT across the estate** — mock data holder, mock recipient, mock
+  register, FAPI 1.0 Advanced authorisation server, standards-testing, Java/JS
+  holder SDKs. **An Australian engagement can be stood up end-to-end from MIT
+  code before the client's API exists** (Recipe `P35-1`).
+- **Scope narrowed while coverage widened** — the 2025 package extended the
+  regime to **non-bank lending** (product-data obligations from **2026-07-13**,
+  confirmed by the ABA as covering large non-bank lenders and BNPL) while
+  **removing** data-sharing duties for niche products (asset finance, consumer
+  leases, reverse mortgages, margin loans, foreign-currency amounts) and cutting
+  mandatory retention for smaller lenders from **seven years to two**.
+- **Verified consumer data sharing: 2026-11-09** for the largest providers,
+  **2027-05-10** for the rest.
+- 🔴 **Adoption is the weak point and it is not close: 1.2 million active users
+  as of May 2026, against an official projection of 18 million by 2035.** ⇒ 📌
+  **Australia has the fleet's best open-source estate and the plane's worst
+  take-up. The constraint there is demand, not code** — which is the inverse of
+  Brazil, where take-up is enormous and the code carries no grant.
+
+**Regional AI regulation on top of this.** **South Korea's AI Basic Act**
+(enacted **January 2026**) is the region's first comprehensive legally binding
+AI statute, risk-based. **APRA** has pushed Australian banks, insurers and
+superannuation trustees to strengthen board-level AI oversight. **Singapore's
+Model AI Governance Framework** plus its generative-AI update is the reference
+point for financial services. **Japan** has submitted a bill amending the
+**Payment Services Act** and the **Financial Instruments and Exchange Act**.
+Deloitte projects APAC financial services generating up to **US$4.8 trillion**
+in economic value added by 2035, with **66 %** of APAC organisations reporting
+AI productivity gains but only **18 %** reporting revenue impact.
+
+⚠️ **`www.rbi.org.in`, `sahamati.org.in` and `consumerdatastandards.gov.au` are
+all refused by this session's network policy**, so every figure above is
+secondary (`35.12`).
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7598,6 +7767,78 @@ specified**: anyone who builds against art. 76's categories now is building the
 reference implementation for a rule that is six years late and under litigation.
 ⚠️ **Price the regulatory risk explicitly** — this is the one market measured
 where the duty's *content* is being decided in court.
+
+
+#### Pass 35 (2026-12-13) — open banking: LATAM runs the largest deployment on Earth and publishes it with no licence
+
+🥇🥇 **Brazil is the deployment leader of this plane on every measure except
+cumulative consents, and the gap is not small.**
+
+| Measure | Figure | As of | Source channel |
+|---|---|---|---|
+| Active consents | **288.2 million** (+7 % on September) | **October 2026** | BIP study via `letsmoney.com.br` |
+| Active consents | **288 million** (up from 62 M in Dec 2024) | **November 2026** | Ozone API regional report |
+| Active consents | **208.79 million** | **2026-07-31** | the official dashboard, quoted |
+| Total consents | **240 million** (+54 %) | **2026-08-31** | Exame |
+| Participating institutions | **~800** | October 2026 | BIP |
+| Customers reached | **>146 million** | November 2026 | Ozone API |
+| API traffic | **>8 billion calls per week** | November 2026 | Ozone API |
+| API calls | **221.4 million**; **18.5 million** successful payment-API transactions | September 2026 | BIP |
+| Pix | **79.8 billion transactions / R$35.36 trillion** | **2025** | via Avante Ventures |
+
+⚠️ **The four consent readings are NOT reconciled and are printed as published**
+(`3035-G6`): `openfinancebrasil.org.br` and `www.bcb.gov.br` are both refused by
+this session's network policy, so the official dashboard could not be read
+directly. Note also that **"fulfilled" (cumulative) and "active" (standing) are
+different kinds of count** — which is what decides whether Brazil or India
+"leads" this plane at all (`intel/trends.md` `35.9`).
+
+🔴🔴 **And the finding a studio can act on this week: the estate implementing all
+of that carries no grant.** `OpenBanking-Brasil` publishes **13 repos / 483
+stars** in the plane's census, and **only `fin_search` and `suporte` are MIT**.
+`areadesenvolvedor` (181 ★), `mock-api` (91 ★), `specs-seguranca` (70 ★),
+`openapi`, `massadedados`, `applications-exemplo`, `mqd-client` and
+`conformance` have **no `LICENSE` file at all** — verified by **`git clone`**,
+not by API metadata: `OpenBanking-Brasil/conformance` is **2,037 files, 2.66 MB,
+pushed 2026-12-11**, and contains no `LICENSE` or `COPYING`. ⇒ 🎯 **The largest
+open-finance deployment on Earth cannot be built on by Globant from its own
+regulator's code.** Use `aws-samples/openbanking-brazilian-auth-samples`
+(**MIT-0**, 145 ★), `ranierimazili/o2b2-auth-server` (MIT),
+`knuppe/openbankingbr` (MIT), `skalena/openbankingBR` (Apache-2.0) — see Recipe
+`P35-3`.
+
+🥇🥇 **The single most sellable number this pass found, and it is LATAM's:**
+a **Zetta** study reported via Exame found **61.5 % of Open Finance API queries
+return data that has not changed** since the previous call. Against ~800
+institutions and >8 billion calls a week, **the majority of the largest
+open-finance traffic on Earth is redundant.** 📌 **This is not an AI opportunity —
+it is caching, change detection and event notification — and that is exactly why
+it closes: the baseline is published, the saving is measurable, and the success
+metric writes itself.** `OpenBanking-Brasil` already has
+`poc_notificacoes_eventos` and `mqd-client` (the quality engine) in the open, and
+**both are unlicensed**, so the layer has to be built rather than adopted.
+Recipe `P35-3` builds it from the MIT-0 AWS samples.
+
+🌏 **Chile is the region's permissive counter-example, and it exists BECAUSE
+there was no mandate.** `kaihv/open-banking-chile` (**MIT**, **235 ★**, pushed
+2026-05-13) is a set of scrapers for Chilean banks — **the largest permissive
+repository on this plane anywhere in LATAM**, and it was written because no
+compulsory API existed to call. ⇒ 📌 **A neat local inversion of `3035-R2`:
+where the state does not impose an interface, the community builds ONE shared
+substitute; where the state does impose one, every obligor publishes its own
+estate.**
+
+**Wider AI-in-finance context.** **Mexico**: AI adoption in financial services
+rose from **60 % (2025) to 77 % (2026)** per Finnovista's Fintech Radar (+17 pp
+in one year); **Colombia** was **66 %** in 2025. Mexico still has **no dedicated
+AI-specific financial regulation** — authorities are applying existing model-
+governance, explainability and bias expectations under risk and consumer-
+protection rules (Chambers). **Evident** published a LATAM Banking AI Index in
+July 2026 ranking 20 major banks. Barriers named for the region: infrastructure
+gaps, implementation cost, talent retention and regulatory uncertainty (UBS);
+and disparities in **regulatory maturity across the region** are flagged as a
+2026 financial-stability risk. ⚠️ Finnovista and Akurateco figures are
+vendor-linked and indicative.
 
 ### Global / cross-region
 
@@ -10765,3 +11006,18 @@ them as tasks; raise them as settings.**
 | **`3034-G9`** | **The template error term is unquantified fleet-wide.** `34.5` found one unfilled scaffold inside a four-repo tier (**25 %**); **no prior pass's tables have been re-checked for it.** The guard is three greps | **OPEN — nominated, cheap, and it audits this KB's own history** |
 | **`3034-G10`** | **`3033-G10` / `3032-G7` still open** — Germany's national wallet repos, nominated two passes ago. This pass ran `legal`'s nomination instead, and says so rather than quietly dropping it | **OPEN — inherited twice, carried forward** |
 | **`3033-G7`** | *(inherited)* cause of `search/repositories` `NO-ROW` unmeasured | ⚠️ **REFRAMED by `34.9`, not closed.** 3 of 3 `NO-ROW` results this pass were repos that **do not exist**, so `NO-ROW` is not evidence of a blind spot. `OpenBB` remains a genuine single anomaly |
+
+### Gap register — pass 35 additions (2026-12-13)
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3035-G1`** | **Dead-handle audit (`legal` `P151`) is COMPLETE at the batch stage and PARTIAL at resolution**: 947 handles, 64 batched queries, **26 suspects (2.7 %), 0 dead**, **2 confirmed redirects** (`microsoft/presidio` → `data-privacy-stack/presidio`, 3 citations; `giskard-ai/giskard` → `Giskard-AI/giskard-oss`, 2 citations), **1 confirmed case-only false positive** (`openbb-finance/openbb`, 5 citations). **23 suspects not individually resolved** | **OPEN — resolve the 23 at canonical casing; method proven with both traps and a negative control (`trends.md` `35.14`)** |
+| **`3035-G2`** | **No primary legal text read this pass**: §1033 and its injunction, PSD3/PSR, FiDA's withdrawal notice, Payment Accounts Directive art. 10, the CDR rules, the RBI AA master direction. **12 of 12 primary hosts refused on both channels** | **OPEN — structural; 8th consecutive industry (`35.12`)** |
+| **`3035-G3`** | Whether the **EU Parliament's 2026-12-14 indicative final vote on PSD3/PSR** happened, and what it decided — it falls **one day after this pass** | **OPEN — cheap and dated; check first next pass** |
+| **`3035-G4`** | **India's Account Aggregator has no measurable repo tier under its own name** — `"account aggregator"` is a CQRS homograph (4,099 hits led by `ftgo-application`). 500 M consents and no visible code | **OPEN — census `sahamati`, `finvu`, `onemoney`, `setu` next pass** |
+| **`3035-G5`** | **AA interoperability deadline reported as both 2026-12-01 and 2026-12-31**; one has already passed | **OPEN — printed unresolved, not averaged** |
+| **`3035-G6`** | **Brazil's four published consent readings are not reconciled** (208.79 M on 2026-07-31; 240 M on 2026-08-31; 288.2 M in October; 288 M in November), and the official dashboard is unreadable from here | **OPEN — printed as published** |
+| **`3035-G7`** | **`3034-G10` / `3033-G10` / `3032-G7` — Germany's national wallet repos — inherited for a FOURTH pass.** This pass ran `legal`'s nomination again | **OPEN — carried forward honestly, not quietly dropped** |
+| **`3035-G8`** | Whether the **FiDA withdrawal is final**: the Commission's intent is reported (2026-11-04) but trackers disagree and the notice itself is unreadable | **OPEN** |
+| **`3035-G9`** | Whether the **§1033 reproposal reverses the data-access fee ban** — reported, not confirmed; it changes the unit economics of every US aggregation product | **OPEN — highest commercial value of the open gaps** |
+| **`3035-G10`** | **`3038-G9` closed from `legal` by index, and this pass found the closure's predicate was wrong**: "93 % **contribute**" vs the Linux Foundation's own "93 % **permit** contribution." The FINOS primary PDF remains unreadable (`finos.org`, `linuxfoundation.org` refused) | **PARTIALLY CORRECTED — figure stands, predicate fixed (`35.12`)** |

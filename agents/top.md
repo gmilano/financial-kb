@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -3232,3 +3232,43 @@ have published:**
 | https://github.com/CodeRed77/LendingClubRejectInference | no licence file; last push **2019-03-31** |
 | https://github.com/rogelioamancisidor/reject_inference | **GPL-3.0** (35,149 B, `sha256₁₂ 3972dc9744f6`) — and *reject inference* is a modelling **technique**, not the duty |
 | https://github.com/swicg/activitypub-data-portability | licence is a **165-byte hyperlink** to the W3C licence — the 13th cause of `NOASSERTION` (`34.7`) |
+
+## Pass 35 (2026-12-13) — agents on the account-switching / open-banking-access plane
+
+Added after a census of the duty to move a customer's account data to an
+institution they nominate (PSD2/PSD3, CFPB §1033, Brazil Open Finance,
+Australia CDR, India Account Aggregator). **Verification for this section:
+`git ls-remote --exit-code` for liveness (controls 2 real / 2 invented run
+before any verdict) and `git clone` + `sha256sum` of the licence file for the
+grant. `curl -sI` was NOT used and must not be — it returns an identical
+`200 Connection Established` for a real and an invented handle (`trends.md`
+`35.8`).**
+
+| Agent | Repo | License (measured) | Stars | Last push | What it does |
+|---|---|---|---|---|---|
+| **BankMCP** | https://github.com/noskillish/bankmcp | **MIT** (1,065 B) | **347** | 2026-12-02 | Self-hosted, read-only MCP server exposing your own bank accounts to an agent over open banking. The plane's largest permissive agent. |
+| **Atlas Multi-Asset Advisor** | https://github.com/Bruce848647703/Atlas-MultiAsset-Advisor | **Apache-2.0** | **231** | **2026-12-12** | Multi-asset research and allocation with C1–C5 **suitability tiers** — the judgement duty's largest artefact. |
+| **Claude for Financial Advisors** | https://github.com/anthropics/claude-for-financial-advisors | **Apache-2.0** | **210** | 2026-11-30 | Ready-to-run advisor workflows; the only vendor-backed entrant on the suitability side. |
+| **mono-mcp** | https://github.com/sin4ch/mono-mcp | **MIT** | 59 | 2025-09-08 | MCP server for Nigerian banking over the Mono open-banking API. Africa's only agent on this plane. |
+| **Multi-agent robo-advisor** | https://github.com/0xzhang-888/multi-agent-robo-advisor | **MIT** (1,068 B) | **35** | 2026-08-13 | Explainable suitability assessment → portfolio construction → compliance review. Content-verified: 13 files, 168 KB, real code. |
+| **Banco MCP** | https://github.com/douglac/banco-mcp | **MIT** | 35 | 2026-05-15 | Brazilian Open Finance across Itaú, Bradesco, Santander, Nubank, Inter, BB, Caixa, C6. |
+| **nz-openbank-mcp** | https://github.com/thatskiff33/nz-openbank-mcp | **Apache-2.0** | 3 | **2026-12-06** | New Zealand open banking via Akahu; read-by-default, write-with-consent — the right default for this duty. |
+| **candor-robo-advisor** | https://github.com/fabianfladischer/candor-robo-advisor | **MIT** | 0 | 2026-09-05 | Rule-based suitability + goal-feasibility demonstrator. Listed because it is **25 % of the entire suitability agent tier**. |
+| **robo-advisor-agent** | https://github.com/manoj652/robo-advisor-agent | **MIT** | 0 | **2026-12-09** | Deterministic rebalancing with suitability, concentration and ESG checks. Pushed four days before this pass. |
+
+🔴 **Deliberately NOT listed as an agent, and why:**
+`pimvanoerle/open-banking-mcp` (UK accounts via TrueLayer, 2 ★) is on-plane and
+alive but carries **no licence**, so Globant cannot build on it;
+`tsunehimatoi/psd2live` (1,337 ★) appears in every `psd2` census and is a
+**Live2D model rigger** (`35.6`).
+
+📌 **The shape of this table is the finding.** Nine rows is the whole agent tier
+of **two** duties in one industry. The duty with a compulsory machine interface
+(`bankmcp`, `banco-mcp`, `mono-mcp`, `nz-openbank-mcp`) and the duty that runs on
+judgement (`Atlas`, `claude-for-financial-advisors`, `multi-agent-robo-advisor`,
+`candor`, `robo-advisor-agent`) have **comparable agent counts** — but the
+*substrate* under them differs by 180× in stars (`35.1`). ⇒ 🎯 **Agents are
+cheap to write on either kind of duty; what you can stand on is not.** For a
+switching engagement the substrate is a regulator's estate (`repos/foundations.md`);
+for a suitability engagement there is no substrate and the agent **is** the
+deliverable.
