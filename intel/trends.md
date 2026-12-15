@@ -8832,3 +8832,75 @@ date that no primary source supports. **With `eur-lex`, `wipo.int` and the
 regulator sites unreachable, this KB cannot currently distinguish a real
 effective date from a confidently-written wrong one.** That is a product
 dependency, not a footnote.
+
+## Pass 37 — current trends, measured and dated (2026-12-15)
+
+### The deadline that moved, and why it is a product dependency
+
+**ISO 20022 CBPR+ is past coexistence but its structured-address obligation has
+slipped.** Swift's coexistence period for payment instructions ended
+**2025-11-22**, and Swift reported in August 2026 that **>98 % of payment
+instructions on its network were already ISO 20022**. The rule that would have
+retired unstructured party/agent addresses from **2026-11-14 was deferred** —
+one source reports no replacement date published, another reports a
+**November 2027** target for the obligation to receive `camt` messages, and
+JPMorgan reports cross-border changes (MT Cat 1, CBPR+, SCORE+, SwiftGo) pushed
+to **Standards Release 2027 or later**.
+
+🔴 **Sources conflict directly on MT 101.** A Swift newsletter states MT 101
+(multiple) is end-of-life and will be NAK'd; JPMorgan states FIs may continue
+using MT 101 over Swift beyond November 2026 until at least November 2027.
+**Both cannot be right, and `swift.com` PDFs are marked "Confidentiality:
+Restricted".** ⇒ Carried as **`3037-G1`, OPEN**: the migration date that
+actually governs a client's build is **not establishable from secondary
+sources**, and this is the 25th consecutive pass in which a primary normative
+host could not be read (`eur-lex`, `wipo.int`, regulator sites). **State it in
+the SOW as a client-supplied input, not as a fact the studio verified.**
+
+### Supervision converged on one question this year, in three regions at once
+
+The striking regional result of this pass is **not divergence, it is
+convergence on a single examiner question — "can you turn the agent off?"**
+
+- **North America.** The revised model-risk guidance of **2026-04-17**
+  (Fed **SR 26-2**, OCC **Bulletin 2026-13**, replacing SR 11-7) **excluded
+  generative and agentic AI from its scope** while keeping traditional models
+  in. The OCC then issued **Bulletin 2026-54 (2026-11-04)**, an examiner
+  framework for AI including generative and agentic, which **the OCC itself
+  says creates no new enforceable standards.** Reporting describes agencies
+  asking banks **how they limit, audit and shut down AI agents.**
+- **EMEA.** The ECB is reported to have found **>85 % of significant banks
+  under European banking supervision using AI by June 2026**, and treats AI as
+  an **operational-resilience and cyber** matter — i.e. under DORA, reviewed in
+  SREP. The 2026 Digital Omnibus is reported to **delay the high-risk
+  timetable** while **preserving the financial-supervision exception** of
+  **Art. 74(6)**, under which the national financial supervisor is normally the
+  market-surveillance authority for high-risk AI in finance.
+- **APAC.** **MAS issued AI risk management guidelines for the financial sector
+  on 2026-10-07** — the most concrete instrument in any region. Japan runs a
+  lighter, industry-led model (**AI Promotion Act, June 2025**). India has no
+  standalone AI law but the **RBI FREE-AI framework** carries explainability and
+  human-oversight expectations.
+
+📌 **The commercial reading: in no region is the binding constraint a model
+licence or a model card. It is an OPERATIONAL question — kill-switch, audit
+trail, human override.** That is architecture work, it is billable, and it is
+the same deliverable in all three regions. **Build the kill-switch and the
+decision log once; localise only the evidence pack.**
+
+🔴 **Evidence-quality warning, repeated from `legal` p41 and now reproduced
+here: almost every adoption NUMBER in this section comes from a vendor or
+law-firm blog**, and several could not be traced to a primary source — the
+Cambridge "52 % actively adopting agentic AI", Galileo's "77 % of Mexican
+fintechs", the "1 % of APAC organisations with fully operationalised
+responsible AI". **The REGULATORY instruments are citable; the ADOPTION
+STATISTICS are monoculture.** Quote the instrument, never the percentage.
+
+### What the plane says about where the money is
+
+`37.2` measured a **47 : 1** gap between the format half of this plane and the
+filing half. The trend that gap encodes: **open source accrues where many
+independent parties must agree on the same bytes, and does not accrue where one
+firm reports to one regulator.** Every closed two-party obligation in finance is
+therefore a **build**, and every many-party format is an **assembly**. The
+studio's margin lives in the first and its delivery speed in the second.

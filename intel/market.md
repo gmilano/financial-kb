@@ -1885,6 +1885,36 @@ FinCEN's **April 2026** proposed AML/CFT programme rule **encourages** ML and
 generative AI without mandating any technology — so the buying trigger is
 examiner expectation, not a deadline.
 
+#### Pass 37 (2026-12-15) — the format plane, and the examiner's one question
+
+**NA holds the head of the rail-plus-format combination.** The region has both
+the message substrate and the rails open at once:
+[`svapnil/iso20022.js`](https://github.com/svapnil/iso20022.js) (MIT, **394 ★**,
+the head of the entire plane, covering ACH/FedNow/RTP alongside SEPA and SWIFT)
+and [`moov-io/rtp20022`](https://github.com/moov-io/rtp20022) (Apache-2.0,
+**90 ★**, US Real Time Payments in Go). AWS contributes two MIT-0 reference
+builds —
+[`aws-samples/iso20022-message-generator`](https://github.com/aws-samples/iso20022-message-generator)
+(18 ★) and
+[`aws-solutions-library-samples/guidance-for-iso20022-messaging-workflows-on-aws`](https://github.com/aws-solutions-library-samples/guidance-for-iso20022-messaging-workflows-on-aws)
+(20 ★). 📌 **MIT-0 removes even the attribution condition — the least
+restrictive grant on this plane, and it is a hyperscaler's reference
+architecture, which is a free slide in any payments-modernisation pitch.**
+
+**The regulatory opening is operational, not model-level.** Revised model-risk
+guidance of **2026-04-17** (Fed **SR 26-2** / OCC **Bulletin 2026-13**,
+replacing SR 11-7) **excluded generative and agentic AI from scope**; the OCC's
+**Bulletin 2026-54 (2026-11-04)** then gave examiners an AI framework that the
+OCC says **creates no new enforceable standards**. Reporting describes the
+agencies asking banks **how they limit, audit and shut down AI agents**.
+
+⇒ **The sellable deliverable in NA is the kill-switch, the audit trail and the
+human-override path — not a model card.** There is a supervisory expectation
+with **no rule to comply with**, which means the client cannot buy a
+certification and must buy an architecture. 🔴 **The "52 % actively adopting
+agentic AI" figure circulating in this space is attributed to Cambridge but was
+not traceable to the primary study from here — do not quote it to a client.**
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -3971,6 +4001,38 @@ on which sources claim force rather than pendency, still unverifiable because
 `eur-lex` is blocked (`36.11`).** **DORA** (since 2025-01-17) is the live
 instrument and it reaches AI vendors as ICT third parties.
 
+#### Pass 37 (2026-12-15) — the obligation is here, the substrate is thin
+
+**EMEA owns the obligations on this plane and almost none of the code.** EMIR
+REFIT, MiFIR RTS 22 and SFTR are European instruments, and the measured open
+tier for all three together is **21 ★** (`37.2`) — the thinnest substrate for
+the heaviest rulebook found in any region this pass. The only pieces that exist:
+[`bwbadger/mifid2-rts`](https://github.com/bwbadger/mifid2-rts) (BSD-3-Clause,
+18 ★ — the **RTS text rendered executable**, not a reporting tool),
+[`robfordww/mifir-concat`](https://github.com/robfordww/mifir-concat) (MIT, 2 ★,
+derives the MiFIR CONCAT national-ID), and
+[`skupriienko/emir-upi`](https://github.com/skupriienko/emir-upi) (NOASSERTION,
+0 ★, pushed 2026-12-12, pre-T+1 rejection triage).
+
+**The one organised exception is FINOS.** [`finos/common-domain-model`](https://github.com/finos/common-domain-model)
+(**NOASSERTION**, 309 ★) and [`finos/rune-dsl`](https://github.com/finos/rune-dsl)
+(**Apache-2.0**, 51 ★) are the only industry-governed assets on the filing side
+anywhere. 📌 **The grant splits across the two: the MODEL is unasserted, the
+TOOLCHAIN is Apache-2.0. Take the toolchain.**
+
+**Supervision runs through DORA, not through a new AI rulebook.** The ECB is
+reported to have found **>85 % of significant banks using AI by June 2026** and
+treats it as operational resilience, reviewed in SREP. The 2026 Digital Omnibus
+is reported to **delay the high-risk timetable while preserving the
+financial-supervision exception (Art. 74(6))**, under which the national
+financial supervisor is normally the market-surveillance authority. ⚠️ **Carried
+as secondary: `eur-lex` remains unreachable from this environment (25th pass),
+so no AI Act or Omnibus date in this section has been read at source.**
+
+⇒ **Opportunity: EMEA is the region where a reporting engagement is a BUILD and
+the client knows it.** Pattern 152 is written for exactly this buyer, and the
+proposal's strongest line is the measured absence, not a tool list.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6012,6 +6074,35 @@ Act carries no penalties.** ⇒ **Sell the MAS/HKMA evidence pack, and build the
 screening stack from North American and EMEA substrate, because APAC has none to
 reuse.**
 
+#### Pass 37 (2026-12-15) — the only region with a non-Latin substrate, and the only hard instrument
+
+**APAC produced the single finding no other region's census could produce.**
+With the mandatory positive control run first (`日本語` = 8,294 · `中文` = 90,773
+· `한국어` = 5,436 — the index tokenises all three), the Japanese term **`全銀`
+(Zengin, Japan's domestic bank-transfer format) surfaced
+[`Kyash/zengin-go`](https://github.com/Kyash/zengin-go) (MIT, 4 ★, pushed
+2026-07-02)** — **invisible to every Latin-alphabet census this pass ran**, and
+published by a real Japanese fintech. The Japanese census also returned
+[`fcukoksan/financial-law-mcp`](https://github.com/fcukoksan/financial-law-mcp)
+(MIT, 0 ★), an MCP server over 金商法 / 資金決済法 statute text via the e-Gov API.
+
+🔴 **Measured zeros, with the control green:** `ISO20022 日本` = **0** and
+`全銀EDI` = **0**. Those are findings, not blind spots (`3041-R4`) — **Japan's
+ISO 20022 work is not published in Japanese under those terms.**
+
+**APAC also has the hardest regulatory instrument of any region.** **MAS issued
+AI risk management guidelines for the financial sector on 2026-10-07** — where
+NA has examiner questions and EMEA has a delayed horizontal act, Singapore has
+sector guidance in force. Japan runs a lighter industry-led model (**AI
+Promotion Act, June 2025**); India has no standalone AI law but the **RBI
+FREE-AI framework** sets explainability and human-oversight expectations.
+
+⇒ **Opportunity: Singapore is the one jurisdiction where an AI governance
+deliverable can be written against a named, current, sector-specific
+instrument** instead of against an examiner's mood. That makes MAS the cheapest
+place in the fleet to productise a governance pack — and the pack then travels
+to NA and EMEA as evidence, not as compliance.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7969,6 +8060,43 @@ Mexican fintechs already using AI operationally** — adoption well ahead of
 rules. ⇒ **The LATAM engagement is greenfield compliance tooling built from
 North American substrate (Pattern 149) and localised, because there is no
 regional stack to extend and no regional rule to conflict with yet.**
+
+#### Pass 37 (2026-12-15) — rail tooling, yes; reference data, zero
+
+**Sealed in advance and confirmed: LATAM is non-zero OFF the plane and zero ON
+it** (`37-P6`). The region has real, permissively-licensed payment-rail code:
+
+| Repo | Licence | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [guibranco/PIX-BACEN-SDK-dotnet](https://github.com/guibranco/PIX-BACEN-SDK-dotnet) | **MIT** | 21 | 2026-12-14 | PIX/SPI contracts from the Banco Central `pix-api`, .NET — **alive, pushed yesterday** |
+| [aws-samples/pix-proxy-samples](https://github.com/aws-samples/pix-proxy-samples) | **MIT-0** | 33 | 2025-12-19 | AWS reference build for the PIX proxy |
+| [EnssureIT/faz-um-pix](https://github.com/EnssureIT/faz-um-pix) | NONE | 45 | 2020-11-26 | JS PIX transaction generation — most-starred, **no licence, dead 6 years** |
+| [carlosupreme/cep-query-payment](https://github.com/carlosupreme/cep-query-payment) | **MIT** | 5 | 2025-11-30 | Laravel package querying/verifying **SPEI** (Mexico) payment status |
+| [piovani/pix_fake](https://github.com/piovani/pix_fake) | Apache-2.0 | 5 | 2026-12-15 | Wallet built against **mocked** Bacen endpoints — pushed today |
+
+**And zero ISO 20022 reference-data or validation repos from the region.** PIX
+and SPEI are ISO 20022-derived, yet every LATAM artifact is a **client of a
+national rail**, never a model of the standard.
+
+📌 **FIFTH consecutive confirmation of the fleet's most reused result — a region
+is not THIN, it is THIN IN AN AXIS.** Brazil is a world reference in instant
+payments and has **nothing** on the message-standard plane one step away; in
+`legal` p41 the same Brazil was a world reference in e-filing and absent on the
+WIPO plane. **The axis changes, the shape does not.**
+
+**Regulatory position, and the sources disagree.** Legal sources report that as
+of March 2026 **Brazil has no enacted finance-specific AI statute** (PL
+2338/2023 would add risk-based obligations if passed) and **Mexico has no
+AI-specific binding framework**, with **CNBV** supervising under the **2018
+Fintech Law** and Banco de México issuing generative-AI guidelines. 🔴 **A
+vendor blog calls BCB and CNBV "the most prescriptive AI regulators of 2026",
+which directly contradicts the legal sources. Carried as `3037-G2`, OPEN — and
+the Galileo-sourced "77 % of Mexican fintechs" adoption figure is not quotable.**
+
+⇒ **Opportunity: LATAM buys rail integration, not standards work.** The
+assembly in Pattern 151 localises to PIX through the MIT `PIX-BACEN-SDK-dotnet`,
+and the honest pitch is **"we extend your rail client with message intelligence"**,
+not "we implement ISO 20022", which no regional substrate supports.
 
 ### Global / cross-region
 
@@ -9981,6 +10109,39 @@ handles, third consecutive pass (`36.1`).
 fleet with no primary normative host, which is why every regulatory date in this
 pass is secondary and two of them conflict (`36.11`).
 
+
+#### Pass 37 (2026-12-15) — the qualification question that replaces four passes of hypotheses
+
+**The cross-region result of this pass is a screening question, and it is
+cheap.** `37.2` measured, inside one regulatory family and one hour, a
+**46.8 : 1** gap (**328 : 1** under the strict frontier; **mass floor: the thin
+side's head is 18 ★ broad / 2 ★ strict**) between a **FORMAT** obligation
+(ISO 20022, **983 ★**) and a **FILING** obligation (EMIR/MiFIR/SFTR, **21 ★**).
+
+Four passes of this fleet have now proposed and discarded explanations — duty
+vs desire (refuted, p36), reads vs writes (refuted here, `37.3`: writes lead
+**448 : 355** *inside* the ISO 20022 interface, and the plane's largest repo is
+a message **generator**), third-party activist desire (survives only by dropping
+"activist"). What is left is **interoperation pressure**:
+
+> **How many independent parties must agree on the same bytes?**
+
+**Many parties ⇒ substrate exists ⇒ quote an ASSEMBLY. Two parties ⇒ nothing
+exists ⇒ quote a BUILD.** It retro-explains all five fleet measurements —
+Apple revoke, WIPO deposit and MiFIR RTS 22 are closed two-party channels;
+Apple login, EPO OPS, sanctions lists and ISO 20022 are many-party interfaces.
+🔴 **Fitted after the fact to five points and recorded as such. It is NOT
+scored as a win, and pass 38's job is to try to kill it, not to confirm it.**
+
+**Region-by-region, the same question answers the commercial one:**
+
+| Region | Position on this plane | What to sell |
+|---|---|---|
+| **North America** | Head of format **and** rails (394 ★ + 90 ★), two MIT-0 hyperscaler reference builds; supervision is **examiner questions with no rule** | The **kill-switch, audit trail and override path** — architecture, because no certification exists to buy |
+| **EMEA** | Owns the rulebook, holds **21 ★** of substrate; FINOS is the only organised asset and its **model is NOASSERTION, its toolchain Apache-2.0** | **Pattern 152 as a BUILD**, with the measured absence as the proposal's strongest line |
+| **APAC** | The only region with substrate **outside the Latin alphabet** (`全銀` ⇒ `Kyash/zengin-go`, MIT) and the only **in-force sector instrument** (MAS, 2026-10-07) | A **governance pack written against MAS**, then re-used as evidence in NA and EMEA |
+| **LATAM** | **Rail tooling yes** (MIT `PIX-BACEN-SDK-dotnet`), **on-plane reference data zero** | **Rail extension**, honestly scoped — not standards implementation |
+| **Global** | 10.9 % of the plane's permissive stars are in **repos dead ≥ 2 years** | Verify `pushed_at` before every row reaches a slide |
 
 ## Regional asymmetry — the summary
 

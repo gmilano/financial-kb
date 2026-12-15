@@ -3676,3 +3676,37 @@ District Court reference to the CJEU (June 2026) on restricting access for
 individual-safety reasons. **Primary text unread — `eur-lex` remains blocked by
 this environment's network policy (`36.11`), so this is carried as a secondary
 claim, not a firm one.**
+
+## Pass 37 — foundational substrate: the ISO 20022 message plane (2026-12-15)
+
+Every row certified with `git ls-remote --exit-code` before being written
+(**38/38**). Licences for the MIT rows were **fetched and hashed**, not taken
+from API metadata (`37.6`).
+
+| Repo | Licence | ★ | Pushed | Why it is foundational |
+|---|---|---|---|---|
+| [svapnil/iso20022.js](https://github.com/svapnil/iso20022.js) | **MIT** (hash-verified) | 394 | 2026-09-30 | Head of the plane. Builds ACH, SEPA, FedNow, SWIFT and RTP initiations and parses statements from one TypeScript API — the broadest rail coverage in any single permissive repo |
+| [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | **Apache-2.0** | 239 | 2026-12-14 | Complete business model + parser for **all** ISO 20022 messages in Java. The reference implementation for the JVM, and actively maintained |
+| [moov-io/rtp20022](https://github.com/moov-io/rtp20022) | **Apache-2.0** | 90 | 2026-12-10 | ISO 20022 for US Real Time Payments in Go, from the `moov-io` payments family |
+| [JiRaska/open-bank-oss](https://github.com/JiRaska/open-bank-oss) | **Apache-2.0** | 48 | 2026-12-15 | 70+ Kotlin/Quarkus retail-banking microservices with ISO 20022 in scope — the newest substantial permissive banking platform on this plane |
+| [moov-io/iso20022](https://github.com/moov-io/iso20022) | **Apache-2.0** | 78 | **2023-01-12** | Go ISO 20022 types. 🔴 **Unmaintained for ~4 years — listed because it is still the most-starred Go option, not because it is safe to adopt** |
+| [Beneficial-Strategies/Iso20022Library](https://github.com/Beneficial-Strategies/Iso20022Library) | **MIT** | 12 | 2026-11-12 | .NET implementation of the messaging standard; small but alive, and already cited elsewhere in this KB |
+| [finos/common-domain-model](https://github.com/finos/common-domain-model) | **NOASSERTION** | 309 | 2026-12-14 | The CDM — the only *industry-governed* model of trades and lifecycle events, and the nearest thing the **filing** half of this plane has to a foundation. 🔴 **NOASSERTION: clear the grant before building on it** |
+| [finos/rune-dsl](https://github.com/finos/rune-dsl) | **Apache-2.0** | 51 | 2026-12-15 | The DSL and code generator the CDM is written in. **This is the permissively-licensed half of the CDM story** and the piece Globant can actually take |
+
+**Eight rows, eight certified repos** — the minimum of 5 is cleared without
+padding.
+
+### The gap this table makes visible
+
+**There is no foundational repo for transaction reporting.** `EMIR regulation
+in:description` = **0 results**. `transaction reporting MiFIR in:description` =
+**2 results, both 0 ★, both unlicensed.** The entire measured filing half of
+this plane is **21 ★**, against **983 ★** for the format half (`37.2`).
+
+📌 **For a statement of work that means: an ISO 20022 engagement is an
+ASSEMBLY — 771 ★ of MIT/Apache substrate is available before a line is written.
+An EMIR/MiFIR reporting engagement is a BUILD from zero, and `finos/rune-dsl`
+plus `finos/common-domain-model` are the only credible starting points, one of
+which has no asserted licence.** Those are different prices and different
+risks, and nothing in a star count says so.

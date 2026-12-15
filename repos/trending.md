@@ -9,6 +9,60 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 37)
+
+**Substrate and licence movement on the ISO 20022 / transaction-reporting
+plane.** Licences **fetched from `raw.githubusercontent.com` and hashed**, never
+read from API metadata. Existence from `git ls-remote --exit-code`, **38/38
+certified**.
+
+🥇🥇🥇 **THE LICENCE CONSTANT REPRODUCES OUT-OF-SAMPLE — AND PASS 36's RECIPE
+WAS STILL MISSING A STEP.** `37.6`. Pass 36 fixed the MIT recipe to *"strip the
+copyright line, then apply the WORDS cut"* and scored **10/10 at `1,020 B` /
+`fe2a9817987f`** — but it scored that **on the plane that produced the fix.**
+This is its first out-of-sample test, on nine MIT files from a different plane.
+
+Applied **exactly as pass 36 wrote it**, on nine files: **`1,032 B` /
+`7c9b48b52dec` in 8 of 9 — a perfectly reproducible constant that is NOT the
+published one.** The published constant scored **0/9**.
+
+**The gap is 12 bytes, and 12 bytes is exactly `"MIT License "`.** Most MIT
+files open with a **title line** before the copyright. Strip the title as well:
+
+> **`1,020 B` / `fe2a9817987f` in 8 of 9.**
+
+The lone holdout, `fgrid/iso20022`, came out at **`1,042 B` / `dcdd5bec314a` —
+and `1,042 − 1,020 = 22`, which is exactly `"The MIT License (MIT) "`.** It is
+not a different licence; it is a **different spelling of the title**. Cover both
+spellings and it is:
+
+> **9 / 9 at exactly `1,020 B` / `fe2a9817987f`.**
+
+📌 **The recipe is now THREE strips, not one: the TITLE LINE (≥2 known
+spellings), the COPYRIGHT LINE, then the WORDS cut.** Everything a human reads
+as "the heading" and "whose name is on it" has to come out, because both are
+**per-repository** by construction. ⇒ **Second consecutive pass in which this
+fleet's published licence constant was correct in its VALUE and incomplete in
+its PROCEDURE. A constant without its full normalisation is not a tool — it is a
+number that happens to be true where it was born.**
+
+### Trending on-plane substrate (created or pushed recently, all certified)
+
+| Repo | Licence | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [svapnil/iso20022.js](https://github.com/svapnil/iso20022.js) | MIT | 394 | 2026-09-30 | Head of the entire plane. ACH, SEPA, FedNow, SWIFT, RTP initiations + statement processing |
+| [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | 239 | 2026-12-14 | The reference Java parser for **all** ISO 20022 messages; actively maintained |
+| [moov-io/rtp20022](https://github.com/moov-io/rtp20022) | Apache-2.0 | 90 | 2026-12-10 | ISO 20022 for US Real Time Payments, in Go |
+| [JiRaska/open-bank-oss](https://github.com/JiRaska/open-bank-oss) | Apache-2.0 | 48 | 2026-12-15 | New: 70+ Kotlin/Quarkus retail-banking microservices, pushed today |
+| [Raafet57/Payment-intelligence-Plugin](https://github.com/Raafet57/Payment-intelligence-Plugin) | MIT | 38 | 2026-10-30 | New this year; offline ISO 20022 tooling for AI assistants |
+| [lunateque/quackiso](https://github.com/lunateque/quackiso) | MIT | 8 | 2026-11-30 | New: ISO 20022 messages queried as SQL |
+| [Kyash/zengin-go](https://github.com/Kyash/zengin-go) | MIT | 4 | 2026-07-02 | Japan's Zengin format in Go — **invisible to every Latin-alphabet census** (`37.8`) |
+
+🔴 **`moov-io/iso20022` (78 ★, Apache-2.0) has not been pushed since
+2023-01-12,** and `fgrid/iso20022` (29 ★) since **2017**. Together that is
+**107 ★ of the plane's 983 — 10.9 % — that is permissively licensed and dead.**
+Star counts on this plane are a poor liveness signal; **`pushed_at` is in every
+row above for that reason.**
 ## 2026-12-15 (pass 36)
 
 **Substrate and licence movement on the sanctions-screening / UBO plane.**

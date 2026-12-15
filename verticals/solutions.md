@@ -2457,3 +2457,26 @@ licence, not the software licence**, and six passes of this KB's "prefer
 MIT/Apache" heuristic do not see it. A row reading "MIT, 903 ★" is true and
 still cannot be deployed for a bank without a commercial data subscription.
 **Add a DATA-LICENCE column to any screening-vertical assessment.**
+
+## Pass 37 — customisable platforms under the payments plane (2026-12-15)
+
+The Odoo-equivalents for this plane: real systems a studio can deploy and extend
+with AI, rather than libraries to link against. All certified by `git ls-remote`.
+
+| Platform | Repo | Licence | ★ | Pushed | Customisation surface |
+|---|---|---|---|---|---|
+| **open-bank-oss** | [JiRaska/open-bank-oss](https://github.com/JiRaska/open-bank-oss) | Apache-2.0 | 48 | 2026-12-15 | 70+ Kotlin/Quarkus microservices for retail banking. Newest credible permissive core; ISO 20022 in scope |
+| **FinAegis core banking** | [FinAegis/core-banking-prototype-laravel](https://github.com/FinAegis/core-banking-prototype-laravel) | Apache-2.0 | 212 | 2026-12-15 | 61 DDD domains, Laravel. Reference platform — explicitly a prototype, so treat as a skeleton, not a product |
+| **BankSystem** | [banksystembg/BankSystem](https://github.com/banksystembg/BankSystem) | MIT | 310 | 2026-11-13 | ASP.NET Core banking system with secure inter-bank communication. Most-starred permissive core banking repo found |
+| **pgledger** | [pgr0ss/pgledger](https://github.com/pgr0ss/pgledger) | MIT | 517 | 2026-12-15 | Double-entry ledger **implemented inside PostgreSQL**. The cheapest correct ledger to put under a payments product |
+| **OpenCBS Cloud** | [OpenCBS/OpenCBS-Cloud](https://github.com/OpenCBS/OpenCBS-Cloud) | **GPL-3.0** | 110 | **2023-01-27** | Core banking for microfinance. 🔴 **Copyleft AND unmaintained since 2023 — listed for completeness, not recommended** |
+| **django-ledger** | [arrobalytics/django-ledger](https://github.com/arrobalytics/django-ledger) | **GPL-3.0** | 1,401 | 2026-12-07 | Most-starred open accounting engine in Python. 🔴 **GPL-3.0: a derivative work must be opened. Decisive for a client deliverable** |
+
+📌 **The licence split on this vertical is the finding.** The two largest
+platforms by stars (`django-ledger` 1,401 and `OpenCBS` 110) are **GPL-3.0**;
+every platform Globant can embed in a closed client deliverable
+(`pgledger` 517, `BankSystem` 310, `FinAegis` 212, `open-bank-oss` 48) is
+**MIT or Apache-2.0**. **Permissive mass = 1,087 ★ vs copyleft mass = 1,511 ★.**
+The copyleft side is bigger, better known and the wrong answer for most
+engagements — which is exactly the kind of row that gets picked by star count
+and discovered at contract review.

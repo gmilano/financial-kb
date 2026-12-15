@@ -9,6 +9,83 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 37)
+
+**Plane: a reading duty with NO ACTIVIST CONSTITUENCY** — ISO 20022 CBPR+
+validation and EMIR/MiFIR/SFTR transaction reporting. Run because pass 36
+nominated it by name, unchanged, to break a confound its own headline created.
+
+🥇🥇🥇 **HEADLINE — THE DUTY/DESIRE QUESTION WAS THE WRONG QUESTION. WHAT
+PREDICTS THE OPEN TIER IS HOW MANY INDEPENDENT PARTIES MUST AGREE ON THE SAME
+BYTES.** `37.2`. Both halves of this plane are obligations in **EU financial
+regulation**, measured **in the same hour, by the same instrument**. They differ
+by a factor of **47**:
+
+| Half of the plane | What it is | On-plane ★ |
+|---|---|---|
+| **FORMAT** — ISO 20022 (`pacs`/`camt`/`pain`) | a message schema that **many parties must interoperate on** | **983 ★** (top-15 of `iso20022 in:name`) |
+| **FILING** — EMIR / MiFIR / SFTR reporting | a report submitted down a **closed two-party channel**, firm → regulator | **21 ★** |
+
+**46.8 : 1.** Under the strict frontier (transaction-reporting repos only,
+dropping `bwbadger/mifid2-rts`, which is the RTS text rendered executable rather
+than a reporting tool) it is **328 : 1**. 📌 **Mass floor, per rule 3: the thin
+side's head is 18 ★ on the broad frontier and 2 ★ on the strict one.** Both
+numbers are published because a ratio without its floor confirms anything
+(`3041-R2`).
+
+🥇🥇 **AND READ-VS-WRITE DIES INSIDE THE INTERFACE, WHICH IS WHERE IT CANNOT
+HIDE.** `37.3`. Pass 36 refuted *"the open tier follows desire, not duty"* and
+left **H-A (reads attract code, writes do not)** standing. Split the ISO 20022
+half by direction, same format, same hour:
+
+- **WRITE-side** (generate/export outgoing messages): `iso20022.js` 394 +
+  `iso20022-generator` 20 + `aws-samples/iso20022-message-generator` 18 +
+  `dvbern/iso20022` 16 = **448 ★**
+- **READ-side** (parse/validate/query incoming): `prowide-iso20022` 239 +
+  `Payment-intelligence-Plugin` 38 + `demo-iso20022` 37 + `yudaprama/iso20022`
+  33 + `quackiso` 8 = **355 ★**
+
+**Writes are AHEAD, and the single largest repo on the whole plane
+(`svapnil/iso20022.js`, 394 ★, MIT) is a message GENERATOR.** H-A predicted the
+write side would be the thin one. It is the fat one.
+
+🔴 **The weakness, declared before anyone finds it: that classification is
+fragile, and the fragility is the real result.** `iso20022.js` both *creates
+payment initiations* and *processes bank statements*. Move it to the read side
+and the split becomes **749 read vs 54 write** — reversed. ⇒ **On a FORMAT
+plane, the read tool and the write tool are the SAME ARTIFACT, so "read vs
+write" is not merely refuted here, it is not well-defined.** That is why the
+47 : 1 format/filing gap **cannot** be a read/write effect: both halves contain
+both directions.
+
+### Where that leaves four passes of hypotheses
+
+| Hypothesis | Origin | Status after `37.2`/`37.3` |
+|---|---|---|
+| Open tier follows **DESIRE not DUTY** | `gaming` c54, `legal` p41 | Refuted by `financial` p36 (a reading duty came out at 2,043 ★) |
+| **H-A: reads attract code, writes do not** | `financial` p36 | 🔴 **Refuted here — writes lead 448:355 inside one interface, and the distinction dissolves on a format plane** |
+| **H-B: third-party DESIRE (activists)** | `financial` p36 (`36.4`) | ⚠️ **Survives only by giving up "activist"** — ISO 20022's constituency is fintechs and corporates who must *interoperate*, not campaigners |
+| **H-C: INTEROPERATION PRESSURE — the count of independent parties that must agree on the same bytes** | **this pass** | **Consistent with all five measurements taken so far.** Not yet tested on a plane chosen to break it. |
+
+**H-C retro-explains the priors without needing desire or direction:** Apple
+account-revocation (`gaming` c54) and WIPO deposit (`legal` p41) are both
+**closed two-party channels**; Apple login and EPO OPS are both consumed by
+**many independent implementers**. 🔴 **This is a hypothesis fitted AFTER the
+fact to five points, and it is recorded as such — it is NOT scored as a win
+this pass, and pass 38's job is to try to kill it.**
+
+🔴 **MY OWN SEALED PREDICTION `37-P1` LOST, AND IT LOST ON ITS PREMISE, NOT ITS
+LOGIC.** I sealed *thin*, on the stated ground that **"nobody campaigns for
+those bytes."** For a MiFIR RTS 22 report that is true. For ISO 20022 it is
+badly false — every fintech, corporate ERP and payment vendor on earth must
+speak it. **I put a many-party interoperation standard in the no-constituency
+bucket and sealed it.** The experiment did not fail; **my classification of the
+plane did**, which is the one kind of error a sealed prediction cannot catch and
+the reason the within-plane split (`37-P2`) is the only part of this pass that
+carried.
+
+🥇 **Fourth consecutive fleet-pass in which the line declared perishable in
+advance, not the confident one, produced the finding.**
 ## 2026-12-15 (pass 36)
 
 **Plane: the DUTY OF READING** — sanctions screening and UBO consultation. This

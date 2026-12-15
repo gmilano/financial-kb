@@ -7292,3 +7292,110 @@ register access in 2022 (`36.5`), and the one open running register
 them without a usable licence**. Compared to Pattern 149's 2,043 ★ of
 MIT/Apache substrate this is a **build**, not an assembly, and it should be
 priced as one.
+
+## Pattern 151 — ISO 20022 message intelligence, assembled not built
+
+**When:** a client is mid-CBPR+ migration and needs to explain, validate and
+query payment messages, with an LLM in the loop but **no message leaving the
+bank**.
+
+**Why this is an assembly:** the whole stack below is **MIT or Apache-2.0 and
+hash-verified**, and totals **771 ★** of permissive substrate.
+
+1. **Parse / model** — [`prowide/prowide-iso20022`](https://github.com/prowide/prowide-iso20022)
+   (Apache-2.0, 239 ★, pushed 2026-12-14). Full business model for every ISO
+   20022 message on the JVM. Worked examples live in the sibling repo
+   [`prowide/prowide-iso20022-examples`](https://github.com/prowide/prowide-iso20022-examples)
+   (Apache-2.0, 32 ★) — start there, not in the library.
+2. **Generate / initiate** — [`svapnil/iso20022.js`](https://github.com/svapnil/iso20022.js)
+   (MIT, 394 ★) for ACH/SEPA/FedNow/SWIFT/RTP initiations where the client is
+   Node-side, or [`moov-io/rtp20022`](https://github.com/moov-io/rtp20022)
+   (Apache-2.0, 90 ★) for US RTP in Go.
+3. **Query the archive** — [`lunateque/quackiso`](https://github.com/lunateque/quackiso)
+   (MIT, 8 ★) puts `camt`/`pacs`/`pain` behind **SQL via DuckDB**. This is the
+   single highest-leverage piece: it converts "ask the LLM to read XML" into
+   "ask the LLM to write SQL", which is the difference between a demo and
+   something that survives an audit.
+4. **Agent surface** — [`Raafet57/Payment-intelligence-Plugin`](https://github.com/Raafet57/Payment-intelligence-Plugin)
+   (MIT, 38 ★). Explain/scrub/inspect tools **offline by design**. Use its
+   scrub step as the boundary: messages are redacted *before* any model call.
+5. **Counterparty reference data** — [`olgasafonova/gleif-mcp-server`](https://github.com/olgasafonova/gleif-mcp-server)
+   (MIT, 8 ★) for LEI lookup as MCP tool calls, with
+   [`ggravlingen/pygleif`](https://github.com/ggravlingen/pygleif) (MIT, 24 ★)
+   underneath if a Python path is preferred.
+
+**Wiring:** quackiso is the retrieval layer, Prowide is the validator, the
+Plugin is the tool surface, GLEIF-MCP is the enrichment call. The LLM **never
+sees a raw message** — it sees SQL results over scrubbed data plus validator
+output. **The kill-switch and decision log demanded by the OCC, ECB and MAS
+examiner questions (see `intel/trends.md`, pass 37) sit at the step-4 boundary**,
+which is the only place every call passes through.
+
+🔴 **Do not substitute `moov-io/iso20022` (78 ★, Apache-2.0) for step 1.**
+Unmaintained since **2023-01-12**. Same family, same licence, four years cold.
+
+---
+
+## Pattern 152 — EMIR/MiFIR reporting: priced as a build, because it is one
+
+**When:** the client must submit EMIR REFIT or MiFIR RTS 22 reports and wants
+agent assistance with reconciliation and rejection triage.
+
+**The honest starting position:** the entire measured open tier for this
+obligation is **21 ★ across eight repos, six of them at 0–1 ★, and the only
+MIT one is a coursework simulator** (`37.2`). There is no library to adopt.
+
+1. **Model the trade, not the report** — [`finos/common-domain-model`](https://github.com/finos/common-domain-model)
+   (**NOASSERTION**, 309 ★, pushed 2026-12-14) is the only industry-governed
+   model of trades and lifecycle events. ⚠️ **Clear the licence before use.**
+2. **Take the generator, which IS licensed** — [`finos/rune-dsl`](https://github.com/finos/rune-dsl)
+   (**Apache-2.0**, 51 ★, pushed 2026-12-15). The DSL and code generator behind
+   the CDM. **This split is the whole trick: the model's grant is unclear, the
+   toolchain's is clean, and the toolchain is the reusable asset.**
+3. **Validation corpus** — [`amol-vishwarupe/EMIR`](https://github.com/amol-vishwarupe/EMIR)
+   (1 ★, **no licence**) carries 50 ESMA-style EMIR REFIT validation cases, and
+   [`skupriienko/emir-upi`](https://github.com/skupriienko/emir-upi)
+   (0 ★, NOASSERTION, pushed 2026-12-12) targets pre-T+1 rejection triage.
+   **Read these as specifications, never as dependencies** — neither carries a
+   usable grant.
+4. **Everything else is yours.** Reconciliation, UPI/LEI enrichment (reuse
+   Pattern 151 step 5), submission and rejection handling.
+
+**Scoping note, stated as a number:** Pattern 151 starts from **771 ★ of
+permissive substrate**; Pattern 152 starts from **51 ★** of it. 🔴 **Searching
+for "the EMIR library" is not a research step a studio should budget for — this
+pass established it does not exist, with `EMIR regulation in:description` = 0.**
+
+---
+
+## Pattern 153 — screening the plane before quoting it (the 47 : 1 test)
+
+**A reusable qualification step, not a build.** Before quoting any
+compliance-adjacent engagement, ask one question:
+
+> **How many independent parties must agree on the same bytes?**
+
+- **Many** (a format, a schema, a public interface: ISO 20022, EPO OPS, sanctions
+  lists) ⇒ expect **substrate**, quote an **assembly**, verify liveness with
+  `pushed_at` because 10.9 % of this plane's permissive stars are dead repos.
+- **Two** (a firm reporting to its regulator: MiFIR RTS 22, EMIR REFIT, WIPO
+  deposit, Apple account revocation) ⇒ expect **nothing**, quote a **build**,
+  and put the absence in the proposal as a finding rather than discovering it
+  in sprint 1.
+
+**How to run it in ten minutes**, exactly as this pass did:
+
+```
+gh api -X GET search/repositories -f q='<term> in:description' -f sort=stars -f per_page=10
+git ls-remote --exit-code https://github.com/<owner>/<repo>   # existence
+```
+
+🔴 **Three instrument rules that this pass re-earned the hard way:**
+`curl -sI` is **useless as an existence gate** — this session returns **HTTP 403
+for real and invented repos alike** (`37.4`), so a 403-vs-200 reading would have
+classified every repo on this plane identically. Run **two real and two invented
+controls before any verdict**. And a term census needs its **token hazard named
+in advance**: `emir in:name` returns **10,161** results because `emir` is a
+**user handle and a given name**; `pacs in:name` returns **2,791** because of
+**Arch/Ubuntu package managers**; `mifir` and `sftr` are polluted as **prefixes**
+(`miFirst…`, `sftrack`, `sftrace`) (`37.5`).

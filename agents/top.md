@@ -3306,3 +3306,37 @@ returns rc=128: it does not exist.** Precedent `lawve/awesome-legal-skills`
 (`legal` p41) applies — **uncertified means unpublished**. This is the first
 time in this KB that the search channel produced a *fully-formed description*
 of a non-existent repo rather than a bare bad link (`36.8`).
+
+## Pass 37 — agents on the ISO 20022 / transaction-reporting plane (2026-12-15)
+
+**Plane: a reading duty with no activist constituency** — the plane nominated by
+name in the sealed text of pass 36. All rows below are certified with
+`git ls-remote --exit-code` (**38/38**, run before any row was written); stars
+and licences come from `search/repositories` with `repo:owner/name`, because
+`gh api repos/{owner}/{name}` is denied to this session (`36`, rule 2).
+
+| Agent / tool | Repo | Licence | ★ | Last push | What it actually does |
+|---|---|---|---|---|---|
+| Payment Intelligence Plugin | [Raafet57/Payment-intelligence-Plugin](https://github.com/Raafet57/Payment-intelligence-Plugin) | MIT | 38 | 2026-10-30 | **Offline** ISO 20022 tooling exposed to AI assistants: explain, scrub and inspect `pacs`/`camt`/`pain` messages without sending them anywhere. The only on-plane repo built agent-first. |
+| quackiso | [lunateque/quackiso](https://github.com/lunateque/quackiso) | MIT | 8 | 2026-11-30 | Queries ISO 20022 `camt`/`pacs`/`pain` messages **as SQL** (DuckDB). Turns a message archive into something an agent can ask questions of. |
+| GLEIF MCP server | [olgasafonova/gleif-mcp-server](https://github.com/olgasafonova/gleif-mcp-server) | MIT | 8 | 2026-12-14 | MCP server over the GLEIF LEI database — the reference-data lookup an onboarding or reporting agent needs, already in tool-call shape. |
+| opencheck | [StephenAbbott/opencheck](https://github.com/StephenAbbott/opencheck) | NOASSERTION | 28 | 2026-12-15 | Customer due-diligence checks driven by the Legal Entity Identifier. **Licence is NOASSERTION — not usable as a dependency without clearing it.** |
+| financial-law-mcp | [fcukoksan/financial-law-mcp](https://github.com/fcukoksan/financial-law-mcp) | MIT | 0 | 2026-03-02 | MCP server over Japanese financial statute text via the e-Gov API (金商法 / 資金決済法). Found only by the Japanese-language census (`37.8`). |
+| FinRobot | [AI4Finance-Foundation/FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) | Apache-2.0 | 8,584 | 2026-12-15 | The heaviest open financial agent platform. **Off-plane** — analysis, not messaging or reporting — and listed here only as the orchestration layer the on-plane tools plug into. |
+
+**Six rows, six real repos.** There is no seventh: the minimum of 5 is met, and
+nothing was padded to reach it (`3041-R3` discipline on censuses applies to
+tables too).
+
+🔴 **The honest shape of this table: the on-plane agent tier is 82 ★ in total**
+(38 + 8 + 8 + 28 + 0) **and one of its five members has no usable grant.** Every
+engagement on this plane is a **build on top of libraries**, not an assembly of
+agents. Price it that way.
+
+### What is NOT here, and why
+
+`transaction reporting MiFIR in:description` returns **two** repos, both at
+**0 ★**, both unlicensed (`shyamramamoorthy/mifir-transaction-reporting-engine`,
+`…-simulator`). `EMIR regulation in:description` returns **zero**. There is no
+agent tier on the filing side of this plane at all — see `37.2`, which turned
+out to be this pass's headline.
