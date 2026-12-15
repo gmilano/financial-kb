@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Vertical Platforms — Financial Services
@@ -2435,3 +2435,25 @@ platform **ships the conformance suite**, so the answer is a test result. 🎯
 **That is also the answer to the measurement problem in `35.13` — 76 % of large
 institutions cannot measure the value of their AI deployments, and a conformance
 pass is a number you can put in a statement of work.**
+
+## 2026-12-15 (pass 36) — platforms on the reading duty
+
+| Platform | Repo / home | Licence (measured) | ★ | Customisable with AI on top? |
+|---|---|---|---|---|
+| **Moov Watchman** | `github.com/moov-io/watchman` | **Apache-2.0** | 537 | **Yes — the pick.** Self-hosted screening service with an HTTP API. An agent wraps the API; the engine stays deterministic and auditable. |
+| **yente** | `github.com/opensanctions/yente` | **MIT** | 195 | Yes, and it runs air-gapped. The constraint is the *data* licence, not the code. |
+| **Aleph** | `github.com/alephdata/aleph` | **MIT** | 2532 | Yes — document+entity search platform; the natural evidence store behind an investigation agent. |
+| **Jube** | `github.com/jube-home/aml-fraud-transaction-monitoring` | **AGPL-3.0** ⚠️ | 120 | Technically yes, and it already ships an agent layer — but AGPL makes a hosted derivative a disclosure event. Legal review before any client build. |
+| **CoVE / cove-bods** | `github.com/OpenDataServices/cove` | **NOASSERTION** ⚠️ | 47 | Convert/validate/explore for BODS data. Useful, unclear licence. |
+| **BODS visualisation-tool** | `github.com/openownership/visualisation-tool` | **Apache-2.0** | 29 | Yes — ownership-structure rendering, and the one cleanly-licensed piece of the UBO sub-plane. |
+
+🔴 **The defining fact of this vertical, and it is not a code fact (`36.4`).**
+OpenSanctions ships **MIT code and non-free data**: free for non-commercial use,
+**a paid data licence for businesses**. Watchman is Apache-2.0 but ships *no*
+consolidated dataset — it fetches the primary lists itself.
+
+⇒ **On this plane the licence that decides a Globant engagement is the DATA
+licence, not the software licence**, and six passes of this KB's "prefer
+MIT/Apache" heuristic do not see it. A row reading "MIT, 903 ★" is true and
+still cannot be deployed for a bank without a commercial data subscription.
+**Add a DATA-LICENCE column to any screening-vertical assessment.**

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Financial Services AI — Current Trends
@@ -8754,3 +8754,81 @@ costing nothing:** (1) **re-run your last census and ADD STARS** — it inverted
 the licence conclusion here (`35.3`); (2) **scope-swap any `in:…,readme` census
 to `in:name,description`** — it changed one total by **385×** (`35.5`), so some
 published total in your own KB is wrong right now.
+
+## 2026-12-15 (pass 36) — the reading duty, and what broke while measuring it
+
+### Finding ID map for this pass
+
+| ID | Finding |
+|---|---|
+| `36.1` | `curl -sI` returns a 200-shaped reply for invented handles — 4/4, third consecutive pass |
+| `36.3` | The deconfounder: a reading duty has a FAT open tier ⇒ the desire-law is refuted as sealed |
+| `36.4` | The licence splits by layer: **MIT code, sold data** — and the seam runs along desire/duty |
+| `36.5` | UBO as natural experiment: the read was revoked, the register died, the standard lived |
+| `36.6` | The MIT licence constant was recorded with a missing step; as written it scores 0/9 |
+| `36.7` | A probe reading only `/LICENSE` reports a 404 body as "no licence" |
+| `36.8` | The search channel returned a complete dossier for a repo that does not exist |
+| `36.9` | The token hazard is **short-acronym-as-prefix**, not homograph — `ofac` dirty, `sanctions` clean |
+| `36.10` | The repo sponge reproduces in a third industry |
+| `36.11` | `eur-lex` still blocked by network policy — 25th pass without a primary normative host |
+| `36.12` | LATAM on this plane is neither docs nor product: it is **student coursework** |
+
+### The trend that matters commercially: the duty is read, the data is sold
+
+Every regulator on this plane publishes its list for free. **OFAC ships
+`SDN.XML`; the EU and UN ship consolidated lists; OFSI ships the UK list.** The
+raw bytes are free. What is *not* free is the **consolidated, deduplicated,
+entity-resolved** version — and that is precisely the layer OpenSanctions sells
+to businesses while giving the code away under MIT (`36.4`).
+
+⇒ **The value on a reading duty is not in reading. It is in RECONCILIATION.**
+`nomenklatura` (278 ★, MIT) is the entity-resolution layer and it is fully open;
+the *output* of running it over every source at scale is the product. For a
+Globant engagement that inverts the usual build/buy question: **the hard part is
+licensed, the easy part is free, and the open-source answer is to run
+`nomenklatura` over primary lists yourself** — which is legal, unlicensed, and
+roughly the work this plane actually consists of.
+
+### Regulatory movement read this pass (all secondary — see `36.11`)
+
+- **US:** On **2026-04-17** the Fed, OCC and FDIC replaced SR 11-7 /
+  OCC 2011-12 with **SR 26-2 / OCC Bulletin 2026-13 / FDIC FIL-15-2026** on
+  model risk. Reported scope note: **generative and agentic AI sit OUTSIDE that
+  guidance**, with an RFI on AI-and-model-risk planned. **OCC Bulletin 2026-54**
+  is described as an AI examiner framework that explicitly contemplates AI in
+  **sanctions screening** — and creates no new rules and no compliance date.
+  🔴 A December 2026 tracker gives the same bulletin number a different title;
+  **the official name is unverified.** FinCEN's **April 2026** proposed
+  AML/CFT programme rule **encourages** ML and generative AI without mandating
+  any technology.
+- **EU:** the **AI Omnibus** is now reported as having **entered into force on
+  2026-07-27**, moving the Annex III high-risk obligations (which include
+  **credit scoring** and life/health insurance pricing) to **2027-12-02**.
+  ⚠️ **This is the THIRD consecutive pass of this KB to carry this item and the
+  first on which sources assert entry into force rather than pendency** — the
+  evidence has strengthened, but `eur-lex` is still blocked, so it remains
+  **secondary and is not promoted to firm.** AI Act transparency duties still
+  reported from **Aug 2026**. **DORA** has applied since **2025-01-17** and
+  governs AI vendors as ICT third parties, not AI as such. **AMLD6 operational
+  UBO access: 2026-07-10.**
+- **APAC:** **MAS Guidelines on AI Risk Management, issued 2026-10-07**, first
+  sections effective 2027, building on the 2018 FEAT principles; MAS reported to
+  be consulting on **agentic AI in 2027**. **HKMA** has no AI statute but runs a
+  genAI sandbox and 2026–2030 capacity-building guidance. **Japan's AI
+  Promotion Act** is a fundamental law **with no penalties**.
+- **LATAM:** no finance-specific AI statute in **Brazil** (oversight via LGPD
+  Art. 20), **Mexico** (activity- and entity-based regulation instead) or
+  **Colombia** (regulator audits AI use with no dedicated law). **Colombia made
+  open finance mandatory via Decree 0368, April 2026**, standards still being
+  set. Finnovista's 2026 radar reportedly puts **77 % of Mexican fintechs**
+  already using AI operationally.
+
+🔴 **MONOCULTURE OF EVIDENCE, second consecutive fleet-pass.** `legal` p41 found
+that all four regions' quantitative adoption claims came from **vendor-sponsored
+surveys**. This pass is worse in kind: **every regulatory date above came from
+law-firm bulletins, vendor blogs or compliance-marketing pages**, two of which
+contradict each other on a bulletin title and one of which invents a CJEU ruling
+date that no primary source supports. **With `eur-lex`, `wipo.int` and the
+regulator sites unreachable, this KB cannot currently distinguish a real
+effective date from a confidently-written wrong one.** That is a product
+dependency, not a footnote.

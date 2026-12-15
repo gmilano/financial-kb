@@ -1,13 +1,85 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-15 (pass 36)
+
+**Plane: the DUTY OF READING** — sanctions screening and UBO consultation. This
+plane was nominated by name in the previous pass of `legal` as the highest-value
+next target, because it attacks a confound in this fleet's strongest law.
+
+🥇🥇🥇 **HEADLINE — THE FLEET'S STRONGEST LAW FAILS ITS OWN DECONFOUNDER, AND
+THE FAILURE IS MORE USEFUL THAN THE LAW WAS.** `36.3`. Sealed before searching:
+if *"the open tier follows the DESIRE, not the DUTY"* is about desire, a
+**reading duty** stays thin (**< 100 ★**); if the two priors were really just
+*reads attract code, writes do not*, it comes out **fat (≥ 500 ★)**. Measured:
+the five core duty-discharging repos total **2,043 ★** — `opensanctions` 903,
+`watchman` 537, `nomenklatura` 278, `yente` 195, `followthemoney` 130.
+**FAT by 4×. `36-P1` FAILS as sealed ⇒ the desire-law is REFUTED on this plane,
+and read-vs-write explains `gaming` c54 (Apple *revoke* = a write) and `legal`
+p41 (WIPO *deposit* = a write) without needing desire at all.**
+Both frontiers agree; the 100–500 indeterminate band was never entered.
+
+🥇 **BUT THE MECHANISM SURVIVES AT A FINER GRAIN, AND THE LICENCE PROVES IT.**
+`36.4`. Ask *who built* the 2,043 ★: not banks. OpenSanctions, FollowTheMoney
+and Aleph are **journalism and activist infrastructure** (OCCRP lineage). The
+duty-holder did not build this tier; people who **wanted** the same data did.
+And the business model runs exactly along that seam: **OpenSanctions code is
+MIT, its data is free for non-commercial use and sold to businesses.**
+⇒ **The open tier still tracks desire — but the desire of a THIRD PARTY who
+happens to need the same bytes. The must-holder pays.** This is a *new*
+hypothesis, and it is NOT used here to retro-claim the sealed HIT; the HIT is
+recorded as lost (`3041-R2` discipline).
+
+📌 **NOMINATION FOR PASS 37, which separates them cleanly:** a reading duty with
+**no journalistic or activist constituency** — EMIR/MiFIR transaction-reporting
+reference data, or ISO 20022 CBPR+ message validation. Nobody campaigns for
+those bytes. If the third-party-desire hypothesis is right, that plane is thin.
+If read-vs-write is right, it is fat.
+
+🔴🔴 **CHANNEL ALARM REPRODUCES FOR A THIRD CONSECUTIVE PASS, now 4/4 with a
+matched control set (`36.1`).** `curl -sI https://github.com/<slug>` returned
+**`HTTP/1.1 200 Connection Established` for `torvalds/linux`, for
+`ustaxcourt/ef-cms`, AND for two invented handles.** `git ls-remote --exit-code`
+got all four right. **The task instruction "verify every URL with `curl -sI`"
+would mark every invented handle as verified in this environment. It is a
+prohibited gate, for the third pass running.**
+
+🔴 **FIRST SIGHTING: the search channel produced a FULLY-FORMED DESCRIPTION of a
+repo that does not exist (`36.8`).** `elpablo79/aml-alert-triage-agent` came
+back with a URL, a purpose, and the claim "MIT-licensed". **`rc=128`.** Previous
+failures of this channel were bad links; this one was a plausible *dossier*.
+⇒ **A description's richness carries zero existence bits. Certify, then write.**
+
+🥇 **`36-P5` IS WRONG IN BOTH HALVES, AND THE INVERSION IS THE FINDING.** I
+sealed: `ofac` is a clean coined acronym, `sanctions` is contaminated by
+game/forum moderation penalties. Measured: **`sanctions in:name` (1,038) is
+remarkably clean at the head — 10 of the top 12 are real financial-sanctions
+work** — and its one contaminant is the **boycott-divestment-sanctions**
+political movement, not moderation. Meanwhile **`ofac in:name` (413) IS
+contaminated: `OpenFactoryTwin/ofact` (66 ★, Open FACtory Twin) and
+`thumpersecure/ofacebook` (22 ★, a Facebook OSINT tool)** both rank top-5.
+⇒ **The hazard is not the homograph. It is the SHORT ACRONYM AS A PREFIX of
+unrelated longer words.** This inverts the standing intuition that coined
+acronyms are the safe tokens: **`ofac` is dangerous *because* it is short, and
+`sanctions` is safe *because* it is a long whole word.** Third consecutive pass
+in which the culprit was guessable and the mechanism was not — which is exactly
+why the mechanism is now sealed in advance.
+
+🔴 **THE REPO SPONGE REPRODUCES IN A THIRD INDUSTRY (`36.10`).**
+`Dujltqzv/Some-Many-Books` (★27,360) is **again** the head of a CJK census —
+here `反洗钱` (anti-money-laundering) — exactly as it headed five unrelated CJK
+censuses in `legal` p41. Its description is a book list padded with **full-width
+ideographic spaces**, so it matches almost any CJK query. **Promoted from
+"species observed once" to a named, reproducible instrument artefact: filter it
+by handle before reading any CJK census head.**
 
 ## 2026-12-13 (pass 35)
 

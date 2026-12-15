@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Composition Patterns — Financial Services
@@ -7232,3 +7232,63 @@ measurement.**
    repos on this plane (24.2 % of its stars) carry **no grant**, including the
    most-starred repo in the UK regulator's org and almost the whole Brazilian
    estate. **"Published by a government on GitHub" is not a licence.**
+
+## 2026-12-15 (pass 36) — recipes for the reading duty
+
+### Pattern 149 — Self-hosted sanctions screening without a data subscription
+
+**Problem.** A bank must screen against OFAC/EU/UN/UK lists. The obvious
+answer (OpenSanctions) is MIT in code and **licensed in data** (`36.4`), so the
+obvious answer has a per-seat invoice attached.
+
+**Recipe, all MIT/Apache, no data licence:**
+
+1. **`moov-io/watchman`** (Apache-2.0, 537 ★) as the screening service. It
+   **fetches the primary lists itself** — Treasury SDN, EU consolidated, UK
+   OFSI, UN — so no third-party dataset is redistributed.
+2. **`opensanctions/followthemoney`** (MIT, 130 ★) as the entity schema, so
+   customer records and list records share one model.
+3. **`opensanctions/nomenklatura`** (MIT, 278 ★) for entity resolution and
+   deduplication across those primary sources. **This is the layer that is
+   normally sold; here you run it yourself over free inputs.**
+4. **`opensanctions/yente`** (MIT, 195 ★) if an air-gapped match API is needed —
+   it serves the FtM model and the Reconciliation API spec.
+5. The LLM agent sits **above** step 1 and never decides: it drafts the
+   disposition narrative and cites the matched fields. `SR 26-2` / OCC 2026-54
+   contemplate AI in screening but create no safe harbour, and practitioner
+   guidance is uniform that **a named human remains approver of record**.
+
+**Wiring.** Watchman exposes HTTP; the agent calls it as a tool, receives
+scored candidates with the matched aliases/DOB/programme, and emits a
+justification. Store evidence in **`alephdata/aleph`** (MIT, 2,532 ★) when the
+engagement also needs document search. **Determinism stays in Watchman;
+language stays in the agent. Never let the agent compute the match score.**
+
+**Licence posture:** Apache-2.0 + MIT throughout. **Do not substitute Jube
+(AGPL-3.0) into a hosted derivative without legal review** — it is the better
+*product* and the worse *licence* for this shape of engagement.
+
+### Pattern 150 — Beneficial ownership: buy the schema, build the register
+
+**Problem.** A client wants UBO risk screening. The CJEU revoked public
+register access in 2022 (`36.5`), and the one open running register
+(`openownership/register`, AGPL-3.0) has been cold since 2024-10-30.
+
+**Recipe:**
+
+1. **`openownership/data-standard`** (BODS) as the interchange format.
+   🔴 **NOASSERTION — get written confirmation before depending on it.**
+2. **`openownership/visualisation-tool`** (**Apache-2.0**, 29 ★) for ownership
+   -chain rendering. **The only cleanly-licensed piece of this sub-plane.**
+3. **`openownership/bodsanalysis`** (MIT, 13 ★) for analysis notebooks.
+4. Ingest per-jurisdiction under **AMLD6 legitimate-interest access** (deadline
+   2026-07-10) — the access tier, not the public tier. **Design for
+   access-controlled ingest from day one; the public-read design is dead law.**
+5. Resolve entities with `nomenklatura`, then screen the resolved beneficial
+   owners through **Pattern 149**. UBO and sanctions compose exactly here: the
+   UBO plane tells you *who*, the sanctions plane tells you *whether*.
+
+**Honest scoping note.** Steps 1–3 total **129 ★ across three repos, two of
+them without a usable licence**. Compared to Pattern 149's 2,043 ★ of
+MIT/Apache substrate this is a **build**, not an assembly, and it should be
+priced as one.

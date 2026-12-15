@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -3272,3 +3272,37 @@ cheap to write on either kind of duty; what you can stand on is not.** For a
 switching engagement the substrate is a regulator's estate (`repos/foundations.md`);
 for a suitability engagement there is no substrate and the agent **is** the
 deliverable.
+
+## 2026-12-15 (pass 36) — the reading-duty plane: sanctions screening and UBO
+
+**Plane: THE DUTY OF READING.** Sanctions screening (OFAC SDN, EU consolidated,
+UN Security Council) and beneficial-ownership register consultation. Chosen
+because pass 41 of `legal` nominated it by name: it is the plane that
+**dissociates "want vs must" from "read vs write"**, the confound that the
+author of that pass declared against his own headline.
+
+Existence verdicts: **`git ls-remote --exit-code`, 2 real + 2 invented controls
+run BEFORE any verdict** (`36.1`). Licences: **fetched and hashed**, never read
+from API metadata — which caught two things this pass (`36.6`, `36.7`).
+
+| Agent / platform | Repo | Licence (measured) | ★ | Last push | What it does on this plane |
+|---|---|---|---|---|---|
+| OpenSanctions | `github.com/opensanctions/opensanctions` | **MIT** (code) · **data NOT free for commercial use** | 903 | 2026-12-15 | The crawler estate that builds the consolidated sanctions/PEP database. **The licence splits: code MIT, data sold.** See `36.4`. |
+| Moov Watchman | `github.com/moov-io/watchman` | **Apache-2.0** | 537 | 2026-12-15 | Go service for OFAC/EU/UK/UN watchlist search. The single most adoptable duty-discharging artefact on this plane. |
+| nomenklatura | `github.com/opensanctions/nomenklatura` | **MIT** | 278 | 2026-12-15 | Entity resolution / deduplication across list sources. This is the part screening actually needs. |
+| yente | `github.com/opensanctions/yente` | **MIT** | 195 | 2026-12-15 | Self-hostable match API over the data; Reconciliation API spec. Runs air-gapped — relevant where the data cannot leave. |
+| followthemoney | `github.com/opensanctions/followthemoney` | **MIT** | 130 | 2026-12-12 | The FtM schema. The de-facto interchange model for fincrime entity graphs. |
+| Jube | `github.com/jube-home/aml-fraud-transaction-monitoring` | **AGPL-3.0** ⚠️ | 120 | 2026-12-15 | Real-time AML/fraud engine; added a conversational agent layer ("Ask Jooby") in PR #198, Oct 2026. **AGPL — derivative must open.** |
+| tcaml-framework | `github.com/tomcustos/tcaml-framework` | **MIT** | 2 | 2026-07-05 | Local, human-supervised AML/KYC/KYB agent workflow framework. Early, but MIT and on-plane. |
+| aml-investigation-agent | `github.com/SamsonOluwaseun/aml-investigation-agent` | **MIT** | 0 | 2026-11-19 | Alert-investigation agent on synthetic data; tracks token cost per case. Named here as a *pattern reference*, not a dependency. |
+
+**That is 8 rows and all 8 are real, verified `rc=0`, with a measured licence.
+No padding row, no header-as-data.**
+
+🔴 **A ninth candidate was REFUSED and is recorded as refused.**
+`elpablo79/aml-alert-triage-agent` was returned by web search with a URL and a
+confident one-line description calling it MIT-licensed. **`git ls-remote`
+returns rc=128: it does not exist.** Precedent `lawve/awesome-legal-skills`
+(`legal` p41) applies — **uncertified means unpublished**. This is the first
+time in this KB that the search channel produced a *fully-formed description*
+of a non-existent repo rather than a bare bad link (`36.8`).

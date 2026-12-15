@@ -1,13 +1,70 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-15 (pass 36)
+
+**Substrate and licence movement on the sanctions-screening / UBO plane.**
+Licences **fetched and hashed**, not taken from API metadata.
+
+🥇🥇🥇 **THE LICENCE CONSTANT OF THIS FLEET WAS RECORDED WITH A MISSING STEP,
+AND AS WRITTEN IT SCORES 0 / 9 (`36.6`).** `legal` p41 published: *MIT by the
+WORDS cut = `1,020 B` / `fe2a9817987f`*. Applied **literally** to nine measured
+MIT files this pass it reproduced in **ZERO** of them — the nine came out at
+1,203 / 1,087 / 1,122 / 1,143 / 1,058 / 1,064 / 1,084 / 1,066 / 1,061 B, **nine
+different byte counts and nine different hashes.**
+
+**Cause, and it is structural: the MIT licence EMBEDS the copyright holder.**
+`Copyright (c) 2013-2022, Friedrich Lindenberg` is *part of the file*, so a
+whole-file hash of MIT **cannot be invariant across repositories, by
+construction.** Strip the copyright line, then apply the words cut:
+
+> **9 / 9 at exactly `1,020 B` / `fe2a9817987f`.** Then a tenth, found later:
+> `alephdata/aleph` ⇒ **`1,020 B` / `fe2a9817987f`. 10 / 10.**
+
+⇒ **The constant is REAL and now reproduces in a THIRD industry (`gaming` →
+`legal` → `financial`) — and the recipe in the KB was UNDER-SPECIFIED in a way
+that silently returns "no match" rather than an error.** Corrected recipe:
+**strip `^copyright` and the bare title line, collapse whitespace runs to one
+space, trim, hash.**
+
+🥇 **And the companion fact that explains why nobody noticed: Apache-2.0 is
+invariant EITHER WAY.** `moov-io/watchman` and `krunalsolanki/ofac-match`
+measured **10,221 B / `0ffddef9e48f`** whole-file and **9,992 B /
+`c2ee0b836d29`** stripped — **2/2 identical on both cuts**, because the
+Apache-2.0 *body* carries no per-repo line (the copyright sits in an appendix
+placeholder). **A tool tested only on Apache-2.0 passes; the same tool silently
+fails on every MIT repo it ever sees.**
+
+🔴 **`36.7` — a licence probe that reads only `LICENSE` reports a 404 as
+"no licence file".** `alephdata/aleph` returned **14 bytes: `404: Not Found`**
+at `/LICENSE`. Its real file is **`LICENSE.txt`** (1,143 B), and it measures
+**MIT**. ⇒ **Probe `LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING` before
+concluding anything, and treat a 14-byte body as the sentinel it is.**
+
+🥇 **`36-P2` HIT, with its weakness declared.** OFAC substrate exceeds EU and UN
+combined: **`ofac in:name,description` = 852** vs **`eu-sanctions` 179 +
+`un-sanctions` 137 = 316**, with `uk-sanctions` (OFSI) at 137. Consistent with
+*the list that ships a parseable file longest grows the biggest tier.*
+🔴 **Weakness: these are token proxies, and `36.9` just proved `ofac` is a
+prefix-contaminated token — so the 852 is an upper bound, not a count.** The
+ordering survives the contamination (316 would have to triple), the magnitude
+does not.
+
+**New / moved this week:** `moov-io/watchman` **537 ★ Apache-2.0** pushed
+2026-12-15 · `opensanctions/opensanctions` **903 ★ MIT** pushed 2026-12-15 ·
+`opensanctions/nomenklatura` **278 ★ MIT** pushed 2026-12-15 ·
+`StephenAbbott/opencheck` (28 ★, **NOASSERTION**) pushed 2026-12-15 — LEI +
+open-corporates due-diligence checks, active but unlicensed ·
+`jube-home/aml-fraud-transaction-monitoring` **120 ★ AGPL-3.0**, agent layer
+merged Oct 2026.
 
 ## 2026-12-13 (pass 35)
 

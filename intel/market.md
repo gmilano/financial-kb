@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Financial Services AI — Market Intelligence
@@ -1858,6 +1858,32 @@ are being written (`intel/trends.md` `35.12`).
 this session's network policy on **both** channels (`curl` 403
 `connect_rejected`, `WebFetch` `ENOTFOUND`), so no primary text of §1033, the
 injunction or the reproposal was read (`3035-G2`, `35.12`).
+
+#### 2026-12-15 (pass 36) — the reading duty
+
+**North America holds the head of this plane on both halves.** `moov-io/watchman`
+(**Apache-2.0, 537 ★, pushed 2026-12-15**) is the single most adoptable
+duty-discharging artefact found, and **OFAC is the list with the deepest open
+substrate**: `ofac in:name,description` = **852** against `eu-sanctions` 179 +
+`un-sanctions` 137 = **316** (`36-P2` HIT; the token is prefix-contaminated, so
+852 is an upper bound — see `36.9`). The mechanism is plausible and cheap to
+state: **Treasury has shipped a machine-readable `SDN.XML` longest, and the tier
+grew around the parseable file.**
+
+**Opportunity.** `SR 26-2` / `OCC Bulletin 2026-13` / `FDIC FIL-15-2026`
+(2026-04-17) replaced SR 11-7 on model risk **and are reported to exclude
+generative and agentic AI from scope**, with an RFI pending. `OCC Bulletin
+2026-54` is described as contemplating AI in transaction monitoring and
+**sanctions screening** while creating **no new rules and no compliance date**.
+⇒ **The engagement here is not "comply with the AI rule" — there is no AI rule.
+It is "produce the model-risk evidence pack that SR 26-2 wants for a component
+the guidance does not cover."** That is a documentation and evaluation
+deliverable, and `Divine16/Sanctions-screening-benchmark` (MIT, 33 ★) is a
+starting point for the recall-measurement half of it.
+
+FinCEN's **April 2026** proposed AML/CFT programme rule **encourages** ML and
+generative AI without mandating any technology — so the buying trigger is
+examiner expectation, not a deadline.
 
 ### EMEA
 
@@ -3916,6 +3942,35 @@ share, and **data privacy is the top perceived risk at 73 %** (CCAF). Deloitte's
 EMEA model-risk work puts fraud detection and customer experience as the leading
 use cases with governance gaps persisting.
 
+#### 2026-12-15 (pass 36) — the reading duty
+
+**EMEA owns the UBO sub-plane and it is the thin half of this plane (`36.5`).**
+`openownership/data-standard` (BODS) is its head at **87 ★ — and NOASSERTION**.
+The whole UBO top-twelve sums to roughly **283 ★ against the sanctions plane's
+2,043 ★: about 7 : 1** (`36-P3` HIT). **Mass floor stated: the UBO head is 87 ★
+and five of its top twelve are NOASSERTION, so this is a small, poorly-licensed
+field, not a market.**
+
+**The natural experiment that makes this region worth reading.** CJEU
+**C-37/20 + C-601/20** (2022-11-22) struck down open public access to
+beneficial-ownership registers. The duty to *collect* survived; the public
+*read* was revoked. **`openownership/register` — the only open running register
+— has been cold since 2024-10-30 (AGPL-3.0, 21 ★), while the data *standard*
+kept shipping.** ⇒ **Revoke the read and the consumer dies; the format
+survives.**
+
+**Opportunity.** **AMLD6 operational legitimate-interest access is due
+2026-07-10**, and secondary reporting says obliged entities must then be given
+access to *historical* UBO data. That is an ingest-and-retention problem on an
+access-controlled feed — **build for the three-tier access model (authorities /
+obliged entities / legitimate interest), because the public-read architecture is
+dead law.** The **EU AI Act Annex III** high-risk duties covering **credit
+scoring** are now reported as moved to **2027-12-02** by an AI Omnibus said to
+have entered into force 2026-07-27 — ⚠️ **third pass carrying this item, first
+on which sources claim force rather than pendency, still unverifiable because
+`eur-lex` is blocked (`36.11`).** **DORA** (since 2025-01-17) is the live
+instrument and it reaches AI vendors as ICT third parties.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -5919,6 +5974,44 @@ AI productivity gains but only **18 %** reporting revenue impact.
 all refused by this session's network policy**, so every figure above is
 secondary (`35.12`).
 
+#### 2026-12-15 (pass 36) — the reading duty
+
+**APAC is thin in substrate and the thinness is now MEASURED, not assumed.**
+Per-script positive controls were run **before** the censuses, as the standing
+rule requires: `日本語` = 8,296 · `中文` = 90,761 · `한국어` = 5,438 ·
+`हिंदी` = 298 ⇒ **the index tokenises all four scripts, so a zero means zero.**
+
+- **Chinese `反洗钱` (AML) = 55**, but the census head is the **repo sponge**
+  `Dujltqzv/Some-Many-Books` (★27,360), whose description is padded with
+  full-width ideographic spaces and which also headed five CJK censuses in
+  `legal` p41 (`36.10`). **Discard by handle before reading the head.** The one
+  genuine on-plane Chinese piece is
+  **`ttttccxxui/DataInftra-CrossBoardTrustedDataPace-SanctionScreening`
+  (MIT, 19 ★)** — cross-border trusted-data-space infrastructure for
+  import/export sanctions.
+- **Korean `자금세탁` = 3, and all three are real on-plane work the
+  Latin-alphabet censuses never saw**: `yelim8902/trace-x-platform` (3 ★,
+  blockchain AML risk detection), `JKYUPSYCHE/graph-aml` (0 ★, GNN vs
+  graph-feature ML comparison), `wnddnr0914/aml-mock-api` (0 ★).
+  🔴 **All three are NONE-licensed.** `36-P8` HIT on the letter — the Korean
+  channel does surface invisible repos — **but what it surfaces here is
+  unlicensed academic work, not substrate.**
+- **Japanese `マネーロンダリング` = 0, with a green positive control** ⇒ a
+  measured zero. The Japanese AML conversation is not happening in Japanese on
+  GitHub.
+
+**Opportunity.** Regulation is the strongest in the fleet and the substrate is
+the weakest — **which is exactly the shape that sells services.** **MAS
+Guidelines on AI Risk Management (issued 2026-10-07**, first sections effective
+2027, building on 2018 FEAT) reach banks, insurers, CMS firms, payment services
+and licensed fintechs, with **agentic-AI consultation reported for 2027**.
+**HKMA** has no statute but runs a genAI sandbox and **2026–2030 capacity-
+building guidance for AI-literate risk, audit and compliance staff** — a
+training-and-governance engagement with a named timeline. **Japan's AI Promotion
+Act carries no penalties.** ⇒ **Sell the MAS/HKMA evidence pack, and build the
+screening stack from North American and EMEA substrate, because APAC has none to
+reuse.**
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -7839,6 +7932,43 @@ gaps, implementation cost, talent retention and regulatory uncertainty (UBS);
 and disparities in **regulatory maturity across the region** are flagged as a
 2026 financial-stability risk. ⚠️ Finnovista and Akurateco figures are
 vendor-linked and indicative.
+
+#### 2026-12-15 (pass 36) — the reading duty
+
+🔴 **LATAM is non-zero on this plane and the presence is WORTHLESS as substrate —
+and that is a measured finding, not a shrug (`36.12`).** `36-P7` predicted
+"non-zero but documentary". **Wrong in the mechanism, and the real shape is
+worse than predicted:** `lavado-de-activos in:name,description` returns **32
+repos** whose entire top-eight runs **0–1 ★ with NOT ONE licence between them**,
+and whose descriptions name themselves: *"Proyecto académico de minería de
+datos"*, *"Proyecto Lavado de Activos"*, *"Proyecto de detección de lavado de
+activos"*. **It is student coursework.** `lavado de dinero` = 49 and `pld-` /
+`uif` probes add nothing with a licence.
+
+**GAFILAT — the regional FATF-style body — has ZERO substrate.** `gafilat` = 2,
+and **both hits are the same SourceForge SVN mirror junk**
+(`fakefobia/https-svn.code.sf.net-p-gafilat-org-openproject-...`, GPL-2.0, 0 ★).
+**That is a measured institutional absence: the regional AML body has no open
+technical estate at all.**
+
+📌 **Fifth consecutive confirmation across this fleet that a region is not thin
+but THIN ON AN AXIS.** The same Brazil that is a world reference for open
+finance — Banco Central's phased Open Finance, now in credit and payroll
+portability phases — contributes **nothing** to the sanctions-screening plane
+next door. **Do not generalise "LATAM is behind" from a plane census; name the
+plane.**
+
+**Opportunity, and it is real precisely because the substrate is empty.** No
+finance-specific AI statute in **Brazil** (oversight runs through **LGPD
+Art. 20**), **Mexico** (activity- and entity-based regulation applied instead)
+or **Colombia** (the regulator audits AI use with no dedicated law), while
+**Colombia made open finance mandatory by Decree 0368 in April 2026** with
+standards still being written, and **Mexico's 2018 Ley Fintech still awaits its
+open-data secondary rules**. Finnovista's 2026 radar reportedly puts **77 % of
+Mexican fintechs already using AI operationally** — adoption well ahead of
+rules. ⇒ **The LATAM engagement is greenfield compliance tooling built from
+North American substrate (Pattern 149) and localised, because there is no
+regional stack to extend and no regional rule to conflict with yet.**
 
 ### Global / cross-region
 
@@ -9815,6 +9945,42 @@ triage — and this pass supplies the evidence base for the licence half of it:
 that is a hyperlink), `34.10` (the census ranks a four-year-dead repo first).
 **Four distinct ways an automated dependency inventory is wrong, each measured
 on one plane in one hour.** See `Pattern 150`.
+
+#### 2026-12-15 (pass 36) — the reading duty, cross-region
+
+**The commercial finding of this pass is a licence boundary, not a repo
+(`36.4`).** On the sanctions plane the software is MIT/Apache and **the data is
+sold**: OpenSanctions publishes `opensanctions`, `yente`, `nomenklatura` and
+`followthemoney` under **MIT** while its **dataset is free for non-commercial
+use and requires a paid licence for business use**. `moov-io/watchman`
+(Apache-2.0) ships **no dataset at all** — it fetches the primary lists itself.
+
+⇒ **Six passes of this KB's "prefer MIT / Apache 2.0 / BSD" heuristic cannot see
+this.** A row reading *"MIT, 903 ★, pushed today"* is accurate and still cannot
+be deployed for a bank without a commercial data subscription.
+📌 **Every screening-vertical assessment from this pass forward carries a DATA
+LICENCE column beside the software licence.** This is the first plane in
+`financial` where the two differ, and it is the plane a bank actually buys.
+
+**Where the value sits.** Every regulator publishes its list free. What is sold
+is the **consolidated, entity-resolved** view. The entity-resolution layer —
+`nomenklatura`, **MIT, 278 ★** — is fully open. ⇒ **The hard part is licensed as
+a product and free as code; running it yourself over primary lists is the whole
+of Pattern 149, and it is legal, unlicensed and approximately what this plane
+consists of.**
+
+**Standing instrument state, carried forward.**
+**WORKS:** `gh api -X GET search/repositories` (including `repo:owner/name`,
+`in:name`, and queries in Japanese, Chinese, Korean and Devanagari) ·
+`git ls-remote --exit-code` · `raw.githubusercontent.com` · `WebSearch`.
+🔴 **PROHIBITED: `curl -sI` as an existence gate** — 4/4 including two invented
+handles, third consecutive pass (`36.1`).
+🔴 **DENIED: `gh api repos/{owner}/{name}`** — all metadata via the
+`search/repositories` detour.
+🔴 **BLOCKED BY NETWORK POLICY: `eur-lex`** — 25th consecutive pass of this
+fleet with no primary normative host, which is why every regulatory date in this
+pass is secondary and two of them conflict (`36.11`).
+
 
 ## Regional asymmetry — the summary
 

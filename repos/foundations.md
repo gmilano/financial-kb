@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # Foundational Repositories — Financial Services
@@ -3632,3 +3632,47 @@ deliberately.**
 mandate is enjoined (`trends.md` `35.9`). The usable artefacts are vendor-published:
 `Mastercard/open-banking-us-openapi` (**Apache-2.0**, 64 ★, pushed 2026-12-03)
 is the only substantial one found.
+
+## 2026-12-15 (pass 36) — foundations of the reading duty
+
+Everything below is `rc=0` on `git ls-remote --exit-code` and carries a licence
+**measured from the file**, not from API metadata.
+
+| Repo | Licence (measured) | ★ | Push | Role |
+|---|---|---|---|---|
+| `github.com/alephdata/aleph` | **MIT** (at `LICENSE.txt`, see `36.7`) | 2532 | 2026-02-20 | OCCRP's document/entity search. The largest single artefact adjacent to this plane — and built by journalists, which is the whole argument of `36.3`. |
+| `github.com/opensanctions/opensanctions` | **MIT** code / licensed data | 903 | 2026-12-15 | List aggregation estate. |
+| `github.com/moov-io/watchman` | **Apache-2.0** | 537 | 2026-12-15 | Screening service. The reference implementation for the duty. |
+| `github.com/opensanctions/nomenklatura` | **MIT** | 278 | 2026-12-15 | Entity resolution. |
+| `github.com/opensanctions/yente` | **MIT** | 195 | 2026-12-15 | Match API, self-hostable. |
+| `github.com/0xB10C/ofac-sanctioned-digital-currency-addresses` | **MIT** | 181 | 2026-11-20 | Extracts sanctioned crypto addresses from the SDN list. **Head of the whole `ofac in:name` census.** |
+| `github.com/opensanctions/followthemoney` | **MIT** | 130 | 2026-12-12 | Schema. |
+| `github.com/openownership/data-standard` | **NOASSERTION** ⚠️ | 87 | 2026-11-10 | BODS — the beneficial-ownership data standard. Head of the UBO plane, and **not a licence Globant can rely on without asking**. |
+
+**8 rows, 8 real.** Minimum of 5 met without padding.
+
+### The UBO sub-plane is a natural experiment, and it reads as one (`36.5`)
+
+CJEU joined cases **C-37/20 and C-601/20** (*WM and Sovim SA v Luxembourg
+Business Registers*, **2022-11-22**) struck down AMLD5's open public access to
+beneficial-ownership registers. **The duty to collect UBO data survived; the
+public READ was revoked.** What happened to the code:
+
+- `openownership/register` — the actual demonstration transnational register —
+  is **21 ★, AGPL-3.0, last pushed 2024-10-30**. Over two years cold.
+- `openownership/data-standard` (the *standard*, 87 ★) is still moving
+  (2026-11-10), as is `bodsanalysis` (MIT, 13 ★, 2026-03-27).
+- Five of the twelve highest-starred UBO repos are **NOASSERTION**.
+
+⇒ **The standard outlived the register.** When the read was revoked, the
+artefact that consumed the read died and the artefact that described the
+*format* kept going. For Globant this is the practical point: **on the UBO
+plane you can buy a schema, not a running system**, and the one running-system
+repo is AGPL-3.0.
+
+⚠️ **AMLD6 transposition deadline is 2026-07-10** for the operational
+legitimate-interest access rules. Secondary sources report a fresh Luxembourg
+District Court reference to the CJEU (June 2026) on restricting access for
+individual-safety reasons. **Primary text unread — `eur-lex` remains blocked by
+this environment's network policy (`36.11`), so this is carried as a secondary
+claim, not a firm one.**
