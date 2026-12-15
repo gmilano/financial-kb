@@ -7399,3 +7399,75 @@ in advance**: `emir in:name` returns **10,161** results because `emir` is a
 **user handle and a given name**; `pacs in:name` returns **2,791** because of
 **Arch/Ubuntu package managers**; `mifir` and `sftr` are polluted as **prefixes**
 (`miFirst…`, `sftrack`, `sftrace`) (`37.5`).
+
+## Pass 38 — recipes on the `auth.*` / card-rail plane (2026-12-15)
+
+Every repo named below was certified with `git ls-remote --exit-code` this pass
+and its licence read by **fetching and hashing the file**, not from API
+metadata. **Licence is stated per component because on this plane the licence,
+not the capability, is what fails a deal.**
+
+### Recipe 38-A — ISO 20022 payment repair and enrichment agent (the one with demand)
+
+**The market signal (`14.4`) is enrichment, repair and reconciliation of payment
+messages ahead of SWIFT's November 2026 structured-address cutover. This recipe
+is buildable today with a clean grant end to end.**
+
+| Layer | Component | Licence | Why this one |
+|---|---|---|---|
+| Message model | [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | Parses and validates every ISO 20022 message; the only library that will not need replacing when scope widens to `camt` or `auth` |
+| Rail adapters | [moov-io/rtp20022](https://github.com/moov-io/rtp20022) + [moov-io/fedwire20022](https://github.com/moov-io/fedwire20022) | Apache-2.0 | Go structs for the two US rails actually migrating; pushed within the last five days |
+| Statement ingest | [sebastienrousseau/bankstatementparser](https://github.com/sebastienrousseau/bankstatementparser) | Apache-2.0 | CAMT.053 / MT940 / BAI2 / OFX in one place — the reconciliation side of repair |
+| Outbound generation | [sebastienrousseau/pain001](https://github.com/sebastienrousseau/pain001) | Apache-2.0 | Generates and validates `pain.001` v03–v12 from CSV/SQL; closes the loop |
+| Agent surface | [Raafet57/Payment-intelligence-Plugin](https://github.com/Raafet57/Payment-intelligence-Plugin) (MIT, pass 37) + [lunateque/quackiso](https://github.com/lunateque/quackiso) (MIT) | MIT | Offline explain/scrub/inspect, plus SQL-over-messages so the agent can *ask questions of* an archive rather than re-parse it |
+
+**Wiring.** `bankstatementparser` normalises inbound `camt.053` to rows →
+`quackiso` exposes the archive as DuckDB SQL → the agent queries for messages
+failing the structured-address rule → `prowide` validates candidate repairs
+against the schema → `pain001`/`rtp20022` emit the corrected message →
+**every repair is schema-validated before it leaves, so the agent proposes and
+the parser decides.** 📌 **Deterministic validation downstream of the model is
+what makes this shippable into a payment flow at all** — it matches the analyst
+consensus that agents work *around* deterministic payment processing, not inside
+it. **Licence surface: Apache-2.0 + MIT throughout. The client owns the result.**
+
+### Recipe 38-B — `auth.*` regulatory reporting, priced honestly as a build
+
+🔴 **There is no assembly for this. State that in the scoping call.** `auth.*`
+has **zero purpose-built repositories** (`38.1`), so the only honest recipe is:
+
+| Layer | Component | Licence | Reality |
+|---|---|---|---|
+| Message model | [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | **The only permissive artefact that reaches `auth.*` at all.** Non-negotiable base |
+| Type reference | [mgruener/iso20022tpl](https://github.com/mgruener/iso20022tpl) | Apache-2.0 | Generated `auth.016.001.01` structs. **Unmaintained since 2021 — copy the types, do not depend on it** |
+| Lab only, never shipped | [L0C4RD/iso20022-playset](https://github.com/L0C4RD/iso20022-playset) | **GPL-3.0** | The only hands-on `auth.016`/`auth.017` tool. **Use it to learn the messages; do not link it** |
+| Reporting agent shell | [dbett4/regulated-reporting-mcp](https://github.com/dbett4/regulated-reporting-mcp) | MIT | Reporting-API tools with **writes gated behind confirmation** — the right default for a filing agent |
+| Duty discovery | [jsdavids/reglab-regulatory-agents](https://github.com/jsdavids/reglab-regulatory-agents) | **NOASSERTION** | eCFR-based duty research. **Clear the grant or reimplement; 0 ★ and no licence** |
+
+**Wiring.** Learn the message family in the GPL-3.0 playset **in a lab that
+ships nothing** → generate types from `iso20022tpl` → implement validation on
+`prowide` → expose filing as confirmation-gated MCP tools via
+`regulated-reporting-mcp`. 🔴 **The estimate is schema work plus validation
+work, with one Apache-2.0 library as the only reuse. Anyone who quotes this as
+an integration has not measured the plane.**
+
+### Recipe 38-C — card authorisation analytics without an AGPL deliverable
+
+**The trap:** jPOS (740 ★, AGPL-3.0) and both simulators (GPL-3.0, AGPL-3.0) are
+the polished artefacts on the card rail, so a shortlist by maturity picks
+copyleft four times out of five (`38` verticals).
+
+| Layer | Component | Licence | Why |
+|---|---|---|---|
+| Message codec | [moov-io/iso8583](https://github.com/moov-io/iso8583) | Apache-2.0 | The permissive substitute for jPOS, pushed 2026-12-14 |
+| Connection/framing | [moov-io/iso8583-connection](https://github.com/moov-io/iso8583-connection) | Apache-2.0 | Binary framing and message matching — the part teams underestimate |
+| JVM alternative | [kpavlov/jreactive-8583](https://github.com/kpavlov/jreactive-8583) | Apache-2.0 | If the shop is Java, this is the permissive path instead of jPOS |
+| Gateway reference | [juks/iso-8583-socket-queue](https://github.com/juks/iso-8583-socket-queue) | MIT | A working gateway to read before writing your own |
+| Test harness | [bassrehab/ISO8583-Simulator](https://github.com/bassrehab/ISO8583-Simulator) | **AGPL-3.0** | **Lab only.** Keep it out of the deliverable and out of any hosted service |
+
+**Wiring.** `iso8583-connection` terminates the acquirer link → `moov-io/iso8583`
+decodes to structs → decline reasons and authorisation outcomes stream to the
+model for triage and narrative → **`ISO8583-Simulator` drives the test traffic in
+a lab the client never receives.** 📌 **The copyleft/permissive boundary here is
+a DEPLOYMENT boundary, not a dependency list: AGPL on the test bench is free,
+AGPL in the switch is the whole contract.**

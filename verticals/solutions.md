@@ -2480,3 +2480,26 @@ every platform Globant can embed in a closed client deliverable
 The copyleft side is bigger, better known and the wrong answer for most
 engagements — which is exactly the kind of row that gets picked by star count
 and discovered at contract review.
+
+## Pass 38 — platforms to build AI on, card-rail and core-banking (2026-12-15)
+
+Verified this pass with `git ls-remote` plus `search/repositories` metadata.
+**Licences corrected against web-search claims where they differed.**
+
+| Platform | Repo | Licence | ★ | Last push | What you customise on top |
+|---|---|---|---|---|---|
+| Apache Fineract | [apache/fineract](https://github.com/apache/fineract) | Apache-2.0 | 2,728 | 2026-12-15 | The core-banking engine (clients, loans, savings, accounting) behind most open financial deployments. **Apache-2.0, not MIT** — several roundups this pass implied MIT. AI layer goes on the REST API: credit decisioning, collections triage, statement reconciliation. |
+| Mifos X web app | [openMF/web-app](https://github.com/openMF/web-app) | **MPL-2.0** | 408 | 2026-12-15 | The front end for Fineract. **MPL-2.0, weak copyleft at file level** — a different grant from the Apache-2.0 core it sits on. Modifying its files obliges you to publish those files; adding alongside does not. **The stack is licence-mixed and nobody writes that down.** |
+| jPOS | [jpos/jPOS](https://github.com/jpos/jPOS) | **AGPL-3.0** | 740 | 2026-12-14 | The card-switch platform. Mature, pushed yesterday, and **AGPL-3.0: running it as a network service triggers the source obligation.** Viable only as a commercially licensed deployment or an internal tool — never inside a client deliverable. |
+| moov-io card stack | [moov-io/iso8583](https://github.com/moov-io/iso8583) + [iso8583-connection](https://github.com/moov-io/iso8583-connection) | Apache-2.0 | 544 + 122 | 2026-12-14/15 | The permissive substitute for jPOS. Build the switch yourself from marshalling plus connection handling; AI sits on authorisation decisioning, declines analysis and fraud triage. **More work than jPOS, and the only version a client can own.** |
+| Prowide ISO 20022 | [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | 239 | 2026-12-14 | The all-messages Java model. The platform layer for any payment-message product, **and the only permissive path that reaches `auth.*` regulatory messages at all** (`38.1`). |
+| ISO 8583 Simulator | [bassrehab/ISO8583-Simulator](https://github.com/bassrehab/ISO8583-Simulator) | **AGPL-3.0** | 60 | 2026-10-03 | Modern simulator with CLI, Python SDK and notebooks — excellent for testing, **AGPL-3.0 so it stays in your lab.** Paired with `adelbs/ISO8583` (GPL-3.0, 65 ★), the entire *test-harness* layer of this plane is copyleft. |
+
+**Six rows, six real repos**, all certified before writing.
+
+🔴 **The pattern a star count hides: on this plane the copyleft repos are the
+polished ones.** jPOS, the two simulators and the playset are the artefacts with
+documentation, GUIs and notebooks; the permissive ones (moov-io, prowide) are
+libraries you assemble yourself. **An engagement that shortlists by "looks most
+finished" shortlists AGPL-3.0 four times out of five here.** Shortlist by grant
+first, polish second.

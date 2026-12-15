@@ -3340,3 +3340,41 @@ agents. Price it that way.
 `…-simulator`). `EMIR regulation in:description` returns **zero**. There is no
 agent tier on the filing side of this plane at all — see `37.2`, which turned
 out to be this pass's headline.
+
+## Pass 38 — agents on the ISO 20022 `auth.*` / card-rail plane (2026-12-15)
+
+**Plane: a many-party format with NO commercial constituency** — the plane
+nominated by name in the sealed text of pass 37. Rows certified with
+`git ls-remote --exit-code` (**51/51** this pass, run before any row was
+written); stars and licences from `search/repositories` with `repo:owner/name`,
+because `gh api repos/{owner}/{name}` stays denied to this session (`36`, rule 2).
+
+| Agent / tool | Repo | Licence | ★ | Last push | What it actually does |
+|---|---|---|---|---|---|
+| iso20022-playset | [L0C4RD/iso20022-playset](https://github.com/L0C4RD/iso20022-playset) | GPL-3.0 | 3 | 2026-08-01 | **The only tool on earth that exposes `auth.016`/`auth.017` regulatory messages for hands-on experimentation.** It is **GPL-3.0**, so it cannot be linked into a client deliverable — the single most useful artefact on this plane is the one Globant cannot ship. |
+| iso20022tpl | [mgruener/iso20022tpl](https://github.com/mgruener/iso20022tpl) | Apache-2.0 | 6 | 2021-02-16 | ISO 20022 templater carrying generated `auth.016.001.01` structs. Permissive and usable, **unmaintained since 2021** — a source of types, not a dependency. |
+| regulated-reporting-mcp | [dbett4/regulated-reporting-mcp](https://github.com/dbett4/regulated-reporting-mcp) | MIT | 0 | 2026-11-15 | Reporting-API tools shaped for AI agents, with **writes gated behind explicit confirmation** by default. Generic over reporting APIs, not `auth.*`-aware. **Found only by grepping this KB (`38.6`), not by any term census this pass ran.** |
+| reglab-regulatory-agents | [jsdavids/reglab-regulatory-agents](https://github.com/jsdavids/reglab-regulatory-agents) | NOASSERTION | 0 | 2026-10-28 | Regulatory-research agents over the **eCFR API** (MCP + A2A), flagging duplicate and outdated reporting duties. **NOASSERTION — not usable as a dependency without clearing the grant.** |
+| mcp-banxico-sie | [DanMR8/mcp-banxico-sie](https://github.com/DanMR8/mcp-banxico-sie) | MIT | 0 | 2026-11-25 | MCP server over Banxico's SIE API — 17 tools (rates, UDIS, FX). **The LATAM regulator-data agent on this plane, and it is MIT.** |
+| bacentools | [vieiraes/bacentools](https://github.com/vieiraes/bacentools) | Apache-2.0 | 1 | 2026-12-15 | PIX / Banco Central decoder and generator tooling for POs, QAs and devs. Pushed today. |
+| zengin4j | [drag0sd0g/zengin4j](https://github.com/drag0sd0g/zengin4j) | Apache-2.0 | 0 | 2026-10-05 | JVM library for Japan's **Zengin (全銀)** fixed-length bank payment formats, bidirectional. Surfaced only by the Japanese-language census (`38.8`). |
+
+**Seven rows, seven real repos.** The minimum of 5 is met and nothing was padded
+to reach it. No header-as-data row, no example row.
+
+🔴 **The honest shape of this table: the on-plane agent tier totals 10 ★**
+(3 + 6 + 0 + 0 + 0 + 1 + 0), against 82 ★ for pass 37's plane and 2,766 ★ for the
+card rail next door. **Two of the seven cannot be shipped as dependencies** —
+one GPL-3.0, one NOASSERTION. **There is no agent tier on this plane; there are
+seven individual people with repositories.**
+
+### What is NOT here, and why — the measured hole
+
+`auth.001 iso20022` = **0 results.** `iso20022 auth in:name` = **0 results.**
+`規制報告 金融` = **0 with a green positive control.** `iso20022 regulatory
+reporting` = **1**, and that one is an unrelated AML control-testing lab.
+
+**Not one repository anywhere on GitHub has `auth.*` regulatory messaging as its
+purpose.** The `auth.*` code that exists, exists as a *subdirectory* of a
+library built and funded for payments (`38.1`). That is not a thin tier. It is
+**no tier at all**, and it is the finding of this pass.

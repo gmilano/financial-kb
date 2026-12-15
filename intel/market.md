@@ -1915,6 +1915,32 @@ certification and must buy an architecture. 🔴 **The "52 % actively adopting
 agentic AI" figure circulating in this space is attributed to Cambridge but was
 not traceable to the primary study from here — do not quote it to a client.**
 
+
+#### Pass 38 — the `auth.*` / card-rail plane (2026-12-15)
+
+**North America owns the payment half of this plane outright and has nothing on
+the regulatory half.** `moov-io` alone contributes **846 ★** of certified,
+Apache-2.0, actively-pushed substrate across the two standards
+(`iso8583` 544, `iso8583-connection` 122, `rtp20022` 90, `iso20022` 78,
+`fedwire20022` 12) — **every one pushed within the last five days except the
+2023-dormant base.** Add `Beneficial-Strategies/Iso20022Library` (MIT, 12 ★,
+the only clean .NET entry point) and `aws-samples/iso20022-message-generator`
+(MIT-0, 18 ★).
+
+**Regulatory posture is the loosest of the four regions and that is a
+commercial fact, not a complaint.** The Fed/OCC/FDIC revised model-risk guidance
+of **2026-04-17** (SR 26-2 / OCC Bulletin 2026-13 / FDIC FIL-15-2026) **excludes
+generative and agentic AI from its scope**, a September 2026 proposal would
+replace it again, and the OCC's Spring 2026 Risk Perspective describes banks as
+taking a "measured approach" with human-in-the-loop accountability. ⚠️ **Sources
+conflict on whether April 2026 was a replacement of SR 11-7 or an amendment to
+it; not resolved this pass and not stated as firm.**
+
+**Opportunity, stated as a build and not a theme:** the Fedwire and RTP ISO 20022
+migrations have permissive Go substrate (`fedwire20022`, `rtp20022`) and **no
+agent layer at all** — the enrichment/repair/reconciliation work the market is
+actually asking for (`14.4`) has a clean Apache-2.0 base in NA and nothing
+above it.
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4033,6 +4059,35 @@ so no AI Act or Omnibus date in this section has been read at source.**
 the client knows it.** Pattern 152 is written for exactly this buyer, and the
 proposal's strongest line is the measured absence, not a tool list.
 
+
+#### Pass 38 — the `auth.*` / card-rail plane (2026-12-15)
+
+**EMEA holds the only all-message library on earth, and therefore the only
+permissive route to `auth.*`.** `prowide/prowide-iso20022` (Apache-2.0, 239 ★,
+pushed 2026-12-14) models **every** ISO 20022 message including the `auth.*`
+regulatory family — which is why the region matters out of proportion to its
+star mass here (`38.1`). Around it: `sebastienrousseau/bankstatementparser`
+(Apache-2.0, 67 ★) and `pain001` (Apache-2.0, 49 ★), `viafintech/camt_parser`
+(MIT, 22 ★), `dvbern/iso20022` (NOASSERTION, 16 ★, Swiss),
+`prog-nov/iso20022-messages-for-go` (Apache-2.0, 13 ★, SEPA),
+`kpavlov/jreactive-8583` (Apache-2.0, 357 ★) and — the one to keep out of a
+deliverable — `jpos/jPOS` (**AGPL-3.0**, 740 ★).
+
+**Regulation is the densest and the dates are firm.** AI Act general application
+**2026-08-02**; **high-risk creditworthiness-scoring duties from December 2027**;
+DORA has **no AI-specific chapter** but reaches AI vendors as ICT third parties,
+with 19 critical providers designated in 2025. The ECB reported **>85 % of
+significant supervised banks using AI** — ⚠️ **attributed to June 2026 in one
+law-firm analysis and to Patrick Montagner in February 2026 in another; the
+discrepancy is unresolved and the figure is carried as reported, not
+verified.** ⚠️ A vendor blog's claim of an **ECB AI-cybersecurity action-plan
+deadline of 2026-10-31** could not be confirmed against any ECB publication and
+is **not** treated as firm.
+
+**Opportunity:** EMEA is the only region where an `auth.*` engagement can start
+from a permissive base at all. **`prowide-iso20022` plus schema work nobody has
+done in public is the entire offer — and it is a genuine moat, because the
+alternative route (`iso20022-playset`) is GPL-3.0.**
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6103,6 +6158,33 @@ instrument** instead of against an examiner's mood. That makes MAS the cheapest
 place in the fleet to productise a governance pack — and the pack then travels
 to NA and EMEA as evidence, not as compliance.
 
+
+#### Pass 38 — the `auth.*` / card-rail plane (2026-12-15)
+
+**APAC is the only region whose regulator has put agentic AI inside a binding
+perimeter — and it has almost no substrate on this plane.** MAS issued
+**Guidelines on AI Risk Management on 2026-10-07**, with first sections in force
+from **2027-10-07**, holding firms accountable for **third-party-supplied AI**;
+a tech-press report dates MAS's confirmation that autonomous agents fall inside
+the binding guidelines to **2026-08-05**, and MAS plus industry published the
+**SAFR** white paper on runtime safeguards for agentic finance in July 2026.
+Japan is lighter: the FSA's AI discussion paper was updated **March 2026** under
+the **AI Promotion Act, which carries no penalties**. ⚠️ Japan's details rest on
+secondary sources this pass could not check against FSA primary text.
+
+**Substrate, found only because the census was run in Japanese.** Positive
+controls green first (`日本語` 8,295 · `中文` 90,788 · `한국어` 5,437), then
+**`全銀 ISO20022` ⇒ `drag0sd0g/zengin4j` (Apache-2.0, 0 ★, pushed 2026-10-05)**,
+a JVM library for Japan's Zengin fixed-length payment formats with bidirectional
+conversion — **invisible to every Latin-alphabet census this pass ran.**
+🔴 **Measured zeros WITH a green control: `ISO20022 日本` = 0 and
+`規制報告 金融` = 0.** Those are measured absences, not unprobed channels
+(`3041-R4`).
+
+**The regional paradox, stated plainly:** APAC has **the strictest binding rules
+and the thinnest open substrate** on this plane. **That is the strongest
+consulting position of the four regions** — the obligation is real, dated and
+enforceable, and there is nothing off-the-shelf to meet it with.
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8098,6 +8180,42 @@ assembly in Pattern 151 localises to PIX through the MIT `PIX-BACEN-SDK-dotnet`,
 and the honest pitch is **"we extend your rail client with message intelligence"**,
 not "we implement ISO 20022", which no regional substrate supports.
 
+
+#### Pass 38 — the `auth.*` / card-rail plane (2026-12-15)
+
+**LATAM is non-zero off-plane and zero on-plane, for the fifth consecutive
+pass — and this time the AXIS was named before measuring** (`38.7`): LATAM's
+ISO 20022 presence is **payment-rail client code, never regulatory-message
+code**, because LATAM regulators do not publish `auth.*` schemas to build
+against.
+
+**Measured, all certified:** `piovani/pix_fake` (Apache-2.0, 5 ★, pushed
+2026-12-15 — a wallet against mocked Bacen DICT/SPI infrastructure),
+**`openspb/isox` (MIT, 2 ★, pushed 2026-12-04 — an ISO 20022 codec for SPI/Pix
+envelopes in Elixir, the closest thing in the region to real standard work)**,
+`vieiraes/bacentools` (Apache-2.0, 1 ★, pushed today),
+`pedrosgmagalhaes/pix-engenharia-reversa` (MIT, 0 ★),
+`DanMR8/mcp-banxico-sie` (MIT, 0 ★ — MCP over Banxico's SIE API, 17 tools).
+`SPEI banxico` census = **10 results**, head at 1 ★. 🔴 **On-plane `auth.*`
+regulatory-message repos: ZERO.**
+
+**Regulation.** Brazil has **no finance-specific AI statute** as of 2026 —
+automated decisions fall under data-protection law — while being the region's
+most mature open-finance regime (**Open Finance Phase 4** active in 2026: credit
+portability, payroll portability, payment initiation without redirection).
+Mexico has **no binding AI framework for financial institutions**; supervision
+is activity-based, though the CNBV authorised an AI-model independent investment
+adviser (FIDUZ) in May 2026. Mexico's 2018 Fintech Law still **lacks secondary
+technical rules** for transactional and aggregated account data, so banks build
+bilateral APIs instead. ⚠️ A claim that Brazil embedded "explainable AI"
+principles into Open Finance **could not be traced to primary regulatory text
+and is not carried as fact.**
+
+**Opportunity:** `openspb/isox` proves the regional capability exists and is MIT.
+**The LATAM offer on this plane is PIX/SPEI message tooling with an AI
+enrichment layer — not regulatory reporting, which has no local schema to
+report against.** Pricing an `auth.*` engagement in LATAM means pricing EMEA's
+`prowide` base plus schema work, with no regional substrate to reuse.
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -10143,6 +10261,36 @@ scored as a win, and pass 38's job is to try to kill it, not to confirm it.**
 | **LATAM** | **Rail tooling yes** (MIT `PIX-BACEN-SDK-dotnet`), **on-plane reference data zero** | **Rail extension**, honestly scoped — not standards implementation |
 | **Global** | 10.9 % of the plane's permissive stars are in **repos dead ≥ 2 years** | Verify `pushed_at` before every row reaches a slide |
 
+
+#### Pass 38 — the `auth.*` / card-rail plane (2026-12-15)
+
+**The cross-region finding is a negative one and it is the most portable result
+this pass produced.** The hypothesis that the open tier tracks **the number of
+independent parties that must agree on the same bytes** (H-C, carried into this
+pass from pass 37) **is dead**: `auth.*` has the same many-party structure as
+`pacs.*`, inside the same schema, from the same standards body, and has **0 ★
+against 913 ★** (`38.1`). What survives is blunter — **the open tier tracks the
+money.** Confirmed twice in one pass: a 1987 card format with no openness
+mandate carries **2,766 ★** (`38.2`).
+
+**The portable scoping question, cheap to ask in any industry:**
+*how much money moves through these bytes?* — not *how many parties must agree
+on them*. The parties question was wrong.
+
+**The non-separability result, which no region escapes.** `auth.*` tooling
+exists only inside payment libraries, so **the payment library's licence decides
+the regulatory capability's licence** — Apache-2.0 via `prowide-iso20022`
+(EMEA), MIT via the dormant `fgrid/iso20022`, or GPL-3.0 via the only
+`auth.*`-aware tool there is. **Every region inherits this constraint from
+EMEA**, because that is where the all-message library lives.
+
+**Regulatory-maturity ordering, measured this pass and consistent across all
+four regional blocks above:** **APAC (binding, agentic AI explicitly in scope) >
+EMEA (horizontal, dated, phased to Dec 2027) > NA (guidance, with generative and
+agentic AI carved OUT of scope) > LATAM (no finance-specific AI statute in
+either major market).** 📌 **The ordering is the inverse of open-substrate
+mass**, which is the commercial opening: the regions that must comply have the
+least to comply with.
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |

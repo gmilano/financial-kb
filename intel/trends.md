@@ -8904,3 +8904,67 @@ independent parties must agree on the same bytes, and does not accrue where one
 firm reports to one regulator.** Every closed two-party obligation in finance is
 therefore a **build**, and every many-party format is an **assembly**. The
 studio's margin lives in the first and its delivery speed in the second.
+
+## 14. Pass 38 — the `auth.*` hole, and what it says about regulatory AI (2026-12-15)
+
+> Measured 2026-12-15. Repo figures measured directly via
+> `search/repositories`; existence via `git ls-remote --exit-code`;
+> licences fetched and hashed, never read from API metadata.
+
+**14.1 — The headline, and it is a structural one.** ISO 20022's regulatory
+messages (`auth.*`) have **zero purpose-built open repositories**. Not few —
+zero. Meanwhile the *payment* messages of the same standard carry **913 ★**
+across 21 verified repos, and the **1987 card format next door (ISO 8583)
+carries 2,766 ★**. A forty-year-old binary protocol that no regulator ever
+mandated be open has, in round numbers, **infinitely more** open substrate than
+the modern many-party regulatory format designed in the open. See `38.1`/`38.2`.
+
+**14.2 — What that kills.** The hypothesis this KB has been carrying since pass
+37 — *the open tier tracks the number of independent parties that must agree on
+the same bytes* — **does not survive.** `auth.*` has the same many-party
+structure as `pacs.*`, inside the same schema, published by the same body, and
+it has nothing. **What tracks the open tier is where the money is**, which is
+the blunter rival hypothesis and the one now standing.
+
+**14.3 — The practical form of the hole: non-separability.** The `auth.*` code
+that does exist is a *subdirectory* of libraries built for payments
+(`prowide-iso20022`, Apache-2.0, 239 ★; `fgrid/iso20022`, MIT, 29 ★;
+`iso20022tpl`, Apache-2.0, 6 ★; `iso20022-playset`, **GPL-3.0**, 3 ★). **You
+cannot adopt regulatory-message tooling without adopting a payment library, so
+the payment library's licence decides your regulatory capability's licence.**
+That is a sentence worth saying out loud in a scoping call.
+
+**14.4 — Where the market actually is.** SWIFT's November 2026 ISO 20022
+deadline is reported to reject cross-border messages carrying unstructured
+address data, with **~65 % of messages still non-compliant** as of the
+reporting — a single trade-blog figure this pass could **not** confirm against
+SWIFT primary guidance, so it is carried as **unverified**. J.P. Morgan reports
+its own early adoption improved straight-through processing and cut
+false-positive screening hits. The IMF published *How Agentic AI Will Reshape
+Payments* in April 2026. **The demand signal is on enrichment, repair and
+reconciliation of payment messages — precisely the half of the standard that
+already has 913 ★ of substrate.** Nobody is building for the reporting half,
+including the people obliged to file it.
+
+**14.5 — Regulatory posture, corrected and dated.** US: the Fed/OCC/FDIC
+revised model-risk guidance landed **2026-04-17** (SR 26-2, OCC Bulletin
+2026-13, FDIC FIL-15-2026), and **generative and agentic AI are explicitly out
+of its scope**, with a September 2026 proposal to replace it again and sources
+disagreeing on whether April was a replacement or an SR 11-7 amendment. EU: the
+AI Act's general application date is **2026-08-02**, with high-risk
+creditworthiness duties from **December 2027**; DORA has no AI chapter but
+reaches AI vendors as ICT third parties. Singapore: MAS issued **Guidelines on
+AI Risk Management on 2026-10-07**, first sections effective **2027-10-07**, and
+**agentic AI is inside the binding perimeter** — the only regulator of the four
+regions where that is true. **This is the clearest regulatory-maturity ordering
+this KB has measured: APAC (binding) > EMEA (horizontal, phased) > NA (guidance,
+AI carved out) > LATAM (no finance-specific AI statute).**
+
+**14.6 — An instrument result that generalises past finance.** The MIT licence
+fingerprint — strip the title line in **both** spellings, strip the copyright
+line, then collapse whitespace — reproduced **9 / 9 at exactly `1,020 B` /
+`fe2a9817987f`** on a fresh plane with the recipe **fixed in advance** for the
+first time (`38.3`). Pass 37 reached 9/9 only by patching its own regex
+mid-pass. **A licence can now be identified by bytes without trusting any API's
+`license.spdx_id` field** — which matters because this pass found two FINOS
+repositories totalling **452 ★ reporting `NOASSERTION`** (`38.9`).

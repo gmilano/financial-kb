@@ -9,6 +9,61 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 38)
+
+**Plane: a many-party format with NO commercial constituency** — ISO 20022's
+`auth.*` regulatory messages, with the ISO 8583 card rail as the second half.
+Run because pass 37 nominated it **by name**, unchanged, to attack a hypothesis
+pass 37 had fitted to its own wreckage.
+
+🥇🥇🥇 **THE AGENT TIER ON THIS PLANE IS 10 ★ AND TWO OF ITS SEVEN MEMBERS
+CANNOT BE SHIPPED.** `38.1`. Seven on-plane tools exist and all seven were
+certified: `iso20022-playset` (GPL-3.0, 3 ★), `iso20022tpl` (Apache-2.0, 6 ★,
+unmaintained since 2021), `regulated-reporting-mcp` (MIT, 0 ★),
+`reglab-regulatory-agents` (NOASSERTION, 0 ★), `mcp-banxico-sie` (MIT, 0 ★),
+`bacentools` (Apache-2.0, 1 ★), `zengin4j` (Apache-2.0, 0 ★). **Pass 37's plane
+had 82 ★; the card rail next door has 2,766 ★. This is the thinnest agent tier
+this KB has ever published, and it is thin on the half of a standard that
+regulators themselves designed.**
+
+🥇🥇 **THE ONE TOOL THAT TOUCHES `auth.*` IS THE ONE WE CANNOT USE.**
+`L0C4RD/iso20022-playset` is the only artefact anywhere that exposes
+`auth.016.001.03` / `auth.017.001.02` for hands-on work, and it is **GPL-3.0**.
+📌 **The most useful thing on a plane and the shippable thing on a plane are
+different objects, and a star-ranked shortlist cannot tell them apart.**
+
+🥇 **THE DEMOTED `grep`-THE-KB RULE PAID — AND MY REASON FOR EXPECTING IT TO PAY
+WAS WRONG.** `38.6`. Sealed: `auth` is a generic token, therefore `3041-R3`
+pays here. It paid: **seven repos this pass's censuses scored absent are already
+in this KB**, headed by **`moov-io/rtp20022` (Apache-2.0, 90 ★, pushed today)**,
+which would have ranked **second** in the `iso20022 in:name` census. 🔴 **But the
+mechanism is not genericity. It is SUFFIX TOKENISATION: `rtp20022` and
+`fedwire20022` do not contain the token `iso20022` at all.** Right call, wrong
+mechanism — **the `P8` pattern, found this time inside a prediction that was not
+even about mechanisms.** Declared rather than banked.
+
+🔴 **`dbett4/regulated-reporting-mcp` (MIT, 0 ★) was returned by NO census this
+pass ran** and sits in this KB already. It is the single concrete repayment of
+the grep rule, and it is a 0 ★ repo — **the rule pays in coverage, not in mass.**
+
+**Censuses, with the contaminant named in advance (`38.5`, HIT — first time in
+five passes).** `auth in:name` = **728,996**, drowned by
+*authentication/authorization*: a **fifth contamination kind, STANDARD-ABBREVIATION
+COLLISION**, where the token is the universal short form of an unrelated
+technical word — not a homograph (`emir`), not a given name, not a bare prefix
+(`mifir`→`MiFirma`), not a sponge. `auth.016 OR auth.017 OR auth.018` = 43
+results, **43/43 off-domain** (`evollard-auth-016`, `018auth-yhtwebm`).
+`8583 in:name` = **1,391 and the head is clean** — all six top repos are genuine
+ISO 8583, as sealed. 🔴 **Caveat published with the HIT: the 596-repo tail
+between `8583` (1,391) and `iso8583` (795) was not inspected.**
+
+**Existence: 51/51 certified** with `git ls-remote --exit-code`, controls
+(2 real / 2 invented) run **before** any verdict. 🔴 **`curl -sI` returned
+HTTP 403 for all four controls — real and invented alike (`38.4`)** — so the
+channel is a **blanket refusal, not a false positive**, and would classify every
+repo on this plane identically. **Prohibited as an existence gate for a 5th
+consecutive pass.**
+
 ## 2026-12-15 (pass 37)
 
 **Plane: a reading duty with NO ACTIVIST CONSTITUENCY** — ISO 20022 CBPR+

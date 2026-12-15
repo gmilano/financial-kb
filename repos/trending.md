@@ -9,6 +9,70 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 38)
+
+**Substrate and licence movement on the ISO 20022 `auth.*` / ISO 8583 plane.**
+Licences **fetched from `raw.githubusercontent.com` and hashed**; existence from
+`git ls-remote --exit-code`, **51/51 certified** before anything was written.
+
+🥇🥇🥇 **THE DISCRIMINATOR LANDED, AND IT KILLED THE HYPOTHESIS THIS KB
+INHERITED.** `38.1`. Sealed before the first search: `auth.*` vs `pacs.*`,
+**same standard, same schema, same many-party structure, ~no money on
+`auth.*`** — H-C (interoperation pressure) predicted comparable, H-D (commercial
+volume) predicted a desert.
+
+> **Measured: `auth.*` purpose-built substrate = 0 repos, 0 ★.
+> `pacs`/`pain`/`camt` purpose-built substrate = 913 ★ across 21 verified
+> repos.** Ratio **0.0 %**, against a sealed HIT frontier of < 10 %.
+
+**H-C is dead. The open tier tracks the MONEY, not the number of parties.**
+
+🥇🥇 **AND THE SEALED FRONTIER COULD NOT HAVE EXPRESSED THE REAL ANSWER.**
+`auth.*` is not thin. It is **NON-SEPARABLE**: the `auth.*` code that exists is a
+*subdirectory* of payment libraries — `prowide-iso20022` (Apache-2.0, 239 ★),
+`fgrid/iso20022` (MIT, 29 ★), `iso20022tpl` (Apache-2.0, 6 ★),
+`iso20022-playset` (**GPL-3.0**, 3 ★). **Under the alternative frontier** —
+counting a library that *covers* `auth.*` as `auth.*` substrate — the ratio is
+**277 / 913 = 30.3 %, inside the 10–50 % band this pass declared INDETERMINATE
+in advance and will not reinterpret** (`3040-R5`, `3041-R2`). 🔴 **Mass floor,
+per rule 3: the `auth.*` head is 0 ★ because the side is EMPTY; under the
+embedded frontier its "head" is 239 ★ of a library whose purpose is payments.
+A tier with no repo of its own has no head, and a two-sided frontier cannot say
+so — declared as instrument defect (1).**
+
+🥇🥇 **THE SECOND CUT AGREES, AND IT IS BRUTAL.** `38.2`. **ISO 8583 = 2,766 ★**
+across 15 verified repos — a **1987 binary card format** no regulator ever
+required to be open, with **no schema, no e-Repository and no publication
+mandate** — against **0 ★** for the modern, openly-designed, many-party
+regulatory sibling. **Two independent cuts, same direction, same pass.**
+
+🥇 **THE LICENCE CONSTANT REPRODUCED 9/9 WITH THE RECIPE FIXED IN ADVANCE.**
+`38.3`. Strip the title line in **both** spellings (`MIT License` /
+`The MIT License (MIT)`), strip the copyright line, collapse whitespace:
+**`1,020 B` / `fe2a9817987f` in 9 of 9** on a fresh plane
+(`iso20022.js`, `fgrid/iso20022`, `iso20022-generator`,
+`ISO8583-Message-Client-java`, `jmeter-iso8583`, `isox`, `mcp-banxico-sie`,
+`CapitalOneHackMTY`, `pix-engenharia-reversa`). 🥇 **`fgrid/iso20022` was pass
+37's lone holdout at 1,042 B and now lands exactly on the constant — the
+title-spelling fix generalised out-of-sample.** First pass in three where the
+tool needed no patch mid-run.
+
+🥇 **LICENCE CORRECTIONS PUBLISHED, API METADATA CONTRADICTED BY BYTES.**
+`38.9`. **`finos/common-domain-model` (309 ★) and
+`finos/compliant-financial-infrastructure` (143 ★) both report `NOASSERTION`
+— 452 ★ of the FINOS estate a bank engagement would reach for, with no asserted
+grant.** Pass 37's "build from zero, and one of the two starting points has no
+licence" verdict **generalises past EMIR/MiFIR to the whole CDM lineage.**
+Separately: **`apache/fineract` is Apache-2.0, not MIT** (2,728 ★, pushed
+today), and **`openMF/web-app` is MPL-2.0** (408 ★) — *a different grant from
+the core it renders*, which no roundup this pass mentioned.
+
+🔴 **Star counts quoted by trade blogs this pass were all wrong, in the same
+direction.** `TauricResearch/TradingAgents` measured **126,410** (blogs: 124,800)
+Apache-2.0; `virattt/ai-hedge-fund` measured **65,128** MIT (blogs: 63,752 and
+49.6K); `AI4Finance-Foundation/FinRobot` **8,585** Apache-2.0. **Blogs undercount
+and lag; the API is the only citable channel.**
+
 ## 2026-12-15 (pass 37)
 
 **Substrate and licence movement on the ISO 20022 / transaction-reporting

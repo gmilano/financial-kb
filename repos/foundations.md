@@ -3710,3 +3710,49 @@ An EMIR/MiFIR reporting engagement is a BUILD from zero, and `finos/rune-dsl`
 plus `finos/common-domain-model` are the only credible starting points, one of
 which has no asserted licence.** Those are different prices and different
 risks, and nothing in a star count says so.
+
+## Pass 38 — foundations on the `auth.*` / card-rail plane (2026-12-15)
+
+All rows `git ls-remote`-certified before writing. **The division below is the
+point: the payment side has a foundation, the regulatory side has none.**
+
+### The payment side — real, permissive, maintained (the `pacs`/`pain`/`camt` half)
+
+| Repo | Licence | ★ | Last push | Why it is foundational |
+|---|---|---|---|---|
+| [svapnil/iso20022.js](https://github.com/svapnil/iso20022.js) | MIT | 394 | 2026-09-30 | The head of the whole plane. ACH, SEPA, FedNow, SWIFT and RTP initiations plus statement parsing, in TypeScript. MIT, read by bytes. |
+| [prowide/prowide-iso20022](https://github.com/prowide/prowide-iso20022) | Apache-2.0 | 239 | 2026-12-14 | The only library that models **all** ISO 20022 messages — and therefore the only permissive route to `auth.*` at all (`38.1`). Pushed yesterday. |
+| [moov-io/rtp20022](https://github.com/moov-io/rtp20022) | Apache-2.0 | 90 | 2026-12-15 | Real-Time Payments ISO 20022 messages in Go, pushed today. **Invisible to an `iso20022 in:name` census — the token is `rtp20022` (`38.6`).** |
+| [moov-io/iso20022](https://github.com/moov-io/iso20022) | Apache-2.0 | 78 | 2023-01-12 | The Go-language ISO 20022 base. Permissive, stable, **three years without a push** — a type source, not a live dependency. |
+| [sebastienrousseau/bankstatementparser](https://github.com/sebastienrousseau/bankstatementparser) | Apache-2.0 | 67 | 2026-12-13 | CAMT.053 / PAIN.001 / MT940 / BAI2 / OFX in one parser. The reconciliation ingest a bank engagement actually needs. |
+| [sebastienrousseau/pain001](https://github.com/sebastienrousseau/pain001) | Apache-2.0 | 49 | 2026-12-14 | Generates and validates `pain.001` v03–v12 and `pain.008` from CSV/SQL. Narrow, maintained, permissive. |
+| [moov-io/fedwire20022](https://github.com/moov-io/fedwire20022) | Apache-2.0 | 12 | 2026-12-10 | Fedwire ISO 20022 for US banks. Small, current, and **also invisible to the census token** (`38.6`). |
+| [Beneficial-Strategies/Iso20022Library](https://github.com/Beneficial-Strategies/Iso20022Library) | MIT | 12 | 2026-11-12 | The C# implementation. The only .NET entry point on the plane with a clean MIT grant. |
+
+### The card rail next door — bigger than the standard that replaced it
+
+| Repo | Licence | ★ | Last push | Why it is foundational |
+|---|---|---|---|---|
+| [jpos/jPOS](https://github.com/jpos/jPOS) | **AGPL-3.0** | 740 | 2026-12-14 | The reference ISO 8583 stack, 20+ years old and pushed yesterday. **AGPL-3.0: the single best-known asset on this plane is the one that infects a client deliverable.** |
+| [moov-io/iso8583](https://github.com/moov-io/iso8583) | Apache-2.0 | 544 | 2026-12-14 | The permissive answer to jPOS. Go marshal/unmarshal, actively maintained. **This is the row that decides a card engagement.** |
+| [kpavlov/jreactive-8583](https://github.com/kpavlov/jreactive-8583) | Apache-2.0 | 357 | 2026-12-11 | Netty-based ISO 8583 client and server for the JVM — the permissive path for a Java shop that would otherwise reach for jPOS. |
+| [juks/iso-8583-socket-queue](https://github.com/juks/iso-8583-socket-queue) | MIT | 216 | 2026-10-01 | A working ISO 8583 gateway, MIT. Rare: most gateways on this plane are copyleft or closed. |
+| [moov-io/iso8583-connection](https://github.com/moov-io/iso8583-connection) | Apache-2.0 | 122 | 2026-12-15 | Connection handling, binary framing and message matching — the part teams underestimate. Pushed today. |
+
+**Thirteen rows, thirteen real repos**, all certified. No padding.
+
+🥇 **The licence asymmetry inverts between the two halves, and that is actionable.**
+On the card rail, **permissive mass = 1,188 ★** (moov-io 544 + 122, juks 216,
+imohsenb 135, zemuldo 92, jmeter 79) **beats copyleft mass = 868 ★** (jPOS 740 +
+jPOS-EE 128). That is the **opposite** of pass 37's verticals finding
+(1,087 permissive vs 1,511 copyleft). **On this plane the famous repo is the
+copyleft one and the permissive one is better maintained — star-ranked selection
+picks exactly wrong, and discovers it at contract review.**
+
+🔴 **The regulatory side has no foundations table because it has no
+foundations.** `auth.*` has **zero purpose-built repositories** (`38.1`). An
+`auth.*` engagement is not a build-from-zero on top of libraries, as EMIR/MiFIR
+was in pass 37 — it is a build-from-zero on top of **a payment library whose
+licence you inherit**. The only all-message library is `prowide-iso20022`
+(Apache-2.0); the only `auth.*`-aware *tool* is GPL-3.0. **Price the plane as:
+Apache-2.0 base, plus schema work nobody has done in public.**
