@@ -9035,3 +9035,113 @@ that named a Turkish homograph where the actual contaminant was **substring
 matching on `sem`**. 📌 **Both are the same lesson: in this domain the
 instrument's vocabulary is a bigger error source than the instrument's
 arithmetic.**
+
+## Pass 40 (2026-12-15) — the retail claims plane: the definition decides the verdict, twice running
+
+**Sealed envelope** `compose/predictions_pass40.md`, `f420e1225498`, 10,378 B,
+written `2026-12-15T20:35:47Z` **before the first search**, re-verified with
+`cmp` against a copy held outside the repository before this section was written.
+
+### The magnitude, and the number that contradicts it
+
+**Purpose-built on-plane substrate = 973 ★ across 21 verified repos**, against
+this KB's own payments baseline of **913 ★ across 21 repos** (pass 38). That is
+**106.6 %** — retail claims has *marginally more* purpose-built open substrate
+than retail payments, measured the same way, and by coincidence across the
+**same number of repositories**.
+
+🔴 **Published alternative frontier, as the standing rule requires, and it
+inverts the verdict.** Of those 973 ★:
+
+| Class | ★ | Share |
+|---|---|---|
+| ML notebooks / portfolio projects / awesome-lists | 420 | **43.2 %** |
+| Agentic apps | 294 | 30.2 % |
+| Reference architectures and hackathon kits | 132 | 13.6 % |
+| **Deployable platform substrate (all)** | **127** | **13.1 %** |
+| **…of which MAINTAINED** (`LatticePolicy` + openIDL) | **19** | **2.1 %** |
+
+⇒ **Under the sealed definition the plane is fat (106.6 %). Under "maintained,
+deployable platform only" it is 2.1 % — a clean desert.** 🥇 **The verdict is
+decided by what counts as substrate, not by arithmetic. This is the SECOND
+CONSECUTIVE PASS where the definition fixed before the data determined the
+answer** (pass 39: purpose-built vs coverage, 5.6 % vs 67.8 %). 📌 **That is now
+a property of this KB's method, not an accident of two planes, and it should be
+stated in every engagement: "how much open substrate exists" is not answerable
+without saying what a Kaggle notebook counts for.**
+
+🔴 **Mass floor, declared:** head **285 ★**; the maintained platform tier is
+**19 ★**; `fnol`'s entire population tops out at **2 ★**. **Distrust every
+proportion on this page, including the ones computed above.**
+
+### Hypothesis state after this pass
+
+**H-E (the open tier tracks permissionless access) SURVIVES on the sealed
+definition and I predicted it would die.** Retail claims is permissionless at
+the app layer and the app layer is where all the mass is — 43.2 % notebooks plus
+30.2 % agentic apps is **73.4 % of the plane sitting exactly where anyone may
+build without asking anyone.** Meanwhile the **gated** interchange layer (ACORD,
+membership + paid programmes; openIDL, 1 ★) is **0.6 % of the plane**. **Inside
+one industry, with the economic activity held constant, the permissionless layer
+outweighs the gated layer by more than 100 : 1.** That is the prediction H-E
+makes and it is the first time this KB has tested it with the industry fixed and
+only the access regime varying.
+
+🔴 **But H-E survives in a weakened form and the weakening is the finding.**
+What the permissionless layer actually produced is **notebooks**, not reusable
+substrate. **Permissionless access predicts the COUNT and the STAR MASS of open
+artefacts; it does not predict that any of them can be deployed.** 📌 **The
+refinement, stated so it can be attacked: access governs how much gets WRITTEN;
+something else governs how much gets MAINTAINED. Pass 41 should attack the
+second term, because this pass cannot distinguish "nobody needs it" from "nobody
+can get the data to make it real".**
+
+🥇 **H-F (the open tier tracks data obtainability) IS DEAD ON ITS FIRST OUTING,
+and I am publishing that instead of patching it.** Sealed frontier: ≥ 6 of the
+top 10 purpose-built repos **PUBLIC-DATASET-BORN**. **Measured 3 of 10** —
+`agentic-claims-adjudication-aws` (Kaggle), `kaggle-allstate-claims-severity`
+(Kaggle/Allstate), `Auto-Insurance-Fraud-Detection` (Kaggle). Even counting the
+one ambiguous case *and* the one unmeasurable case as positives the ceiling is
+**5 of 10**, which never reaches the frontier. **H-F was fitted to pass 39's
+wreckage, it was declared as fitted in the sealed text, it was given one chance
+to earn standing, and it failed. It is not carried forward.**
+
+🔴 **False-negative check that changes a cell:** `krishnaik06/InsuranceFraudDetection`
+(40 ★) has a **25-byte README**, so its "no public dataset" reading is a
+**NON-MEASUREMENT, not a negative**, and is recorded as unmeasurable rather than
+counted. **A grep over a document that does not exist returns the same zero as a
+grep over a document that says no.**
+
+### Census mechanisms — counted BEFORE naming, per pass 39 defect 2
+
+| Term | Results | Head | Mechanism |
+|---|---|---|---|
+| `claim in:name` | **49,432** | `vogler/free-games-claimer` 4,589 ★ | **Free-game promotion claiming** (3 of the top 4 are Epic Games freebie claimers) |
+| `claims in:name` | **17,913** | `supabase-community/supabase-custom-claims` 677 ★ | **JWT/OIDC auth claims** |
+| `airdrop in:name` | 13,563 | — | large, but **not** the contaminant of `claim` |
+| `fnol in:name` | **376** | `Fnold/fnoldrenaline` 2 ★ (a comic) | **`fnol` ⊂ the handle `Fnold`** |
+| `subrogation in:name` | **35** | — | small and clean |
+| `loss-adjuster in:name` | **5** | — | effectively empty |
+| `zorbnax` / `qwyxjlum` (invented) | **0 / 0** | — | index responding correctly |
+
+🥇 **`claim` carries at least FOUR live senses and insurance is in none of the
+top five of either spelling:** free-game claiming, the acronym `CLAIMED`
+(`claimed-framework/claimed`, 2,302 ★ Apache-2.0), JWT auth claims, and
+Minecraft chunk claims (`thexaero/open-parties-and-claims`, 130 ★). **Insurance
+first appears at rank 2 of the PLURAL only** (`agentic-claims-adjudication-aws`,
+285 ★) **and nowhere in the singular's top 5.**
+
+📌 **New contaminant kind, named on counted evidence: the ADJACENT-INDUSTRY
+VERB** — the contaminant shares the word's **ordinary sense**, not its spelling
+or its language. `claim` is not a homograph, not an acronym collision and not a
+handle substring: everyone claiming a free game is using the word correctly.
+**This is the sixth kind and the first that cannot be defended against by
+spelling discipline.**
+
+🔴 **And the instance I sealed was WRONG.** I predicted the contaminant would be
+**crypto token claiming**; it is **gaming freebie claiming** — and `airdrop`'s
+13,563 repos, though real, do not head the census. **Third consecutive pass in
+which the KIND was named right and the INSTANCE named wrong.** 📌 **That is no
+longer a slip, it is a measured tendency of this author: the generative story
+("crypto claims tokens") is reached for before the count. The counts were
+available for the price of four API calls and I sealed the story anyway.**

@@ -2536,3 +2536,46 @@ that way.
 ledger frequently cited in 2026 lists) returned **ABSENT from
 `git ls-remote --exit-code`** and is therefore **not certifiable from this
 session and not published.** Fewer real rows beat padding.
+
+## Pass 40 (2026-12-15) — retail insurance claims: what can actually be customised
+
+Real systems on this plane, with the licence that governs what Globant may do
+with them. Verified PRESENT; licences hashed from the file, not read from
+metadata.
+
+| Platform | Repo | ★ | Licence | Maintained | What it gives an engagement |
+|---|---|---|---|---|---|
+| **OpenL Tablets BRMS** | `github.com/openl-tablets/openl-tablets` | 214 | **LGPL-3.0** | **Yes — pushed 2026-12-15** | Decision-table rules engine. Business-readable rating, eligibility and adjudication rules in spreadsheets, versioned and testable. The closest thing on this plane to a production component |
+| **LatticePolicy** | `github.com/kishorjakkula/LatticePolicy` | 13 | **Apache-2.0** | **Yes — pushed 2026-12-14** | P&C underwriting + multi-tenant policy administration framework. Permissive, so it can be embedded and closed |
+| **Open Insurance Platform** | `github.com/aposin/openinsuranceplatform` | 94 | **Apache-2.0** | **No — 2019-11-27** | Core insurance platform (policy, product, reporting, B2C/B2B). A reference model to read, not a base to deploy |
+| **openIDL** | `github.com/openidl-org/openidl-main` | 1 | **Apache-2.0** | **No — 2023-12-28** | Regulatory/statistical reporting ledger, AAIS + Linux Foundation. The only openly licensed interchange-layer asset that exists |
+| **AWS claims reference architecture** | `github.com/aws-samples/serverless-eda-insurance-claims-processing` | 64 | **MIT-0** | — | Event-driven claims pipeline; MIT-0 removes even the attribution obligation |
+
+**Five rows, five real systems.**
+
+🔴 **DO NOT START FROM OPENKODA ON THE STRENGTH OF ITS LICENCE.** The platform
+marketed as *"Openkoda Core … under the MIT license"* resolves to
+`openkoda/openkoda` and `superkoda/superkoda`, which are **README-only
+repositories at the same commit with no licence file in either tree** (see
+`repos/trending.md` this pass). **It may well be a good product; it is not, on
+this evidence, an open-source starting point.** Treat it as a commercial vendor
+and price it as one.
+
+📌 **The honest shape of this plane for a studio.** Retail claims has **no Odoo**
+and **no OpenMRS** — there is no mature, permissive, maintained, full-stack
+system to customise. What exists is:
+
+1. **A rules engine that works** (OpenL Tablets) — but **LGPL-3.0**, so the
+   engine and its tables carry reciprocity while dynamic linking stays clean.
+2. **A permissive policy-admin skeleton** (LatticePolicy, 13 ★) — new, small,
+   and the only one; a base to extend, not a product to configure.
+3. **A reference architecture** (AWS, MIT-0) for the event pipeline.
+4. **An interchange standard that is institutionally blessed and practically
+   dead** (openIDL, 1 ★).
+
+⇒ **The claims engagement is a BUILD, and the only genuinely reusable pieces are
+the rules layer and the event pipeline.** That is a materially different offer
+from "configure the open platform", and quoting it as the latter is how the
+estimate goes wrong. **The interchange format remains a BUY** — ACORD membership
+and paid programmes, exactly as this KB recorded in earlier passes, and nothing
+measured this pass changes it.

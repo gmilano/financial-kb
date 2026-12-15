@@ -3429,3 +3429,45 @@ all resolve to `97d575ea360144bafb71e986040f27f9df5d6cef`, and the repo is dated
 famous one, compare `git ls-remote HEAD` across the old and new paths. Identical
 HEAD = rename. It is the only rename-vs-squat discriminator available to a
 session whose direct metadata endpoint is denied.**
+
+## Pass 40 (2026-12-15) — retail insurance claims: the agentic tier is real, and it is one repo deep
+
+**Plane:** retail motor and home claims, FNOL → adjudication → indemnity.
+Sealed before the first search (`compose/predictions_pass40.md`,
+`f420e1225498`, 10,378 B).
+
+Agents verified by `git ls-remote --exit-code` after **2 real / 2 invented
+controls** (`torvalds/linux` PRESENT, `openl-tablets/openl-tablets` PRESENT,
+`gmilano/zzz-not-a-real-repo-40` rc=128, `nobody/qwyxjlum-invented` rc=128).
+Licences read by **fetching and hashing the file**, never from API metadata.
+
+| Agent / asset | Repo | ★ | Licence | Last push | What it does |
+|---|---|---|---|---|---|
+| Agentic claims adjudication (motor) | `github.com/anandapurva55/agentic-claims-adjudication-aws` | 285 | **MIT** (hashed) | 2026-12-14 | Full-stack multi-agent motor claims adjudication on AWS: Bedrock, Strands agents, QLoRA, RAG, MCP, AgentCore memory, guardrails, human-in-the-loop. React/FastAPI/CDK |
+| Claims-processing agent challenges | `github.com/martaldsantos/agentic-ai-hack` | 68 | **MIT** (hashed) | 2025-09-23 | Hackathon challenge set for multi-agent systems on Azure AI, built around insurance claim processing workflows and agent coordination |
+| Claims fraud triage | `github.com/pranav-358/RiskRadar_1` | 33 | **MIT** (hashed) | — | Fraud insurance claim detection system |
+| Niche underwriting agent skill | `github.com/dungnotnull/niche-insurance-underwriting-automation-agent-skill` | 5 | **MIT** (hashed) | 2026-07-01 | Automated InsurTech underwriter; scores and prices niche risks (agri/weather/cyber) |
+| Agentic claims + appointment workflow | `github.com/viczommers/Tempus-Cura` | 4 | **MIT** (hashed) | 2026-03-30 | Agentic workflow for InsurTech: claims processing and appointment booking |
+| FNOL extraction + routing | `github.com/SANKETBARDE/FNOL_Claim_Extraction` | 2 | NONE | — | FNOL claim extraction and routing, React/FastAPI |
+| FNOL assistant (LLM) | `github.com/Rakshitha-a18/llm-fnol-assistant` | 2 | NONE | — | LLM assistant for first notice of loss |
+
+**Seven rows, seven real repos.** Five carry a licence file that hashes to the
+MIT constant; two carry none and are listed as NONE rather than assumed.
+
+🔴 **The distribution is a needle and must be quoted as one.** The agentic tier
+on this plane is **285 ★ in its head and 112 ★ in its entire tail** — the head
+is **71.8 %** of the agentic mass. `anandapurva55/agentic-claims-adjudication-aws`
+is, on this measurement, **the open agentic claims stack**; there is no second
+one. An engagement that assumes a field of interchangeable agents is pricing a
+field that does not exist.
+
+🥇 **It is also the only on-plane agent that names motor specifically**, which
+matters because the sealed plane was motor and home and every other agentic
+asset here is line-agnostic. **For a motor claims engagement this repo is the
+starting point by default, not by comparison.**
+
+📌 **FNOL is where the agents are being written right now and where the stars
+are not.** Both FNOL assets are 2 ★ and unlicensed, and the whole `fnol`
+population tops out at **2 ★** (census below in `intel/trends.md`). **Globant
+can own this corner outright for the cost of one engagement — there is no
+incumbent to displace, only an absence to fill.**

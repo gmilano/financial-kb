@@ -9,6 +9,62 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 40)
+
+**Plane: retail insurance claims (motor/home).**
+
+**Moved this week, on-plane:**
+
+- `openl-tablets/openl-tablets` — **214 ★, LGPL-3.0, pushed 2026-12-15 (today)**.
+  The only maintained rules engine on this plane. **Licence corrected in this
+  pass: LGPL-3.0, not Apache-2.0.**
+- `kishorjakkula/LatticePolicy` — **13 ★, Apache-2.0, pushed 2026-12-14**. P&C
+  underwriting + multi-tenant policy administration. **New to this KB, and the
+  only maintained permissive policy-admin substrate located.**
+- `anandapurva55/agentic-claims-adjudication-aws` — 285 ★, MIT, pushed
+  2026-12-14.
+- `papaya-insurtech/pumpkin` — 8 ★, **no licence**, pushed 2026-12-04.
+
+**Measured and NOT moving:** `aposin/openinsuranceplatform` (94 ★, Apache-2.0,
+2019-11-27), `euricsanti/insurance-crm` (14 ★, MIT, 2019-02-15),
+`openidl-org/openidl-main` (1 ★, Apache-2.0, 2023-12-28).
+
+🥇 **FINDING OF THE PASS — a 1,037 ★ "open source insurance platform" that
+publishes no code.** `superkoda/superkoda` (1,037 ★, **no licence**, pushed
+2026-10-23) and `openkoda/openkoda` sit at the **identical HEAD commit
+`5f62772927d0`**, and a blobless clone of both shows each contains **exactly one
+file — `README.md`, 2,080 B, byte-identical between them** — with **no LICENSE,
+COPYING or NOTICE anywhere in either tree**. The README says the repository
+*"will be used by the [superkoda.com] platform"*. Vendor marketing and a
+founders' Hacker News post both state that *"Openkoda Core is freely available
+on GitHub under the MIT license"*; **no web result mentions a Superkoda rebrand
+at all.** ⇒ **The most-starred openly-marketed insurance platform in this census
+ships a placeholder. The MIT claim is vendor-sourced and is NOT supported by any
+file in either repository.** 📌 **Not published as an MIT option. Any engagement
+that was going to start from "Openkoda Core, MIT" must get the licence in
+writing from the vendor first.**
+
+🔧 **AND THIS BREAKS A STANDING INSTRUMENT I INHERITED.** Pass 39 established
+**"HEAD-commit identity is the rename-vs-squat discriminator"** for a session
+with no direct metadata endpoint. **It is not.** A fork shares its parent's HEAD
+exactly as a rename does, and **two near-empty repos share a HEAD for the
+trivial reason that there is almost nothing in them to differ about.** Here HEAD
+identity is satisfied and tells us nothing about which name came first.
+📌 **Corrected instrument: HEAD identity proves CONTENT identity, not lineage.
+It is only a lineage discriminator when the tree is large enough that identity
+is improbable — so it must be quoted together with the tree size, which pass 39
+did not do and this pass nearly repeated.**
+
+🔴 **Sponge repos reproduce in a fourth industry, and now with a visible tell.**
+Four repos matched on-plane censuses with no on-plane content:
+`jettbrains/-L-` (179 ★, a 2019 W3C report dump) appeared in **two** separate
+censuses, `Rastaman4e/-1` (85 ★, NiceHash terms of service),
+`kreem007/-kreem07` (36 ★, a credential-looking dump) and
+`lensback940701/Evidence-Bound-Press-Conference-Revision-Skill` (286 ★, academic
+revision tooling) headed `claims processing`. 🥇 **Three of the four have names
+beginning with `-` and consisting of junk** — a cheap pre-filter this KB did not
+previously have.
+
 ## 2026-12-15 (pass 39)
 
 **Substrate and licence movement on the securities post-trade settlement plane.**

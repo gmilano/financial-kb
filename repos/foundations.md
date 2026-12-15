@@ -3843,3 +3843,63 @@ starts from T-REX inherits GPL-3.0 on the contracts; starting from CMTAT
 inherits MPL-2.0 file-level copyleft. **There is no permissive reference
 implementation of a regulated security token.** That sentence is the whole
 licence advisory for this plane.
+
+## Pass 40 (2026-12-15) — retail insurance claims foundations: a maintained rules engine, two stale platforms, and a dead standard
+
+Foundational substrate for retail motor/home claims. All verified
+`git ls-remote --exit-code` PRESENT after 2 real / 2 invented controls.
+
+| Repo | ★ | Licence | Last push | Role on the plane |
+|---|---|---|---|---|
+| `github.com/openl-tablets/openl-tablets` | 214 | **LGPL-3.0** | **2026-12-15** | OpenL Tablets BRMS — decision-table rules engine, the de-facto open rating/adjudication rules layer in insurance. **Maintained: pushed the day of this pass** |
+| `github.com/aposin/openinsuranceplatform` | 94 | **Apache-2.0** | 2019-11-27 | Open Insurance Platform — core insurance platform covering policy, product and reporting across B2C/B2B. **Stale 7 years** |
+| `github.com/aws-samples/serverless-eda-insurance-claims-processing` | 64 | **MIT-0** | — | Event-driven serverless reference architecture for insurance claims processing |
+| `github.com/euricsanti/insurance-crm` | 14 | **MIT** (hashed) | 2019-02-15 | Laravel insurance CRM with policy administration. **Stale** |
+| `github.com/kishorjakkula/LatticePolicy` | 13 | **Apache-2.0** | **2026-12-14** | P&C insurance policy underwriting + multi-tenant policy administration framework. **The only maintained, permissively licensed policy-admin substrate found** |
+| `github.com/openidl-org/openidl-data-specification` | 5 | NOASSERTION | 2026-06-15 | openIDL data specification — carrier/regulator statistical reporting schema |
+| `github.com/openidl-org/openidl-main` | 1 | **Apache-2.0** | 2023-12-28 | openIDL monorepo (Linux Foundation + AAIS) — regulatory reporting ledger |
+
+**Seven rows, all real, all verified.** The minimum of five is met with real
+repos and no padding.
+
+🥇 **HEADLINE — the Linux Foundation's open insurance data project is a 1 ★
+repository whose own README says it is not finished being open-sourced.**
+`openidl-org/openidl-main` is the monorepo of **openIDL**, the Open Insurance
+Data Link, backed by **AAIS** (a licensed statistical agent) and the **Linux
+Foundation** — confirmed from the `openidl-data-specification` README, which
+names the Linux Foundation and describes bringing *"insurers, regulators, and
+technology partners together"*. Measured: **1 ★, Apache-2.0, last push
+2023-12-28**, and the README reads:
+
+> *"there is a backlog of work necessary to get everything running from github
+> as open source."*
+
+⇒ **The interchange layer of retail insurance has exactly one openly licensed
+member, it is institutionally sponsored at the highest level available, and it
+is 1 ★ and three years cold.** 📌 **Institutional sponsorship does not produce
+open substrate. This is the cleanest counter-example this KB owns to the
+assumption that a Linux Foundation badge implies a living project — and it was
+found only because the plane was defined to include the interchange layer, not
+just the apps.**
+
+🔴 **Licence correction, published against a widely repeated claim.**
+**OpenL Tablets is LGPL-3.0, not Apache-2.0.** It is the one maintained rules
+engine on this plane and the copyleft matters: LGPL-3.0 permits dynamic linking
+from proprietary code but **the rule tables and any modification to the engine
+carry reciprocity**. For a carrier engagement that means the engine may be
+embedded, but **a forked and modified OpenL must be published**. That is a
+contract decision, not a build detail, and it is the single most consequential
+licence fact on this plane.
+
+🔴 **Two of the three platform-layer repos are unmaintained** (2019-11-27 and
+2019-02-15). **The maintained, permissively licensed, deployable platform
+substrate for retail claims is `LatticePolicy` at 13 ★, pushed the day before
+this pass, plus openIDL's 6 ★ — nineteen stars in total.** Mass floor declared:
+**distrust every proportion computed on this plane, including the ones in this
+pass.**
+
+📌 **`aposin` is placed in EMEA on evidence, not inference:** the organisation
+is a **Vienna-based association** promoting open-source insurance software and
+open interface standards, and the platform traces to **Allianz SE's** 2017 open
+insurance core initiative. That is the only platform-layer asset on this plane
+with a named institutional parent in any region.

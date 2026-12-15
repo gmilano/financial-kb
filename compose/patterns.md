@@ -7583,3 +7583,103 @@ declared.**
 parsing/ledger base, a copyleft or unlicensed domain model, and an agent layer
 that does not exist in public.** The studio's margin is in the third; the
 licence risk is all in the second.
+
+## Pass 40 (2026-12-15) — retail claims recipes: wire the rules engine to the agent, not the agent to the carrier
+
+Every component below was verified PRESENT this pass and its licence hashed
+from the file. Star counts and licences as measured 2026-12-15.
+
+### Pattern 40.1 — Motor FNOL-to-adjudication, permissive end to end
+
+**Problem.** A motor carrier wants AI-assisted FNOL intake and first-pass
+adjudication, and will not accept copyleft in the delivered artefact.
+
+**Recipe.**
+
+1. **Agent layer:** fork `anandapurva55/agentic-claims-adjudication-aws`
+   (**285 ★, MIT**, pushed 2026-12-14) — Bedrock + Strands agents, RAG,
+   AgentCore memory, guardrails and a human-in-the-loop step already wired, with
+   React/FastAPI/CDK scaffolding. **MIT, so the derivative stays closed.**
+2. **Event pipeline:** lift the topology from
+   `aws-samples/serverless-eda-insurance-claims-processing` (**64 ★, MIT-0**).
+   MIT-0 drops even the attribution requirement, so it can be absorbed wholesale.
+3. **Policy/product model:** extend `kishorjakkula/LatticePolicy`
+   (**13 ★, Apache-2.0**, pushed 2026-12-14) for multi-tenant policy
+   administration. **Apache-2.0 brings an explicit patent grant**, which matters
+   because rating logic is the most patent-exposed layer in insurance.
+4. **Rules:** **do NOT embed OpenL Tablets here** — see 40.2. For a
+   permissive-only deliverable, implement eligibility and reserve rules directly
+   against the LatticePolicy model.
+5. **Damage assessment:** treat as a **build**. The 91 ★
+   `louisyuzhe/car-damage-detector` is trained on **68 images total**
+   (50 train / 16 validation / 2 test, per its own README) and is NOASSERTION.
+   **It is a demonstration, not a model; quote annotation of a real corpus.**
+
+**Licence envelope:** MIT + MIT-0 + Apache-2.0. **No reciprocity anywhere.**
+
+### Pattern 40.2 — Where OpenL Tablets belongs, and the one question to ask first
+
+**OpenL Tablets (214 ★, LGPL-3.0, pushed 2026-12-15)** is the only maintained
+rules engine on this plane and the correct choice whenever business-readable
+decision tables matter — which in rating and adjudication is almost always.
+
+**The LGPL-3.0 contract, stated plainly:**
+
+- **Dynamic linking from proprietary code is fine.** Run OpenL as a service or
+  link the unmodified library and the carrier's code stays closed.
+- **Modifying the engine triggers reciprocity.** A forked, patched OpenL must be
+  published under LGPL-3.0.
+- **The rule tables themselves are the carrier's data**, not derivative works of
+  the engine — but **this must be confirmed by counsel per jurisdiction, not
+  assumed from this note.**
+
+📌 **The question that decides the architecture, asked in week one: will we need
+to modify the engine, or only author tables on top of it?** Answer "tables only"
+and OpenL is free and correct. Answer "modify" and either the fork is published
+or the engine is replaced. **Discovering this in month six is a re-architecture.**
+
+### Pattern 40.3 — Regulatory/statistical reporting: openIDL is a specification, not a dependency
+
+**Problem.** A US carrier must file statistical data and wants to know whether
+the open industry rail is usable.
+
+**Recipe.** **Read `openidl-org/openidl-data-specification` (5 ★) for the
+schema; do NOT take `openidl-org/openidl-main` (1 ★, Apache-2.0) as a runtime
+dependency.** Its README states a backlog remains *"to get everything running
+from github as open source"* and it has not been pushed since **2023-12-28**.
+
+⇒ **Use openIDL as the data model and build the pipeline.** The AAIS/Linux
+Foundation sponsorship makes the *schema* a defensible choice with a regulator
+in the room; the *code* is not a going concern. **Price the pipeline as a build
+and the schema as free.**
+
+### Pattern 40.4 — The FNOL land-grab
+
+**Observation, not a recommendation dressed as one:** the entire `fnol`
+substrate is **≤ 2 ★ and unlicensed** (`SANKETBARDE/FNOL_Claim_Extraction`,
+`Rakshitha-a18/llm-fnol-assistant`), while FNOL is the step where claims
+economics are actually decided — triage accuracy at intake sets reserve
+accuracy downstream.
+
+**Recipe.** Build an FNOL intake agent (multimodal: photo, voice, free text →
+structured loss record), license it **Apache-2.0**, and publish it. There is **no
+incumbent to displace on this plane — only an absence.** 🔴 **Caveat that must
+travel with this pattern: an absence at 2 ★ may mean nobody has built it, or it
+may mean carriers build it in-house and never publish. This pass cannot tell
+those apart**, and the second reading would make the land-grab worthless.
+**Validate against one carrier before investing.**
+
+### Pattern 40.5 — What NOT to build on
+
+🔴 **Openkoda / Superkoda.** Marketed as an MIT-licensed insurance platform;
+measured as **two README-only repositories at the identical commit
+`5f62772927d0` with no licence file in either tree**. **Get the licence in
+writing before any estimate rests on it.**
+
+🔴 **`aposin/openinsuranceplatform` (94 ★, Apache-2.0)** — read it as Allianz's
+reference model for a core insurance domain; **do not deploy it.** Last push
+**2019-11-27**.
+
+🔴 **ACORD** remains **BUY**, unchanged from this KB's earlier passes:
+membership and paid programmes, best open implementation 8 ★ and last pushed
+2017.

@@ -1984,6 +1984,60 @@ session.** Owner handles are not regional evidence and this KB does not treat
 them as such. **What is placed in NA is the regulation and the market, not the
 code.**
 
+
+#### Pass 40 (2026-12-15) — retail insurance claims
+
+**What is placed in NA on this plane: the regulator, the only interchange
+standard, and the reference architecture — but almost no stars.**
+
+- **openIDL (Open Insurance Data Link)** — `openidl-org/openidl-main`
+  (**1 ★, Apache-2.0, last push 2023-12-28**) and
+  `openidl-org/openidl-data-specification` (5 ★, NOASSERTION, 2026-06-15),
+  backed by **AAIS** (a licensed statistical agent) and the **Linux Foundation**.
+  **This is the only openly licensed interchange-layer asset on the whole plane,
+  in any region, and it is 6 ★ in total.**
+- **`aws-samples/serverless-eda-insurance-claims-processing`** — 64 ★, **MIT-0**,
+  the event-driven claims reference architecture.
+- **The Allstate claims-severity corpus** is the single most reused public
+  dataset on this plane (`alno/kaggle-allstate-claims-severity`, 131 ★, plus a
+  long tail of forks and re-solutions at 1–2 ★). **A US carrier's one-time Kaggle
+  release is still, a decade later, the training data of record for open claims
+  modelling.**
+
+**Regulation — the densest and most dated of the four regions.**
+
+- **NAIC Model Bulletin on AI** adoption has spread to **29 jurisdictions** by an
+  October 2026 count (24 states and D.C. as of April 2026 — the growth is the
+  story, not the discrepancy).
+- **An `AI Systems Evaluation Tool` is moving into examinations**: draft
+  introduced, **pilot began March 2026**, and regulators are expected to use it
+  during examinations in 2026.
+- **A model law on third-party/vendor oversight is anticipated**, potentially
+  **including licensing requirements for vendors** — today insurance departments
+  do not directly regulate vendors.
+- NAIC's **March 2026 issue brief** holds that AI does not alter insurers'
+  existing legal obligations, and **opposes federal preemption of state
+  insurance AI rules.**
+- Live controversy: **whether consumers must be told when AI materially affects
+  a coverage or claims decision.**
+
+🥇 **The NA commercial opening is the one this plane's regulation creates
+directly: an AI claims-decision EVIDENCE pipeline.** An examination tool entering
+service in 2026 plus a vendor-oversight model law plus retention/litigation-hold
+advice that AI-generated decision records must be captured ⇒ **carriers need
+per-decision lineage (model version, inputs, guardrail outcome, human override)
+as an auditable artefact.** The guardrail and human-in-the-loop scaffolding in
+`agentic-claims-adjudication-aws` (**MIT**) is the nearest open starting point,
+**and it logs for debugging, not for an examiner.** **That gap is the engagement.**
+
+🔴 **Named claims-AI vendors are proprietary** (Tractable for claims
+assessment). **There is no open competitor to price against**, which makes this a
+build-vs-buy conversation rather than an open-source adoption one.
+
+🔴 **Gap, measured not assumed: Canada is absent from this pass.** No OSFI or
+provincial regulator material surfaced in the searches run. **Declared as an
+informed gap — a Canadian engagement cannot be priced off this section.**
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4196,6 +4250,61 @@ the T+1 readiness programme with the tokenisation track as the option — and th
 first deliverable is a **licence decision** (GPL-3.0 T-REX vs MPL-2.0 CMTAT vs
 build), because that choice is irreversible once contracts are written.
 
+
+#### Pass 40 (2026-12-15) — retail insurance claims
+
+**EMEA owns the platform layer of this plane, and it is frozen.**
+
+- **`aposin/openinsuranceplatform`** — **94 ★, Apache-2.0, last push
+  2019-11-27**. **APOSIN is a Vienna-based association** promoting open-source
+  insurance software and open interface standards, and the platform traces to
+  **Allianz SE's** 2017 initiative for an open platform to build and run
+  insurance software (framed at the time on the Cloud Foundry model). Allianz's
+  Aquila UI component library was published through the same vehicle.
+  ⇒ **The most institutionally serious attempt to open-source a core insurance
+  platform came out of EMEA, is permissively licensed, and has not been touched
+  in seven years.**
+- **OpenL Tablets** (214 ★, **LGPL-3.0**, pushed **2026-12-15**) — the one
+  maintained rules engine on the plane. **Its copyleft is the single most
+  consequential licence fact here** (see `verticals/solutions.md`).
+- **Openkoda** is marketed from this region as an MIT insurance platform and
+  **measures as a README-only repository with no licence file** (see
+  `repos/trending.md`). **Not counted as EMEA substrate.**
+
+**Regulation — the most quantified adoption picture of the four regions.**
+
+- **EIOPA's generative-AI survey: 347 insurers across 25 EEA countries, 65 %
+  already using generative AI and a further 23 % planning to** (published
+  2026-02-02). **This is the only four-region source on this plane with a named
+  sample size and frame**, and it is a supervisor's own survey rather than a
+  vendor's.
+- EIOPA places AI across the value chain — pricing, underwriting, **claims
+  management** and fraud detection — with chatbots answering claims queries
+  already in production, and expects claims/underwriting/fraud to deepen over
+  **three to five years**; **explainability and reliability** are named as the
+  binding constraints.
+- **AI Act placement matters and cuts in Globant's favour on this plane:**
+  life and health **risk assessment and pricing** is classified **high-risk**;
+  **claims handling is not named as high-risk** in the sources read, and is
+  governed by existing insurance regulation plus EIOPA's **August 2025 Opinion on
+  AI governance** for non-high-risk uses.
+- ⚠️ **A letter to EU institutions on clarifying the AI Act's application to
+  insurance is dated 2026-04-14, and its CONTENT could not be retrieved** —
+  title and date only. **Declared as unread, not summarised.**
+
+🥇 **The EMEA opening is the inverse of NA's.** NA must build evidence pipelines
+because the examiner is arriving; **EMEA's claims work sits OUTSIDE the
+high-risk tier**, so the obligation is governance and explainability rather than
+conformity assessment. ⇒ **Sell claims automation in EMEA as the LOW-friction
+AI use case it actually is**, and keep pricing/underwriting engagements — which
+*are* high-risk for life and health — in a separate, more expensive bucket.
+**Conflating the two overprices the claims work and underprices the risk.**
+
+🔴 **And the substrate contradicts the adoption.** EMEA has **65 % generative-AI
+adoption** among 347 supervised insurers and its flagship open platform has been
+**dead since 2019**. **High adoption of AI is not evidence of open substrate;
+these insurers are buying or building privately.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6346,6 +6455,63 @@ almost nothing off-the-shelf to meet them.** The HKMA agent registry is the
 specific hook: a bank that must register and describe its material AI agents
 needs an **inventory and evidence pipeline**, which is a build, not a licence.
 
+
+#### Pass 40 (2026-12-15) — retail insurance claims
+
+**APAC wins this plane on code, and it is not close.**
+
+- **`anandapurva55/agentic-claims-adjudication-aws`** — **285 ★, MIT, pushed
+  2026-12-14**. Multi-agent **motor** claims adjudication. **This single repo is
+  71.8 % of the agentic mass on the plane and the largest purpose-built on-plane
+  asset in any region.**
+- **`kishorjakkula/LatticePolicy`** — 13 ★, **Apache-2.0**, pushed **2026-12-14**.
+  **The only maintained permissive policy-administration substrate located
+  anywhere this pass.**
+- **`DandiMahendris/Auto-Insurance-Fraud-Detection`** (26 ★) and
+  `intrepidkarthi/Insurance_Fraud_Detection` (5 ★, MIT) — motor fraud modelling.
+- Health-adjacent and therefore **excluded from the plane count by the sealed
+  definition, but noted**: `DhananjayBhosale/Indian-Health-Insurance-Claim-Help`
+  (65 ★, MIT), a reimbursement-claim helper.
+
+⇒ **The two freshest and most consequential on-plane repos in the world were
+both pushed on 2026-12-14 and both come from this region.** Pattern 40.1 is, in
+practice, an APAC-origin stack.
+
+**Adoption — the most advanced operational numbers of the four regions.**
+
+- **Singapore: 98 % of claims auto-assessed, ~60 % with no human intervention
+  and paid within 24 hours** (KPMG, 2026). **This is the highest straight-through
+  claims figure in this KB for any region or line.** MAS has **finalised AI risk
+  management guidelines and published an industry toolkit.**
+- **Japan: Tokio Marine with Tractable on auto claims**, cutting claims
+  determination from **2–3 weeks to days**. Japan, Singapore and South Korea are
+  described as the regional frontier.
+- **India: early-stage but accelerating**; agentic fraud flagging against
+  hospital records and prior-claim patterns. **No IRDAI AI rule located** — the
+  only IRDAI item found was an undetailed headline on structural reforms.
+  **Declared as a measured gap in the regulatory layer, not an absence of
+  activity**, and note the contrast: **India supplies the plane's two leading
+  repos while having the least legible AI rule for them.**
+- **Australia: APRA has warned insurers that AI governance is not keeping pace
+  with the scale and speed of adoption** — the sharpest supervisory language of
+  any region this pass.
+- **Region-wide: no unified AI regulation across Asia-Pacific** (August 2026),
+  and fragmented data plus varied regulation, **not model capability**, are named
+  by analysts as the binding constraint.
+
+🥇 **The APAC opening is productisation of what already exists here.** The
+substrate, the straight-through benchmark (Singapore's 98 %) and the fastest
+delivery timelines are all in this region, **but the two leading repos are a
+personal-account monorepo and a 13 ★ framework** — neither is a supported
+product. ⇒ **Hardening `agentic-claims-adjudication-aws` and `LatticePolicy`
+into a supported offer is the clearest single engagement identified this pass,
+and the MIT/Apache-2.0 pair makes it commercially clean.**
+
+🔴 **Caveat on the 98 %:** it is a **vendor-consultancy figure (KPMG)** with no
+sample frame given. **EMEA's EIOPA survey is the only four-region source on this
+plane that states its own sample**, and the monoculture-of-evidence problem
+recorded for `legal` reproduces here.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8426,6 +8592,74 @@ EMEA-anchored offer delivered from LATAM. The one genuinely regional post-trade
 opening is **Brazil's B3 as an integration target with no public tooling** — a
 greenfield, priced as a build.
 
+
+#### Pass 40 (2026-12-15) — retail insurance claims
+
+**LATAM: the search channel is GREEN and the on-plane substrate is ~3 ★. This is
+a MEASURED near-zero, not an untested one.**
+
+**Positive control run first, and it changed the method.** Before any LATAM
+conclusion: `contabilidad in:name` = **5,472** (channel alive), but
+`español in:name` = **0**, `português in:name` = **0**, `cobrança in:name` = **0**.
+🥇 **GitHub's `in:name` index returns ZERO for terms containing non-ASCII Latin
+diacritics.** ⇒ **A Spanish/Portuguese census must use UNACCENTED spellings or it
+manufactures an empty region.** Had this pass queried `apólice` or `cobrança`,
+LATAM would have been written up as a desert for purely orthographic reasons.
+📌 **New standing instrument: for Latin-script non-English censuses, run the
+accented AND unaccented spelling of the same word as paired controls. The
+`legal` pass established that CJK tokenises correctly; Latin diacritics do NOT,
+and that is the opposite failure.**
+
+**Measured with valid (unaccented) channels:** `siniestros in:name,description`
+= **1,000+**, `seguros in:name` = **5,801**, `sinistro in:name,description`
+= 306, `apolice in:name` = 125. **The volume is real; the on-plane content is
+not.**
+
+| Finding | Evidence |
+|---|---|
+| **`siniestros` does not mean insurance claims in this index** | The head and 4 of the top 6 are **road-traffic accident analytics** (*siniestros viales*) — city open-data exercises on Buenos Aires (CABA) crash data, at 2–5 ★ |
+| **Bootcamp monoculture** | `JimeFioni/PI-02-Siniestros-Viales` (5 ★), `Jeremias44/AnalisisSiniestrosVialesPI2` (3 ★), `JavierEdgarEsteban77/PI02-Siniestros` (2 ★, MIT) are **the same assignment** — "Proyecto Individual 2", Henry Labs |
+| **`seguros` is a same-language homograph** | It is both "insurance" (noun, pl.) and "secure/safe" (adjective, pl.). The census returns `jcduro/Generar_Contrasenas_Seguros_Python` — a **password generator** — at 6 ★ |
+| **Genuinely on-plane LATAM assets** | `i4pro-ariasilva/radar_sinistro` (**1 ★, MIT**, 2025-10-11, from the **I4PRO** Brazilian insurance-software hackathon) and `henriquerrodrigues/Projeto-ML-Seguranca` (**2 ★, MIT**, 2026-11-30) |
+
+⇒ **Total verified on-plane LATAM substrate: 3 ★ across 2 repos.** 📌 **New
+contaminant sub-kind: the SAME-LANGUAGE HOMOGRAPH.** `semt` (pass 39) was
+contaminated across languages (Turkish vs ISO message name); **`seguros` is
+contaminated WITHIN Spanish by its own adjective.** A translator cannot help; only
+a disambiguating second term can.
+
+**Regulation and market.**
+
+- **Supervisors are watching, none has ruled.** LATAM insurance supervisors are
+  already observing AI use in **pricing, claims handling and customer service**.
+  **Chile's CMF states it has issued NO AI-specific requirements** for insurers,
+  relying instead on **operational-risk and cybersecurity rules** — the most
+  explicit "no rule yet" on record this pass.
+- **No SUSEP (Brazil) or CNSF (Mexico) instrument on AI in claims was located.**
+  **Declared as a measured gap.** An academic reference points the region at the
+  **EU AI Act (Reg. 2024/1689)** as a template — *a European instrument, not a
+  Latin American one.*
+- **Reporting and audit requirements are tightening in Mexico, Brazil, Chile and
+  Colombia** (Celent), and **LATAM insurers are forecast to raise technology
+  spend 38 % through 2029.**
+- Commercial hook: insureds with a **fast, transparent claim renewed at 40 %
+  higher rates** (McKinsey) — **the claims experience is a retention lever in
+  this region specifically, which is a revenue argument rather than a compliance
+  one.**
+
+🥇 **The LATAM opening is the only region where the business case leads with
+RETENTION rather than compliance** — no AI rule to comply with (CMF explicitly),
+tightening audit requirements, 38 % rising tech spend, and a measured 40 %
+renewal uplift from fast claims. **Sell claims speed as a revenue instrument
+here.** 🔴 **And expect to build everything: 3 ★ of regional substrate means no
+Spanish/Portuguese-language claims tooling to reuse, and the one institutional
+signal is a vendor hackathon (I4PRO), not a platform.**
+
+📌 **FIFTH consecutive confirmation of the fleet's regional law: a region is not
+thin, it is thin ON AN AXIS.** The same LATAM that is a world reference in
+e-filing (`legal`) and open banking (earlier passes here) has **3 ★** on retail
+claims.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -10501,6 +10735,44 @@ agentic AI carved OUT of scope) > LATAM (no finance-specific AI statute in
 either major market).** 📌 **The ordering is the inverse of open-substrate
 mass**, which is the commercial opening: the regions that must comply have the
 least to comply with.
+
+#### Pass 40 (2026-12-15) — retail insurance claims
+
+**The cross-region shape of this plane in one table.** Purpose-built on-plane
+substrate = **973 ★ / 21 verified repos**, against this KB's payments baseline
+of **913 ★ / 21 repos** (pass 38) ⇒ **106.6 %**.
+
+| Region | On-plane assets | Best asset | What the region owns |
+|---|---|---|---|
+| **APAC** | 285 + 13 + 26 + 5 | `agentic-claims-adjudication-aws` (285 ★, MIT) | **The code and the operational benchmark** (Singapore 98 % auto-assessed) |
+| **EMEA** | 94 + 214 (rules engine) | `aposin/openinsuranceplatform` (94 ★, Apache-2.0, **dead 2019**) | **The platform layer and the only quantified supervisor survey** (EIOPA, 347 insurers, 65 %) |
+| **North America** | 64 + 6 + the Allstate corpus | `aws-samples/serverless-eda…` (64 ★, MIT-0) | **The regulation and the only open interchange standard** (openIDL, 6 ★) |
+| **LATAM** | **3 ★ / 2 repos** | `i4pro-ariasilva/radar_sinistro` (1 ★, MIT) | **Nothing on-plane — measured with a green positive control** |
+
+🥇 **The ordering inverts between code and obligation, as it did for payments.**
+**APAC writes the code and has no unified rule; NA has the densest rule and 70 ★
+of code; LATAM has neither code nor rule but the clearest revenue argument.**
+📌 **For a global carrier programme this means the reference implementation and
+the compliance artefact must be sourced from DIFFERENT regions — the APAC stack
+does not carry NA's evidence requirements, and NA's reference architecture does
+not carry EMEA's explainability obligation.**
+
+🔴 **The plane-wide caution that governs every number above.** **43.2 % of the
+973 ★ is ML notebooks, portfolio projects and awesome-lists**, and the
+**maintained, deployable, permissively licensed platform tier is 19 ★**
+(`LatticePolicy` 13 + openIDL 6). **Under that reading the plane is 2.1 % of the
+payments baseline instead of 106.6 %.** Both numbers are published; **the
+definition, not the arithmetic, decides which is true** — second consecutive
+pass in which that is the finding.
+
+🔴 **Evidence monoculture, reproducing from `legal`.** Of the four regions, the
+quantitative claims figures come from **KPMG (APAC, 98 %)**, **McKinsey (LATAM,
+40 % renewal uplift)**, **Celent (LATAM, 38 % spend)** and **EIOPA (EMEA, 65 %)**.
+**Only the EMEA figure comes from a supervisor and states its own sample frame
+(347 insurers, 25 countries).** 📌 **Three of four regions are priced on
+consultancy figures with no published frame. That is not a reason to discard
+them; it is a reason to say so in the proposal.**
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |

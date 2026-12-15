@@ -9,6 +9,39 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 40)
+
+**Plane: retail insurance claims (motor/home).** Sealed envelope
+`f420e1225498`, 10,378 B, written before the first search.
+
+**New on-plane agentic assets this pass (all verified PRESENT):**
+
+- `anandapurva55/agentic-claims-adjudication-aws` — **285 ★, MIT**, pushed
+  **2026-12-14**. Multi-agent motor claims adjudication (Bedrock, Strands,
+  QLoRA, RAG, MCP, AgentCore memory, guardrails, HITL). **Was already cited in
+  this KB and is now measured: it is 71.8 % of the agentic mass on this plane.**
+- `martaldsantos/agentic-ai-hack` — **68 ★, MIT**, Azure multi-agent challenges
+  built on insurance claim processing workflows.
+- `viczommers/Tempus-Cura` — 4 ★, MIT, agentic claims + appointment workflow.
+- `SANKETBARDE/FNOL_Claim_Extraction` and `Rakshitha-a18/llm-fnol-assistant` —
+  2 ★ each, unlicensed. **The entire FNOL agent population is ≤ 2 ★.**
+
+**General-finance agentic tier re-measured today** (context, off-plane):
+`TauricResearch/TradingAgents` **126,415 ★ Apache-2.0** (pushed 2026-12-13;
+corroborates the 124,800 ★ reported on 2026-12-04 — consistent growth, so the
+secondary source checks out), `AI4Finance-Foundation/FinGPT` **21,813 ★ MIT**
+(pushed today), `AI4Finance-Foundation/FinRobot` **8,585 ★ Apache-2.0** (pushed
+today), `virattt/ai-financial-agent` 2,046 ★ NOASSERTION (stale 2025-08-19).
+
+🔴 **A trending list said "foundation model, trending" about a repo that has not
+moved in eight months.** `shiyu-coder/Kronos` measures **49,412 ★ MIT but last
+push 2026-04-13**. **Star mass is not activity; this KB records both columns for
+exactly this reason.**
+
+🔴 **`OpenBB-finance/OpenBB` returns HTTP 422 to `repo:owner/name` again** —
+second consecutive pass, same failure, so it is a stable property of this
+session's scope and not a transient.
+
 ## 2026-12-15 (pass 39)
 
 **Plane: securities post-trade settlement** — ISO 20022 `sese.*`/`semt.*`, the
