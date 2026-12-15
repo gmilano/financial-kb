@@ -3378,3 +3378,54 @@ reporting` = **1**, and that one is an unrelated AML control-testing lab.
 purpose.** The `auth.*` code that exists, exists as a *subdirectory* of a
 library built and funded for payments (`38.1`). That is not a thin tier. It is
 **no tier at all**, and it is the finding of this pass.
+
+## Pass 39 (2026-12-15) — the securities post-trade settlement plane
+
+**The agent estate on this plane is empty, and that is the finding.** Every
+agent below was certified this pass with `git ls-remote --exit-code` (controls
+2 real / 2 invented run first) and its licence read from the file, not from API
+metadata. **Not one of them touches post-trade.** The financial agent estate is
+**entirely front-office** — research, trading, portfolio — and the settlement
+side of the same industry has no agent layer at all.
+
+| Agent / framework | Repo | ★ | Licence | What it is | Post-trade? |
+|---|---|---|---|---|---|
+| TradingAgents | https://github.com/TauricResearch/TradingAgents | 126,414 | Apache-2.0 | Multi-agent LLM framework simulating a trading firm (analyst/researcher/trader/risk roles) | No — pre-trade |
+| OpenBB | https://github.com/openbq-org/OpenBB | 76,381 | NOASSERTION | Open data platform for analysts, quants and AI agents | No — data/research |
+| ai-hedge-fund | https://github.com/virattt/ai-hedge-fund | 65,128 | MIT | Agent team that reasons over fundamentals and places simulated trades | No — pre-trade |
+| Qlib | https://github.com/microsoft/qlib | 51,092 | MIT | AI-oriented quant investment platform (Microsoft) | No — pre-trade |
+| FinGPT | https://github.com/AI4Finance-Foundation/FinGPT | 21,813 | MIT | Finance-specialised LLM framework | No |
+| FinRL | https://github.com/AI4Finance-Foundation/FinRL | 17,313 | MIT | Financial reinforcement learning library | No |
+| FinRobot | https://github.com/AI4Finance-Foundation/FinRobot | 8,585 | Apache-2.0 | AI agent platform for financial applications over LLMs | No |
+| agents-for-openbb | https://github.com/OpenBB-finance/agents-for-openbb | 417 | MIT | Custom agents for the OpenBB Workspace | No |
+
+**8 rows, 8 real repos, 8 verified URLs. No header row, no example row.**
+
+### The measured gap, stated as a number
+
+**Front-office agent mass above: 366,558 ★. Post-trade agent mass: 0 ★.** There
+is no agent, in any licence, whose description names settlement, custody, CSD
+reconciliation, fails prediction or corporate actions. The closest artefacts are
+**pipelines, not agents** — `iaamirx/settlement-process-mining` (process mining
+over a simulated securities settlement process) and
+`Nishit-Fin/equity-settlement-recon` (three-way T+1 reconciliation for NSE
+equities, MIT) — and both are single-commit repos at ≤ 1 ★.
+
+📌 **For a studio this is the cleanest arbitrage in the industry: the agent
+patterns are mature and permissive, the post-trade domain has no agent at all,
+and the two have never been wired together in public.**
+
+### One verification note worth carrying forward
+
+**`openbq-org/OpenBB` looks exactly like a typosquat and is not one.** The
+census head for `openbb in:name` is owned by `openbq-org` — `bq`, not `bb` —
+carrying 76,381 ★. This session cannot use `gh api repos/{owner}/{name}` (denied
+by scope) and `repo:OpenBB-finance/OpenBB` returns HTTP 422, so neither
+ordinary channel could clear it. **It was cleared by HEAD-commit identity:**
+`OpenBB-finance/OpenBB`, `OpenBB-finance/OpenBBTerminal` and `openbq-org/OpenBB`
+all resolve to `97d575ea360144bafb71e986040f27f9df5d6cef`, and the repo is dated
+2020-12-20 with homepage `openbb.co` ⇒ **an organisation rename, not a squat.**
+📌 **New instrument for this KB: when an owner name is one character off a
+famous one, compare `git ls-remote HEAD` across the old and new paths. Identical
+HEAD = rename. It is the only rename-vs-squat discriminator available to a
+session whose direct metadata endpoint is denied.**

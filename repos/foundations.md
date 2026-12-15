@@ -3756,3 +3756,90 @@ was in pass 37 — it is a build-from-zero on top of **a payment library whose
 licence you inherit**. The only all-message library is `prowide-iso20022`
 (Apache-2.0); the only `auth.*`-aware *tool* is GPL-3.0. **Price the plane as:
 Apache-2.0 base, plus schema work nobody has done in public.**
+
+## Pass 39 (2026-12-15) — securities settlement substrate, measured both ways
+
+All rows certified this pass: existence by `git ls-remote --exit-code` (2 real /
+2 invented controls green first), licence by fetching the file from
+`raw.githubusercontent.com` and hashing it.
+
+### The CSD side — purpose-built securities settlement substrate
+
+"Purpose-built" was fixed **before** the search: the name or description must
+name securities settlement, custody, CSD, `sese`, `semt` or T+1 specifically.
+
+| Repo | ★ | Licence | What it is |
+|---|---|---|---|
+| https://github.com/pstodulka/swift-parser | 27 | MIT | JavaScript parser for **ISO 15022** messages, field values included — the head of this entire side |
+| https://github.com/APshenkin/swift-mock | 10 | MIT | SWIFT network emulator; parses and generates ISO 15022 messages — the only public test rig on the plane |
+| https://github.com/Dpk376/PostTradeClearingPlatform | 5 | MIT | Distributed, event-driven post-trade clearing and settlement platform |
+| https://github.com/billywhizz/swift-js | 3 | NOASSERTION | JavaScript SWIFT (ISO 15022) parsing library |
+| https://github.com/cfrm17/tradeLifeCycle2 | 2 | NONE | Trade lifecycle from pre-negotiation through execution and settlement |
+| https://github.com/paras1234-eng/ssi-validation-engine | 1 | MIT | Python + SQL validation of **Standing Settlement Instructions (SSI)** |
+| https://github.com/ABHIJEET-MUNESHWAR/MarketFlow | 1 | MIT | Post-trade settlement pipeline in Go: ingests trades, performs matching |
+| https://github.com/Nishit-Fin/equity-settlement-recon | 1 | MIT | Three-way trade reconciliation for **NSE equity trades under T+1** |
+| https://github.com/iaamirx/settlement-process-mining | 1 | NONE | Process mining over a simulated securities settlement process |
+| https://github.com/noxinsun-source/settle-recon | 0 | MIT | Deterministic securities settlement reconciliation service |
+| https://github.com/shushengfuqin/settlementInstruction | 0 | MIT | Settlement app receiving trades from upstream |
+| https://github.com/jontymayhew/quantum-settlement-optimisation | 0 | MIT | QUBO/QAOA benchmark for batch securities-settlement optimisation |
+
+**12 verified repos. Total mass: 51 ★. Head: 27 ★.** That is the **absolute mass
+floor** for every proportion quoted this pass (standing rule 3) — and it is
+small enough that the reader should distrust any ratio built on it, including
+the ones below.
+
+🔴 **Maintenance signal, not a fraud signal: 7 of these 12 have
+`created_at == pushed_at`** — published once and never touched again. They are
+real, licensed and verified; they are not maintained. A studio can read them,
+not depend on them.
+
+### The coverage side — general libraries that include `sese.*` / `semt.*`
+
+These are **not** purpose-built: they implement the whole ISO 20022 or SWIFT MT
+catalogue, of which securities settlement is a few message families among
+hundreds. Their stars **cannot be attributed to the securities side**, which is
+exactly why they are counted separately.
+
+| Repo | ★ | Licence | What it is |
+|---|---|---|---|
+| https://github.com/prowide/prowide-core | 296 | Apache-2.0 | Model and parsers for **all** SWIFT MT (FIN) messages, MT5xx securities included |
+| https://github.com/prowide/prowide-iso20022 | 239 | Apache-2.0 | Business model and parser for **all** ISO 20022 messages, `sese.*`/`semt.*` included |
+| https://github.com/yudaprama/iso20022 | 33 | NONE | Go parsing of the ISO 20022 data catalogues |
+| https://github.com/Payment-Components/demo-translator-cbpr | 20 | NONE | MT (ISO 15022) ↔ MX (ISO 20022) translation demo |
+| https://github.com/finos/common-domain-model | 309 | **NOASSERTION** | FINOS CDM: products, trades and **lifecycle events** — the model a post-trade engagement reaches for |
+
+🔴 **`finos/common-domain-model` still reports `NOASSERTION` at 309 ★** — third
+consecutive pass this KB has recorded it. The single most relevant model for
+post-trade has **no asserted grant**, and a studio cannot assume one.
+
+### The DLT side — tokenised securities, and its licence shape
+
+| Repo | ★ | Licence | What it is |
+|---|---|---|---|
+| https://github.com/TokenySolutions/T-REX | 269 | **GPL-3.0** | Reference suite for **ERC-3643** permissioned security tokens (Tokeny, Luxembourg) |
+| https://github.com/proofofian/treasury-deposit-tokens | 118 | MIT | Tokenised bank deposits for corporate treasury, maker-checker controls |
+| https://github.com/Quillhash/Real-World-Assets-RWA | 99 | MIT | Developer handbook and reference implementation for RWA tokenisation |
+| https://github.com/CMTA/CMTAT | 84 | **MPL-2.0** | Reference Solidity implementation of the CMTAT security-token framework (CMTA, Geneva) |
+| https://github.com/Aboudjem/ERC-3643 | 37 | **GPL-3.0** | Educational "Raptor" version of the T-REX standard |
+| https://github.com/taurushq-io/private-CMTAT-aztec | 19 | MIT | Private CMTAT in Noir (Aztec) |
+| https://github.com/afrail-inc/afrx-security-token | 17 | MIT | ERC-3643 regulated security token |
+| https://github.com/atomicwire/iso20022-hackathon | 12 | Apache-2.0 | Real-time synchronised settlement, ISO 20022 hackathon entry |
+| https://github.com/ERC-3643/erc3643-packages | 11 | NONE | Packages for the ERC-3643 standard |
+| https://github.com/CMTA/RuleEngine | 9 | **MPL-2.0** | Transfer/mint/burn restriction engine for CMTAT and ERC-3643 tokens |
+| https://github.com/AEARedGEM/Programmable-Security-ERC1400-Token | 9 | MIT | ERC-1400 security token with compliance, partitions, vesting, dividends |
+| https://github.com/CMTA/CMTAT-Solana | 7 | NONE | Reference Solana specification of CMTAT |
+| https://github.com/airgap-it/CMTAT-FA2 | 6 | **MPL-2.0** | CMTAT on Tezos FA2 |
+| https://github.com/CMTA/CMTAT-Confidential | 6 | **MPL-2.0** | CMTAT with encrypted balances via Zama FHE |
+| https://github.com/adelaparras/arbitrum-shariah-settlement-engine | 2 | MIT | AAOIFI-compliant Murabaha/Musharakah/Takaful EVM settlement engine |
+
+**15 verified repos. Total mass: 705 ★.**
+
+🥇 **The licence shape is the finding a studio actually needs: both canonical
+reference implementations are COPYLEFT.** T-REX (ERC-3643) is **GPL-3.0** and
+CMTAT is **MPL-2.0**. Breaking the 705 ★ down: **copyleft 411 ★ (58.3 %)**,
+permissive 276 ★, unasserted 18 ★. **The permissive mass is handbooks, forks and
+one-chain ports — not the references.** ⇒ A tokenised-securities build that
+starts from T-REX inherits GPL-3.0 on the contracts; starting from CMTAT
+inherits MPL-2.0 file-level copyleft. **There is no permissive reference
+implementation of a regulated security token.** That sentence is the whole
+licence advisory for this plane.

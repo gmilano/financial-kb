@@ -7471,3 +7471,115 @@ model for triage and narrative → **`ISO8583-Simulator` drives the test traffic
 a lab the client never receives.** 📌 **The copyleft/permissive boundary here is
 a DEPLOYMENT boundary, not a dependency list: AGPL on the test bench is free,
 AGPL in the switch is the whole contract.**
+
+## Pass 39 (2026-12-15) — recipes for the securities post-trade settlement plane
+
+Every repo named below was certified this pass (`git ls-remote --exit-code`,
+controls green first) with its licence read from the file. **Star counts and
+licences are stated so the wiring decision can be made without re-measuring.**
+
+### Pattern 39-A — ISO 15022 → ISO 20022 securities migration harness
+
+**The problem it solves:** a bank moving MT5xx securities settlement traffic to
+`sese.*`/`semt.*` has no public test rig and no public translator for the
+securities families, and T+1 removes the slack that used to absorb breaks.
+
+**Wiring:**
+
+1. **Parse both dialects.** `prowide/prowide-core` (296 ★, **Apache-2.0**) for
+   MT/FIN including MT540–548; `prowide/prowide-iso20022` (239 ★,
+   **Apache-2.0**) for `sese.*`/`semt.*`. These are the only permissive bases on
+   the plane — everything else is built.
+2. **Second opinion on the legacy side.** `pstodulka/swift-parser` (27 ★,
+   **MIT**) parses ISO 15022 including field values, in JavaScript. Use it as a
+   **differential oracle**: the same message through two independent parsers,
+   disagreements queued for human review. This is the cheapest correctness
+   mechanism available here and it costs one afternoon.
+3. **Generate traffic.** `APshenkin/swift-mock` (10 ★, **MIT**) emulates the
+   SWIFT network and generates ISO 15022 messages — **the only public test rig
+   on this plane.** Without it the harness has no input and the project waits on
+   the bank's own UAT environment.
+4. **Translate.** `Payment-Components/demo-translator-cbpr` (20 ★, **no
+   licence**) demonstrates MT↔MX translation. 🔴 **Read it, do not link it** —
+   no licence means no grant, and the payments (CBPR+) families are not the
+   securities ones anyway.
+5. **Agent layer — the part that does not exist.** Put an LLM step on **break
+   triage only**: classify a parser disagreement or a settlement fail into
+   {reference-data, SSI mismatch, quantity/price, timing}, cite the two field
+   values that differ, and never mutate the message. Pattern after
+   `iaamirx/settlement-process-mining` (process mining over a simulated
+   securities settlement process) for the event model, and
+   `paras1234-eng/ssi-validation-engine` (**MIT**) for the SSI rule shape.
+
+**Licence position:** Apache-2.0 + MIT throughout ⇒ a hosted derivative is clean.
+**Build estimate honesty:** steps 1–4 are integration; step 5 is the product, and
+nothing public does it.
+
+### Pattern 39-B — tokenised security token, with the licence decision made first
+
+**The problem it solves:** an issuer or market-infrastructure client wants a
+regulated (permissioned, transfer-restricted) token. **The licence choice is
+irreversible and must be made before any code is written.**
+
+| Route | Base | Licence | Consequence |
+|---|---|---|---|
+| ERC-3643 reference | `TokenySolutions/T-REX` (269 ★) | **GPL-3.0** | Contracts and anything linked inherit GPL-3.0. Viable when the client publishes, fatal for a proprietary platform. |
+| CMTAT reference | `CMTA/CMTAT` (84 ★) | **MPL-2.0** | **File-level** copyleft: modifications to CMTAT files must be published, surrounding proprietary code need not be. **The pragmatic default.** |
+| Restriction engine | `CMTA/RuleEngine` (9 ★) | **MPL-2.0** | Transfer/mint/burn restrictions for **both** CMTAT and ERC-3643 — reusable across the two routes above. |
+| Learn, don't link | `Quillhash/Real-World-Assets-RWA` (99 ★) | **MIT** | Handbook + reference implementation. The permissive mass on this side is documentation, not a base. |
+| Confidentiality | `CMTA/CMTAT-Confidential` (6 ★) | **MPL-2.0** | Encrypted balances via Zama FHE — the live design question, arriving copyleft. |
+| Non-EVM | `CMTA/CMTAT-Solana` (no licence), `airgap-it/CMTAT-FA2` (**MPL-2.0**) | mixed | Solana port carries **no grant**; Tezos port does. Check per chain. |
+
+**Recipe:** CMTAT (MPL-2.0) as the token + `RuleEngine` (MPL-2.0) for
+restrictions + the client's own KYC/identity oracle behind an interface + a
+`finos/common-domain-model` mapping for lifecycle events. 🔴 **CDM is
+`NOASSERTION` at 309 ★ — treat the mapping as a specification to reimplement,
+not a dependency to vendor.**
+
+**Settlement instrument:** follow **GFMA** and use **tokenised deposits**, not
+stablecoins —  `proofofian/treasury-deposit-tokens` (118 ★, **MIT**) is the
+permissive reference for the maker-checker control pattern.
+
+### Pattern 39-C — T+1 fails-prediction service
+
+**The problem it solves:** in T+1 a predicted fail is actionable and a reported
+fail is not. NA is already living this; the EU gets CSD fails reporting on
+**2027-07-01** and the 23:59 deadline on **2027-10-11**.
+
+**Wiring:** `Nishit-Fin/equity-settlement-recon` (**MIT**) for the three-way
+reconciliation shape (trade / broker / depository, NSE T+1) →
+`noxinsun-source/settle-recon` (**MIT**) for a deterministic reconciliation
+service skeleton → features (counterparty, instrument, SSI completeness,
+instruction timestamp vs cutoff, partial-settlement eligibility) →
+`microsoft/qlib` (51,092 ★, **MIT**) as the modelling harness, used for
+**tabular time-series infrastructure, not alpha** → `formancehq/ledger` (1,514 ★,
+**MIT**) to book predicted-fail provisions.
+
+🔴 **Do not wire `jontymayhew/quantum-settlement-optimisation` (MIT, 0 ★) into a
+delivery.** It is a QUBO/QAOA benchmark for batch settlement optimisation —
+genuinely on-plane and genuinely interesting as a reference for the batch
+formulation, published once and never touched. **Read the formulation, write
+your own solver.**
+
+### Pattern 39-D — the AI inventory that satisfies three regulators at once
+
+**The problem it solves:** HKMA is consulting on a **registry of material AI
+agents** (2026-11-02); MAS requires governance over **all AI including
+third-party** (2026-10-07); the EU lets AI risk management be folded into
+**DORA** procedures (Art 9(10)). Three regimes, one artefact.
+
+**Wiring:** derive the inventory from **deployment reality, not a spreadsheet** —
+enumerate model/agent endpoints from CI and runtime configuration, attach for
+each one {purpose, data classes, human-in-the-loop point, third-party provider,
+DORA ICT-vendor record, Annex III applicability}, and emit **two renderings from
+one store**: the HKMA-style registry entry and the DORA ICT third-party register
+row. Use `apache/fineract` (2,728 ★, **Apache-2.0**) or
+`OpenBankProject/OBP-API` (1,746 ★, **AGPL-3.0** — 🔴 poor base for a hosted
+derivative) only as the system-of-record example; the inventory itself is a
+small, boring service and **its value is entirely in being derived rather than
+declared.**
+
+📌 **Cross-pattern note:** every recipe above has the same shape — **a permissive
+parsing/ledger base, a copyleft or unlicensed domain model, and an agent layer
+that does not exist in public.** The studio's margin is in the third; the
+licence risk is all in the second.

@@ -2503,3 +2503,36 @@ documentation, GUIs and notebooks; the permissive ones (moov-io, prowide) are
 libraries you assemble yourself. **An engagement that shortlists by "looks most
 finished" shortlists AGPL-3.0 four times out of five here.** Shortlist by grant
 first, polish second.
+
+## Pass 39 (2026-12-15) — what can actually host a settlement workload
+
+Certified this pass by `git ls-remote --exit-code`; licences read from the file.
+The question asked of each platform was narrow: **can a post-trade / settlement
+workload sit on it, or is it a front-office or general-ledger system wearing a
+finance label?**
+
+| Platform | Repo | ★ | Licence | Customisable for settlement? |
+|---|---|---|---|---|
+| Apache Fineract | https://github.com/apache/fineract | 2,728 | Apache-2.0 | **Partly.** Core banking / loan & savings ledger. Accounts and postings yes; securities settlement messaging no. The strongest permissive base in the industry. |
+| Formance Ledger | https://github.com/formancehq/ledger | 1,514 | MIT | **Yes, as the ledger half.** Programmable core ledger for fintech — the right place to book a settlement leg; carries no market-side semantics. |
+| Open Bank Project | https://github.com/OpenBankProject/OBP-API | 1,746 | **AGPL-3.0** | **API layer only**, and AGPL-3.0 makes it a poor base for a hosted derivative. Open Banking / XS2A. |
+| Odoo | https://github.com/odoo/odoo | 56,513 | NOASSERTION | **ERP, not market infrastructure.** Useful for the corporate-actions *accounting* tail, never for the instruction flow. Licence is split (community LGPL-3.0 / enterprise proprietary) and reports as `NOASSERTION`. |
+| ERPNext | https://github.com/frappe/erpnext | 42,190 | **GPL-3.0** | Same scope as Odoo, copyleft. Accounting tail only. |
+| Hyperledger Fabric | https://github.com/hyperledger/fabric | 16,798 | Apache-2.0 | **Yes, for the DLT settlement track.** Permissioned ledger — the base most CSD pilots use where they are not on EVM. |
+| Firefly III | https://github.com/firefly-iii/firefly-iii | 25,500 | AGPL-3.0 | No. Personal finance manager. Listed to close it off: it recurs in "open source finance" lists and is irrelevant to this plane. |
+| Actual Budget | https://github.com/actualbudget/actual | 30,876 | MIT | No. Local-first personal finance. Same reason. |
+
+**8 rows, 8 real repos, 8 verified URLs.**
+
+📌 **The honest verdict: there is no Odoo of post-trade.** Healthcare has
+OpenMRS, education has Moodle, ERP has Odoo — securities settlement has
+**nothing above the message-parsing layer**. The nearest thing to a platform is
+`prowide-core` + `prowide-iso20022` (Apache-2.0), which are **libraries, not
+systems**: no workflow, no state machine, no fails management, no UI. A studio
+proposing a settlement platform is proposing to build one, and should price it
+that way.
+
+🔴 **One candidate removed rather than published: `LerianStudio/midaz`** (a
+ledger frequently cited in 2026 lists) returned **ABSENT from
+`git ls-remote --exit-code`** and is therefore **not certifiable from this
+session and not published.** Fewer real rows beat padding.

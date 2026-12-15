@@ -8968,3 +8968,70 @@ first time (`38.3`). Pass 37 reached 9/9 only by patching its own regex
 mid-pass. **A licence can now be identified by bytes without trusting any API's
 `license.spdx_id` field** — which matters because this pass found two FINOS
 repositories totalling **452 ★ reporting `NOASSERTION`** (`38.9`).
+
+## Pass 39 (2026-12-15) — the securities post-trade settlement plane
+
+**One sentence: the money hypothesis died on the plane with the most money in
+finance, and what replaced it is about permission, not value.**
+
+### The trend that matters commercially
+
+**Post-trade is the last large finance domain with no agent layer.** Measured
+this pass: **366,558 ★ of front-office agent substrate** (TradingAgents, OpenBB,
+ai-hedge-fund, qlib, FinGPT, FinRL, FinRobot, agents-for-openbb — all certified,
+all permissive except OpenBB's `NOASSERTION`) and **0 ★ of post-trade agent
+substrate.** Not one agent names settlement, custody, CSD reconciliation, fails
+prediction or corporate actions.
+
+That asymmetry is not an accident of attention. Front-office agents can be built
+and demonstrated by anyone with a market-data key; a post-trade agent cannot be
+demonstrated at all without access to a settlement system. **The agent estate
+has grown exactly where the door is open.** It is the same mechanism the plane
+itself demonstrates, one layer up.
+
+### The three dated trends underneath it
+
+1. **T+1 is now a global staggered migration, not a US event.** US live since
+   May 2024; **Pakistan live 2026-02-09**; **EU dated 2027-10-11** with CSDR
+   discipline phasing from **2026-12-07**; **UK during 2026**; **HKEX
+   consulting since 2026-04-17**; Australia, Singapore, Japan considering. The
+   EU case spans **30+ CSDs**, which makes it thirty migrations wearing one date.
+2. **Tokenised settlement moved from pilot to plumbing in central bank money.**
+   **Pontes** pilots from end-Q3 2026 against TARGET Services; **Appia**
+   blueprint 2028; DLT securities from CSDs pledgeable as collateral since
+   **2026-03-30**, DLT Pilot Regime platforms **June 2027**. Tokenised
+   traditional assets on public chains: **€4.7 bn → €23.3 bn** across a year.
+   🔴 **But IOSCO (FR/06/2026) and the ECB both expect the account-based CSD
+   model to persist** — this is an additive rail, and anyone selling it as a
+   replacement is selling a 2028+ story.
+3. **Supervisors are converging on AI *inventories*, not AI *rules*.** The most
+   agent-specific instrument found in any region is **HKMA's 2026-11-02
+   discussion paper on a registry of material AI agents**. MAS's **2026-10-07**
+   guidelines cover all AI and hold firms liable for third-party AI. The US went
+   the other way: the **April 2026** model-risk revision (SR 26-2 / OCC Bulletin
+   2026-13) **excludes** generative and agentic AI. **The deliverable that
+   satisfies all of them is the same artefact: a defensible inventory with
+   evidence, which is a build.**
+
+### The licence trend a studio must plan around
+
+**Regulated-security-token tooling is arriving copyleft.** Both canonical
+references are European and neither is permissive: **T-REX (ERC-3643) GPL-3.0**,
+**CMTA/CMTAT MPL-2.0**, with **58.3 % of the 705 ★** on that side copyleft and
+the permissive remainder consisting of handbooks and chain ports. Combined with
+**`finos/common-domain-model` sitting at `NOASSERTION` for a third pass**, the
+pattern across this KB is now hard to miss: **the closer a repo gets to being
+the authoritative model of a regulated activity, the less likely it is to carry
+a permissive grant.** That is a planning constraint, not a complaint — it means
+the licence review belongs in week one of an engagement, not at contract review.
+
+### Method note carried into the trend record
+
+The pass's two failures were worth more than its two hits, and both were
+failures of **definition**, not of measurement: a sealed definition that
+enumerated `sese`/`semt`/T+1 and **forgot ISO 15022**, the predecessor standard
+that still carries securities settlement traffic; and a sealed census mechanism
+that named a Turkish homograph where the actual contaminant was **substring
+matching on `sem`**. 📌 **Both are the same lesson: in this domain the
+instrument's vocabulary is a bigger error source than the instrument's
+arithmetic.**

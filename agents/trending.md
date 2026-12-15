@@ -9,6 +9,42 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 39)
+
+**Plane: securities post-trade settlement** — ISO 20022 `sese.*`/`semt.*`, the
+ISO 15022 estate underneath it, and the T+1 clock on top. Nominated **by name**
+in pass 38's sealed text and run unchanged.
+
+**The agent news on this plane is that there is none, and it is now measured.**
+Front-office agent mass certified this pass: **366,558 ★** across 8 repos
+(`TradingAgents` 126,414 Apache-2.0 · `OpenBB` 76,381 · `ai-hedge-fund` 65,128
+MIT · `qlib` 51,092 MIT · `FinGPT` 21,813 MIT · `FinRL` 17,313 MIT · `FinRobot`
+8,585 Apache-2.0 · `agents-for-openbb` 417 MIT). **Post-trade agent mass: 0 ★.**
+No agent in any licence names settlement, custody, CSD reconciliation, fails
+prediction or corporate actions.
+
+**New this week on the settlement side, such as it is:**
+
+- `Nishit-Fin/equity-settlement-recon` (MIT, 1 ★) — **created 2026-12-01**,
+  three-way reconciliation for **NSE equity trades under T+1**. The only
+  regionally-placed on-plane artefact found this pass (India, APAC), placed by
+  its description naming NSE rather than by an owner handle.
+- `proofofian/treasury-deposit-tokens` (MIT, 118 ★) — tokenised bank deposits
+  with maker-checker controls; the GFMA position that **tokenised deposits are
+  the near-term preferred settlement instrument** for institutional securities
+  transactions now has a permissive reference.
+- `CMTA/CMTAT-Confidential` (MPL-2.0, 6 ★) — CMTAT with encrypted balances via
+  Zama FHE. Confidential balances are the live design question on the tokenised
+  side, and the answer is arriving copyleft.
+
+🥇 **Verification note that generalises past this industry:
+`openbq-org/OpenBB` (76,381 ★) looks exactly like a typosquat of
+`OpenBB-finance` and is not one.** With `gh api repos/{owner}/{name}` denied by
+scope and `repo:OpenBB-finance/OpenBB` returning HTTP 422, the only channel that
+could clear it was **HEAD-commit identity**: old and new paths both resolve to
+`97d575ea360144bafb71e986040f27f9df5d6cef`. **Rename, not squat.** Carry the
+technique, not just the verdict.
+
 ## 2026-12-15 (pass 38)
 
 **Plane: a many-party format with NO commercial constituency** — ISO 20022's

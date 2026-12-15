@@ -1941,6 +1941,49 @@ migrations have permissive Go substrate (`fedwire20022`, `rtp20022`) and **no
 agent layer at all** — the enrichment/repair/reconciliation work the market is
 actually asking for (`14.4`) has a clean Apache-2.0 base in NA and nothing
 above it.
+
+#### Pass 39 (2026-12-15) — securities post-trade settlement
+
+**The regulatory clock is the asset here, not the substrate.** The US is the
+only major market already *living* in T+1 (since May 2024), which inverts the
+usual NA position on this plane: there is no migration programme to sell, and
+the demand is operational — fails management, affirmation rates, and the
+reconciliation layer that T+1 made unforgiving.
+
+**AI supervision, as measured this pass (secondary sources; primary texts not
+reachable from this session):**
+
+- **April 2026 — SR 11-7 replaced** by revised model risk guidance (reported as
+  **SR 26-2 / OCC Bulletin 2026-13**), and **it excludes generative and agentic
+  AI from scope.** Described as non-binding. 🔴 Agencies said they would seek
+  public input; as of mid-October 2026 one commenter reported no such request
+  had been published.
+- **November 2026 — OCC Bulletin 2026-54** (reported number) guides **examiners**
+  on generative and agentic AI and, per the source, **"does not establish
+  supervisory expectations for banks."**
+- **No US banking regulator has issued rules addressed to AI agents as such** as
+  of September 2026.
+- **SEC** withdrew the 2023 predictive-data-analytics proposal on 2025-06-12;
+  antifraud and marketing rules still apply, and the FY2026 examination
+  priorities ask firms to **describe AI capabilities accurately** and supervise
+  AI use.
+- Adoption: one source puts **~52 % of financial institutions in active adoption
+  of agentic AI**, concentrated in internal operations. 🔴 Single secondary
+  source, no methodology seen — **do not quote to a client as a market figure.**
+
+**Opportunity:** the gap NA presents is **post-trade operations without a
+regulator asking for anything new**. That means the buyer is the COO, not
+compliance, and the pitch is fails-cost reduction against a live T+1 deadline —
+with **`prowide-core` (Apache-2.0)** as the only permissive parsing base and
+**everything above it built**. The absence of agent substrate (0 ★ post-trade,
+measured this pass) is the margin.
+
+🔴 **Regional attribution gap, declared:** of the 12 purpose-built CSD-side
+repos, **none can be placed in North America from evidence available to this
+session.** Owner handles are not regional evidence and this KB does not treat
+them as such. **What is placed in NA is the regulation and the market, not the
+code.**
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4088,6 +4131,71 @@ is **not** treated as firm.
 from a permissive base at all. **`prowide-iso20022` plus schema work nobody has
 done in public is the entire offer — and it is a genuine moat, because the
 alternative route (`iso20022-playset`) is GPL-3.0.**
+
+#### Pass 39 (2026-12-15) — securities post-trade settlement
+
+**EMEA is where this plane is actually happening, and it is the only region with
+code placed in it by evidence rather than inference.**
+
+**The T+1 migration — dates, with their provenance:**
+
+- **EU go-live 11 October 2027.** CSDR settlement-discipline changes phase in:
+  **7 December 2026** (allocations and confirmations) → **1 July 2027** (CSD
+  fails reporting) → **11 October 2027** (23:59 instruction deadline, partial
+  settlement).
+- Secondary sources name the instrument **Regulation (EU) 2026/1536**, published
+  in the OJ **2026-10-14**. 🔴 **Not verified against the Official Journal:
+  `eur-lex` is unreachable from this session's network policy, which is now the
+  25th consecutive pass in this fleet without a primary normative host.**
+- **UK:** amendment to Article 5 of UK CSDR, implementation expected **during
+  2026**.
+- Structural note worth repeating to a client: the EU transition spans **27
+  Member States and 30+ CSDs**, multiple currencies, settlement systems and
+  legal frameworks. **It is not one migration; it is thirty.**
+
+**Tokenised settlement in central bank money — the Eurosystem track:**
+
+- **Pontes** links DLT platforms to TARGET Services; **pilot from the end of
+  Q3 2026**. **Appia**, the long-term wholesale blueprint, is scheduled **2028**.
+- 2024 exploratory trials: **64 participants, 50+ trials/experiments**, with
+  **€1.6 bn settled**; the ECB's own bulletin counts **58 distinct use cases**.
+  🔴 The two counts come from different sources and are **not reconciled here**.
+- **Collateral:** DLT-issued securities **from CSDs** pledgeable since
+  **2026-03-30**; assets from **DLT Pilot Regime platforms from June 2027**.
+- Size proxy: tokenised traditional assets on public chains grew
+  **€4.7 bn (Q1 2025) → €23.3 bn (Q1 2026)**, roughly 5×.
+- 🔴 **IOSCO's 2026 monitoring report (FR/06/2026) and the ECB macroprudential
+  bulletin both say a wallet-based model displacing the account-based model at a
+  CSD is unlikely any time soon.** The tokenisation track is **additive**, not a
+  replacement — price engagements accordingly.
+
+**AI regime:** secondary sources report **Regulation (EU) 2026/1744 (Digital
+Omnibus on AI)** moving Annex III high-risk obligations from **2026-08-02 to
+2027-12-02**. 🥇 **Status upgrade worth recording: the fleet's `legal` pass 41
+carried this as "adoption formally pending"; it now carries an OJ number in
+secondary sources** — but **still unverified against primary text** for the
+reason above, so it is reported, not relied on. Only two financial uses sit in
+Annex III: **creditworthiness/credit scoring of natural persons** and **risk
+assessment and pricing of life and health insurance**. 🔴 **Sources conflict on
+fraud detection** — one carves it out, another lists it as high-risk; the Annex
+III text settles it and could not be read. **DORA** has applied since
+**2025-01-17**, and **Article 9(10) of the AI Act expressly permits folding AI
+risk management into existing DORA ICT procedures** — the single most useful
+sentence in this section for a bank engagement.
+
+**Code actually placed in EMEA:** **`TokenySolutions/T-REX`** (269 ★,
+**GPL-3.0**, Tokeny, Luxembourg) and the **`CMTA/*` estate** (CMTAT 84 ★
+**MPL-2.0**, RuleEngine 9 ★, CMTAT-Solana, CMTAT-Confidential — CMTA is the
+Capital Markets and Technology Association, Geneva). **Both canonical reference
+implementations of a regulated security token are European and both are
+copyleft.**
+
+**Opportunity:** EMEA is the only region where a settlement engagement has
+**both** a dated binding programme **and** local reference code. The offer is
+the T+1 readiness programme with the tokenisation track as the option — and the
+first deliverable is a **licence decision** (GPL-3.0 T-REX vs MPL-2.0 CMTAT vs
+build), because that choice is irreversible once contracts are written.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6185,6 +6293,59 @@ conversion — **invisible to every Latin-alphabet census this pass ran.**
 and the thinnest open substrate** on this plane. **That is the strongest
 consulting position of the four regions** — the obligation is real, dated and
 enforceable, and there is nothing off-the-shelf to meet it with.
+
+#### Pass 39 (2026-12-15) — securities post-trade settlement
+
+**APAC holds the only on-plane repo this pass could place regionally by
+evidence, and the regulators are once again ahead of the general law.**
+
+**T+1, market by market:**
+
+- **Pakistan Stock Exchange moved to T+1 on 2026-02-09** — a completed
+  migration, and the one nobody cites.
+- **HKEX published a T+1 consultation paper on 2026-04-17** seeking industry
+  feedback on a go-live date.
+- **Australia, Singapore and Japan** are actively considering convergence on
+  T+1; no dates found with a primary source.
+- **India already settles T+1** and is the origin of the only placed artefact
+  below.
+
+**AI supervision (secondary sources):**
+
+- **Singapore/MAS:** final **Guidelines on AI Risk Management published
+  2026-10-07**, eleven months after the November 2025 consultation. They apply
+  to **all financial institutions and all forms of AI** on a risk-proportionate
+  basis, and **firms remain liable for third-party AI**. MAS also opened its
+  **Future of Finance Institute in November 2026**. 🔴 Older sources still list
+  the guidelines as "expected 2026" — the date is reported, not primary-verified.
+- **Japan/FSA:** updated **AI discussion paper for finance, 2026-03-03**,
+  comments invited. One outlook describes voluntary aligned standards from
+  **April 2026 (FY2026)** with phased mandatory reporting **from 2027**; 🔴 **not
+  corroborated by a second source.**
+- **Hong Kong/HKMA:** **discussion paper dated 2026-11-02 seeking views on a
+  registry of material AI agents** — the most agent-specific instrument found in
+  any region this pass, and the one a studio should watch.
+- Commentary is consistent that APAC has **no unified framework** and that
+  financial regulators (MAS, APRA, RBI, FSA, FSC, HKMA) run **ahead of general
+  AI regulation**.
+
+**Code placed in APAC by evidence:** **`Nishit-Fin/equity-settlement-recon`**
+(MIT, 1 ★, created 2026-12-01) — three-way trade reconciliation for **NSE equity
+trades under T+1**. Placed by its description naming NSE, **not by an owner
+handle**. It is one star and one commit, and it is still the only regionally
+attributable purpose-built settlement repo on the plane.
+
+🔴 **Measured contamination, not an absence:** `nsdl OR cdsl in:name,description`
+returns **709** results dominated by unrelated projects, so the Indian depository
+acronyms **cannot be used as a census channel**. `nse settlement in:name,
+description` returns **8**, of which one is on-plane.
+
+**Opportunity:** APAC repeats the position this KB has recorded before and it
+remains the strongest of the four — **real, dated, enforceable obligations with
+almost nothing off-the-shelf to meet them.** The HKMA agent registry is the
+specific hook: a bank that must register and describe its material AI agents
+needs an **inventory and evidence pipeline**, which is a build, not a licence.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8216,6 +8377,55 @@ and is not carried as fact.**
 enrichment layer — not regulatory reporting, which has no local schema to
 report against.** Pricing an `auth.*` engagement in LATAM means pricing EMEA's
 `prowide` base plus schema work, with no regional substrate to reuse.
+
+#### Pass 39 (2026-12-15) — securities post-trade settlement
+
+🔴 **ZERO on-plane securities settlement substrate in LATAM — measured, with the
+channels named.** This is the **sixth consecutive pass** in which LATAM is
+non-zero off-plane and zero on-plane, and as before the useful form is the axis,
+not the zero:
+
+- `b3 clearing in:name,description` = **2 results**, of which the only live
+  artefact is **`api-evangelist/b3-exchange`** (1 ★, no licence) — a
+  **third-party API profile of B3, not settlement code**.
+- `indeval in:description` = **1 result**, and it is **off-domain** (a dietary
+  supplement page), i.e. the Mexican CSD acronym is **not a usable census
+  channel at all**.
+- No repo was found whose description names a LATAM CSD, clearing house or
+  settlement instruction flow and that carries code.
+
+**The axis, stated as in prior passes:** LATAM's open financial substrate is
+**payment-rail and open-finance client code** — PIX, SPEI, consent and API
+plumbing — and **never market-infrastructure code**. Brazil is a world reference
+on the *payments* side and **absent from the post-trade plane next door**,
+which is now the KB's clearest repeated instance of **a region being thin in an
+axis rather than thin overall.**
+
+**What LATAM does have, dated (secondary sources):**
+
+- **Brazil:** Open Finance is mandatory and phased; **Phase 4 is active in 2026**,
+  adding credit portability, payroll portability and **payment initiation
+  without redirection**. One vendor report puts active consents at **288 m in
+  November 2026**, up from **62 m in December 2024**. 🔴 **Vendor figure, no
+  methodology seen — not for client quotation.** IDB research links Pix usage to
+  a material rise in access to financial services.
+- **Chile:** CMF **finalised its open finance rule in June 2026**, with
+  **mandatory interoperability from July 2027**.
+- **Colombia and Argentina** are building open finance on Brazil's model.
+- **Mexico:** open finance has a legal basis but **incomplete secondary
+  regulation**, and implementation has stalled. 🔴 **Sources conflict on AI:**
+  two independent law-firm sources say **no AI-specific binding statute** applies
+  to financial institutions or fintechs, while one vendor piece describes 2025
+  Fintech Law amendments adding risk-based AI rules. **The conflict is published
+  unresolved; the primary text was not reachable.**
+
+**Opportunity:** do **not** sell a settlement migration into LATAM — there is no
+local clock and no local substrate. **Sell the open-finance and instant-payment
+layer, where the region leads**, and treat tokenised-securities work as an
+EMEA-anchored offer delivered from LATAM. The one genuinely regional post-trade
+opening is **Brazil's B3 as an integration target with no public tooling** — a
+greenfield, priced as a build.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -10305,6 +10515,55 @@ least to comply with.
 dated, binding or near-binding instrument — and after this pass, every one of
 the four also has at least one **measured adoption or deployment number**, which
 was not true yesterday.
+
+
+#### Pass 39 (2026-12-15) — what this plane decided
+
+**The hypothesis this KB has carried for six passes is dead, and its replacement
+was born this pass and must be attacked next.**
+
+- **H-D (the open tier tracks the money) is REFUTED.** Securities settlement
+  carries more value than any other flow in finance — quadrillions annually —
+  and its purpose-built open substrate is **51 ★ across 12 repos**, against the
+  **913 ★** this KB measured on retail payment messages (`pacs`/`pain`/`camt`)
+  by the same method in pass 38. **5.6 %.**
+- **H-E (the open tier tracks permissionless access) survives its first test.**
+  Anyone can write a payments app or a POS emulator; **nobody can touch a
+  settlement message without being a CSD participant or its agent.** The
+  substrate follows who is allowed in the door, not what rides on the wire.
+- **The displacement is the confirming detail:** settlement's open substrate is
+  not absent, it is **somewhere else** — **705 ★ on the tokenised-securities
+  side**, which is permissionless by construction, against **51 ★** on the CSD
+  side. **13.8×.**
+
+🔴 **The number that could overturn this, published per standing rule 3:** the
+verdict depends on a definition fixed before the data. Counting **coverage**
+libraries that merely include `sese.*`/`semt.*` (`prowide-core` 296,
+`prowide-iso20022` 239, `yudaprama/iso20022` 33) gives **619/913 = 67.8 %**, and
+**H-D would survive instead.** The coverage libraries implement the entire
+ISO 20022 and SWIFT MT catalogues, so their stars cannot be attributed to the
+securities side — **but a reader who disagrees with that reasoning gets the
+opposite answer, and is entitled to it.** **Mass floor: the whole CSD side is
+51 ★ and its head is 27 ★.**
+
+**Market structure, for the studio's positioning:**
+
+- **GFMA:** tokenised **deposits** are the near-term preferred settlement
+  instrument for institutional securities transactions — not stablecoins, not
+  CBDC.
+- **IOSCO FR/06/2026** and the ECB both expect the **account-based CSD model to
+  persist**; tokenisation is additive.
+- **There is no "Odoo of post-trade."** The industry's permissive base stops at
+  message parsing (`prowide`, Apache-2.0). No workflow, no state machine, no
+  fails management, no UI exists in public.
+- **No permissive reference implementation of a regulated security token
+  exists:** T-REX is GPL-3.0, CMTAT is MPL-2.0, and **58.3 %** of the 705 ★ on
+  that side is copyleft.
+
+📌 **The cheap commissioning question this plane yields, and it is sharper than
+the money question it replaces: can an outsider run this code against the real
+system without asking anyone's permission? If not, expect no open tier, however
+much money is involved.**
 
 ### Gap register — what closed this pass and what is still open
 

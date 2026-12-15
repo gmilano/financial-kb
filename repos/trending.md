@@ -9,6 +9,48 @@ updated: 2026-12-15
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-15 (pass 39)
+
+**Substrate and licence movement on the securities post-trade settlement plane.**
+Existence from `git ls-remote --exit-code` — **controls 2 real / 2 invented run
+BEFORE any verdict and green (2 LIVE, 2 ABSENT)**, then **43/43 certified**.
+Licences **fetched from `raw.githubusercontent.com` and hashed**, never read
+from API metadata.
+
+**Mass, measured both ways because the definition decides the answer:**
+
+- **CSD side, purpose-built: 51 ★ across 12 repos**, head `pstodulka/swift-parser`
+  **27 ★ MIT** (an ISO 15022 parser). 7 of the 12 have `created_at == pushed_at`.
+- **Coverage libraries that merely include `sese.*`/`semt.*`: 568 ★**
+  (`prowide-core` 296 Apache-2.0 · `prowide-iso20022` 239 Apache-2.0 ·
+  `yudaprama/iso20022` 33).
+- **DLT / tokenised-securities side: 705 ★ across 15 repos**, head
+  `TokenySolutions/T-REX` **269 ★ GPL-3.0**.
+
+🥇 **Licence headline: there is no permissive reference implementation of a
+regulated security token.** Both canonical references are copyleft — **T-REX
+(ERC-3643) GPL-3.0** and **CMTA/CMTAT MPL-2.0** — and **411 of the 705 ★
+(58.3 %) on that side is copyleft.** The permissive 276 ★ is handbooks
+(`Quillhash/Real-World-Assets-RWA` 99 ★ MIT), chain ports and forks.
+
+🔴 **`finos/common-domain-model` reports `NOASSERTION` at 309 ★ for a third
+consecutive pass** — the single most relevant lifecycle model for post-trade
+still carries no asserted grant.
+
+🔴 **Removed rather than padded: `LerianStudio/midaz` returned ABSENT from
+`git ls-remote --exit-code`** and is not published.
+
+**Licence constant, out-of-sample:** the pass-38 recipe (strip title line in
+both spellings + copyright line, then the WORDS cut) gave
+**`1,020 B` / `fe2a9817987f` in 10 of 11** MIT files fetched. **The single miss
+is explained to the byte:** `afrail-inc/afrx-security-token` measures
+**`1,028 B` / `9e06052eb381`** because its text uses **typographic quotes**
+(U+201C ×2, U+201D ×2) where the canonical file uses ASCII `"` — **4 characters,
+2 extra bytes each, 8 bytes exactly.** ⇒ The WORDS cut is invariant to line
+rewrap and to trailing whitespace but **NOT to Unicode punctuation
+substitution**; an NFKC fold before the cut would make it 11/11, and that fix is
+specified here for the next pass to run as written.
+
 ## 2026-12-15 (pass 38)
 
 **Substrate and licence movement on the ISO 20022 `auth.*` / ISO 8583 plane.**
