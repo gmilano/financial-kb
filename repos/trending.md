@@ -1,13 +1,57 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-18 (pass 41)
+
+**Plane: US residential mortgage origination and servicing.** Sealed envelope
+`c7448a58fe51`, written before the first search. **Purpose-built on-plane
+substrate = 1,980 ★ / 32 repos = 216.9 % of the payments baseline; the
+maintained + deployable + permissive tier = 199 ★ / 5 repos = 21.8 %.**
+
+### Trending / freshly pushed on this plane
+
+| Repo | ★ | Licence | Pushed | Branch |
+|---|---|---|---|---|
+| [`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform) | 107 | **CC0-1.0** | **2026-12-18** | `master` |
+| [`larsiusprime/openavmkit`](https://github.com/larsiusprime/openavmkit) | 101 | 🔴 AGPL-3.0 **OR Commercial** | 2026-12-17 | `master` |
+| [`ccao-data/model-res-avm`](https://github.com/ccao-data/model-res-avm) | 74 | AGPL-3.0 | 2026-12-17 | `master` |
+| [`apache/fineract`](https://github.com/apache/fineract) | 2,738 | Apache-2.0 | 2026-12-17 | 🔴 `develop` |
+| [`apache/fineract-loan-origination`](https://github.com/apache/fineract-loan-origination) | 20 | Apache-2.0 | 2026-12-17 | `main` |
+| [`cfpb/hmda-frontend`](https://github.com/cfpb/hmda-frontend) | 17 | CC0-1.0 | 2026-12-17 | `master` |
+| [`leduykhuong-daniel/agentic-los`](https://github.com/leduykhuong-daniel/agentic-los) | 10 | Apache-2.0 | 2026-12-16 | `main` |
+
+### 🥇 The Apache-2.0 licence constant is withdrawn — it was generalised from n=1
+
+Pass 40 declared the NFKC-folded WORDS cut "the standing licence identifier for
+this fleet", reporting MIT at **1,020 B / `fe2a9817987f` (10/10)** and Apache-2.0
+at **10,056 B / `bc84cb6435e7`** from **one** file. Four Apache files from this
+plane give **10,041 B / `7fda3602fdf5`** (three of them) and **10,045 B /
+`1845e0718a62`** (`apache/fineract-loan-origination`) — **and none of them is
+10,056 B.** The 4-byte delta is **the word `" the"`**: Apache's own repo reads
+*"submitted to **the** Licensor"*, the others *"submitted to Licensor"*.
+📌 **MIT collapses to a constant because its text is short and copied verbatim;
+Apache-2.0 cannot, because its BODY circulates in variant wordings — including
+inside the ASF's own repository.** **The MIT constant stands (n=21, two planes);
+the Apache constant is withdrawn.**
+
+### Unresolved
+
+- **No maintained open purpose-built LOS.** DigiFi (`getsan4u/loan-origination-system`,
+  32 ★, Apache-2.0) is the only one at scale and it died **2019-08-07**.
+- **No permissive MISMO library** — *not re-searched this pass*: the KB's own
+  `agents/top.md:1188` records it under "Measured and excluded — written down so
+  the next pass does not re-search."
+- **`servicer`, `los`, `urla`, `trid` are all unusable as search terms** — see
+  the seventh contaminant kind in `intel/trends.md`.
+
 
 ## 2026-12-15 (pass 40)
 

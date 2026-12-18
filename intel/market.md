@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Financial Services AI — Market Intelligence
@@ -2037,6 +2037,53 @@ build-vs-buy conversation rather than an open-source adoption one.
 🔴 **Gap, measured not assumed: Canada is absent from this pass.** No OSFI or
 provincial regulator material surfaced in the searches run. **Declared as an
 informed gap — a Canadian engagement cannot be priced off this section.**
+
+#### Pass 41 (2026-12-18) — mortgage AI: the duty moved from the REGULATOR to the LOAN PURCHASER, and that is a new kind of obligation for this KB
+
+🥇 **The mechanism, which this KB has not recorded before: the binding AI
+governance requirement on US mortgage lenders is a PURCHASE CONTRACT, not a
+law.** Two movements ran in opposite directions during 2026:
+
+| Direction | Instrument | Reported effective |
+|---|---|---|
+| 🔴 **Regulator RETREATING** | CFPB removes disparate-impact provisions from Regulation B | **2026-07-21** |
+| 🔴 | CFPB enforcement staffing reported cut ~80 % (254 → 50); **zero** consent orders against servicers in 2026 | 2026 |
+| 🟢 **Counterparty TIGHTENING** | **Freddie Mac Selling Guide** AI-governance requirements | **2026-03-03** |
+| 🟢 | **Fannie Mae Lender Letter LL-2026-04**, AI/ML governance framework for seller/servicers — vendor governance must be **"no less protective"** than the servicer's own | **2026-08-06** |
+| 🟡 **Still binding regardless** | CFPB **Circular 2026-03**: complex/ML underwriting models must still produce **specific, accurate** adverse-action reasons under ECOA/Reg B | 2026-05-05 |
+
+📌 **Because the GSEs BUY the loan, they can impose AI governance on every seller
+and servicer as a condition of sale — reaching further into lender operations
+than the deregulating supervisor now does.** ⇒ **The commercial consequence:
+a US mortgage AI-governance engagement is sellable on CONTRACT risk even where
+enforcement risk has fallen.** The obligated party is the same; the obligor
+changed. See Pattern 41.2.
+
+🟡 **State regimes persist and are the second floor:** New Jersey's regulations
+under its Law Against Discrimination expressly codify disparate-impact standards
+including for mortgage lending and AI use; California, New York, Colorado and
+Illinois maintain comparatively expansive fair-lending regimes. The **MBA has
+publicly called for unified federal rules**, citing an "absence of comprehensive
+federal and state guidance on AI in mortgage lending."
+
+**Supply side — North America is where essentially all of this plane's maintained
+substrate lives:** `cfpb/hmda-platform` (107 ★ **CC0-1.0**, pushed 2026-12-18),
+`cfpb/hmda-frontend` (17 ★), `cfpb/HMDA_Data_Science_Kit` (45 ★),
+`ccao-data/model-res-avm` (74 ★ AGPL-3.0, a Cook County assessor's production
+AVM). **Placement evidence is documented affiliation inside the repository or its
+org description** — `gh api users/{login}` is denied in this session, so owner
+geography is not measurable here.
+
+🔴 **Gap, measured not assumed: CANADA IS ABSENT AGAIN.** No OSFI or provincial
+material and no Canadian on-plane repository surfaced. **This is now an inherited
+gap across consecutive passes and it is declared, not quietly dropped — a
+Canadian mortgage engagement cannot be priced off this section.**
+
+🔴 **Source quality, declared:** the GSE and CFPB items above are cited from
+**secondary legal and trade reporting**. The primary documents (Fannie Mae
+LL-2026-04, CFPB Circular 2026-03, the Freddie Mac Selling Guide) were **not
+read in this environment**, so the dates are "as reported."
+
 
 ### EMEA
 
@@ -4305,6 +4352,48 @@ adoption** among 347 supervised insurers and its flagship open platform has been
 **dead since 2019**. **High adoption of AI is not evidence of open substrate;
 these insurers are buying or building privately.**
 
+#### Pass 41 (2026-12-18) — mortgage AI: creditworthiness is high-risk, and the date it bites is in open dispute
+
+**Regulatory posture: the duty is settled in substance and UNSETTLED in timing,
+and this pass publishes the conflict rather than resolving it.**
+
+- **Substance (not disputed):** the EU AI Act classifies AI used for
+  **creditworthiness assessment and credit scoring of natural persons** as
+  **high-risk** (Annex III). Mortgage underwriting sits squarely inside it.
+- 🔴 **Timing (disputed across sources):** one compliance vendor states the
+  high-risk obligations became enforceable **2026-08-02**; a major law firm
+  reports that the **Digital Omnibus postpones application of the core Annex III
+  high-risk requirements to 2027-12-02**. **Both are secondary. `eur-lex` is
+  refused by this environment's network policy (24th consecutive pass), so the
+  Official Journal was NOT read and no date is asserted here as fact.**
+  📌 **A 16-month spread in when a duty bites is the difference between a
+  remediation engagement and a roadmap conversation — this must be confirmed
+  against the OJ before it is quoted to a client.**
+- **Supervisors are NOT adding a layer:** the **EBA**'s mapping found the AI Act
+  **complementary** to existing EU banking and payments legislation, with **no
+  significant contradictions** and **no immediate need for new or revised
+  guidelines**. The **UK FCA** has concluded existing rules suffice and plans **no
+  AI-specific regulation at present**.
+
+⇒ **The EMEA engagement shape is therefore a CONFORMITY pack against existing
+model-risk governance, not a new control framework** — and its artefacts overlap
+almost completely with the North American GSE pack (Pattern 41.2), which is the
+cross-sell.
+
+🔴 **Supply side: EMEA contributes NO maintained on-plane mortgage substrate that
+this pass could place.** The nearest EMEA-adjacent on-plane artefact found was
+`urlaubsverwaltung` — **a German leave-management app that appears only because
+`urla` is a substring of `Urlaubsverwaltung`**, i.e. a contaminant, not a
+finding. **Declared as a measured absence: EMEA has the strictest duty on this
+plane and the least open code for it.**
+
+🔴 **Adoption figures: none usable.** The regional searches returned law-firm and
+vendor commentary rather than mortgage-specific adoption rates. One vendor
+survey's claim that a quarter of financial firms are headquartered outside Europe
+while operating within it is **cited as vendor-sourced and not independently
+verified.**
+
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6512,6 +6601,49 @@ sample frame given. **EMEA's EIOPA survey is the only four-region source on this
 plane that states its own sample**, and the monoculture-of-evidence problem
 recorded for `legal` reproduces here.
 
+#### Pass 41 (2026-12-18) — mortgage AI: supervisors moved in 2026, mortgages specifically did not, and the "empty" verdict was finally measured in CJK
+
+**Regulatory posture: genuine 2026 movement on AI in financial services, with
+NOTHING mortgage-specific found.**
+
+- **Singapore — the most concrete:** MAS published **Guidelines on Artificial
+  Intelligence Risk Management** for financial institutions on **2026-10-07**,
+  and required key institutions to run **AI-assisted red teaming** on critical
+  internet-facing systems from **2026-07-01**.
+- **Hong Kong:** supervisory expectations for AI in financial institutions set
+  alongside Singapore's during 2026.
+- **Japan:** the **second AI Basic Plan** addresses agentic AI expansion through
+  design safeguards, AI literacy and AI sovereignty. The lending example found
+  was a regional bank using AI across **corporate** lending — **not mortgages**.
+- **Australia:** national AI standards announced; **APRA** has called on banks,
+  insurers and superannuation trustees to strengthen **board and senior
+  management oversight** of AI risk.
+- **India:** tightening cross-border data rules, which per NTT DATA could force
+  banks to run AI **country by country** — a material architecture constraint for
+  any pan-APAC mortgage build.
+
+🔴 **Informed gap, stated explicitly rather than left as silence: NO
+mortgage-specific or housing-finance-specific AI regulation surfaced anywhere in
+APAC.** The duty reaching mortgage lending here is **general** AI risk management
+plus data localisation, not a housing rule.
+
+🥇 **Supply side — the zero is now a MEASUREMENT, and the instrument that
+previously produced it was broken.** `in:name` returns **0 for every CJK term
+including the positive controls** (`教程` → 0, `微信` → 0), so prior CJK-based
+"APAC is empty" findings were **non-measurements**. Without the qualifier the
+channel works (`教程` → 41,564; `微信` → 90,876), and the plane measures:
+
+| Market | Term | Results | Head |
+|---|---|---|---|
+| Japan | `住宅ローン` | 71 | 7 ★ — GPL-3.0 scraper for mortgage-forecast PDFs |
+| Korea | `주택담보대출` | 11 | **4 ★ — `digitalwooribank/API_Loan_House_Mortgage`, a BANK-published API, dead since 2021-04-21** |
+| China | `房贷` | 347 | Head ranks contaminated by large unrelated repos; best on-plane hit is a 2022 **essay** |
+
+⇒ **APAC on-plane ≈ 15 ★ of material. Thin — but thin by measurement.** 📌 **The
+one institutionally-owned artefact in APAC is a bank's, and it is five years
+dead: weak corroboration for H-G and it is recorded as weak.**
+
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8660,6 +8792,45 @@ thin, it is thin ON AN AXIS.** The same LATAM that is a world reference in
 e-filing (`legal`) and open banking (earlier passes here) has **3 ★** on retail
 claims.
 
+#### Pass 41 (2026-12-18) — mortgage AI: Brazil and Mexico lead adoption, nobody regulates it, and the headline number is unusable
+
+**Adoption: LATAM is the region where this plane's commercial story is strongest
+and its regulatory story is thinnest.**
+
+- **Moody's (August 2026)** holds that AI will improve credit outcomes in Latin
+  America but that gains will be **uneven and slower than other regions**, with
+  **Brazil and Chile leading**.
+- Regional trade analysis anticipates **Brazil and Mexico leading mass adoption
+  of AI in the mortgage sector**.
+- 🔴 **One widely-repeated figure is DISCARDED, not repeated:** a cited projection
+  of mortgage approvals rising "from US$9.2 million in 2024 to over US$177
+  million in 2026" **carries an evident scale or unit error** (these magnitudes
+  are implausible for any national mortgage market). **It is recorded here as
+  unusable and is deliberately NOT carried into any Globant-facing figure.**
+- **Mexico:** BBVA announced it will channel **more than 120 billion pesos** into
+  the real-estate sector in 2026, with explicit digitalisation of its mortgage
+  business. Market weighted mortgage rate cited around **9.99 %**; Forbes México
+  expects gradual rate reductions.
+- **Colombia:** the **LQN** platform, used by major Colombian and Mexican
+  mortgage companies and brokers, has added a chat assistant for process
+  questions.
+- **Brazil:** **Creditas** uses AI models to assess people without traditional
+  credit scores — **general credit, not mortgage-specific**, and labelled as such.
+
+🔴 **Regulation: NO AI-specific mortgage or housing-credit rule found in Brazil,
+Mexico, Colombia or Chile.** 📌 **Combined with Moody's structural-gap finding,
+the LATAM shape is the inverse of EMEA's: the strongest commercial pull and the
+weakest regulatory scaffolding, which means the governance artefacts are sold on
+COUNTERPARTY and reputational risk, not on compliance deadlines.** 🔴
+**Environment note, 24th consecutive pass: `planalto`, `gov.br` and `in.gov.br`
+are refused by this environment's network policy, so Brazilian primary law was
+not read — this is an environment limitation, not an absence of research.**
+
+🔴 **Supply side: ZERO on-plane LATAM repositories found.** Searches surfaced
+commercial platforms (LQN, Creditas, Kredi) with **no open-source mortgage code
+attributable to the region**. **Declared as a measured absence.**
+
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -10772,6 +10943,42 @@ quantitative claims figures come from **KPMG (APAC, 98 %)**, **McKinsey (LATAM,
 (347 insurers, 25 countries).** 📌 **Three of four regions are priced on
 consultancy figures with no published frame. That is not a reason to discard
 them; it is a reason to say so in the proposal.**
+
+#### Pass 41 (2026-12-18) — mortgage: the cross-region law, and the plane where the duty and the code live in different hemispheres
+
+**The cross-region finding: on this plane the OBLIGATION and the OPEN CODE are
+maximally separated.** EMEA carries the strictest statutory duty (EU AI Act
+Annex III creditworthiness = high-risk) and contributes **no placeable open
+substrate**; North America carries a *weakening* statutory duty, a *strengthening*
+**contractual** duty, and **essentially 100 % of the maintained open substrate**;
+APAC regulates AI generally but **not mortgages**; LATAM has the strongest
+adoption pull and **no rule and no code at all**.
+
+| Region | Binding instrument on mortgage AI | Maintained permissive on-plane substrate |
+|---|---|---|
+| **North America** | 🥇 **GSE purchase contracts** (Freddie Selling Guide, Fannie LL-2026-04) + ECOA/Reg B adverse-action reasons; federal disparate-impact provisions **removed** | **199 ★ / 5 repos — effectively all of it** |
+| **EMEA** | EU AI Act Annex III (**timing disputed**: 2026-08-02 vs 2027-12-02 Omnibus); EBA "complementary"; FCA no AI-specific rules | **0 placeable** |
+| **APAC** | General AI risk management (MAS 2026-10-07, APRA, Japan AI Basic Plan) + data localisation. **No mortgage-specific rule** | ~15 ★, one dead bank API |
+| **LATAM** | 🔴 **None found** | **0** |
+
+📌 **The clause this plane adds to the fleet's law of open supply: open substrate
+follows the party that must OPERATE a filing, not the party that must OBEY a
+rule.** The CFPB publishes `hmda-platform` because statute obliges **the agency**
+to collect HMDA data — the regulator is an operator, and its duty produced
+public-domain code. The EU obliges **lenders** to govern models and produced
+**no** code, because a governance duty discharges in documents, not in a running
+system. 🥇 **Prior passes found that supply follows the file more than one party
+must read (pass 6) and the spec readable without paying to join (pass 7); this
+pass adds: supply follows the REGULATOR WHO RUNS A SYSTEM.** ⇒ **Prospecting
+heuristic: look for duties where a public body operates the intake, because that
+is where permissive code appears.**
+
+🔴 **Measurement honesty on the regional split:** `gh api users/{login}` is
+**denied in this session**, so no repository was placed by owner geography.
+Placement rests on **documented affiliation inside the repository or its org
+description** (CFPB → US federal agency; CCAO → Cook County; ASF → foundation;
+Woori → Korean bank). **Where no such evidence existed, no region was asserted.**
+
 
 ## Regional asymmetry — the summary
 

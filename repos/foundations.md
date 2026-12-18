@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Foundational Repositories — Financial Services
@@ -3903,3 +3903,73 @@ is a **Vienna-based association** promoting open-source insurance software and
 open interface standards, and the platform traces to **Allianz SE's** 2017 open
 insurance core initiative. That is the only platform-layer asset on this plane
 with a named institutional parent in any region.
+
+## Pass 41 (2026-12-18) — mortgage foundations: a government data platform, two copyleft valuation engines, and a licence constant that does not generalise
+
+**Sealed envelope** `c7448a58fe51`, 13,329 B, `2026-12-18T00:36:47Z`, written
+before the first search.
+
+### The foundational layer under a mortgage engagement — verified this pass
+
+| Repo | ★ | Licence (bytes read) | Pushed | Branch | Role under an engagement |
+|---|---|---|---|---|---|
+| [`apache/fineract`](https://github.com/apache/fineract) | **2,738** | Apache-2.0 | 2026-12-17 | 🔴 **`develop`** | The banking core. **Coverage, not purpose-built** — a mortgage is a loan product on it, not its object. Still the substrate most mortgage work stands on. |
+| [`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform) | 107 | **CC0-1.0** (7,048 B) | 2026-12-18 | `master` | Regulatory submission + edit-validation engine for HMDA LAR files. **Public-domain dedication: the least encumbered licence on this plane.** |
+| [`larsiusprime/openavmkit`](https://github.com/larsiusprime/openavmkit) | 101 | 🔴 **AGPL-3.0 OR Commercial** | 2026-12-17 | `master` | Mass appraisal / AVM. **Not adoptable permissively** — see the licence note below. |
+| [`ccao-data/model-res-avm`](https://github.com/ccao-data/model-res-avm) | 74 | AGPL-3.0 | 2026-12-17 | `master` | A real assessor's production residential AVM. Reference for method; copyleft for code. |
+| [`cfpb/HMDA_Data_Science_Kit`](https://github.com/cfpb/HMDA_Data_Science_Kit) | 45 | CC0-1.0 | 2026-11-17 | `master` | ETL for public HMDA data. The cheapest route to a real US mortgage corpus. |
+| [`rlowrance/re-avm`](https://github.com/rlowrance/re-avm) | 37 | **BSD-3-Clause** | 2017-02-06 | `master` | Real-estate AVM research code. **Permissive but dead nine years** — read, don't depend. |
+| [`truan/hmda_database`](https://github.com/truan/hmda_database) | 5 | — | — | — | Harmonised **DuckDB** build over 40+ years of HMDA data. Small, but it is the corpus problem solved. |
+
+### 🔴 `NOASSERTION` paid for itself again, and this is its most expensive instance yet
+
+`larsiusprime/openavmkit` is the **101 ★ head of the valuation sub-plane** and
+the `license` field says **`NOASSERTION`**. The bytes say:
+
+> *"This software is dual-licensed under the terms of: 1. GNU Affero General
+> Public License v3.0 … 2. Commercial License … For organizations that prefer
+> not to comply with the AGPL-3.0, a commercial license is available."*
+
+— plus a **Contributor Licence Agreement to sign via DocuSeal**. 📌 **`NOASSERTION`
+did not mean "unknown licence"; it meant "a licence GitHub's detector cannot
+classify because there are two of them." Had this row been taken from the
+metadata channel it would have entered the KB as an adoptable 101 ★ asset.**
+**Standing rule reconfirmed for the eighth pass: `NOASSERTION` obliges a byte
+read — it is the most expensive value of the `license` field, not the emptiest.**
+
+### 🥇 The Apache-2.0 licence constant DOES NOT EXIST, and pass 40 generalised from n=1
+
+Pass 40 established the **NFKC-folded WORDS cut** and reported **MIT ⇒ 1,020 B /
+`fe2a9817987f` in 10 of 10**, plus **one** Apache file at **10,056 B /
+`bc84cb6435e7`**, and declared the cut "the standing licence identifier for this
+fleet." Run on four Apache-2.0 files from this plane:
+
+| File | Raw | After the cut | Hash |
+|---|---|---|---|
+| `leduykhuong-daniel/agentic-los` | 11,357 B | **10,041 B** | `7fda3602fdf5` |
+| `rh-ai-quickstart/multi-agent-loan-origination` | 11,357 B | **10,041 B** | `7fda3602fdf5` |
+| `confluentinc/workshop-mortgage-underwriting-agentic-system` | 11,358 B | **10,041 B** | `7fda3602fdf5` |
+| **`apache/fineract-loan-origination`** | 11,311 B | 🔴 **10,045 B** | 🔴 `1845e0718a62` |
+| *(pass 40's sealed Apache constant)* | — | *10,056 B* | *`bc84cb6435e7`* |
+
+**Three agree; Apache's own repository does not; and neither value is pass 40's.**
+The 4-byte delta, located with `difflib`, is **the word `" the"`**:
+Apache's own file reads *"intentionally submitted to **the** Licensor"* where the
+other three read *"submitted to Licensor"*. 📌 **The cut collapses MIT because
+MIT's text is short and copied verbatim; it cannot collapse Apache-2.0 because
+the Apache BODY ITSELF circulates in variant wordings — and the variant is in the
+Apache Software Foundation's own repository.** 🔴 **Honest correction of an
+inherited instrument: pass 40 declared an Apache constant on a single
+observation. One file cannot establish a constant. The MIT constant stands at
+n=21 across two planes; the Apache constant is withdrawn.**
+
+### Gaps on this plane, measured not assumed
+
+- **No permissive MISMO library.** Not re-searched this pass — the KB's own
+  `agents/top.md:1188` records the measurement and instructs against re-search.
+- **No open loan-servicing system at any scale.** `"loan servicing"` returns
+  **553** results whose head is **9 ★**; `"mortgage servicing"` returns **89**
+  whose head is **8 ★**. **Servicing is the emptiest sub-plane measured.**
+- **No open escrow-administration code.** `escrow in:name` is **10,243 results
+  and four of the top five are blockchain**; the one non-crypto head is
+  `macadmins/escrow-buddy` (307 ★), which escrows **FileVault keys**.

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Composition Patterns — Financial Services
@@ -7683,3 +7683,111 @@ reference model for a core insurance domain; **do not deploy it.** Last push
 🔴 **ACORD** remains **BUY**, unchanged from this KB's earlier passes:
 membership and paid programmes, best open implementation 8 ★ and last pushed
 2017.
+
+## Pass 41 (2026-12-18) — mortgage origination and servicing recipes
+
+> Every repo named below was verified this pass: existence by
+> `git ls-remote --exit-code` with real/invented controls, metadata by
+> `search/repositories`, **licences by byte read**. Branches are stated because
+> three of these repos are not on `main`.
+
+### Pattern 41.1 — The US origination stack, and the honest shape of it
+
+**The finding this pattern encodes: you cannot start from a mortgage platform.**
+The only open purpose-built LOS at scale (DigiFi, 32 ★, Apache-2.0) died in
+**2019**; everything maintained is either a generic core or a regulator's filing
+engine.
+
+1. **Core ledger and loan products** — [`apache/fineract`](https://github.com/apache/fineract)
+   (2,738 ★, Apache-2.0, branch **`develop`** — *not* `main` or `master`).
+   Model the mortgage as a Fineract loan product; amortisation and escrow
+   schedules are yours to configure.
+2. **Origination workflow** — [`apache/fineract-loan-origination`](https://github.com/apache/fineract-loan-origination)
+   (20 ★, Apache-2.0, `main`, pushed 2026-12-17). Small, but it is the only
+   *maintained permissive* origination component and it is lineage-compatible
+   with (1).
+3. **The HMDA filing duty** — [`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform)
+   (107 ★, **CC0-1.0**, branch `master`, pushed **2026-12-18**). Do **not**
+   reimplement LAR validation: the regulator publishes the validator it runs, in
+   the public domain. Pair with [`cfpb/hmda-test-files`](https://github.com/cfpb/hmda-test-files)
+   for synthetic LAR fixtures.
+4. **The corpus for model work** — [`cfpb/HMDA_Data_Science_Kit`](https://github.com/cfpb/HMDA_Data_Science_Kit)
+   (45 ★, CC0-1.0) or [`truan/hmda_database`](https://github.com/truan/hmda_database)
+   (DuckDB over 40+ years of HMDA).
+5. **Agentic layer** — build it. See 41.4 for why nothing here is forkable.
+
+🔴 **Licence note that changes the bill of materials: do NOT reach for
+`larsiusprime/openavmkit` (101 ★) for valuation.** Its `license` field says
+`NOASSERTION`; its bytes say **AGPL-3.0 OR Commercial**, with a CLA.
+
+### Pattern 41.2 — The GSE AI-governance pack (the duty that is a CONTRACT, not a law)
+
+**This is the highest-value North American recipe this pass found**, because the
+obligation is **enforceable against the lender by its loan purchaser** regardless
+of where federal enforcement goes.
+
+1. **Scope the duty from the instruments, not from statute:** Freddie Mac's
+   Selling Guide AI-governance requirements (reported effective **2026-03-03**)
+   and Fannie Mae **Lender Letter LL-2026-04** (reported effective
+   **2026-08-06**), whose vendor clause requires vendor AI governance **"no less
+   protective"** than the seller/servicer's own. *(Both cited from secondary
+   legal/trade reporting — the primary GSE documents were not read in this
+   environment.)*
+2. **Produce the artefacts the duty names:** model inventory, documented
+   challenger models, differential benchmarking against an independent
+   implementation, reproducible regression suites, adverse-action reason
+   traceability.
+3. **Wire the adverse-action trace** — CFPB **Circular 2026-03** (reported
+   2026-05-05) holds that a complex/ML underwriting model must still yield
+   **specific, accurate** adverse-action reasons under ECOA/Reg B. Instrument the
+   decision path so each declination carries its reason codes.
+4. **Reuse the conformity scaffolding this KB already built** for the EU AI Act
+   in Pattern 2 — **the artefacts overlap almost completely**, which is the
+   cross-sell: one governance pack, two jurisdictions.
+
+📌 **Why this is sellable even while the CFPB retreats:** disparate-impact
+provisions were removed from Reg B (reported effective **2026-07-21**) and
+enforcement staffing is reported cut ~80 %, **but the GSE requirements are
+contractual conditions of sale and the state regimes (NJ, CA, NY, CO, IL)
+persist.** The buyer of the loan is now a stricter regulator than the regulator.
+
+### Pattern 41.3 — Valuation / AVM, with the licence fork in the road
+
+1. **Method reference (copyleft, production-proven):**
+   [`ccao-data/model-res-avm`](https://github.com/ccao-data/model-res-avm)
+   (74 ★, AGPL-3.0, `master`, pushed 2026-12-17) — an actual county assessor's
+   residential AVM. **Read the methodology; do not link the code.**
+2. **Permissive but dead:** [`rlowrance/re-avm`](https://github.com/rlowrance/re-avm)
+   (37 ★, **BSD-3-Clause**, last push 2017-02-06) and
+   [`jayshah5696/AutomaticValuationModel`](https://github.com/jayshah5696/AutomaticValuationModel)
+   (38 ★, MIT, 2019). **These are the only permissive AVM starting points and
+   both are archaeological.**
+3. **Decision:** for a deliverable that must ship under a client's proprietary
+   terms, **the AVM is a build**, informed by (1) and scaffolded from (2).
+
+### Pattern 41.4 — Read-don't-fork: the agentic mortgage assets
+
+**All three maintained agentic assets on this plane are teaching artefacts or
+side projects.** Treat them as design references:
+
+- [`confluentinc/workshop-mortgage-underwriting-agentic-system`](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system)
+  (40 ★, Apache-2.0, `master`) — event-driven underwriting topology.
+- [`rh-ai-quickstart/multi-agent-loan-origination`](https://github.com/rh-ai-quickstart/multi-agent-loan-origination)
+  (20 ★, Apache-2.0, `main`) — inquiry → underwriting multi-agent orchestration.
+- [`leduykhuong-daniel/agentic-los`](https://github.com/leduykhuong-daniel/agentic-los)
+  (10 ★, Apache-2.0, `main`) — LangChain/LangGraph/LangFuse + RAG LOS.
+
+📌 **A vendor workshop is maintained for exactly as long as the product it
+advertises. Harvest the topology, own the code.**
+
+### Pattern 41.5 — What NOT to build on, with the reason
+
+| Asset | ★ | Why not |
+|---|---|---|
+| `larsiusprime/openavmkit` | 101 | 🔴 **AGPL-3.0 OR Commercial + CLA** — the `license` field says `NOASSERTION` |
+| `ftsboy1/credibility-gated-underwriting-xai` | 106 | **Commercial AUTO underwriting** — off-plane, and it looks on-plane in any automated sweep |
+| `agentic-ops/real-estate-mcp` | 75 | AGPL-3.0 |
+| `getsan4u/loan-origination-system` | 32 | Apache-2.0 but **dead since 2019-08-07** |
+| `thoughtbot/appraisal` | 1,323 | A **Ruby dependency-testing library** — the top hit for `appraisal` |
+| `google/loaner` | 172 | **Chromebook** loaner management, archived |
+| `macadmins/escrow-buddy` | 307 | **FileVault key** escrow, not financial escrow |

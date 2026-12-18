@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Vertical Platforms — Financial Services
@@ -2579,3 +2579,41 @@ from "configure the open platform", and quoting it as the latter is how the
 estimate goes wrong. **The interchange format remains a BUY** — ACORD membership
 and paid programmes, exactly as this KB recorded in earlier passes, and nothing
 measured this pass changes it.
+
+## Pass 41 (2026-12-18) — mortgage: what can actually be customised, and the honest answer is "a banking core and a regulator's filing engine"
+
+**Sealed envelope** `c7448a58fe51`, written before the first search.
+
+The question this file exists to answer is the Odoo/OpenMRS/Moodle question:
+**what working system can a studio fork and put an agentic layer on?** For US
+residential mortgage the measured answer is **three systems, and only one of
+them was built for mortgages.**
+
+| Platform | ★ | Licence | Maintained | Customisable as… | Verdict |
+|---|---|---|---|---|---|
+| **[Apache Fineract](https://github.com/apache/fineract)** | **2,738** | Apache-2.0 | ✅ 2026-12-17 (branch **`develop`**) | A banking core with loan products; mortgage is modelled **as a loan product**, not as its own domain | 🟢 **The only credible fork base.** Permissive, large, alive. **Coverage, not purpose-built** — amortisation, servicing and escrow are yours to model. |
+| **[`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform)** | 107 | **CC0-1.0** | ✅ **2026-12-18** (branch `master`) | A submission/validation engine for HMDA LAR filings | 🟢 **Fork-ready and effectively unencumbered.** Narrow: it does the *filing duty*, not origination. |
+| **[`ccao-data/model-res-avm`](https://github.com/ccao-data/model-res-avm)** | 74 | 🔴 AGPL-3.0 | ✅ 2026-12-17 | A residential AVM that a county assessor actually runs | 🟡 **Reference-grade, copyleft.** Read the method; do not link the code into a proprietary deliverable. |
+| [`getsan4u/loan-origination-system`](https://github.com/getsan4u/loan-origination-system) (DigiFi LOS) | 32 | Apache-2.0 | ❌ **2019-08-07** | A full LOS | 🔴 **Permissive and seven years dead.** The only open *purpose-built* LOS of any size, and it is abandoned. |
+| [`OpenCBS/Loan-Origination-Solution`](https://github.com/OpenCBS/Loan-Origination-Solution) | 18 | 🔴 GPL-3.0 | ❌ 2023-01-28 | Loan-application workflow | 🔴 Copyleft **and** stale. |
+
+### 🔴 The gap, stated as a gap: there is no Odoo of mortgage lending
+
+**The one open purpose-built loan-origination platform at meaningful scale
+(DigiFi, 32 ★, Apache-2.0) has not been pushed since 2019-08-07.** Everything
+maintained on this plane is either a **generic banking core** (Fineract) or a
+**regulator's filing engine** (CFPB). 📌 **So the vertical answer for mortgage is
+structurally different from retail banking, health or education: Globant cannot
+start from a mortgage platform, because the maintained ones are not mortgage
+platforms and the mortgage ones are not maintained.** The engagement shape that
+follows is **Fineract + a built origination layer + CFPB's filing engine for the
+HMDA duty**, which is Pattern 41.1.
+
+### Measured and excluded, in writing
+
+`chandachewe10/loan-management-system` (151 ★) is **`NOASSERTION`** and generic
+micro-credit. `google/loaner` (172 ★) manages **Chromebook loaners** and is
+archived. `OPTIMUM-LINKUP/Latest-Optimum-School-System` (84 ★) surfaced on
+`"loan management"` and is a **school** management system — **the industry
+vocabulary is contaminated too, which is why the positive control was run in
+both registers.**

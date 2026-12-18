@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Financial Services AI — Current Trends
@@ -9145,3 +9145,149 @@ which the KIND was named right and the INSTANCE named wrong.** 📌 **That is no
 longer a slip, it is a measured tendency of this author: the generative story
 ("crypto claims tokens") is reached for before the count. The counts were
 available for the price of four API calls and I sealed the story anyway.**
+
+## Pass 41 (2026-12-18) — the mortgage plane: H-E survives a third time, H-G is born and survives only by counting repos instead of owners
+
+**Sealed envelope** `compose/predictions_pass41.md`, `c7448a58fe51`, 13,329 B,
+written `2026-12-18T00:36:47Z` **before the first search**, `cmp`-verified
+against a copy held outside the repository before this section was written.
+
+### The magnitude, and for the THIRD consecutive pass the definition decides the verdict
+
+**Purpose-built on-plane substrate = 1,980 ★ across 32 verified repos**, against
+this KB's payments baseline of **913 ★ / 21 repos** (pass 38) and claims baseline
+of **973 ★ / 21 repos** (pass 40) — that is **216.9 %** and **203.5 %**. Mortgage
+has **twice** the purpose-built open star mass of either prior plane.
+
+🔴 **Published alternative frontier, as the standing rule requires, and it
+inverts the verdict again:**
+
+| Class | ★ | Share |
+|---|---|---|
+| Calculators / amortisation toys / framework demos | **1,033** | **52.2 %** |
+| Valuation & AVM (mostly copyleft or dead) | 250 | 12.6 % |
+| Notebooks, portfolio projects, docs | 94 | 4.7 % |
+| Vendor teaching artefacts (workshop, quickstart) | 60 | 3.0 % |
+| **Maintained + deployable + PERMISSIVE** | **199** | **21.8 %** |
+
+⇒ **Under the sealed definition the plane is 216.9 % of baseline. Under
+"maintained, deployable, permissively licensed" it is 21.8 %.** 📌 **Third
+consecutive pass in which the verdict is set by what counts as substrate rather
+than by arithmetic** (pass 39: purpose-built vs coverage, 5.6 % vs 67.8 %; pass
+40: 106.6 % vs 2.1 %). **Pass 40 called this "a property of this KB's method, not
+an accident of two planes." On a third plane it reproduces, so it is now a
+standing property and belongs in every engagement conversation: "how much open
+substrate exists for mortgage?" has no answer until someone says what a mortgage
+calculator counts for.**
+
+🔴 **Mass floor, declared:** head **427 ★** is a **Taro framework showcase** that
+happens to compute mortgage payments; the second, **318 ★**, is a React
+overpayment calculator. **The largest genuinely operable asset on the plane is
+107 ★.** `"mortgage servicing"`'s entire population tops out at **8 ★**.
+**Distrust every proportion on this page, including the ones above.**
+
+### Hypothesis state after this pass
+
+**H-E (the open tier tracks permissionless access) SURVIVES A THIRD TIME, and I
+predicted its death a second time.** Sealed `41-P2` predicted **< 228 ★**;
+measured **1,980 ★**, past even the ≥ 457 ★ survival frontier by a factor of four.
+Mortgage is permissionless at the app layer, carries enormous consumer volume,
+and duly produced an enormous pile of open artefacts. 🔴 **But the weakened form
+from pass 40 is confirmed, not relieved: 52.2 % of the mass is CALCULATORS.**
+**Permissionless access predicts how much gets WRITTEN with real force and
+predicts nothing whatever about whether any of it can be run.** 📌 **Two planes
+now agree: access governs volume, and the volume it governs is made of
+artefacts nobody deploys.**
+
+**🥇 H-G (institutional operator dependency) IS BORN AND SURVIVES ITS FIRST
+OUTING — but only on the cut I sealed, and the alternative cut is
+INDETERMINATE.** H-G says maintenance tracks **whether some institution OPERATES
+the code and therefore depends on it**, not how many developers may touch it.
+Sealed `41-P3`: **≥ 2/3 of the maintained, deployable, permissive on-plane repos
+are INSTITUTIONALLY OWNED.**
+
+| Cut | Institutional | Total | Share | Verdict |
+|---|---|---|---|---|
+| **By repo** *(the sealed cut)* | 4 | 5 | **80.0 %** | ✅ **HIT** |
+| By distinct owner | 2 (CFPB, ASF) | 3 | **66.7 %** | 🔴 **INDETERMINATE** — one tenth of a point under the sealed 67 % frontier |
+| By star mass | 189 ★ | 199 ★ | **95.0 %** | ✅ |
+
+🔴 **The concentration IS the finding, and it is the same fact twice.** **Three of
+the four institutional repos are the SAME institution** — CFPB — and the
+owner-level cut lands on the wrong side of my own frontier because of it. **H-G
+is therefore recorded as SURVIVING WITH ONE OBSERVATION OF INSTITUTIONAL
+DIVERSITY, which is not much of a survival**, and it is carried into pass 42 as a
+hypothesis **on probation**, not as a result. 📌 **The honest reading: this plane
+cannot distinguish "institutions maintain open code" from "the CFPB maintains
+open code." A hypothesis that rests on one agency's publishing habits is a
+hypothesis about that agency.**
+
+🥇 **What H-G did NOT predict, and what the owner-type cut forced into view:
+institutions maintain TWO different things for TWO different reasons.** The CFPB
+maintains `hmda-platform` because **statute obliges it to collect HMDA data** —
+it is the operator, and the code is the duty. Confluent and Red Hat maintain a
+**workshop** and a **quickstart** — maintained, permissive, institutional, and
+**marketing**. **Both pass every filter in the sealed definition; only the first
+is substrate.** 📌 **Refinement for pass 42 to attack: the maintenance term is not
+"institutional owner" but "the owner's own obligation to run it." A vendor's
+demo is maintained for exactly as long as the product it advertises.**
+
+### Census mechanisms — counted BEFORE naming, and the INSTANCE was left blank as pass 40 specified
+
+| Term | Results | Head | Mechanism |
+|---|---|---|---|
+| `mortgage in:name` | **18,706** | `wuba/Taro-Mortgage-Calculator` 427 ★ | **CLEAN of homographs** — every top hit is genuinely mortgage — but dominated by **calculators**, not substrate |
+| `escrow in:name` | **10,243** | `paul-schaaf/solana-escrow` 308 ★ | 🥇 **Blockchain smart-contract escrow — 4 of the top 5.** Second live sense at rank 2: **FileVault key escrow** (`macadmins/escrow-buddy`, 307 ★) |
+| `hmda in:name` | **545** | `cfpb/hmda-platform` 107 ★ | **18 of the top 20 are genuinely HMDA; 13 of ranks 6–20 are `cfpb/*`** |
+| `los in:name` | **127,460** | `mifi/lossless-cut` 47,221 ★ | 🔴 **`los` ⊂ `lossless`, `lost`, `loss`** |
+| `servicer in:name` | 2,435 | `carverauto/serviceradar` 941 ★ | 🔴 **`servicer` ⊂ `serviceRadar`** |
+| `urla` *(the GSE form redesign)* | 2,225 | `soegaard/urlang` 310 ★ | 🔴 **`urla` ⊂ `URLang`, `URLAutoRedirector`, and German `Urlaubsverwaltung`** |
+| `trid in:name` *(TILA-RESPA disclosure)* | 7,362 | `tridactyl/tridactyl` 6,437 ★ | 🔴 **`trid` ⊂ `Tridactyl`, `Trident`** |
+| `foreclosure in:name` | 346 | `FannieMae_LoanForeclosure` 14 ★ | Small and clean — **and empty**: head is a 2017 notebook |
+| `appraisal in:name` | 17 *(> 15 ★)* | `thoughtbot/appraisal` 1,323 ★ | 🔴 **A Ruby dependency-testing library** |
+| `zqxwvnpl` / `mortgfoo-qqz` (invented) | **0 / 0** | — | Index responding correctly |
+
+🥇 **SEVENTH CONTAMINANT KIND, and it produced FOUR instances in a single pass:
+THE ACRONYM INSIDE AN ORDINARY WORD.** `los ⊂ lossless`, `servicer ⊂
+serviceRadar`, `urla ⊂ Urlaubsverwaltung`, `hmda ⊂ HMDailyLearningRecord`.
+**Distinct from pass 40's `fnol ⊂ Fnold` (acronym ⊂ handle): no handle is
+involved, and the carrier words are ordinary vocabulary — in `los`'s case the
+carriers are `closing`, `disclosure` and `loss`, which are mortgage terms
+themselves.** 🔴 **And it bit MY OWN instrument first: the pre-search census of
+this KB returned `LOS` = 665 hits unbounded and 4 with `-w`, the 661 phantoms
+being `closed` (188), `disclosure` (103), `loss` (71), `close` (54), `closes`
+(48) and `closing` (27).** 📌 **The kind therefore reproduces in BOTH channels —
+my `grep` and GitHub's index — which no previous contaminant kind in this KB has
+done. 🟢 Standing fix: every acronym census is run `-w`, and the unbounded count
+is published beside it as the contamination measure.**
+
+🥇 **The sealed-instance fix WORKED, and I am declaring the cheap win cheap.**
+Pass 40's defect 4 required sealing the contaminant **KIND and the comparison
+set** while **leaving the INSTANCE blank**. For `escrow` I sealed
+*"contaminated, kind = adjacent-industry verb, instance to be filled by the
+count"* — and the count filled it with **blockchain escrow**, which is indeed the
+ordinary sense of the word in a different industry. 🔴 **Honest note: had I
+sealed the instance I would have guessed "crypto" and been RIGHT, so this pass
+does not demonstrate the fix saving me from anything. It demonstrates only that
+the fix costs nothing. The discipline stands on pass 40's evidence, not on
+mine.**
+
+### 🔴 A channel defect that retires a class of this fleet's regional claims
+
+The fleet carries a standing suspicion that **"APAC is empty" has sometimes meant
+"APAC in CJK"**. Tested directly: `住宅ローン`, `房贷`, `按揭`, `주택담보대출`
+and `房屋貸款` each returned **0** under `in:name`. **Then the positive control
+was run, as the standing rule requires** — `教程 in:name` → **0**,
+`微信 in:name` → **0**, `面试` → **0**, `金融` → **0**. 📌 **`in:name` does not
+index CJK AT ALL. Those five zeros were NON-MEASUREMENTS, and any prior "APAC is
+empty" conclusion drawn through `in:name` is void — not wrong, but unmeasured.**
+
+🟢 **Dropping the qualifier recovers the channel** (`教程` → **41,564**, `微信` →
+**90,876**), and APAC can then be measured on this plane for the first time:
+**`住宅ローン` 71 results, head 7 ★** (a GPL-3.0 scraper for mortgage-forecast
+PDFs); **`주택담보대출` 11 results, head 4 ★** — `digitalwooribank/API_Loan_House_Mortgage`,
+a **bank-published** API, dead since 2021-04-21; **`房贷` 347 results but the head
+ranks are contaminated** by large unrelated repos whose READMEs mention it, the
+best on-plane hit being a 2022 **essay**, not software. ⇒ **APAC on this plane is
+genuinely thin — roughly 15 ★ of on-plane material — but it is now THIN BY
+MEASUREMENT instead of thin by blindness.**

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -3471,3 +3471,63 @@ are not.** Both FNOL assets are 2 ★ and unlicensed, and the whole `fnol`
 population tops out at **2 ★** (census below in `intel/trends.md`). **Globant
 can own this corner outright for the cost of one engagement — there is no
 incumbent to displace, only an absence to fill.**
+
+## Pass 41 (2026-12-18) — residential mortgage origination and servicing: the agentic tier is vendor marketing, and one regulator is four fifths of the maintained substrate
+
+**Sealed envelope** `compose/predictions_pass41.md`, `c7448a58fe51`, 13,329 B,
+written `2026-12-18T00:36:47Z` **before the first search**, `cmp`-verified
+against a copy held outside the repository before this section was written.
+
+🔴 **The nominated plane was PARTLY ALREADY MEASURED and this KB said so in
+writing.** Pass 40 asked pass 41 to measure **MISMO's membership structure
+against ACORD's**. `agents/top.md:1188` already carries MISMO under a heading
+reading *"Measured and excluded — written down so the next pass does not
+re-search"*, with the mechanism recorded (`mismo in:name` = 363 results, almost
+all collisions because **`mismo` is Spanish for "same"**; only on-plane repos
+`matmill5/MISMO` AGPL-3.0 5 ★ and a creation tool dead since 2021-01-03).
+**The interchange sub-plane was therefore NOT re-searched.** 📌 **Second
+consecutive pass whose inherited nomination claimed virginity for a plane this
+KB had measured. A nomination is a claim about the KB and must be grepped like
+any other census.**
+
+### The agents and agentic assets on this plane — all rows verified this pass
+
+Verification: existence by `git ls-remote --exit-code` (**2 real / 2 invented
+controls run before any verdict**: real rc=0, invented rc=128, `raw` 200 vs
+404); metadata by `search/repositories` with `repo:owner/name`, since
+`gh api repos/{owner}/{repo}` and `users/{login}` are **denied in this
+session**; licences by **byte read**, never from the `license` field.
+
+| Agent / asset | ★ | Licence (read) | Pushed | Owner type | What it is |
+|---|---|---|---|---|---|
+| [`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform) | **107** | **CC0-1.0** (7,048 B `a2010f343487`) | **2026-12-18** | **Institutional** — US CFPB | The **HMDA submission backend**. Branch `master`. The only large maintained deployable platform on this plane. |
+| [`larsiusprime/openavmkit`](https://github.com/larsiusprime/openavmkit) | **101** | 🔴 **AGPL-3.0 OR Commercial** (1,122 B `a7f2551b9507`) | 2026-12-17 | Individual | FOSS mass-appraisal / AVM toolkit. **`NOASSERTION` in the API; the bytes are a dual licence with a CLA.** Branch `master`. |
+| [`ccao-data/model-res-avm`](https://github.com/ccao-data/model-res-avm) | 74 | AGPL-3.0 | 2026-12-17 | **Institutional** — Cook County Assessor | Production AVM for all class-200 residential property in Cook County. Copyleft. |
+| [`confluentinc/workshop-mortgage-underwriting-agentic-system`](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system) | 40 | Apache-2.0 (10,041 B `7fda3602fdf5`) | 2026-12-09 | **Institutional** — Confluent | Agentic mortgage-underwriting **workshop**. Branch `master`. **Teaching artefact, not substrate.** |
+| [`apache/fineract-loan-origination`](https://github.com/apache/fineract-loan-origination) | 20 | Apache-2.0 (10,045 B `1845e0718a62`) | 2026-12-17 | **Institutional** — ASF | Loan-origination component of Apache Fineract. Branch `main`. |
+| [`rh-ai-quickstart/multi-agent-loan-origination`](https://github.com/rh-ai-quickstart/multi-agent-loan-origination) | 20 | Apache-2.0 (10,041 B `7fda3602fdf5`) | 2026-11-04 | **Institutional** — Red Hat | Agentic orchestration across the mortgage lifecycle, inquiry → underwriting. **Quickstart/reference, not substrate.** |
+| [`cfpb/hmda-frontend`](https://github.com/cfpb/hmda-frontend) | 17 | CC0-1.0 (7,048 B `a2010f343487`) | 2026-12-17 | **Institutional** — US CFPB | The HMDA front-end apps. Branch `master`. |
+| [`leduykhuong-daniel/agentic-los`](https://github.com/leduykhuong-daniel/agentic-los) | 10 | Apache-2.0 (11,357 B raw) | 2026-12-16 | Individual | Agentic LOS for business banking on LangChain/LangGraph/LangFuse + RAG. Branch `main`. |
+
+🔴 **Measured and EXCLUDED, in writing, so the next pass does not re-search:**
+`ftsboy1/credibility-gated-underwriting-xai` (**106 ★ MIT**, 2026-07-28) is
+**commercial AUTO** underwriting and the sealed definition excludes auto and
+consumer lending — **it would have been the second-largest row on this page and
+it is off-plane.** `agentic-ops/real-estate-mcp` (75 ★) is **AGPL-3.0**.
+`thoughtbot/appraisal` (1,323 ★) is a **Ruby dependency-testing library**.
+`google/loaner` (172 ★, archived) manages **Chromebook loaners**.
+
+### 🥇 The finding: on this plane the agentic tier is MARKETING, and it is the institutions that publish it
+
+**Every agentic mortgage asset above 10 ★ that is MAINTAINED is either a
+vendor's teaching artefact or one person's side project.** Confluent ships a
+**workshop**; Red Hat ships a **quickstart**; the only independent agentic LOS
+(`agentic-los`, 10 ★) is an individual's. **Nobody has published an agentic
+mortgage system they themselves run.** 📌 **Refinement that the owner-type cut
+forced and that H-G did not predict: institutions maintain two different things
+for two different reasons — what they OPERATE (CFPB runs HMDA submission because
+statute obliges it to collect the data) and what SELLS THEIR PLATFORM (Confluent,
+Red Hat). Only the first is substrate, and the `license` field cannot tell them
+apart.** For a studio engagement the practical consequence is blunt: **the
+agentic layer on this plane must be built, and the open assets are worth reading,
+not forking.**

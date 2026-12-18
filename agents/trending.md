@@ -1,13 +1,60 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-18 (pass 41)
+
+**Plane: US residential mortgage origination and servicing.** Sealed envelope
+`c7448a58fe51`, 13,329 B, written before the first search.
+
+### New this week on the mortgage plane
+
+- 🥇 **[`cfpb/hmda-platform`](https://github.com/cfpb/hmda-platform) — 107 ★,
+  CC0-1.0, pushed 2026-12-18 (TODAY), branch `master`.** The US regulator's own
+  HMDA submission backend, under a **public-domain dedication**. Sister repos
+  pushed within the week: `cfpb/hmda-frontend` (17 ★, 2026-12-17). **The most
+  adoptable asset measured on this plane, and a regulator published it.**
+- **[`apache/fineract-loan-origination`](https://github.com/apache/fineract-loan-origination)
+  — 20 ★, Apache-2.0, pushed 2026-12-17, branch `main`.** The only *maintained
+  permissive purpose-built* origination component in existence at any size.
+- **[`leduykhuong-daniel/agentic-los`](https://github.com/leduykhuong-daniel/agentic-los)
+  — 10 ★, Apache-2.0, pushed 2026-12-16.** Agentic LOS on
+  LangChain/LangGraph/LangFuse + RAG. Individually owned.
+- **[`confluentinc/workshop-mortgage-underwriting-agentic-system`](https://github.com/confluentinc/workshop-mortgage-underwriting-agentic-system)
+  — 40 ★, Apache-2.0, pushed 2026-12-09.** Agentic underwriting **workshop**.
+- **[`rh-ai-quickstart/multi-agent-loan-origination`](https://github.com/rh-ai-quickstart/multi-agent-loan-origination)
+  — 20 ★, Apache-2.0, pushed 2026-11-04.** Red Hat quickstart, inquiry →
+  underwriting.
+
+### 🔴 Licence correction that would have entered this KB as a false positive
+
+**[`larsiusprime/openavmkit`](https://github.com/larsiusprime/openavmkit) — 101 ★,
+pushed 2026-12-17.** The API reports **`NOASSERTION`**. The bytes (1,122 B,
+`a7f2551b9507`) read *"dual-licensed … AGPL-3.0 … Commercial License"* plus a
+**CLA to sign via DocuSeal**. ⇒ **Not permissively adoptable.** Eighth
+consecutive pass in which reading `default_branch` before fetching bytes avoided
+a 404, and the second in which `NOASSERTION` concealed copyleft rather than
+absence.
+
+### Gaps this pass
+
+- **Agentic servicing: nothing.** `"mortgage servicing"` = **89 results, head
+  8 ★**; `"loan servicing"` = **553, head 9 ★**.
+- **APAC, measured in CJK for the first time** (see the channel defect in
+  `intel/trends.md`): Japan **71 results / head 7 ★**, Korea **11 / head 4 ★**
+  (`digitalwooribank/API_Loan_House_Mortgage`, bank-published, dead 2021),
+  China `房贷` **347 but head-contaminated**. **Thin by measurement, not by
+  blindness.**
+- **Canada: absent again.** No Canadian mortgage-AI repo or OSFI material
+  surfaced. **Inherited gap, declared not quietly dropped.**
+
 
 ## 2026-12-15 (pass 40)
 
