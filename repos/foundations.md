@@ -11,6 +11,101 @@ updated: 2026-12-19
 > Verification method, including the three channel defects measured this pass,
 > is documented in `agents/top.md` — read it before trusting a license here.
 
+## Pass 43 (2026-12-19) — the layer under every deadline: business days, holidays and day counts
+
+> Nothing in this KB can compute *when* an obligation falls due without this
+> layer, and in 42 passes it had never been measured. **`day count` scored 0
+> word-boundary hits in 8 of 8 content files** before this pass; `holiday
+> calendar` scored 0 as well.
+
+**23 repositories, 238 ★ — 95.6 % of the entire missed-deadline plane's mass
+sits in this one class.** It is the commons under the consequence layer: every
+duty-bearer in a market needs the *same* answer to *"is Monday a business
+day in São Paulo?"*, so the code gets written once and starred by everyone.
+
+### 🥇🥇 The head of this layer is Brazilian, and an English-language census cannot see it
+
+| Repo | Licence (BY BYTES) | ★ | Role in a build |
+|---|---|---|---|
+| https://github.com/wilsonfreitas/python-bizdays | ⚠️ **MIT, ABRIDGED — 1,090 → 960 B / `9dc28778eb0c`** | **96** | **The reference business-day engine.** Calendars defined declaratively, vectorised `bizdays`/`adjust_next`/`adjust_previous`, ships the **ANBIMA** Brazilian banking calendar (2001-2078). The most-starred artefact on the plane |
+| https://github.com/wilsonfreitas/R-bizdays | 🔴 **92 B pointer file — UNCLASSIFIED, do not vendor** | 59 | The R sibling, pushed **2026-12-14**. Same calendar model. Its `LICENSE` is 92 bytes: a pointer, not a grant (pass 34's `POINTER_LICENCE_MAX` = 400 B catches it) |
+| https://github.com/miradulo/isda_daycounters | 🔴 **NO LICENCE FILE (`ls-tree` enumerated, 5 names + whole tree)** | 27 | ISDA day-count conventions with year-fractions. **The most-starred day-count implementation in existence and it cannot be adopted.** Last pushed 2020-08-25 |
+| https://github.com/ianliu/feriados-anbima | **GPL-3.0**, 35,141 → 34,035 B | 16 | Fetches Brazilian bank holidays from **ANBIMA's official page**. Reciprocal — do not vendor |
+| https://github.com/JuliaFinance/DayCounts.jl | **MIT variant**, 1,124 → **1,088 B** / `5686e3bb884a` | 12 | Day-count convention calculations for Julia. API says `NOASSERTION` **and is wrong** — the bytes are MIT |
+| https://github.com/olejnikk/bizdays | **MIT**, 1,074 → 1,020 B / `fe2a9817987f` | 5 | Java business-day and working-time calculator. **The clean-licence JVM option** |
+| https://github.com/inohan77/bizdays-toolkit | **MIT**, 1,085 → 1,020 B / `fe2a9817987f` | 2 | Business-day calendars with timezone handling, pushed **2026-12-18** |
+| https://github.com/org-regit-io/regit-daycount | **Apache-2.0**, 10,778 → 9,531 B / `23c5c3b17859` | 2 | **Rust** day-count conventions **and** business-day calendars, ISDA + ICMA, pushed 2026-11-23 |
+| https://github.com/Zaneham/rpg-dateutil | **Apache-2.0**, 10,762 → 9,531 B / `23c5c3b17859` | 2 | Business days, ISO weeks and day counts **for ILE RPG IV on IBM i**. The only mainframe-native row in this KB |
+| https://github.com/qinisolabs/bizdays | **Apache-2.0**, 11,336 → 10,056 B / `bc84cb6435e7` | 1 | Business-day math **built for AI agents** — holidays plus per-country weekends. See `agents/top.md` |
+| https://github.com/danfry1/bizdate | **MIT**, 1,067 → 1,020 B / `fe2a9817987f` | 1 | TypeScript: business days, market calendars, day counts **and exact interest**. Pushed **2026-12-14**. The only artefact spanning the calendar and the penalty |
+| https://github.com/moshejs/day-count | **MIT**, 1,068 → 1,020 B / `fe2a9817987f` | 1 | 30/360, 30E/360, ACT/360, ACT/365F, ACT/ACT ISDA & ICMA. Small, clean, current |
+| https://github.com/MeetThePatel/day_count_conventions.rs | **MIT**, 1,067 → 1,020 B / `fe2a9817987f` | 1 | Rust day-count conventions |
+| https://github.com/igorgbr/bizdays | **MIT**, 1,072 → 1,020 B / `fe2a9817987f` | 1 | **Elixir**, with the ANBIMA calendar 2001-2078 |
+| https://github.com/mchudgins/bizdays | **MIT**, 1,069 → 1,020 B / `fe2a9817987f` | 1 | Go calendar calculations. Dormant since 2017 but MIT and tiny |
+| https://github.com/mgfacioli/br-market-calendar | ⚠️ **MIT, ABRIDGED — 991 → 937 B / `a59ade20c1a2`** | 0 | Brazilian market calendar utilities. API says `NOASSERTION`; the bytes say MIT **with the sublicensing grant removed** |
+| https://github.com/felipao7/feriados-anbima | **MIT**, 1,072 → 1,020 B / `fe2a9817987f` | 0 | The one ANBIMA scraper with a clean canonical MIT file |
+| https://github.com/lsevero/feriados-anbima | **EPL-2.0** by bytes, 14,197 → 13,919 B | 0 | Clojure. OSI-approved, weakly reciprocal — read before vendoring |
+| https://github.com/philss/feriados-anbima | 🔴 **NO LICENCE FILE (enumerated)** | 1 | Elixir |
+| https://github.com/MaisDennis/feriadosBrasilArray | 🔴 **NO LICENCE FILE (enumerated)** | 5 | Brazilian bank holidays to 2078 as a hand-maintained JS array |
+
+**20 rows. 12 are MIT/Apache-2.0 by bytes and carry 21 ★ between them; the four
+largest artefacts (96, 59, 27, 16 ★ = 198 ★, 83 % of the class) are abridged,
+a pointer, unlicensed and GPL-3.0 respectively.**
+
+🔴 **Adoptability and mass are anti-correlated in this class.** A studio
+filtering on licence first keeps 12 of 20 repos and loses 83 % of the proven
+engineering. The practical answer is `olejnikk/bizdays` (JVM),
+`org-regit-io/regit-daycount` (Rust), `danfry1/bizdate` (TypeScript) or
+`moshejs/day-count` — all clean, all small — with **`python-bizdays` read as the
+specification** rather than vendored.
+
+### 🥇🥇🥇 Nine implementations of one scraper, and what that actually measures
+
+**`feriados-anbima` exists nine times**: `ianliu` (GPL-3.0, 16 ★), `philss`
+(Elixir, no licence), `lsevero` (Clojure, EPL-2.0), `felipao7` (MIT),
+`gsilvasouza`, `tioguil` (Java), `DjalmaGodinho`, plus `MaisDennis`'s
+hand-maintained array (5 ★) and `igorgbr`'s Elixir port of the calendar.
+**Nine parties wrote the same scraper, in six languages, against one HTML page.**
+
+ANBIMA publishes **a page**. It has no API. So the open tier reimplemented it
+nine times and accumulated **188 ★ / 14 repos** of LATAM calendar substrate.
+
+Set that against Companies House, which publishes its **entire running penalty
+and appeals service** as 11 MIT repositories — and has **7 ★** and **zero
+third-party clients**.
+
+> **`3043-R1` — the open tier measures REUSABILITY, not openness.**
+> **`3043-R2'` — a TEXT does not produce a POOR tier; it produces a REDUNDANT
+> one. A SERVICE suppresses that tier entirely.**
+>
+> ⇒ **A rich open tier can be evidence that the obligant FAILED to publish a
+> service, and a poor one evidence that it succeeded.** For a studio this
+> reverses the usual read: nine competing scrapers is not a healthy ecosystem,
+> it is nine teams paying for one missing endpoint.
+
+This **refutes `3043-R2` as `legal` sealed it one pass ago** (*"tier follows
+whether the obligant publishes a consultable SERVICE or only a TEXT"*) — on this
+plane the service produced the poor tier and the text produced the rich one —
+and it answers `legal`'s open question about whether the absorber class needs a
+third category. **It does not: `3043-R1` covers it.** An insurer's schema is
+written by a party that sells it, so its audience is one and its tier is zero —
+which is exactly what `surety bond` (62 results, head a 1 ★ smart contract from
+2018) and `fidelity bond insurance open source` (**`total_count: 0`**) measure.
+
+### Gaps on this layer, measured not assumed
+
+- **No permissive ISDA day-count library with traction.** The 27 ★ head is
+  unlicensed; the licensed alternatives are 1-2 ★ each. Enumerated, not guessed.
+- **No business-day calendar for any LATAM market except Brazil.** `calendario
+  fiscal` and the Spanish-language queries returned one unlicensed repo
+  (`4rozzas/calendario-fiscal`, pushed 2026-12-13). **Mexico, Colombia, Chile
+  and Argentina were searched and have no open market calendar.**
+- **No holiday calendar published BY any financial regulator as data.**
+  ANBIMA's page, which nine repos scrape, **could not be read in this
+  environment either** — `www.anbima.com.br` returns
+  `connect_rejected, HTTP 403`. The redundancy finding rests on the nine
+  repositories, not on the page; stated so the evidence is not overclaimed.
+
 ## The gap this KB named on 2026-11-09 is now closed
 
 The prior revision ended with: *"There is no permissively-licensed open source

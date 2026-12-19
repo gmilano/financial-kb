@@ -7915,3 +7915,255 @@ accordingly.
   (217 ★)** as *substrate*. Both are MIT/Apache-2.0 and both are **ADVERTISER**
   rows: SDKs for the owner's paid hosted data. The licence is clean; the
   **dependency is a subscription**.
+
+## Pattern 154 — The deadline-and-consequence tracker, built on the only clean substrate that exists
+
+**Problem.** A regulated client needs to know, per obligation: when it is due,
+what each day of lateness costs, whether an extension instrument exists, and who
+to tell. **Class D is the thinnest licensed class on the missed-deadline plane —
+2 repositories, 2 ★ — so there is nothing to fork. There IS something to stand
+on.**
+
+**Stack, all verified MIT/Apache-2.0 BY BYTES on 2026-12-19:**
+
+| Layer | Repo | Licence (cut bytes) | Why this one |
+|---|---|---|---|
+| Business-day + day-count engine | https://github.com/danfry1/bizdate | **MIT**, 1,067 → 1,020 B / `fe2a9817987f` | **The only artefact on the plane that spans the calendar AND exact interest.** TypeScript, pushed 2026-12-14 |
+| JVM alternative | https://github.com/olejnikk/bizdays | **MIT**, 1,074 → 1,020 B | Clean canonical MIT, business days + working time |
+| Rust alternative | https://github.com/org-regit-io/regit-daycount | **Apache-2.0**, 10,778 → 9,531 B / `23c5c3b17859` | ISDA + ICMA day counts **and** business-day calendars |
+| Brazilian calendar data | https://github.com/igorgbr/bizdays | **MIT**, 1,072 → 1,020 B | Ships the ANBIMA calendar 2001-2078 under a **clean, unabridged** MIT file |
+| Agent-safe date math | https://github.com/qinisolabs/bizdays | **Apache-2.0**, 11,336 → 10,056 B / `bc84cb6435e7` | *"not guesses"* — per-country weekends; **put this between your LLM and any date** |
+| Tracker skeleton | https://github.com/nattarw-tech/regtech-compliance-dashboard | **MIT**, 1,081 → 1,020 B | Deadline + compliance-status dashboard; 1 ★, treat as scaffolding |
+| Obligation catalogue (India) | https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty | **MIT**, 1,079 → 1,020 B | AOC-4, MGT-7, DIR-3 KYC, DPT-3 **with penalties**, pushed 2026-12-18 |
+| Statutory interest arithmetic | https://github.com/CrmLeaf/epfo-penalty-calculator | **MIT**, 1,064 → 1,020 B | s.7Q interest + s.14B damages — **the only verified-permissive penalty calculator on the plane** |
+
+**Wiring.**
+
+1. **Model the obligation, not the date.** One record per `(register, form,
+   period, filer)` with four fields the plane proves are separable: `due_rule`,
+   `penalty_rule`, `extension_instrument`, `cure_instrument`. **Classes A, C, B
+   and E of the sealed taxonomy map 1:1 onto these fields** — that is what
+   justifies four fields instead of one `due_date`.
+2. **Resolve `due_rule` through `bizdate`/`bizdays`, never through arithmetic on
+   a timestamp.** Market calendars are the one thing on this plane that is
+   solved; re-deriving them is how a tracker ships a São Paulo deadline on a
+   Brazilian bank holiday.
+3. **Put `qinisolabs/bizdays` between the agent and the calendar.** Its entire
+   reason for existing is that an LLM will state a settlement date with total
+   confidence and no calendar. **Do not let the model compute a due date.**
+4. **Implement `penalty_rule` as `epfo-penalty-calculator` does it** — statutory
+   interest and statutory damages as two separate accruals with their own
+   day-count bases — then feed both through `bizdate`'s exact-interest path.
+5. **Represent `extension_instrument` as a first-class state, not a nullable
+   date.** Model it on `companieshouse/lfp-extensions-prototype` (Pattern 155).
+
+**Licence rule applied.** Every row is MIT or Apache-2.0 **read byte by byte,
+with the file name enumerated by `ls-tree`.** 🔴 **Explicitly EXCLUDED despite
+being the plane's leaders:** `wilsonfreitas/python-bizdays` (96 ★ — warranty
+disclaimer truncated, 960 B), `wilsonfreitas/R-bizdays` (59 ★ — 92 B pointer, no
+grant), `miradulo/isda_daycounters` (27 ★ — **no licence file anywhere in the
+tree**), `ianliu/feriados-anbima` (16 ★ — GPL-3.0). **Read them. Do not vendor
+them.**
+
+**Estimate honestly.** This is a **build**, not an assembly: the substrate gives
+you dates and arithmetic and nothing else. The obligation catalogue is the cost,
+and it is per-jurisdiction and per-form.
+
+## Pattern 155 — The obligation lifecycle, taken as a specification from the regulator that enforces it
+
+**Problem.** A client owes a regulator money for being late and needs a journey:
+notice → view → pay → contest → defer. Teams invent this state machine every
+time, and it is subtly wrong every time, because the interesting states are the
+ones nobody wants to design (partial payment of a contested penalty; an appeal
+lodged after an extension lapsed).
+
+**It has already been designed, operated nationally, and published under MIT.**
+
+| Stage | Repo | Licence (BY BYTES) | Note |
+|---|---|---|---|
+| Collection backend | https://github.com/companieshouse/penalty-payment-api | **MIT**, 1,072 → 1,020 B | Pushed **2026-12-17** — live |
+| Debtor front end | https://github.com/companieshouse/penalty-payment-web | **MIT**, 1,072 → 1,020 B | 2 ★ — the most-starred repo in the set |
+| Operational telemetry | https://github.com/companieshouse/penalty-payment-error-reporter | **MIT**, 1,072 → 1,020 B | What breaks when people pay fines |
+| **Appeal** workflow | https://github.com/companieshouse/lfp-appeals-api | **MIT**, 1,072 → 1,020 B | **The only open statutory appeal workflow anywhere** |
+| Appeal UI | https://github.com/companieshouse/lfp-appeals-frontend | **MIT** via **`LICENCE`**, 1,071 → 1,020 B | Note the spelling |
+| 🥇 **Extension** service | https://github.com/companieshouse/lfp-extensions-prototype | **MIT** via **`LICENCE.txt`**, 1,105 → 1,020 B | **The only open implementation of the instrument that STOPS a statutory clock** |
+| Journey research | `lfp-pay-prototype`, `lfp-appeal-prototype`, `appeal-a-late-penalty-prototype`, `sanctions-payment-prototype` | **MIT** via `LICENCE.txt`, 1,105 → 1,020 B each | Four UX prototypes of the hardest journeys |
+
+**Wiring.**
+
+1. **Read the four prototypes before the four services.** They are the cheapest
+   available UX research on an obligation nobody enjoys paying, and they show
+   which states the registrar found users could not understand.
+2. **Lift the STATE MACHINE, not the code.** Node/Java bound to GOV.UK Design
+   System patterns and Companies House internal services. **For a UK engagement
+   it is forkable. Everywhere else it is the reference specification.**
+3. **Model the extension as a state that suspends accrual, with its own
+   eligibility test and its own expiry** — this is the part teams omit, and it
+   is the part that is published.
+4. **Keep appeal and payment independent.** The two services are separate APIs
+   in the original for a reason: an appeal does not stop a payment and a payment
+   does not withdraw an appeal.
+
+🔴 **The honest caveat, and it is the whole of Pattern 157.** This set has **7 ★
+across 11 repositories.** That is not a maturity signal and must not be read as
+one — **it is an audience-of-one signal.** The only party for whom this code is
+directly useful is a registrar. **Its value to a studio is as a
+specification**, and specifications do not get starred.
+
+## Pattern 156 — Consolidating a redundant tier: the ANBIMA calendar as a productisable artefact
+
+**Problem.** A Brazilian engagement needs a reliable bank-holiday calendar.
+There are **nine implementations of the same ANBIMA scraper**, in Python, R,
+Java, Clojure, Elixir and one hand-maintained JavaScript array — three with no
+licence file at all, one GPL-3.0, and the two largest carrying damaged MIT text.
+
+**This is not an ecosystem. It is nine teams paying for one missing endpoint**
+(`3043-R2'`, `intel/trends.md` §35).
+
+**The recipe is consolidation, and it is small and high-value:**
+
+1. **Take the calendar DEFINITION from `wilsonfreitas/python-bizdays`** (96 ★) —
+   it is the de facto specification for declarative calendar definitions in this
+   market. **Read it; do not vendor it** (warranty disclaimer truncated, 960 B
+   after the cut).
+2. **Take the DATA from `igorgbr/bizdays`** — MIT, canonical and unabridged at
+   1,020 B / `fe2a9817987f`, and it already ships ANBIMA 2001-2078. **Of the 178
+   LATAM stars on this plane, only 2 sit on a clean permissive licence, and this
+   is one of them.**
+3. **Cross-check against `felipao7/feriados-anbima`** — the one scraper with a
+   clean canonical MIT file — and against `MaisDennis/feriadosBrasilArray`
+   (unlicensed, so **as a test oracle only, never as a dependency**).
+4. **Publish one calendar as an API with a stable schema**, covering the markets
+   the nine scrapers cover. **The one party who could make this unnecessary —
+   ANBIMA — publishes an HTML page and no API, and has not changed that while
+   nine reimplementations accumulated.**
+5. **Ship the day-count layer with it** (`org-regit-io/regit-daycount`,
+   Apache-2.0, or `moshejs/day-count`, MIT) so consumers get
+   ACT/360, ACT/365F, 30/360 and ACT/ACT against the same calendar.
+
+⚠️ **Evidential limit, published:** `www.anbima.com.br` returned
+`connect_rejected, HTTP 403` in this environment, so **the source page was not
+read.** The redundancy is measured from the nine repositories, not from
+inspecting what they scrape.
+
+**Where this generalises.** The same shape applies anywhere an obligant
+publishes a table as prose: **count the reimplementations before quoting the
+work.** A high reimplementation count is a demand signal for an endpoint, and a
+warning that your client will be the tenth to build it.
+
+## Pattern 157 — Screening a plane by the ROLE its code serves, not by its star mass
+
+**Problem.** Pattern 153 screens a plane by the ratio of on-plane to off-plane
+mass. It would have ranked the ANBIMA calendar plane (188 ★) far above the
+Companies House penalty plane (7 ★) — and would have been **ranking the size of
+a problem as if it were the size of an opportunity.**
+
+**The screen, runnable in one pass before a single line is quoted:**
+
+1. **Classify every candidate artefact by the ROLE it serves**, using the five
+   roles this plane proved exhaustive: **DUTY-BEARER, ENFORCER, CONSUMER,
+   ADVERTISER, ABSORBER.**
+2. **Compute `reusable_mass = ★(DUTY-BEARER) + ★(CONSUMER)` against
+   `captive_mass = ★(ENFORCER)`.** On the missed-deadline plane this is
+   **242 : 7.**
+3. **Ask what the obligant published, and read the tier accordingly:**
+
+| Obligant published | Tier is | Read it as | Action |
+|---|---|---|---|
+| **A text / a page** | **Rich and REDUNDANT** | The obligant left a gap; the stars count duplicated spend | **Consolidate** (Pattern 156) |
+| **A running service** | **Poor** | The obligant succeeded; low stars ≠ immature | **Build on it / lift the spec** (Pattern 155) |
+| **Nothing at all** | **Empty** | Audience of one, and that one sells it | **Do not quote an open starting point** |
+
+4. **Never quote "mature ecosystem" from star mass alone.** On this plane the
+   four largest artefacts are abridged-MIT, a 92 B pointer, unlicensed and
+   GPL-3.0 — **83 % of the mass is in rows a studio cannot vendor.**
+
+**Worked example, both directions.** Korea's DART register: readers hold
+**1,096 ★** (`OpenDartReader` 483, `dart-fss` 380, `dartlab` 233, all MIT) and
+`DART 공시 기한` — the same register's filing *deadlines* — returns
+**`total_count: 0`.** Same register, same filers, same language. **What was
+filed is a question many parties ask about many companies; my own penalty is a
+question one filer asks about itself.** The screen predicts both numbers from
+the role alone.
+
+## Pattern 158 — Verifying a licence so the row can be written: enumerate, then cut
+
+**Problem.** The SPDX field was wrong in **both directions** on this plane, and a
+name-guessing probe was wrong five times in twenty-eight. Writing a row on
+either is how a KB publishes an unlicensed repository as adoptable.
+
+**The procedure, in order, with the measured failure rate of each shortcut:**
+
+1. **Existence by EXIT CODE.** `git ls-remote --symref --exit-code
+   https://github.com/<slug> HEAD`. Gives existence, default branch and HEAD
+   SHA in one call. **42 of 42 rc=0 this pass; 2 invented controls rc≠0.**
+   🔴 **Never pipe it through `head`** — the exit code then belongs to the
+   formatter, a defect this KB has now reproduced three times.
+2. **ENUMERATE the licence file. Do not guess the name.**
+   `git clone --depth 1 --no-checkout` then `git ls-tree -r --name-only HEAD`.
+   🔴 **A six-name probe including both `LICENCE` and `LICENSE.txt` still missed
+   `LICENCE.txt` — their cross product — and reported five live MIT
+   repositories as unlicensed.** Enumeration: right 9 of 9. Guessing: wrong 5 of
+   28. It also finds shapes no list would ask for: **`TechnoOptics/legal-data`
+   carries `LICENSE-CODE` (MIT) AND `LICENSE-DATA` (CC BY 4.0)** — two licences
+   split by artefact type, where the API reports one value.
+3. **Read the bytes and APPLY THE CUT.** `financial`'s recipe: strip the title
+   line in **both** spellings, strip the copyright line, fold typographic
+   punctuation, then the WORDS cut. **Canonical MIT ⇒ 1,020 B /
+   `fe2a9817987f`** — **25 of 28 this pass.**
+4. **Treat a MISS as a FINDING, not as noise.** This is the step that pays.
+   The three misses were each a **mutilated grant**, located to the word with
+   `difflib`: `python-bizdays` is missing *"COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER"*; `br-market-calendar` is missing *"and to permit
+   persons to whom the Software is furnished to do so"* — **the sublicensing
+   grant.** 🥇 **`python-bizdays` reads 1,090 B RAW, INSIDE the conformant
+   1,064-1,105 raw range, while being 60 B short after the cut. A raw byte count
+   cannot flag it, because every raw value is plausible.**
+5. **A file under 400 B is a POINTER, not a grant** (pass 34's
+   `POINTER_LICENCE_MAX`). `R-bizdays` ships 92 bytes and 59 ★.
+6. **For Apache-2.0, strip the APPENDIX too.** The body is **bimodal**:
+   **9,531 B / `23c5c3b17859`** without the 84-word *"APPENDIX: How to apply the
+   Apache License to your work…"* (3 of 3 this pass) and **10,056 B /
+   `bc84cb6435e7`** with it. Within each mode the cut is exact.
+
+**Two inheritance rules this pass learned the hard way:**
+
+- **`3043-R3` — a constant is only a constant relative to its RECIPE.**
+  `financial` cuts MIT to 1,020 B / `fe2a9817987f`; `legal` cuts it to 1,022 B /
+  `21a2121221d2`. **Never carry a numeric constant between industry KBs. Carry
+  the recipe and re-measure.**
+- **A prescribed-but-unrun fix is a liability.** Pass 38 specified an NFKC fold
+  *"for the next pass to run as written"*; four passes cited it as the known
+  remedy and **it is a no-op** — `U+201C`/`U+201D` have no compatibility
+  decomposition. **A fix is not a fix until a gate has failed without it.**
+
+## Pattern 159 — Pricing an engagement on a plane where the absorber does not exist
+
+**Problem.** A client asks what it costs to be late, and the honest commercial
+answer has three parts: the penalty, the remediation, and **who carries the
+residual**. The third part has **no open artefact anywhere in the world.**
+
+**Measured, not assumed:** `surety bond` returns **62** results whose head is a
+**1 ★ smart contract last touched in 2018**; `fidelity bond insurance open
+source` returns **`total_count: 0`**. **Zero repositories price or place the
+financial consequence of a missed regulatory deadline.** 📌 This closes
+`enterprise`'s `2059-G8`, open for five passes, and answers `legal`'s pass-44
+nomination with a number.
+
+**What to do instead of pretending there is a starting point:**
+
+1. **Price the first two parts from code and the third from counsel.** Penalty
+   arithmetic: Pattern 154. Remediation workflow: Pattern 155. **Residual
+   risk: there is no substrate; it is an advisory line, not a build line.**
+2. **Say so in the proposal.** `3043-R1` explains why there will never be one:
+   the absorber's schema is written by the party that **sells** it, so its
+   audience is one. **A client waiting for an open-source D&O or fidelity-bond
+   model is waiting for something structurally impossible, not something
+   early.**
+3. **Use the statute-of-limitations artefacts as the nearest adjacent
+   substrate** — `TechnoOptics/legal-data` (**MIT code + CC BY 4.0 data**, 51 US
+   jurisdictions) and `kro-ma/LegalStatuteOfLimitationsCalculator` (MIT, German
+   limitation periods). They bound *how long* exposure lasts, which is the one
+   quantitative input to residual risk that open source does supply.
+4. **Do not quote the ADVERTISER tier either.** It is also zero: not one
+   licensed vendor-published deadline tracker exists on this plane.

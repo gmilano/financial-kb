@@ -9,6 +9,76 @@ updated: 2026-12-19
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
 
+## Pass 43 (2026-12-19) — the consequence layer: five agentic artefacts, and that is all that exists
+
+> Plane: **the missed deadline** — late-filing penalty, extension, cure.
+> Sealed envelope `90d67f64ac90` (12,405 B, `2026-12-19T03:35:38Z`).
+> Every row below was certified by `git ls-remote --symref --exit-code` and had
+> its licence read **byte by byte**, with the file name **enumerated by
+> `ls-tree`** rather than guessed. Two invented control slugs were refused.
+
+**The brief asks for a minimum of five agents. The plane yields exactly five
+artefacts with an agentic or agent-adjacent purpose, and the honest statement is
+that this is the population, not a selection from it.** Everything else on the
+plane is a library, a calculator or a government web service.
+
+| Agent / artefact | Repo | Licence (BY BYTES) | ★ | Class · Role | What it actually does |
+|---|---|---|---|---|---|
+| **bizdays for agents** | https://github.com/qinisolabs/bizdays | **Apache-2.0**, 11,336 → 10,056 B / `bc84cb6435e7` | 1 | A · CONSUMER | *"Verified business-day math for AI agents: holidays + per-country weekends, **not guesses**."* The only artefact on the plane that names an agent as its consumer. It exists because an LLM will state a settlement date with total confidence and no calendar |
+| **AIFMD II compliance CLI** | https://github.com/julianlaycock/aifmd-toolkit | **Apache-2.0**, 10,758 → 9,531 B / `23c5c3b17859` | 1 | D · DUTY-BEARER | Sanctions screening, LEI validation **and filing-deadline tracking** in one CLI. EMEA. The closest thing to a deadline *agent* with a vendorable licence |
+| **RegTech deadline dashboard** | https://github.com/nattarw-tech/regtech-compliance-dashboard | **MIT**, 1,081 → 1,020 B / `fe2a9817987f` | 1 | D · DUTY-BEARER | Tracks regulatory filing deadlines and compliance status. The whole of class D is this row and the one above it |
+| **Lateness as a forward signal** | https://github.com/Crane-lupert/us_sec_form_nt_late_filing_xs | **MIT**, 1,065 → 1,020 B / `fe2a9817987f` | 0 | E · CONSUMER | LLM-extracts the body of an SEC `NT 10-K`/`NT 10-Q` and treats it as a **forward restatement signal**. The only generative-AI use of the plane found anywhere |
+| **NT filing-event dataset** | https://github.com/SmileMiata/sec-10k-nt-filing-event-dataset | **MIT**, 1,103 → 1,020 B / `fe2a9817987f` | 0 | E · CONSUMER | The training/eval corpus for the row above. Filing-event data for studying late `NT 10-K`/`NT 10-Q` reporting |
+
+**Three of the five are MIT, two Apache-2.0 — all five are vendorable. Their
+combined star count is 3.**
+
+### 🔴 What is NOT here, stated so nobody re-derives it
+
+- **No agent files an extension, pays a penalty or lodges an appeal.** The only
+  code that does any of those is the UK registrar's own service
+  (`companieshouse/lfp-extensions-prototype`, `penalty-payment-api`,
+  `lfp-appeals-api` — all MIT, see `repos/trending.md`), and it is a government
+  web application, not an agent.
+- **`search/repositories` produced a false negative on this plane, again.**
+  `MCA ROC filing due date India AOC-4 MGT-7` returns **`total_count: 0`** while
+  `Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty` — which names
+  all four of those forms in its own description — is live, MIT and was pushed
+  **2026-12-18**. It was found under `late filing penalty`. **The documented
+  rule holds: a miss in this channel is not evidence.**
+- **`gh api repos/{owner}/{repo}` denied 2 of 2 — 26th consecutive pass.** The
+  refusal names the cause precisely and it is worth recording more exactly than
+  prior passes did: it is **"GitHub access to this repository is not enabled for
+  this session"**, a per-repository scope check that explicitly names `add_repo`
+  as the remedy. **It is not a rate limit and never has been.**
+- **Zero ADVERTISER artefacts.** The envelope named the role expecting vendor
+  trackers published as lead magnets. There are none with a licence.
+
+### 🥇 Method addition this pass — stop guessing licence file names
+
+A six-name probe (`LICENSE`, `LICENSE.md`, `LICENCE`, `license`, `LICENSE.txt`,
+`COPYING`) returned **`NO-LICENCE-FILE` for five live Companies House
+repositories whose API licence field says MIT.** `git ls-tree -r HEAD` found
+**`LICENCE.txt` in 5 of 5**, all reading 1,105 B → 1,020 B, canonical MIT.
+
+**The probe tried both spellings and both extensions and still missed their
+CROSS PRODUCT.** This is pass 42's case-sensitivity defect (`bacen/pix-api`:
+`readme.md` vs `README.md`) in a new costume, and the general remedy is not a
+longer guess list:
+
+> **Standing rule for every future pass: the licence file name is ENUMERATED
+> with `git ls-tree -r HEAD` on a `--depth 1 --no-checkout` clone, never
+> guessed. Guessing was wrong 5 times in 28 this pass; enumeration was right 9
+> times in 9.**
+
+Enumeration also surfaced a shape no name list would have asked for:
+`TechnoOptics/legal-data` carries **`LICENSE-CODE` (MIT) and `LICENSE-DATA`
+(CC BY 4.0)** — **two licences split by artefact type**, where the API reports a
+single value. For a studio that means the statute-of-limitations *code* is
+vendorable and the *data* carries an attribution obligation. 📌 **`NOASSERTION`
+obliges a byte read; a SINGLE licence value on a repo that ships both code and
+data obliges an `ls-tree`.**
+
 ## Verification method (2026-11-21) — read this before trusting a row
 
 Three independent channels, because each one has a measured blind spot:

@@ -10,6 +10,93 @@ updated: 2026-12-19
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
 
+## Pass 43 (2026-12-19) — a complete running government penalty service, MIT, forkable today
+
+> The brief asks for real customisable systems — the Odoo / OpenMRS / Moodle
+> class. This pass found one that nobody in this KB had looked at: **a national
+> registrar's live statutory-penalty service, published whole, under MIT.**
+
+### Companies House Late Filing Penalty service — the whole thing, 11 repositories, all MIT
+
+**Companies House (UK) publishes the running service by which it levies,
+collects, appeals and extends statutory late-filing penalties.** Licences read
+**byte by byte** after the file name was **enumerated with `ls-tree`**; the
+org's 630-repo estate was already noted in pass 42 for filing intake, but the
+**consequence** half had never been measured.
+
+| Component | Repo | Licence (BY BYTES) | ★ | Pushed | Layer |
+|---|---|---|---|---|---|
+| Penalty payment API | https://github.com/companieshouse/penalty-payment-api | **MIT**, 1,072 → 1,020 B / `fe2a9817987f` | 1 | **2026-12-17** | **Collection backend — live** |
+| Penalty payment web | https://github.com/companieshouse/penalty-payment-web | **MIT**, 1,072 → 1,020 B | 2 | 2026-10-12 | Debtor-facing front end |
+| Payment error reporter | https://github.com/companieshouse/penalty-payment-error-reporter | **MIT**, 1,072 → 1,020 B | 1 | 2025-12-01 | Operational telemetry |
+| Appeals API | https://github.com/companieshouse/lfp-appeals-api | **MIT**, 1,072 → 1,020 B | 1 | 2026-10-28 | **Statutory appeal workflow** |
+| Appeals frontend | https://github.com/companieshouse/lfp-appeals-frontend | **MIT** via **`LICENCE`**, 1,071 → 1,020 B | 1 | 2026-12-09 | Appeal submission UI |
+| **Extensions service** | https://github.com/companieshouse/lfp-extensions-prototype | **MIT** via **`LICENCE.txt`**, 1,105 → 1,020 B | 1 | 2020-09-04 | 🥇 **The instrument that STOPS the clock** |
+| Sanctions payment | https://github.com/companieshouse/sanctions-payment-prototype | **MIT** via `LICENCE.txt`, 1,105 → 1,020 B | 0 | 2025-11-10 | Powers & Sanctions penalties |
+| Pay prototype | https://github.com/companieshouse/lfp-pay-prototype | **MIT** via `LICENCE.txt`, 1,105 → 1,020 B | 0 | 2020-09-04 | Payment-journey UX research |
+| Appeal prototype | https://github.com/companieshouse/lfp-appeal-prototype | **MIT** via `LICENCE.txt`, 1,105 → 1,020 B | 0 | 2021-10-14 | Appeal-journey UX research |
+| Appeal-a-late-penalty prototype | https://github.com/companieshouse/appeal-a-late-penalty-prototype | **MIT** via `LICENCE.txt`, 1,105 → 1,020 B | 0 | 2024-10-09 | Later appeal redesign |
+
+**Ten repositories, every one MIT by bytes, 7 stars in total.** Three spellings
+of the licence file name across one org: `LICENSE`, `LICENCE`, `LICENCE.txt`.
+
+**Why this belongs in `verticals/`, not just in a trending log:** it is not a
+library. It is a **working, deployed, nationally-operated obligation lifecycle**
+— notice, payment, appeal, extension — with the state machine, the journey
+design and the error handling already solved by the regulator that enforces it.
+For any engagement that has to build *"we owe a regulator money and need to
+contest or defer it"*, this is the Fineract of statutory penalties, and it is
+sitting at one star.
+
+**What a studio should actually take from it:** the **state machine and the
+journeys**, not the code. It is Node/Java bound to GOV.UK Design System patterns
+and Companies House internal services, so a fork is only sensible for a UK
+engagement. Everywhere else it is **the reference specification for a penalty
+lifecycle** — and the four prototype repos are the cheapest UX research
+available on an obligation nobody enjoys paying.
+
+### 🔴 The warning this discovery carries, and it is the pass's main commercial point
+
+**Companies House published more than any obligant in this KB and got the
+smallest tier on the plane: 7 ★ and zero third-party clients.** ANBIMA published
+**an HTML page of bank holidays** and the open tier built **14 repositories and
+188 ★** to scrape it — nine of them the same scraper in six languages.
+
+> **Do not read a rich open tier as a healthy plane to build on.** It is often a
+> count of how many teams independently paid for one missing endpoint. Ask which
+> of the two you are looking at:
+>
+> - **Rich tier + no official service** ⇒ the obligant left a gap. There is real
+>   money in closing it, and real duplication to consolidate. (ANBIMA.)
+> - **Poor tier + full official service** ⇒ the obligant already did the work.
+>   Build *on* it, do not rebuild it, and do not read the low star count as
+>   immaturity. (Companies House.)
+>
+> `3043-R1` — **the open tier measures REUSABILITY, not openness.** Code whose
+> only possible user is the enforcer itself has an audience of one.
+
+### Platforms searched on this plane and NOT found — declared, not padded
+
+- **No open ERP or accounting platform ships a statutory filing calendar.**
+  Checked against the platforms already carried in this file: Odoo, Aureus ERP,
+  Apache OFBiz and ERPNext all model *accounting periods*; none models a
+  *filing obligation with a penalty attached*. The closest artefact in the world
+  is `Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty`
+  (0 ★, MIT, pushed **2026-12-18**) — a calendar of AOC-4, MGT-7, DIR-3 KYC and
+  DPT-3 obligations for Indian companies and LLPs. **A 0 ★ repository pushed
+  yesterday is the global state of the art for "which filings do I owe and what
+  does each one cost me late."**
+- **No open platform for the ABSORBER role at all.** `surety bond` returns 62
+  results whose head is a 1 ★ smart contract last touched in 2018;
+  `fidelity bond insurance open source` returns **`total_count: 0`**. There is
+  no open system anywhere for placing or pricing the financial consequence of a
+  missed regulatory deadline. **This closes `enterprise`'s `2059-G8` and
+  `legal`'s pass-44 nomination with a measurement rather than another
+  restatement: the plane is empty, and `3043-R1` explains why.**
+- **No regulator outside the UK publishes its penalty machinery.** `org:`
+  censuses and plain-term searches against SEC, CVM, MAS, FSS/DART and the EBA
+  returned nothing in classes B, C or E. Companies House is **1 of 1**.
+
 ## Permissive — safe to fork and build on
 
 | Platform | Repo | License | Stars | Stack | Use case |

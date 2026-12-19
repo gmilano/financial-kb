@@ -2143,6 +2143,64 @@ Global AI in Financial Services Report** (628 respondents, 151 jurisdictions):
 **81 % adopting, 40 % at advanced adoption, fintechs ahead of incumbents on
 agentic AI 57 % to 45 %.**
 
+#### Pass 43 (2026-12-19) — missed deadlines: the world knows this regime's extension form by number, and its open tier is two repos and zero stars
+
+**Plane: the late-filing penalty, the extension, the cure.** Sealed envelope
+`90d67f64ac90`.
+
+🔴 **The entire North American presence on this plane is two repositories with
+zero stars between them**, and both read lateness as *data about someone else*
+rather than as an obligation of their own:
+
+- [`Crane-lupert/us_sec_form_nt_late_filing_xs`](https://github.com/Crane-lupert/us_sec_form_nt_late_filing_xs)
+  — **0 ★, MIT (1,065 → 1,020 B / `fe2a9817987f`), 2026-10-11.** LLM-extracts the
+  body of an `NT 10-K`/`NT 10-Q` as a **forward restatement signal**.
+- [`SmileMiata/sec-10k-nt-filing-event-dataset`](https://github.com/SmileMiata/sec-10k-nt-filing-event-dataset)
+  — **0 ★, MIT (1,103 → 1,020 B), 2026-09-17.** The corpus for the above.
+- [`KJBurnett/SOL-Calc`](https://github.com/KJBurnett/SOL-Calc) — 0 ★,
+  **no licence file anywhere in the tree (`ls-tree` enumerated)**. A statute-of-
+  limitations calculator for court deadlines.
+- [`TechnoOptics/legal-data`](https://github.com/TechnoOptics/legal-data) — 2 ★,
+  🥇 **`LICENSE-CODE` (MIT) + `LICENSE-DATA` (CC BY 4.0)** — US statutes of
+  limitations across **51 jurisdictions**. **Two licences split by artefact
+  type**, where the API reports one value: the code is vendorable, the data
+  carries attribution.
+
+**Form 12b-25 — the instrument by which a US issuer buys five extra days — has
+no open implementation at all.** `form 12b-25 notification late filing` returns
+**`total_count: 0`**; the bare token `12b-25` returns 20 results whose head is
+**an Epstein-documents RAG system** (4 ★), followed by Hungarian school class
+codes. **The most famous extension instrument in global capital markets is, in
+open source, an empty string.**
+
+**Canada:** searched on this plane and **not found** — no filing-deadline,
+penalty or extension artefact for SEDAR+ or any provincial regulator. A declared
+gap, consistent with Canada's pattern in this file: **the strictest binding
+model-risk rule in the Americas and almost no open code.**
+
+**Adoption context re-measured this pass (secondary sources, see `intel/trends.md` §38):**
+Executive Order **14405**, *"Integrating Financial Technology Innovation into
+Regulatory Frameworks"*, is the named federal instrument and **Baker McKenzie
+expects deregulation to gain momentum through 2026** — which sharpens this
+section's standing finding that the April 2026 revised model-risk guidance
+**excludes generative and agentic AI from scope**. **No ceiling and no safe
+harbour** stands. US firms report **65 % of AI use cases in active deployment**
+against **61 %** globally. **FINOS Common Controls for AI Services**, backed by
+**Citi, Morgan Stanley and Bank of America**, is the industry-owned controls
+track and the most useful artefact of the quarter for a second-line
+conversation. ⚠️ `finos.org` was refused in both network channels in an earlier
+pass and was not retried; the initiative is **reported, not read**.
+
+**Opportunity, stated concretely.** The SEC publishes `NT 10-K` filings as
+**queryable records** and publishes its penalty rules as **prose**. The open
+tier has built two 0 ★ repos to mine the records and nothing at all to compute
+the consequence. **For a US engagement the buildable gap is class C and class D:
+"which of my filings are at risk, and what does each day of lateness cost" —
+with no open starting point to fork and no incumbent to displace.** Note the
+honest counterweight: a plane this empty in the world's largest capital market
+is weak evidence of demand, and `3043-R1` suggests why — a penalty is one
+filer's liability, so nobody publishes the solver.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4514,6 +4572,78 @@ and persistent governance gaps; Celent/AWS report **67 % of banks planning
 customer-facing generative AI services in 2026**. **Vendor and consultancy
 sources — directional.**
 
+#### Pass 43 (2026-12-19) — missed deadlines: the UK registrar open-sourced its ENTIRE penalty, appeals and extensions service, and it has seven stars
+
+**Plane: the late-filing penalty, the extension, the cure.** Sealed envelope
+`90d67f64ac90`. **EMEA holds 13 of the plane's 42 repositories and 8 of its
+249 stars.**
+
+🥇🥇🥇 **Companies House publishes the running machinery by which it levies,
+collects, appeals and defers statutory late-filing penalties — 11 repositories,
+every one MIT verified BY BYTES, 7 ★ in total.** The full component table is in
+`verticals/solutions.md`; the four that matter most:
+
+- 🥇 [`companieshouse/lfp-extensions-prototype`](https://github.com/companieshouse/lfp-extensions-prototype)
+  — **1 ★, MIT via `LICENCE.txt` (1,105 → 1,020 B / `fe2a9817987f`).**
+  **The only implementation in open source, anywhere, of the instrument that
+  STOPS a statutory clock.**
+- [`companieshouse/penalty-payment-api`](https://github.com/companieshouse/penalty-payment-api)
+  — **1 ★, MIT, pushed 2026-12-17**, two days before this pass. A live national
+  collection backend.
+- [`companieshouse/lfp-appeals-api`](https://github.com/companieshouse/lfp-appeals-api)
+  (1 ★, MIT) + [`lfp-appeals-frontend`](https://github.com/companieshouse/lfp-appeals-frontend)
+  (1 ★, MIT via **`LICENCE`**) — the only open statutory **appeal** workflow.
+
+**The comparison that makes this a regional finding and not a curiosity:** set
+Companies House's 11 fully-published repositories and 7 ★ against **ANBIMA,
+which publishes an HTML page of bank holidays and no API, and whose open tier is
+14 repositories and 188 ★ — nine of them the same scraper in six languages.**
+**The obligant that published the most got the smallest tier.** See
+`intel/trends.md` §35 for `3043-R1` and the decision rule a studio should take
+from it.
+
+**Other verified EMEA rows:**
+
+- [`julianlaycock/aifmd-toolkit`](https://github.com/julianlaycock/aifmd-toolkit)
+  — **1 ★, Apache-2.0 (10,758 → 9,531 B / `23c5c3b17859`), 2026-03-12.** AIFMD II
+  CLI: sanctions screening, LEI validation **and filing-deadline tracking**. One
+  of only two class-D trackers on the plane with any licence.
+- [`kro-ma/LegalStatuteOfLimitationsCalculator`](https://github.com/kro-ma/LegalStatuteOfLimitationsCalculator)
+  — 0 ★, **MIT (1,069 → 1,020 B)**. German limitation periods.
+- [`mehranmichail/hmrc-calculator`](https://github.com/mehranmichail/hmrc-calculator)
+  — 0 ★, 🔴 **no licence file anywhere in the tree (enumerated).** A UK
+  self-assessment late-filing penalty calculator; the £100 immediate penalty is
+  its headline. **Unlicensed ⇒ not adoptable**, stated rather than assumed.
+
+🔴 **No EU-level artefact for the penalty side of any EU filing regime.** ESMA,
+the EBA and the national registrars publish taxonomies and filing rules (pass 42)
+and **nothing about lateness.** Searched and not found.
+
+**Adoption and regulation re-measured this pass (secondary; see `intel/trends.md` §38):**
+**DORA has been fully effective since 17 January 2025** and obliged EU financial
+entities to re-paper technology-provider contracts — a **live, dated,
+enforceable** obligation, in contrast with the AI Act's moving target. The AI Act
+high-risk deferral already recorded here as `3042-G2` (**Regulation (EU)
+2026/1744**, the Digital Omnibus on AI, **2 December 2027** backstop)
+**reproduces from a second independent source** and remains **reported, not
+confirmed** — `eur-lex.europa.eu` returned `connect_rejected, HTTP 403` again,
+**26th consecutive pass.** Supervision is fragmenting: the **CSSF** is
+market-surveillance authority for AI in Luxembourg finance, the **EBA** has
+positioned itself as coordinating authority across financial services, and the
+European Parliament's **ECON committee has formally flagged overlap** between the
+AI Act and existing financial regulation. **Celent (via AWS) reports 67 % of
+banks planning customer-facing generative AI launches in 2026.**
+
+**Opportunity, stated concretely.** EMEA is the one region where a studio can
+**start from a regulator's own obligation lifecycle rather than invent one**: the
+Companies House state machine — notice, payment, appeal, extension — is complete,
+MIT, and specified by the body that enforces it. For a UK engagement it is
+forkable. **Everywhere else in EMEA it is the reference specification**, and the
+four prototype repositories are the cheapest available UX research on a journey
+nobody enjoys. ⚠️ Honest constraint: the code is bound to GOV.UK Design System
+patterns and Companies House internal services, so outside the UK **take the
+state machine, not the repository.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6826,6 +6956,69 @@ programme against 59 % globally.** FNZ/ThoughtLab rate APAC the most mature
 region for AI in wealth and asset management. **All secondary — consultancy and
 vendor reporting; no primary regulatory text was read.**
 
+#### Pass 43 (2026-12-19) — missed deadlines: three repositories, five stars, and the richest filing register in the world has nothing on its own penalties
+
+**Plane: the late-filing penalty, the extension, the cure.** Sealed envelope
+`90d67f64ac90`. **APAC holds 3 of the plane's 42 repositories and 5 of its
+249 stars — the thinnest region measured.**
+
+- [`86hc-compliance/awesome-hong-kong-corporate-compliance`](https://github.com/86hc-compliance/awesome-hong-kong-corporate-compliance)
+  — **5 ★, MIT (1,100 → 1,020 B / `fe2a9817987f`), 2026-10-18.** A curated
+  **statutory filing calendar** and due-diligence guide for Hong Kong companies.
+  **The APAC head of this plane is a checklist.**
+- [`Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty`](https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty)
+  — **0 ★, MIT (1,079 → 1,020 B), pushed 2026-12-18 — the day before this pass.**
+  India's MCA filing calendar **with penalties**: AOC-4, MGT-7, DIR-3 KYC, DPT-3,
+  LLP forms. 📌 **A 0 ★ repository pushed yesterday is the global state of the
+  art for "which filings do I owe and what does each one cost me late."**
+  🔴 **And `search/repositories` cannot find it:** the query
+  `MCA ROC filing due date India AOC-4 MGT-7` — naming four of its own forms —
+  returns **`total_count: 0`**. Found under `late filing penalty`. The documented
+  false-negative defect, reproduced.
+- [`CrmLeaf/epfo-penalty-calculator`](https://github.com/CrmLeaf/epfo-penalty-calculator)
+  — **0 ★, MIT (1,064 → 1,020 B), 2026-08-14.** Interest under **s.7Q** and
+  damages under **s.14B** on delayed provident-fund deposits. **The only true
+  penalty CALCULATOR with a verified permissive licence on the entire plane**,
+  and nobody has starred it.
+
+🔴 **Korea: searched and empty.** Pass 42 established that **DART is the
+best-served non-US filing register in the world** — `OpenDartReader` 483 ★,
+`dart-fss` 380 ★, `dartlab` 233 ★. **On the consequence side there is nothing:**
+`DART 공시 기한` returns **`total_count: 0`**. 🥇 **The sharpest contrast on this
+plane: the same register, the same filers, the same language — 1,096 ★ for
+reading what was filed and ZERO for what happens when it is filed late.** This is
+`3043-R1` in its cleanest form: *what was filed* is a question many people ask
+about many companies; *my own penalty* is a question one filer asks about itself.
+
+🔴 **Japan, China and Singapore: searched and no artefact found** in classes
+B, C, D or E. Declared gaps, not inferences.
+
+**Adoption and regulation re-measured this pass (secondary; see `intel/trends.md` §38):**
+**Korea has the region's first comprehensive binding AI statute** — the **Basic
+Act on the Development of Artificial Intelligence and the Establishment of a
+Trust Base**, risk-based, in force **January 2026** — and **still no
+agentic-specific rules for financial institutions.** **Singapore**: MAS
+continues deliberate regulatory gradualism on principles-based rules, and
+**from 1 July 2026 requires key institutions to run AI-assisted red-teaming on
+critical internet-facing systems** — a dated, concrete, buildable obligation and
+the sharpest APAC engagement hook in this KB. **KPMG reports 92 % of Singapore
+financial institutions using AI for KYC/AML**, and DBS, OCBC and UOB are the
+named deep adopters. A September 2026 regional study finds a **widening gap
+between AI reliance and the ability to evidence what AI did** — the AgentOps
+deficit of §4 arriving as a measurement. 🔴 **India's AI-specific financial rules
+were searched and the sources are thin — recorded as a gap rather than
+summarised.** `dart.fss.or.kr` returned `connect_rejected, HTTP 403`.
+
+**Opportunity, stated concretely.** APAC is where the **asymmetry between reading
+a register and owing it** is most extreme and therefore most tractable: the Korean
+reader ecosystem (1,096 ★, MIT) is mature and **a deadline-and-penalty layer on
+top of it does not exist in any language.** For an Indian engagement, the MCA
+calendar repository pushed 2026-12-18 is a genuine starting point — MIT,
+current, and the only one — and the EPFO calculator shows the arithmetic pattern
+for statutory interest plus damages. ⚠️ Constraint: both are one-author
+repositories with no stars, so treat them as **specifications with working code
+attached**, not as dependencies.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -9084,6 +9277,94 @@ contributes a perspective on AI for supervision to the CCAF 2026 report.
 **Regional regulatory fragmentation is the most-cited barrier.** No primary
 regulatory text was read.
 
+#### Pass 43 (2026-12-19) — missed deadlines: LATAM holds 71 % of the plane's mass, and an English-language census cannot see any of it
+
+**Plane: the late-filing penalty, the extension, the cure.** Sealed envelope
+`90d67f64ac90`. **LATAM holds 10 of the plane's 42 repositories and 178 of its
+249 stars — 71.5 % of the entire plane's mass.**
+
+🥇🥇 **`43-P6` confirmed decisively, and the number is larger than predicted.**
+The envelope predicted that *"at least one on-plane artefact is found ONLY by a
+Portuguese- or Spanish-language query."* What was found is **the head of the
+whole plane**:
+
+| Query | Language | Repos returned | Largest result |
+|---|---|---|---|
+| `business day calendar holiday finance` | English | **2** | 1 ★ |
+| `bizdays` | Brazilian coinage | 33 | 🥇 **96 ★** |
+| `ANBIMA feriados` | Portuguese | 9 | 16 ★ |
+
+**[`wilsonfreitas/python-bizdays`](https://github.com/wilsonfreitas/python-bizdays)
+(96 ★) and [`R-bizdays`](https://github.com/wilsonfreitas/R-bizdays) (59 ★) are
+the two largest artefacts on this plane — 155 ★ — and the English-language query
+returned NEITHER.** Both are built around the **ANBIMA** Brazilian banking
+calendar (2001-2078). 📌 **Second independent reproduction in two passes:**
+pass 42 measured LATAM at 0 ★ in English and 3 ★ in Portuguese on the filing
+plane; `legal` found its only rich tier solely under `NCM`,
+`classificação fiscal` and `SISCOMEX`. **A GitHub census run only in English
+does not measure the world; it measures the Anglosphere — and this pass it would
+have reported the plane's leader as a 27 ★ unlicensed American library.**
+
+**The nine-implementation finding, and what it measures.** `feriados-anbima`
+**exists nine times** — `ianliu` (GPL-3.0, 16 ★), `philss` (Elixir, unlicensed),
+`lsevero` (Clojure, EPL-2.0), `felipao7` (MIT), `gsilvasouza`, `tioguil` (Java),
+`DjalmaGodinho`, `MaisDennis`'s hand-maintained JS array (5 ★), and `igorgbr`'s
+Elixir calendar port (MIT). **Nine parties wrote the same scraper, in six
+languages, against one HTML page.**
+
+**ANBIMA publishes a page. It has no API.** That is the whole cause, and it is
+the counter-example that **refutes `3043-R2`** and produces `3043-R1` /
+`3043-R2'` — see `intel/trends.md` §35. ⚠️ **Evidential limit, stated:**
+`www.anbima.com.br` returned **`connect_rejected, HTTP 403`** in this
+environment, so **the page itself was not read.** The redundancy finding rests
+on the nine repositories, not on inspecting what they scrape.
+
+⚠️ **Licence caveats that matter commercially, measured not assumed:**
+`python-bizdays` cuts to **960 B** — the ten words *"COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER"* are **missing from its warranty disclaimer**.
+`R-bizdays` ships a **92-byte pointer file, not a grant.** `mgfacioli/br-market-calendar`
+is **MIT with the sublicensing clause removed** (937 B). `philss/feriados-anbima`,
+`MaisDennis/feriadosBrasilArray` and `4rozzas/calendario-fiscal` have **no licence
+file anywhere in their trees** (`ls-tree` enumerated, not guessed). 🔴 **Of 178
+LATAM stars, only 2 ★ sit on a canonical, unabridged permissive licence
+(`igorgbr/bizdays` and `felipao7/feriados-anbima`).** The opportunity is not
+"LATAM is well covered" — it is **"LATAM owns the only proven substrate on this
+plane and almost none of it is cleanly licensed."**
+
+🔴 **Spanish-speaking LATAM: searched and essentially empty.**
+`vencimento obrigacoes fiscais calendario` returned one unlicensed repository
+(`4rozzas/calendario-fiscal`, pushed 2026-12-13);
+`multa atraso entrega obrigacao acessoria` and `prazo entrega SPED DCTF` both
+returned **`total_count: 0`**. **Mexico, Colombia, Chile and Argentina have no
+open market calendar, no penalty calculator and no filing tracker.** Declared.
+
+**Adoption and regulation re-measured this pass (secondary; see `intel/trends.md` §38):**
+**Mexico legislated Open Finance first and stalled** — mandated in **2018**, and
+as of early 2026 **only the open-data obligations are fully operational**; the
+2018 Fintech Law still bars regulated institutions from offering virtual-asset
+services directly, and authorities police model governance, explainability and
+bias **under existing risk and consumer-protection rules with no dedicated
+AI-finance regulation**. **Brazil leads the region on open finance**, with
+consent-based sharing driving real personalisation (Bradesco runs open-finance
+data through its own credit engines) under **LGPD** plus Central Bank
+initiatives. **Argentina introduced an Open Finance System by Decree 353/2025**
+and remains behind Brazil. Regional account ownership is **above 75 % of adults,
+up from 39 % in 2011** (Global Findex). **Fragmented regulation is the named
+regional risk**; sandboxes are the expected mitigation. `gov.br/cvm` returned
+`connect_rejected, HTTP 403`.
+
+**Opportunity, stated concretely.** Two, and they are different in kind.
+**(1) Consolidation:** nine ANBIMA scrapers, six languages, three with no
+licence and one GPL-3.0. **A single cleanly-MIT, well-tested Brazilian market
+calendar with a published API is a small, high-value artefact** — and the one
+party who could make it unnecessary (ANBIMA) has not. **(2) Specification
+reuse:** `python-bizdays` is the de facto spec for declarative calendar
+definitions in this market. **Read it, do not vendor it** — the disclaimer is
+damaged — and implement against `olejnikk/bizdays` (JVM, clean MIT),
+`danfry1/bizdate` (TypeScript, clean MIT, and the only artefact on the plane that
+also computes exact interest) or `igorgbr/bizdays` (Elixir, clean MIT, ships the
+same ANBIMA calendar).
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -11232,6 +11513,112 @@ Placement rests on **documented affiliation inside the repository or its org
 description** (CFPB → US federal agency; CCAO → Cook County; ASF → foundation;
 Woori → Korean bank). **Where no such evidence existed, no region was asserted.**
 
+
+#### Pass 43 (2026-12-19) — missed deadlines: the cross-region law is that the open tier measures REUSABILITY, and a rich tier can mean the regulator failed
+
+**Plane: the late-filing penalty, the extension, the cure.** Sealed envelope
+`90d67f64ac90`, 12,405 B, written before the first search. **42 on-plane
+repositories, 249 ★.** Twelve repositories carry no region because they are
+general-purpose calendar and day-count libraries addressing no particular
+register — **56 ★ of genuinely jurisdiction-neutral substrate.**
+
+**The four regions, one table:**
+
+| Region | Repos | ★ | What the region actually holds |
+|---|---|---|---|
+| **LATAM** | 10 | **178** | The calendar commons. **Invisible in English.** |
+| **Global** | 12 | 56 | Day-count conventions; no register attached |
+| **EMEA** | 13 | 8 | **The only published enforcer machinery in the world** |
+| **APAC** | 3 | 5 | A Hong Kong checklist and two 0 ★ Indian calculators |
+| **North America** | 4 | 2 | Two 0 ★ repos that mine lateness as a trading signal |
+
+🔴 **EMEA has the most repositories and the second-fewest stars. North America
+has the deepest capital market and 2 ★.** Repo count and star mass rank the
+regions almost inversely, which is why this pass sealed **both** instruments and
+named the tie-break in advance.
+
+### The cross-region law, and it REFUTES the law this KB inherited one pass ago
+
+`legal` sealed `3043-R2`: *"what creates a rich open tier is whether the obligant
+publishes a consultable SERVICE or only a TEXT."* This plane contains the
+controlled pair that kills it — same kind of duty, same kind of money
+consequence, **one variable changed**:
+
+- **Companies House publishes its entire running penalty, appeals and extensions
+  service** — the strongest possible form of "service" — as **11 MIT
+  repositories. Tier: 7 ★, zero third-party clients.**
+- **ANBIMA publishes an HTML page of bank holidays**, no API — a pure "text".
+  **Tier: 188 ★ across 14 repositories, nine of them the same scraper.**
+
+> **`3043-R1` — THE OPEN TIER MEASURES REUSABILITY, NOT OPENNESS.** Code whose
+> audience is **many duty-bearers asking the same question** accumulates stars.
+> Code whose **only possible user is the enforcer itself** cannot, however
+> permissively published, because its audience is one.
+>
+> **`3043-R2'` — A TEXT DOES NOT PRODUCE A POOR TIER; IT PRODUCES A REDUNDANT
+> ONE.** A service suppresses the reimplementation tier entirely.
+>
+> ⇒ **A rich open tier can be evidence the obligant FAILED to publish a service,
+> and a poor one evidence that it succeeded.**
+
+**And it resolves `legal`'s open question without a new category.** `legal` asked
+whether the ABSORBER — the insurer or surety who takes the consequence — would
+need a third branch of the rule. **It does not.** Measured: `surety bond` returns
+62 results whose head is a 1 ★ smart contract from 2018, and
+`fidelity bond insurance open source` returns **`total_count: 0`**. **Zero open
+artefacts price or place the financial consequence of a missed regulatory
+deadline.** `3043-R1` explains it in one line: the absorber's schema is written
+by the party that **sells** it, so its audience is one. 📌 **This closes
+`enterprise`'s `2059-G8`, open for five passes, with a number.**
+
+### The role ratio, which is the law in its measurable form
+
+| Role | Repos | ★ |
+|---|---|---|
+| CONSUMER | 23 | **235** |
+| DUTY-BEARER | 9 | 7 |
+| ENFORCER | 10 | 7 |
+| ADVERTISER | 0 | 0 |
+| ABSORBER | **0** | **0** |
+
+**242 ★ to 7 ★ against the enforcer — on a plane the enforcer published in
+full.** The APAC row sharpens it to a single register: **Korea's DART readers
+hold 1,096 ★ (`OpenDartReader` 483, `dart-fss` 380, `dartlab` 233) and
+`DART 공시 기한` returns `total_count: 0`.** Same register, same filers, same
+language. **What was filed is a question many ask about many; my own penalty is
+a question one filer asks about itself.**
+
+### What a studio should do with this, across regions
+
+1. **Stop ranking planes by substrate mass.** Ask whether a rich tier is an
+   ecosystem or a duplication count. Nine scrapers is nine teams paying for one
+   missing endpoint.
+2. **Run every census in the language of the market.** This pass's English
+   queries would have reported the plane's 96 ★ leader as absent. **Three
+   independent reproductions now** (this pass, pass 42, `legal` pass 43).
+3. **Take the Companies House obligation lifecycle as a specification**, not a
+   dependency, outside the UK: notice → payment → appeal → extension, designed
+   and operated by the body that enforces it, MIT, and otherwise unavailable.
+4. **Build class D on class A.** The calendar is solved and commoditised; the
+   tracker that knows the calendar *and* the penalty schedule *and* the
+   extension instrument does not exist. `danfry1/bizdate` (MIT, 2026-12-14, 1 ★)
+   is the only artefact in the world spanning the calendar and the arithmetic.
+5. **Verify the licence with `ls-tree` and the cut, never the SPDX field.** On
+   this plane the API was wrong in both directions: it reported `NOASSERTION`
+   for two MIT files and `MIT` for a file whose warranty disclaimer is truncated.
+
+### Immeasurability, declared and separated
+
+`sec.gov`, `gov.uk`, `eur-lex.europa.eu`, `gov.br/cvm`, `dart.fss.or.kr` and
+`anbima.com.br`: **6 of 6 `connect_rejected, HTTP 403` — a permitted host
+REFUSING — and 0 `ENOTFOUND`.** The two failure modes are counted separately and
+never pooled. **26th consecutive pass with no primary normative host**, so every
+legal date and figure in the regional sections above is **"as reported"** from
+secondary sources. `gh api repos/{owner}/{repo}` **denied 2 of 2, 26th
+consecutive pass** — and recorded more precisely than before: the message is
+*"GitHub access to this repository is not enabled for this session"*, a
+**per-repository scope check that names `add_repo` as the remedy**. It is not,
+and has never been, a rate limit.
 
 ## Regional asymmetry — the summary
 

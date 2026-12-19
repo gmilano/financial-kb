@@ -9420,3 +9420,228 @@ rank 3 (`karanb192/itr-wala`, "File your Indian income tax return from your
 terminal") — **and the index awards the term to neither: it goes to a neural
 network architecture.** Two regimes, one acronym, and a third party holds the
 index.
+
+## 35. The open tier measures reusability, not openness — and a rich tier can mean the regulator failed (pass 43, 2026-12-19)
+
+This is the most commercially consequential correction this KB has made, and it
+reverses how all 42 prior passes read substrate richness.
+
+**The controlled pair, one variable changed.** Both are statutory obligations
+with a date and a money consequence. Both obligants publish. They differ only in
+**what the published thing is for**:
+
+| Obligant | What it publishes | Open tier it produced |
+|---|---|---|
+| **Companies House (UK)** | Its **entire running penalty, appeals and extensions service** — 11 repositories, every one **MIT by bytes** | **7 ★. Zero third-party clients. Zero forks of consequence.** |
+| **ANBIMA (Brazil)** | **An HTML page** of bank holidays. No API. | **188 ★ across 14 repositories — including the SAME SCRAPER written NINE TIMES in six languages** |
+
+**The obligant that published the most got the smallest tier; the obligant that
+published the least got the largest.**
+
+This **refutes `3043-R2`**, which `legal` sealed one pass earlier as *"what
+creates a rich open tier is whether the obligant publishes a consultable SERVICE
+or only a TEXT."* On this plane the service produced the poor tier and the text
+produced the rich one. The replacement:
+
+> **`3043-R1`. The open tier measures REUSABILITY, not openness.** Code whose
+> audience is **many duty-bearers asking the same question** — *is Monday a
+> business day in São Paulo?* — accumulates stars. Code whose **only possible
+> user is the enforcer itself** — pay your fine, appeal your fine, request your
+> extension — cannot accumulate anything, however permissively it is published,
+> because it has an audience of one.
+>
+> **`3043-R2'`. A TEXT does not produce a POOR tier. It produces a REDUNDANT
+> one.** Nine `feriados-anbima` implementations exist because one endpoint does
+> not. **A SERVICE suppresses the reimplementation tier entirely.**
+
+**What it means for an engagement, stated as a decision rule:**
+
+- **Rich tier + no official service** ⇒ the obligant left a gap. The star count
+  is measuring *duplicated spend*, not ecosystem health. There is money in
+  consolidating it — and a client who builds the tenth scraper is the tenth
+  team to pay for the same missing endpoint.
+- **Poor tier + full official service** ⇒ the obligant already did the work.
+  **Do not read the low star count as immaturity.** Build on it.
+
+🔴 **The failure mode this corrects is specific: a studio screening planes by
+substrate mass would have ranked the ANBIMA calendar plane far above the
+Companies House penalty plane, and would have been ranking the size of a problem
+as if it were the size of an opportunity.**
+
+## 36. The consequence of a missed deadline is the least-built thing in regulated finance (pass 43, 2026-12-19)
+
+**42 purpose-built repositories, 249 ★ between them — 5.9 ★ per repo.** The
+pass-42 statutory-filing plane measured 50 repos and 6,212 ★ — **124 ★ per repo.**
+⇒ **The missed-deadline plane has 84 % of the filing plane's repo count and 4 %
+of its mass.** It is not poor in artefacts. **It is poor in attention**: many
+people have built this once, nobody has built it for anyone else.
+
+By artefact class, and the distribution is the finding:
+
+| Class | Repos | ★ | Share of mass |
+|---|---|---|---|
+| **A — CALENDAR** (when is it due) | 23 | **238** | **95.6 %** |
+| **C — PENALTY** (what does late cost) | 10 | 6 | 2.4 % |
+| **E — CURE** (amend, appeal, restate) | 6 | 2 | 0.8 % |
+| **D — TRACKER** (warn me) | 2 | 2 | 0.8 % |
+| **B — EXTENSION** (stop the clock) | **1** | 1 | 0.4 % |
+| **ABSORBER** (who pays) | **0** | **0** | **0 %** |
+
+**Ten independent implementations of "what does this fine cost" share six
+stars.** The world has agreed on when things are due and has agreed on nothing
+about what happens next.
+
+**The absorber row is a measurement, not an omission.** `surety bond` returns 62
+results whose head is a 1 ★ smart contract from 2018; `fidelity bond insurance
+open source` returns **`total_count: 0`**. There is no open system anywhere for
+pricing or placing the financial consequence of a missed regulatory deadline.
+📌 **This closes `enterprise`'s `2059-G8` — carried open for five passes — and
+pre-empts `legal`'s pass-44 nomination, with a number instead of another
+restatement.** And `3043-R1` explains it without needing a new category: the
+absorber's schema is written by the party that sells it, so its audience is one.
+
+**Where the opportunity actually is, for a studio:** not in class A, which is
+solved and commoditised, but in **class D on top of class A** — the tracker that
+knows the calendar *and* the penalty schedule *and* the extension instrument.
+`danfry1/bizdate` (MIT, pushed 2026-12-14) is the only artefact in the world that
+spans the calendar and the interest arithmetic, and it has one star.
+
+## 37. The licence cut stopped identifying licences and started detecting mutilated ones (pass 43, 2026-12-19)
+
+**25 of 28 MIT files read this pass cut to exactly 1,020 B / `fe2a9817987f`.**
+Their **raw** bytes span **1,064-1,105 B** across many distinct values.
+
+**The three misses are the point.** Each was located to the word with `difflib`,
+and none is a formatting variant — each is a **damaged grant**:
+
+- **`wilsonfreitas/python-bizdays` (96 ★, the largest artefact on the plane)** —
+  960 B. Missing the ten words *"COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER"*: **the warranty disclaimer is cut.**
+- **`mgfacioli/br-market-calendar`** — 937 B. Missing *"and to permit persons to
+  whom the Software is furnished to do so"*: **the sublicensing grant is
+  absent.**
+- **`JuliaFinance/DayCounts.jl` (12 ★)** — 1,088 B, **longer** than canonical.
+
+🥇 **The decisive demonstration: `python-bizdays` reads 1,090 B RAW, which sits
+INSIDE the conformant 1,064-1,105 raw range, while being 60 B short after the
+cut.** A raw byte count cannot flag it, because every raw value is plausible.
+
+📌 **This corrects `legal`'s framing of the rule both KBs now run.** `legal`
+sealed *"cut first; afterwards it does not matter what you measure."* It
+matters: **the cut's value is not robustness, it is that the residual is
+DIAGNOSTIC.** After the cut, a miss is a finding. Before it, there are no misses
+at all, only a range.
+
+**Operational consequence for a studio:** the three largest artefacts a team
+would reach for on this plane carry licence text that a lawyer would query. **Run
+the cut before vendoring, not the SPDX field** — `JuliaFinance/DayCounts.jl` and
+`mgfacioli/br-market-calendar` both report `NOASSERTION` and both are MIT; and
+`python-bizdays` reports a clean `MIT` while shipping a truncated disclaimer.
+
+**Two further instrument findings, both corrections of this KB's own rules:**
+
+- **`3043-R3` — a constant is only a constant relative to its RECIPE.**
+  `financial` cuts MIT to **1,020 B / `fe2a9817987f`**; `legal` cuts it to
+  **1,022 B / `21a2121221d2`**. Both call theirs "the cut". This pass's own
+  sealed envelope predicted `legal`'s value, having imported a sister KB's
+  number without checking the recipes matched. **Never carry a numeric constant
+  across industry KBs — carry the recipe and re-measure.**
+- 🥇 **The Apache-2.0 constant pass 42 withdrew is not absent, it is BIMODAL,
+  and the axis is now named.** Three files cut to **9,531 B / `23c5c3b17859`**
+  and one to **10,056 B / `bc84cb6435e7`** — reproducing pass 40's sealed value
+  exactly. `difflib` gives the entire difference: **the 84-word
+  `"APPENDIX: How to apply the Apache License to your work…"`**, plus the
+  word-level variants pass 42 catalogued. ⇒ **Strip the appendix as well, and
+  the Apache constant becomes measurable.** Pass 42's "the constant does not
+  exist" was the right refusal on the evidence it had and the wrong conclusion.
+
+## 38. Regional AI-in-finance adoption, re-measured — and the gap is now accountability, not uptake (pass 43, 2026-12-19)
+
+> ⚠️ **Sourcing grade, stated up front:** every figure below is
+> **secondary** — CCAF, Deloitte, KPMG, Baker McKenzie, Chambers, Celent via
+> AWS, Latin Counsel. **No primary text was read.** `sec.gov`, `gov.uk`,
+> `eur-lex.europa.eu`, `gov.br/cvm`, `dart.fss.or.kr` and `anbima.com.br` all
+> returned **`connect_rejected, HTTP 403`** — **6 of 6 refused, 0 `ENOTFOUND`**,
+> the two reported separately and never pooled. **26th consecutive pass without
+> a primary normative host.**
+
+**The headline number moved and the maturity number did not.** The Cambridge
+CCAF 2026 survey now reports **81 % of surveyed financial firms using AI at some
+level**, with fintechs ahead of incumbents on *advanced* adoption **47 % to
+30 %** — and on agentic adoption specifically, **57 % to 45 %**, unchanged from
+this file's §1. Deloitte is far more conservative on the agentic cut: **21 %** at
+*at least moderate* agentic adoption, and **84 % of financial-services firms have
+not redesigned any job or work process around AI.** 📌 **Hold both: 81 % use it,
+21 % have it working at depth, 84 % have not changed how anyone works. The
+pilot-to-production line in §1 is crossed in deployment and not in
+organisation.**
+
+**The new named risk is evidentiary, not technical.** A September 2026 APAC
+study finds a widening gap between how much organisations rely on AI and their
+ability to **evidence what it did** — which is the same thing §4's AgentOps
+function exists to supply, arriving as a measured deficit rather than a
+recommendation. Data privacy remains the top perceived risk at **73 %**.
+
+**Industry-led control standards are now a real third track**, beside statute and
+supervision: **FINOS Common Controls for AI Services**, backed by **Citi, Morgan
+Stanley and Bank of America**, aims at vendor-neutral controls for AI in
+financial services. For a studio this is the most useful development of the
+quarter — **a controls vocabulary a client's second line will recognise**, and
+it is open and industry-owned rather than a vendor framework. ⚠️ **`finos.org`
+was refused in both network channels in an earlier pass and was not retried
+here; the initiative is reported, not read.**
+
+**North America:** Executive Order **14405**, *"Integrating Financial Technology
+Innovation into Regulatory Frameworks"*, is the named federal instrument, and
+Baker McKenzie expects **deregulation to gain momentum through 2026** — which is
+consistent with, and sharpens, this file's standing note that the April 2026
+revised model-risk guidance **excludes generative and agentic AI from scope**.
+**No model-risk ceiling and no safe harbour** remains the correct read. US firms
+report **65 % of AI use cases in active deployment** against **61 %** globally.
+
+**EMEA:** **DORA has been fully effective since 17 January 2025** and obliges EU
+financial entities to have re-papered their technology-provider contracts — a
+live, dated, enforceable obligation, unlike the AI Act's moving target. The AI
+Act high-risk deferral this file already records as `3042-G2` (**Regulation (EU)
+2026/1744**, the Digital Omnibus on AI, with a **2 December 2027** backstop)
+**reproduces from a second independent source this pass** and remains
+**reported, not confirmed**. Supervision is splitting by jurisdiction: the
+**CSSF** is market-surveillance authority for AI in Luxembourg finance, and the
+**EBA** has positioned itself as the coordinating authority across financial
+services — while the European Parliament's **ECON committee has formally flagged
+overlap** between the AI Act and existing financial regulation. **Celent, via
+AWS, puts 67 % of banks planning customer-facing generative AI launches in
+2026** — against §2's standing finding that the money is in the back office.
+
+**APAC:** **Korea now has the region's first comprehensive binding AI statute** —
+the **Basic Act on the Development of Artificial Intelligence and the
+Establishment of a Trust Base**, risk-based, in force January 2026 — and still
+**no agentic-specific rules for financial institutions.** **Singapore**: MAS
+continues deliberate regulatory gradualism, and **from 1 July 2026 requires key
+institutions to run AI-assisted red-teaming on critical internet-facing
+systems** — a concrete, dated, buildable obligation and the sharpest APAC
+engagement hook in this file. **KPMG puts 92 % of Singapore financial
+institutions using AI for KYC/AML.** 🔴 **India's AI-specific financial rules
+were searched and the sources are thin; recorded as a gap, not summarised.**
+
+**LATAM:** **Brazil leads open finance and Mexico legislated it first and
+stalled** — Mexico mandated an Open Finance framework in **2018** and, as of
+early 2026, **only the open-data obligations are fully operational**; its 2018
+Fintech Law still bars regulated institutions from offering virtual-asset
+services directly. Mexican authorities scrutinise model governance,
+explainability and bias **under existing risk and consumer-protection rules**,
+with **no dedicated AI-finance regulation**. Brazil's consent-based sharing is
+driving real personalisation (Bradesco runs open-finance data through its own
+credit engines) under **LGPD** plus Central Bank initiatives. **Argentina
+introduced an Open Finance System by Decree 353/2025** and remains behind Brazil
+on data sharing. Regional account ownership is **over 75 % of adults, up from
+39 % in 2011** (Global Findex). **Fragmented regulation is the named regional
+risk**, with sandboxes the expected mitigation.
+
+> 📝 **Numbering anomaly in this file, published rather than silently fixed:**
+> a heading **`## 14. Pass 38 — the auth.* hole…`** sits at line ~8908, *after*
+> `## 34.`, so a `tail`-based read of the last heading reports **14** and a
+> numeric sort reports **34**. These sections are numbered **35-38** from the
+> **numeric maximum**, per the rule already recorded in `compose/patterns.md`.
+> **The duplicate is NOT renumbered**, for the same reason the duplicate pattern
+> IDs are not: existing cross-references resolve to specific occupants.

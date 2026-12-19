@@ -9,6 +9,255 @@ updated: 2026-12-19
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-19 (pass 43)
+
+**Plane: the MISSED DEADLINE — penalty, extension, cure.** Sealed envelope
+`90d67f64ac90`, **12,405 B**, `2026-12-19T03:35:38Z`, written before the first
+search. **42 purpose-built on-plane repositories, 249 ★ between them.**
+
+### 🔴 The two sealed instruments DISAGREED, and the tie-break was named in advance
+
+| Instrument | Frontier sealed (doubled) | Measured | Verdict |
+|---|---|---|---|
+| **COUNT** of on-plane repos | POOR ≤ 5 strict / ≤ 12 broad | **42** | 🔴 **NOT POOR — refuted at both frontiers** |
+| **MASS** in stars | POOR ≤ 300 strict / ≤ 1,000 broad | **249 ★** | ✅ **POOR at the STRICT frontier** |
+
+The envelope stated, before measuring, that **COUNT decides** if they disagree —
+the reason given in advance being that pass 42's plane was **48.0 % one repo**
+and a metric one artefact can carry is not a metric about a plane. So
+**`43-P1` is scored REFUTED** even though the mass instrument says poor
+unanimously, at both frontiers.
+
+🥇 **Sealing the tie-break paid for the first time in this KB: the instruments
+split, and because the rule was written down first I do not get to pick the
+flattering one.** Pass 42's `42-P1` was right on mass and wrong on instrument;
+this is the exact inverse, and the seal forces the loss.
+
+📌 **And the disagreement is the real shape of the plane: 42 repos / 249 ★ =
+5.9 ★ per repo, against the pass-42 filing plane's 50 repos / 6,212 ★ = 124 ★
+per repo. The missed-deadline plane has 84 % of the filing plane's repo count
+and 4 % of its mass. It is not poor in ARTEFACTS. It is poor in ATTENTION** —
+wide, flat, and worked on by people who each needed it once.
+
+### By artefact class, as enumerated in the seal
+
+| Class | Repos | ★ | Reading |
+|---|---|---|---|
+| **A — CALENDAR** | 23 | **238** | 95.6 % of all mass. The commons. |
+| **B — EXTENSION** | 1 | 1 | One repo in the world. MIT. |
+| **C — PENALTY** | 10 | 6 | Ten implementations, six stars. |
+| **D — TRACKER** | 2 | 2 | Thinnest class with any licence at all. |
+| **E — CURE** | 6 | 2 | Four are the UK appeal service; two read lateness as alpha. |
+
+**`43-P2`, the line declared LOSABLE in the envelope, WON: class A+D = 240 ★
+against class B+C = 7 ★ = 34.3 : 1, predicted ≥ 10 : 1.** 🔴 **And the half I did
+NOT flag as losable is the half that lost: the envelope said class B would be
+"bare" and `companieshouse/lfp-extensions-prototype` exists, is MIT by bytes,
+and is a complete UX prototype of the extension service.** I correctly predicted
+I might be wrong and wrongly predicted where.
+
+### By role — the ratio that carries the pass
+
+| Role | Repos | ★ |
+|---|---|---|
+| CONSUMER | 23 | **235** |
+| DUTY-BEARER | 9 | 7 |
+| **ENFORCER** | **10** | **7** |
+| ADVERTISER | 0 | 0 |
+| **ABSORBER** | **0** | **0** |
+
+**242 ★ to 7 ★ against the enforcer, on a plane the enforcer published in full.**
+
+### Verified substrate — every row `ls-remote`'d and licence-read before it was written
+
+| Repo | ★ | Licence (cut bytes / `sha256_12`) | Pushed | Branch | Class · Role · Region |
+|---|---|---|---|---|---|
+| https://github.com/wilsonfreitas/python-bizdays | **96** | ⚠️ **MIT ABRIDGED — 1,090 → 960 B / `9dc28778eb0c`** | 2026-11-23 | `main` | A · CONSUMER · LATAM |
+| https://github.com/wilsonfreitas/R-bizdays | 59 | 🔴 **92 B pointer, UNCLASSIFIED** | 2026-12-14 | `main` | A · CONSUMER · LATAM |
+| https://github.com/miradulo/isda_daycounters | 27 | 🔴 **NO LICENCE FILE (`ls-tree` enumerated)** | 2020-08-25 | `master` | A · CONSUMER · Global |
+| https://github.com/ianliu/feriados-anbima | 16 | **GPL-3.0, 35,141 → 34,035 B** | 2020-12-30 | `master` | A · CONSUMER · LATAM |
+| https://github.com/JuliaFinance/DayCounts.jl | 12 | **MIT variant, 1,124 → 1,088 B / `5686e3bb884a`** | 2020-04-25 | `master` | A · CONSUMER · Global |
+| https://github.com/olejnikk/bizdays | 5 | **MIT, 1,074 → 1,020 B / `fe2a9817987f`** | 2022-11-21 | `master` | A · CONSUMER · Global |
+| https://github.com/MaisDennis/feriadosBrasilArray | 5 | 🔴 **NO LICENCE FILE (enumerated)** | 2020-05-01 | `master` | A · CONSUMER · LATAM |
+| https://github.com/86hc-compliance/awesome-hong-kong-corporate-compliance | 5 | **MIT, 1,100 → 1,020 B / `fe2a9817987f`** | 2026-10-18 | `main` | A · DUTY-BEARER · APAC |
+| https://github.com/inohan77/bizdays-toolkit | 2 | **MIT, 1,085 → 1,020 B / `fe2a9817987f`** | **2026-12-18** | `main` | A · CONSUMER · Global |
+| https://github.com/org-regit-io/regit-daycount | 2 | **Apache-2.0, 10,778 → 9,531 B / `23c5c3b17859`** | 2026-11-23 | `main` | A · CONSUMER · Global |
+| https://github.com/Zaneham/rpg-dateutil | 2 | **Apache-2.0, 10,762 → 9,531 B / `23c5c3b17859`** | 2026-03-26 | `master` | A · CONSUMER · Global |
+| https://github.com/companieshouse/penalty-payment-web | 2 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | 2026-10-12 | `main` | C · **ENFORCER** · EMEA |
+| https://github.com/TechnoOptics/legal-data | 2 | 🥇 **SPLIT: `LICENSE-CODE` MIT + `LICENSE-DATA` CC BY 4.0** | 2026-06-08 | `main` | C · CONSUMER · North America |
+| https://github.com/qinisolabs/bizdays | 1 | **Apache-2.0, 11,336 → 10,056 B / `bc84cb6435e7`** | 2026-06-22 | `main` | A · CONSUMER · Global |
+| https://github.com/igorgbr/bizdays | 1 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | 2026-10-02 | `main` | A · CONSUMER · LATAM |
+| https://github.com/mchudgins/bizdays | 1 | **MIT, 1,069 → 1,020 B / `fe2a9817987f`** | 2017-04-26 | `master` | A · CONSUMER · Global |
+| https://github.com/philss/feriados-anbima | 1 | 🔴 **NO LICENCE FILE (enumerated)** | 2024-12-05 | `main` | A · CONSUMER · LATAM |
+| https://github.com/danfry1/bizdate | 1 | **MIT, 1,067 → 1,020 B / `fe2a9817987f`** | **2026-12-14** | `main` | A+C · CONSUMER · Global |
+| https://github.com/moshejs/day-count | 1 | **MIT, 1,068 → 1,020 B / `fe2a9817987f`** | 2026-10-10 | `main` | A · CONSUMER · Global |
+| https://github.com/MeetThePatel/day_count_conventions.rs | 1 | **MIT, 1,067 → 1,020 B / `fe2a9817987f`** | 2024-08-13 | `main` | A · CONSUMER · Global |
+| https://github.com/companieshouse/lfp-extensions-prototype | 1 | 🥇 **MIT, 1,105 → 1,020 B / `fe2a9817987f`** | 2020-09-04 | `master` | **B** · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/penalty-payment-api | 1 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | **2026-12-17** | `main` | C · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/penalty-payment-error-reporter | 1 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | 2025-12-01 | `main` | C · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/lfp-appeals-api | 1 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | 2026-10-28 | `master` | E · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/lfp-appeals-frontend | 1 | **MIT via `LICENCE`, 1,071 → 1,020 B / `fe2a9817987f`** | 2026-12-09 | `master` | E · **ENFORCER** · EMEA |
+| https://github.com/nattarw-tech/regtech-compliance-dashboard | 1 | **MIT, 1,081 → 1,020 B / `fe2a9817987f`** | 2026-08-18 | `main` | D · DUTY-BEARER · Global |
+| https://github.com/julianlaycock/aifmd-toolkit | 1 | **Apache-2.0, 10,758 → 9,531 B / `23c5c3b17859`** | 2026-03-12 | `main` | D · DUTY-BEARER · EMEA |
+| https://github.com/companieshouse/lfp-pay-prototype | 0 | **MIT via `LICENCE.txt`, 1,105 → 1,020 B** | 2020-09-04 | `master` | C · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/sanctions-payment-prototype | 0 | **MIT via `LICENCE.txt`, 1,105 → 1,020 B** | 2025-11-10 | `main` | C · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/lfp-appeal-prototype | 0 | **MIT via `LICENCE.txt`, 1,105 → 1,020 B** | 2021-10-14 | `master` | E · **ENFORCER** · EMEA |
+| https://github.com/companieshouse/appeal-a-late-penalty-prototype | 0 | **MIT via `LICENCE.txt`, 1,105 → 1,020 B** | 2024-10-09 | `main` | E · **ENFORCER** · EMEA |
+| https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty | 0 | **MIT, 1,079 → 1,020 B / `fe2a9817987f`** | **2026-12-18** | `main` | A+C · DUTY-BEARER · APAC |
+| https://github.com/CrmLeaf/epfo-penalty-calculator | 0 | **MIT, 1,064 → 1,020 B / `fe2a9817987f`** | 2026-08-14 | `main` | C · DUTY-BEARER · APAC |
+| https://github.com/kro-ma/LegalStatuteOfLimitationsCalculator | 0 | **MIT, 1,069 → 1,020 B / `fe2a9817987f`** | 2019-08-30 | `master` | C · DUTY-BEARER · EMEA |
+| https://github.com/felipao7/feriados-anbima | 0 | **MIT, 1,072 → 1,020 B / `fe2a9817987f`** | 2025-04-20 | `main` | A · CONSUMER · LATAM |
+| https://github.com/lsevero/feriados-anbima | 0 | **EPL-2.0 by bytes, 14,197 → 13,919 B** | 2021-10-26 | `master` | A · CONSUMER · LATAM |
+| https://github.com/mgfacioli/br-market-calendar | 0 | ⚠️ **MIT ABRIDGED — 991 → 937 B / `a59ade20c1a2`** | 2026-06-15 | `main` | A · CONSUMER · LATAM |
+| https://github.com/SmileMiata/sec-10k-nt-filing-event-dataset | 0 | **MIT, 1,103 → 1,020 B / `fe2a9817987f`** | 2026-09-17 | `main` | E · CONSUMER · North America |
+| https://github.com/Crane-lupert/us_sec_form_nt_late_filing_xs | 0 | **MIT, 1,065 → 1,020 B / `fe2a9817987f`** | 2026-10-11 | `main` | E · CONSUMER · North America |
+| https://github.com/4rozzas/calendario-fiscal | 0 | 🔴 **NO LICENCE FILE (enumerated)** | 2026-12-13 | `main` | A · DUTY-BEARER · LATAM |
+| https://github.com/mehranmichail/hmrc-calculator | 0 | 🔴 **NO LICENCE FILE (enumerated)** | — | `main` | C · DUTY-BEARER · EMEA |
+| https://github.com/KJBurnett/SOL-Calc | 0 | 🔴 **NO LICENCE FILE (enumerated)** | 2016-05-18 | `master` | C · DUTY-BEARER · North America |
+
+**42 rows. 42 `ls-remote --exit-code` rc=0. 2 invented controls rc≠0. Zero rows
+written from a search result alone.** **30 of 42 are MIT/Apache-2.0/BSD by
+BYTES** — and those 30 carry **43 ★ between them**, because the four biggest
+artefacts on the plane are the four whose licence is abridged, a pointer,
+GPL-3.0, or absent. 🔴 **Adoptability and mass are anti-correlated here, and a
+studio that filters on licence first loses 83 % of the plane's stars.**
+
+### 🥇🥇 The licence cut stopped identifying and started DIAGNOSING
+
+**25 of 28 MIT files cut to exactly 1,020 B / `fe2a9817987f`.** Their RAW bytes
+span **1,064–1,105 B — a 41 B spread across many distinct values.** The cut
+collapses them to one; raw bytes cannot.
+
+**The three misses are the finding.** Each was located to the word with
+`difflib`, and each is a *mutilated grant*, not a formatting variant:
+
+| Repo | Cut | Missing text |
+|---|---|---|
+| `wilsonfreitas/python-bizdays` (**96 ★**) | 960 B | the ten words *"COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"* — **the warranty disclaimer is cut** |
+| `mgfacioli/br-market-calendar` | 937 B | *"and to permit persons to whom the Software is furnished to do so"* — **the sublicensing grant is absent** — plus the `(the "Software")` definition |
+| `JuliaFinance/DayCounts.jl` (12 ★) | 1,088 B | **longer** than canonical, not shorter — a 68 B addition |
+
+📌 **This corrects `legal`'s framing of its own rule.** `legal` sealed *"cut
+first; afterwards it does not matter what you measure."* It matters: **after the
+cut, a MISS IS A FINDING.** Raw bytes cannot produce a finding here because
+every raw value is plausible — `python-bizdays` reads **1,090 B raw, which sits
+INSIDE the conformant 1,064–1,105 range** while being 60 B short after the cut.
+**The cut's value is not robustness. It is that the residual is diagnostic.**
+
+### 🥇 The Apache-2.0 constant pass 42 withdrew is not absent — it is BIMODAL, and the axis is named
+
+Pass 42 withdrew the Apache constant after measuring 10,056 (n=1), 10,041 (n=3)
+and 10,045 (Apache's own). This pass measured **9,531 B / `23c5c3b17859` in 3 of
+3** and **10,056 B / `bc84cb6435e7`** — reproducing pass 40's sealed value exactly.
+
+`difflib` across the two modes gives the whole difference:
+
+- **84 words: `"APPENDIX: How to apply the Apache License to your work…"`** — the
+  9,531 mode is the licence **without its appendix**.
+- Plus exactly the word-level variants pass 42 catalogued: **`" the"` inserted
+  twice** (pass 42's own finding) and **`those` → `any`**.
+
+⇒ **The Apache body circulates in two structural modes, and WITHIN each mode the
+cut is exact.** The runnable fix for pass 44, stated with its mechanism
+verified: **strip the appendix as well as the title and copyright lines, and the
+Apache constant becomes measurable.**
+
+### 🔴🔴 Pass 38 prescribed a fix, four passes carried it unrun, and it DOES NOT WORK
+
+`repos/trending.md:239` records: *"an NFKC fold before the cut would make it
+11/11, and that fix is specified here for the next pass to run as written."*
+Passes 39, 40, 41 and 42 did not run it. **Pass 43 ran it as written and it is a
+no-op: `U+201C`/`U+201D` have NO compatibility decomposition, so NFKC leaves
+typographic quotes exactly where it found them.** Gated in
+`compose/code/p43-missed-deadline/deadline.py`: `cut_id(curly,"nfkc") ==
+cut_id(curly,"none")`, byte for byte.
+
+**Pass 38's measurement was right and its remedy was wrong.** The 8-byte delta
+reproduces exactly on pass 38's own fixture (4 characters × 2 bytes); the fold
+that closes it is an **explicit translation table**, now implemented as
+`fold(mode="quotes")` with `mode="nfkc"` kept beside it so the defect stays
+demonstrable — the same discipline as pass 34's `naive_family`.
+
+📌 **The lesson is about inheritance, not Unicode: a prescribed-but-unrun fix is
+a LIABILITY, because four passes cited it as the known remedy and its being
+written down made it look settled.** A fix is not a fix until a gate has failed
+without it.
+
+### 🔴 `3043-R3` — a constant is only a constant relative to its RECIPE
+
+The sealed envelope of this very pass predicted the MIT cut at **1,022 B /
+`21a2121221d2`**. That is **`legal`'s** constant. **`financial`'s is 1,020 B /
+`fe2a9817987f`**, and the two KBs each call theirs "the cut". **I imported a
+sister industry's constant into my own envelope without checking that the
+recipes matched** — caught by reading `repos/foundations.md:3944` *before* the
+probe ran, but sealed wrong and scored as a loss. A regression gate now refuses
+to let the two values be equal.
+
+⇒ **Fleet rule: never carry a numeric constant across industry KBs. Carry the
+RECIPE and re-measure.** `legal`'s standing rule *"never compare a metric over
+normalised text against one over raw text"* is extended: **never compare two
+metrics over DIFFERENTLY normalised text either.**
+
+### 🔴 `3043-R6` — obeying `3042-R1` exposed a collision in this KB's own instruments
+
+`3042-R1` says **inherit the cut by import, never re-implement it.** Pass 34's
+`duty.py` runs **49 `gate()` calls AT MODULE LEVEL** and raises `SystemExit` at
+the end, so **it cannot be imported without executing its entire self-test**.
+The first import printed 49 foreign `PASS` lines and terminated this pass's
+probe before its own first assertion.
+
+Inheriting is still right — copying `family()` would be the worse sin — so the
+import is **quarantined** (`redirect_stdout` + `except SystemExit`) and gated:
+`family.__module__ == "duty_p34"` proves the real object was inherited, and a
+second gate asserts the 49 foreign gates really did fire. 📌 **The inheritance
+rule and the self-test rule are in direct tension, and nothing in the contract
+resolves it. Pass 44 should put executable gates behind `if __name__ ==
+"__main__"` in every `compose/code/` module** — a one-line change per file that
+makes the fleet's own instruments importable.
+
+### Noise series `#395`–`#399` — five collision species, and not one adjacent industry
+
+`noise_series_next` = `max(shared 395, financial 293 + 1)` = **395**. 🔴 **The
+local/shared offset is 102 and is published rather than reconciled.**
+
+- **`#395` `filing deadline tracker` = 219, 0 of 8 on-plane.** Head is
+  `chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020` (**331 ★**, an FTC robotics
+  SDK), then `Sfedfcv/redesigned-pancake` (289 ★) and `jettbrains/-L-` (180 ★,
+  a **W3C strategic highlights report**).
+- **`#396` `regulatory deadline` = 95, 0 of 8.** 🥇 The head of the index for a
+  core regulatory phrase is **a Linux kernel boot log** —
+  `HADES-GOD/-0.000000-Linux-version-3.3.8-cindy-cindy-laptop-…` (7 ★).
+- **`#397` `12b-25` = 20, 0 of 8.** 🥇 The SEC's extension form number is
+  occupied by **an Epstein-documents RAG system** (4 ★), then Hungarian school
+  class codes (`2024-25_12bc_AAF`, `12betty25`, `l19-12b25448`).
+  `form 12b-25 notification late filing` returns **`total_count: 0`**.
+- **`#398` `dunning` = 1,438, 0 of 8.** 🥇🥇 **A SPECIES NEW TO THE FLEET: the
+  term is devoured by a PERSON'S SURNAME that became an algorithm's name.** Head
+  is `tobybreckon/fire-detection-cnn` (571 ★), then **Ted Dunning's t-digest**
+  (`influxdata/tdigest` 151 ★, `welch/tdigest` 75 ★), a French résumé-as-terminal
+  (144 ★), a **Malay administrative-division list** (`dun` = state constituency,
+  79 ★) and `leopardslab/dunner`, a Docker task runner (72 ★). **One token, three
+  natural languages and a statistician.**
+- **`#399` `grace period` = 369, 0 of 8.** 🥇 The occupant is **computing's own
+  term of art**: iOS foreground actions (61 ★), Kubernetes terminating-pod
+  reapers (18 ★), AWS RDS grace-period resets (20 ★) and **two Discord
+  vanity-name snipers**. Every scheduler ever built has a grace period.
+- Control measured alongside: **`past due` = 469, 0 of 8, head
+  `6S191_MIT_DeepLearning` (276 ★)** — a pure **grammatical** collision on the
+  preposition *"due to"*, the same shape as `legal`'s `sin embargo`.
+
+📌 **`43-P5`'s mechanism half is CONFIRMED and goes further than predicted:
+across six terms there is NO adjacent industry behind ANY of them.** `gaming`
+c57's law of adjacent-industry occupation does not apply to this plane at all —
+nobody is competing for these words; the index simply fills them with
+collisions. 🔴 **And the count half of `43-P5` split: `late filing penalty`
+returns 19 (predicted < 200 ✅) but SIX of its top EIGHT are on-plane
+(predicted 0 of 3) — the narrowest query on the plane returned the cleanest
+tier in this KB.** The more precisely a regulatory term is spelled, the less
+noise and the more signal; the prediction assumed the opposite.
+
+`noise_series_next` = **400**.
+
 ## 2026-12-19 (pass 42)
 
 **Plane: statutory regulatory filing intake and validation.** Sealed envelope

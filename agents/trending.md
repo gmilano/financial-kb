@@ -9,6 +9,143 @@ updated: 2026-12-19
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-19 (pass 43)
+
+**Plane: THE MISSED DEADLINE — the late-filing penalty, the extension that stops
+the clock, and the cure.** Sealed envelope `90d67f64ac90`, **12,405 B**, written
+`2026-12-19T03:35:38Z` before the first search. The pass-42 nomination said
+"measure the DEADLINE"; the pre-search census found `deadline` at **252
+word-boundary hits in 8 of 8 content files** and `late filing`, `due date`,
+`12b-25`, `cure period`, `tolling`, `safe harbor` and nine more at **exactly
+zero** — so the plane was **narrowed in the envelope to the consequence layer**,
+not re-searched. 🔴 **`penalty` scores 18 hits and NOT ONE of them is in a file
+that holds an artefact** (`agents/top.md` 0, `repos/foundations.md` 0,
+`repos/trending.md` 0, `verticals/solutions.md` 0, `compose/patterns.md` 0).
+
+### 🥇🥇🥇 The finding that inverts how this KB has read tier richness for 42 passes
+
+**Companies House — the ENFORCER — publishes its entire late-filing penalty
+machinery as open source: 11 repositories, every one MIT by bytes, 7 stars in
+total.** ANBIMA — which publishes nothing but **an HTML page of bank holidays** —
+has **14 independent repositories and 188 stars** built to scrape it.
+
+**The obligant that published the most got the smallest tier, and the obligant
+that published the least got the largest.** `3043-R2`, which `legal` sealed one
+pass ago as *"tier follows whether the obligant publishes a consultable SERVICE
+or only a TEXT"*, is **refuted and inverted on this plane**.
+
+The replacement is `3043-R1`: **the open tier measures REUSABILITY, not
+openness.** Code whose audience is many duty-bearers asking the *same* question
+("when is the next business day in Brazil?") accumulates stars. Code whose only
+possible user is the enforcer itself — *pay your fine, appeal your fine, request
+your extension* — cannot accumulate anything, however permissively it is
+published, because it has an audience of one.
+
+And the corollary, `3043-R2'`, which matters commercially: **a TEXT does not
+produce a POOR tier, it produces a REDUNDANT one.** ANBIMA's page has no API, so
+**nine parties each wrote the same scraper** — in Python, R, Java, Clojure,
+Elixir and one hand-maintained JavaScript array. Companies House published the
+running service, so **nobody wrote a client at all.** ⇒ **A rich open tier can
+be evidence of obligant FAILURE, and a poor one evidence of obligant SUCCESS.
+Do not read "rich substrate" as "good plane to build on" without asking which.**
+
+### New this week on the consequence plane
+
+- 🥇🥇 **[`companieshouse/lfp-extensions-prototype`](https://github.com/companieshouse/lfp-extensions-prototype)
+  — 1 ★, MIT by bytes (1,105 B → 1,020 B / `fe2a9817987f`), branch `master`.**
+  **The instrument that STOPS the clock, in open source.** The envelope
+  predicted class B (extension) would be bare. It is not bare; it has one star.
+  🔴 **This row nearly did not exist: a six-name licence probe reported "no
+  licence file" and `ls-tree` found `LICENCE.txt` — British spelling *and*
+  `.txt`, a combination the probe never tried. See the method note below.**
+- 🥇 **[`companieshouse/penalty-payment-api`](https://github.com/companieshouse/penalty-payment-api)
+  — 1 ★, MIT (1,072 B → 1,020 B), pushed 2026-12-17, two days before this pass.**
+  The UK registrar's live backend for *collecting the fine it levied*. With
+  [`penalty-payment-web`](https://github.com/companieshouse/penalty-payment-web)
+  (2 ★) and
+  [`penalty-payment-error-reporter`](https://github.com/companieshouse/penalty-payment-error-reporter)
+  (1 ★) it is a complete, running, MIT payment rail for a statutory penalty.
+- 🥇 **[`companieshouse/lfp-appeals-api`](https://github.com/companieshouse/lfp-appeals-api)
+  (1 ★, MIT, 2026-10-28) + [`lfp-appeals-frontend`](https://github.com/companieshouse/lfp-appeals-frontend)
+  (1 ★, MIT, 2026-12-09).** The CURE class, class E, and the only
+  implementation of a statutory appeal workflow in open source anywhere.
+  📌 `lfp-appeals-frontend` spells its file **`LICENCE`**, its three siblings
+  spell it `LICENSE`, and the five prototypes spell it `LICENCE.txt`. **One org,
+  three spellings, 11 repos.**
+- 🥇🥇 **[`wilsonfreitas/python-bizdays`](https://github.com/wilsonfreitas/python-bizdays)
+  — 96 ★, MIT **but ABRIDGED**, pushed 2026-11-23** — the single largest
+  artefact on the plane, and **invisible to every English-language query run
+  this pass.** With [`R-bizdays`](https://github.com/wilsonfreitas/R-bizdays)
+  (59 ★, no SPDX) it is **155 ★ that `business day calendar holiday finance`
+  returned not one of.** The token that finds it is `bizdays`, a Brazilian
+  coinage. ⚠️ **Licence caveat, measured not assumed:** its MIT text cuts to
+  **960 B**, 60 B short of the constant, and `difflib` locates the gap exactly —
+  the ten words *"COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"*
+  **are missing from the warranty disclaimer.** It is MIT-shaped with a damaged
+  liability clause. Treat as adoptable only with counsel's sign-off.
+- **[`qinisolabs/bizdays`](https://github.com/qinisolabs/bizdays) — 1 ★,
+  Apache-2.0 (11,336 B → 10,056 B / `bc84cb6435e7`), pushed 2026-06-22.**
+  *"Verified business-day math for AI agents: holidays + per-country weekends,
+  not guesses."* **The only artefact on the plane that names agents as its
+  consumer**, and it exists because somebody noticed an agent will confidently
+  invent a settlement date. The most directly adoptable agentic row here.
+- **[`danfry1/bizdate`](https://github.com/danfry1/bizdate) — 1 ★, MIT
+  (1,020 B / `fe2a9817987f`), pushed 2026-12-14.** TypeScript business days,
+  market calendars, day-count conventions **and exact interest** — the only
+  artefact that spans class A and class C in one package.
+- **[`Crane-lupert/us_sec_form_nt_late_filing_xs`](https://github.com/Crane-lupert/us_sec_form_nt_late_filing_xs)
+  — 0 ★, MIT, 2026-10-11** and
+  **[`SmileMiata/sec-10k-nt-filing-event-dataset`](https://github.com/SmileMiata/sec-10k-nt-filing-event-dataset)
+  — 0 ★, MIT, 2026-09-17.** Lateness read as *alpha*: an `NT 10-K` body mined
+  for a forward restatement signal. 🔴 **The entire North American presence on
+  this plane is these two repos and zero stars between them** — against a
+  regime whose extension form the whole world knows by number.
+- **[`julianlaycock/aifmd-toolkit`](https://github.com/julianlaycock/aifmd-toolkit)
+  — 1 ★, Apache-2.0 (10,778 B → 9,531 B / `23c5c3b17859`), 2026-03-12.** AIFMD II
+  CLI: sanctions screening, LEI validation **and filing-deadline tracking** —
+  class D, EMEA.
+- **[`CrmLeaf/epfo-penalty-calculator`](https://github.com/CrmLeaf/epfo-penalty-calculator)
+  — 0 ★, MIT, 2026-08-14.** Interest under s.7Q and damages under s.14B on
+  delayed Indian provident-fund deposits. **The only true class-C penalty
+  CALCULATOR with a verified permissive licence on the plane**, and it is 0 ★.
+- **[`Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty`](https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-llp-filing-deadline-penalty)
+  — 0 ★, MIT, pushed 2026-12-18 — YESTERDAY.** India's MCA filing calendar with
+  penalties: AOC-4, MGT-7, DIR-3 KYC, DPT-3. 🔴 **`MCA ROC filing due date India
+  AOC-4 MGT-7` returns `total_count: 0` — a query naming four of this repo's own
+  form numbers does not find it.** Another `search/repositories` false negative,
+  the defect `agents/top.md` documents; it was found under `late filing penalty`.
+- **[`86hc-compliance/awesome-hong-kong-corporate-compliance`](https://github.com/86hc-compliance/awesome-hong-kong-corporate-compliance)
+  — 5 ★, MIT, 2026-10-18.** Statutory filing calendar for Hong Kong. The APAC
+  class-A head, and the whole of APAC on this plane is **3 repos / 5 ★**.
+
+### 🔴 Method correction this pass earned the hard way — a licence probe must not guess
+
+A six-name probe (`LICENSE`, `LICENSE.md`, `LICENCE`, `license`, `LICENSE.txt`,
+`COPYING`) reported **`NO-LICENCE-FILE` for five Companies House repositories**.
+`git ls-tree -r` found **`LICENCE.txt` in 5 of 5 on the first try**, and all
+five read **1,105 B → 1,020 B / `fe2a9817987f`, canonical MIT**.
+
+📌 **The probe tried both spellings and both extensions and still missed their
+CROSS PRODUCT.** Pass 42 documented the case-sensitivity version of this defect
+(`bacen/pix-api`, `readme.md` vs `README.md`); this is the same defect wearing a
+different hat, and the general fix is not a longer guess list — **it is to stop
+guessing: enumerate with `ls-tree`.** Enumeration was run on 9 repos this pass
+and was right 9 times; guessing was wrong 5 times out of 28.
+
+🔴 **Had the guess been trusted, this log would have published "the only
+extension instrument in open source is unlicensed" — the exact inverse of the
+truth, about the single most interesting artefact on the plane.**
+
+Enumeration also found what no probe would have asked for:
+**[`TechnoOptics/legal-data`](https://github.com/TechnoOptics/legal-data) carries
+`LICENSE-CODE` (MIT) *and* `LICENSE-DATA` (CC BY 4.0)** — **two licences split by
+ARTEFACT TYPE**, where the API reports one value. US statutes of limitations
+across 51 jurisdictions: the code is vendorable, the data is attribution-bound.
+**Six repositories were confirmed to have no licence file anywhere in the tree**,
+including `miradulo/isda_daycounters` (27 ★, the most-starred ISDA day-count
+implementation in existence) — **enumerated, not assumed, and therefore not
+adoptable.**
+
 ## 2026-12-19 (pass 42)
 
 **Plane: statutory regulatory filing — the INTAKE and VALIDATION layer** (XBRL /
