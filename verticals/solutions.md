@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Vertical Platforms — Financial Services
@@ -2617,3 +2617,42 @@ archived. `OPTIMUM-LINKUP/Latest-Optimum-School-System` (84 ★) surfaced on
 `"loan management"` and is a **school** management system — **the industry
 vocabulary is contaminated too, which is why the positive control was run in
 both registers.**
+
+## Pass 42 (2026-12-19) — filing: the platform to customise is a REGULATOR'S production service, and it is MIT
+
+**Plane:** statutory filing intake. Sealed envelope `7753aa4539a4`. The question
+this file exists to answer is *"what real system can we fork and put an agentic
+layer on?"* — the Odoo-for-ERP question. On this plane the answer is unusual:
+**the forkable system is published by the regulator that runs it.**
+
+### Permissive — safe to fork and build on
+
+| Platform | Repo | Licence | ★ | Stack | Use case |
+|---|---|---|---|---|---|
+| **Companies House accounts-filing stack** | https://github.com/companieshouse/accounts-filing-web · https://github.com/companieshouse/accounts-filing-api · https://github.com/companieshouse/account-validator-api · https://github.com/companieshouse/company-accounts.api.ch.gov.uk · https://github.com/companieshouse/company-accounts-library | **MIT** (validator verified by bytes: 1,072 B → 1,020 B / `fe2a9817987f`) | 1–4 each, **630 repos in the org** | Java / Node, service-per-concern | 🥇 **The whole running statutory filing service of the UK registrar, in parts you can read and fork: a web front end that takes a zip upload, a filing API behind it, an XBRL **validation** backend, an accounts API and a shared library. Pushed between 2026-11-18 and 2026-12-17.** This is the only end-to-end intake implementation on the plane that is both permissive and operated in production by its author |
+| **Xule — the rules processor** | https://github.com/xbrlus/xule | **Apache-2.0**, 11,357 B raw = `apache/.github` verbatim | 38 | Python, Arelle plug-in | **The business-RULES layer.** Filing rules, rendering and custom reports expressed as rules rather than code. The piece you customise when a client's validation differs from the regulator's defaults |
+| **Arelle + EdgarRenderer** | https://github.com/Arelle/Arelle · https://github.com/Arelle/EdgarRenderer · https://github.com/Arelle/ixbrl-viewer | **Apache-2.0 by bytes** (Arelle 3,989 B / `861a085eb200`; EdgarRenderer 3,206 B / `8c51bb2d3293`; viewer 16,647 B / `54d11351ff18`) | 269 · 163 · 131 | Python, plug-in architecture | The reference processor plus **the SEC's own renderer** and the interactive viewer. ⚠️ **The standing warning in `agents/top.md:1324` still applies and now applies harder: ESEF and ESRS validation are PLUG-INS, so adopting Arelle does not tell you the licence of the component you actually run.** Verify per plug-in |
+| **SEC DERA code** | https://github.com/sec-gov/python-for-dera-financial-datasets · https://github.com/sec-gov/python-for-dera-mutual-fund-risk-return-datasets | **CC0-1.0** | 114 · 31 | Python | Public-domain worked code over the SEC's XBRL data sets. **CC0 is the cleanest grant in this whole KB — there is nothing to comply with** |
+| **SEC schema+renderer repos** | https://github.com/sec-gov/oes · https://github.com/sec-gov/oh · https://github.com/sec-gov/ndsp · https://github.com/sec-gov/dmdr | **CC0-1.0** (two licence files in `oes`; see `repos/foundations.md`) | 7 · 9 · 6 · 6 | XSD + PDF renderers | 🥇 **The schema, sample files and PDF renderer that 17 CFR 242.606, 242.825, Rule 605 and Form 19b-4e REQUIRE filers to use — published by the body that requires them.** Not a product; a compliance primitive you can depend on without asking |
+
+### Reciprocal / copyleft — read, do not vendor without advice
+
+| Platform | Repo | Licence | ★ | Note |
+|---|---|---|---|---|
+| ESMA ESEF toolkit | https://github.com/European-Securities-Markets-Authority/esef_toolkit | **EUPL-1.2** (13,827 B / `faa91abbc2c4`) | 9 | OSI-approved but **reciprocal**, with the EUPL's own compatibility list. The EU supervisor's own tooling; treat as reference, not as a dependency |
+| Xoxo | https://github.com/dgm9704/Xoxo | LGPL-3.0 | 31 | Read, write, compare and convert XBRL reports — .NET. LGPL is workable as a linked library, not as a fork |
+| ixbrl-reporter | https://github.com/cybermaggedon/ixbrl-reporter | GPL-3.0 | 36 | Generates iXBRL accounts from templates + ledger data. **The most complete FILER-side generator that exists, and it is GPL** |
+| py-xbrl | https://github.com/manusimidt/py-xbrl | GPL-3.0 | 156 | Carried from earlier passes. **Now has a permissive alternative: `greedo/python-xbrl` (Apache-2.0, 235 ★)** |
+
+### 🔴 The gap, stated rather than padded
+
+**There is no permissive, maintained, deployable FILER-side filing platform.**
+The whole filer tier is **three repositories and 18 stars**:
+`antonheitz/xBRL-Forge` (8 ★, `NOASSERTION` — unread, so unclaimed),
+`JacquesUrlusNBA/ReportPackageHashGenerator` (2 ★, Unlicense) and
+`iarsslen/xbrl-parser` (1 ★, dead since 2019-02-08). The capable generators
+(`ixbrl-reporter`, `openKINDart`) are GPL-3.0 or single-jurisdiction.
+📌 **So the shape of a filing engagement is: fork the REGULATOR's validator
+(MIT/CC0), compose the REGULATOR's rules (Apache-2.0), and BUILD the filer-side
+generator — because nobody has published one you can take.** The commercial
+reading is in `compose/patterns.md`, Pattern 42.2.

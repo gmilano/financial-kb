@@ -1,13 +1,113 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-19 (pass 42)
+
+**Plane: statutory regulatory filing — the INTAKE and VALIDATION layer** (XBRL /
+iXBRL / xBRL-CSV). Sealed envelope `7753aa4539a4`, **15,553 B**, written
+`2026-12-19T02:37:23Z` before the first search. **Nominated by pass 41 and found
+PRE-ANSWERED: `xbrl` = 101 word-boundary hits in 8 of 8 content files. Plane
+REOPENED AND NARROWED to the intake layer, not re-searched.**
+
+### New this week on the filing plane
+
+- 🥇🥇 **[`Arelle/EdgarRenderer`](https://github.com/Arelle/EdgarRenderer) —
+  163 ★, Apache-2.0 BY BYTES (3,206 B / `8c51bb2d3293`), branch `master`.** Its
+  licence file says it was *"created by staff of the U.S. Securities and
+  Exchange Commission"* under 17 U.S.C. 105. **The renderer behind every
+  interactive-data filing on EDGAR is open source and lives in a THIRD PARTY'S
+  ORG.** API reports `NOASSERTION` and is wrong. **At 163 ★ it outranks every
+  repo in `org:sec-gov`.**
+- 🥇 **[`companieshouse/account-validator-api`](https://github.com/companieshouse/account-validator-api)
+  — 1 ★, MIT (1,072 B → 1,020 B / `fe2a9817987f`), pushed 2026-12-15.** The UK
+  registrar's own XBRL validation backend, four days before this pass. Part of
+  a **630-repo** org that publishes its entire running filing service:
+  `accounts-filing-web` (2026-12-17), `accounts-filing-api` (2026-11-18),
+  `company-accounts.api.ch.gov.uk`, `company-accounts-library` (2026-10-26).
+  **One star for the thing the regulator actually runs.**
+- 🥇 **[`European-Securities-Markets-Authority/esef_toolkit`](https://github.com/European-Securities-Markets-Authority/esef_toolkit)
+  — 9 ★, EUPL-1.2 by bytes (13,827 B / `faa91abbc2c4`).** ESMA owns a GitHub
+  org and publishes ESEF tooling. **OSI-approved but RECIPROCAL — do not vendor.**
+- **[`xbrlus/xule`](https://github.com/xbrlus/xule) — 38 ★, Apache-2.0, raw
+  11,357 B = `apache/.github` VERBATIM, pushed 2026-11-03.** An open XBRL
+  processor for business **rules**. The most adoptable operator artefact found.
+- **[`greedo/python-xbrl`](https://github.com/greedo/python-xbrl) — 235 ★,
+  Apache-2.0.** **Closes a gap this KB named in writing**: `repos/foundations.md:364`
+  listed `py-xbrl` (GPL-3.0) as "the most capable parser, not because it is safe
+  to vendor." There is a permissive alternative with 79 more stars.
+- **[`nKiNk/openKINDart`](https://github.com/nKiNk/openKINDart) — 5 ★,
+  Apache-2.0, pushed 2026-12-16.** The **only maintained FILER-SIDE agent on the
+  entire plane**: writes DART `.dsd` / KIND `.ksd` disclosure files and validates
+  the financial statements. The duty-bearer's tool exists exactly once.
+- **[`andrewharrop/SEDARPlus`](https://github.com/andrewharrop/SEDARPlus) — 6 ★,
+  MIT (1,070 B → 1,020 B / `fe2a9817987f`).** 🥇 **CANADA — the standing gap,
+  carried open since pass 39, is CLOSED BY MEASUREMENT.** Programmatic access to
+  the CSA's SEDAR+. ⚠️ **Dormant 40 months. The honest finding is "one artefact,
+  unmaintained", not "covered."**
+- **[`eddmpython/dartlab`](https://github.com/eddmpython/dartlab) — 233 ★,
+  Apache-2.0, pushed 2026-12-12.** Korean DART **and** SEC EDGAR in one schema —
+  the only cross-register library on the plane.
+- **[`chrisryugj/korean-dart-mcp`](https://github.com/chrisryugj/korean-dart-mcp)
+  — 133 ★, MIT.** 83 OpenDART endpoints behind 15 MCP tools.
+- **[`cyanheads/secedgar-mcp-server`](https://github.com/cyanheads/secedgar-mcp-server)
+  — 12 ★, Apache-2.0, pushed 2026-12-15.** The permissive US counterpart to the
+  AGPL `sec-edgar-mcp` (388 ★) this KB already carries.
+
+### The role census — four roles, and the fourth was not in the seal
+
+| Role | Repos | ★ | Mass | Repos |
+|---|---|---|---|---|
+| CONSUMER | 26 | **4,797** | **77.2 %** | 52.0 % |
+| ADVERTISER | 7 | 1,000 | 16.1 % | 14.0 % |
+| OPERATOR | 14 | 397 | 6.4 % | **28.0 %** |
+| **FILER** | 3 | **18** | **0.3 %** | 6.0 % |
+
+🥇 **The legally obligated party holds 0.3 % of the mass. The party with no duty
+holds 77 %.** And **the operator's repo share (28 %) is 4.4× its mass share
+(6.4 %)** — regulators write plenty of code nobody stars. ⇒ **Stars measure
+readership, repo count measures obligation, and the instrument decides the
+verdict.**
+
+### Noise series `#395`–`#401` — index collisions, head read not assumed
+
+`noise_series_next` taken as `max(shared 395, local 293+1)` = **395**.
+🔴 **The local/shared offset was 102 and is published.**
+
+| # | Term | `in:name` | On-plane in top 3 | Occupant |
+|---|---|---|---|---|
+| `#395` | `ESEF` | **180** | **3 of 3** | 🥇 **CLEAN** — `trr266/esef-website` (9 ★), ESMA's toolkit, `trr266/ESEF.jl` |
+| `#396` | `DFP` | 3,743 | **0 of 3** | `dfply` (892 ★, a dplyr clone), `DFPlayer` (584 ★, iOS audio), `dfps` (419 ★, Android refresh rate). **Brazil's *Demonstrações Financeiras Padronizadas* loses to an audio player** |
+| `#397` | `ITR` | 14,333 | **0 of 3** | 🥇 `iTransformer` (2,260 ★). **SPECIES NEW TO THIS KB: two countries' statutory filing acronyms collide on the same three letters** — Brazil's *Informações Trimestrais* and India's *Income Tax Return* (genuinely at rank 3, `karanb192/itr-wala`) — **and the index awards it to a neural network architecture** |
+| `#398` | `CFSS` | 559 | **0 of 3** | `cloudflare/cfssl` (**9,540 ★**). 🥇 **The head EXCEEDS its own `total_count` by 17×, by substring** — reproducing `legal` pass 43's `ITAR`/`ITArticles` anomaly in a second industry |
+| `#399` | `DERA` | 5,786 | **0 of 3** | `derailed_benchmarks` (3,063 ★), raindrop removal, deraining. **The SEC's own Division of Economic and Risk Analysis loses to Rails benchmarks** |
+| `#400` | `iXBRL` | **61** | **3 of 3** | 🥇 **The cleanest term in the series**, head `Arelle/ixbrl-viewer` |
+| `#401` | `SIRS` | 1,848 | **0 of 3** | an infrared small-target dataset (268 ★) and a Limbus Company macro |
+
+📌 **The law this series has been looking for, now measured with a sign: the two
+terms with 3-of-3 on-plane heads are the two SMALLEST counts (61 and 180), and
+every term above 500 returned 0 of 3. A HIGH count reliably predicts
+contamination; a LOW count predicts nothing on its own. Count is informative in
+exactly ONE direction** — which is why pass 41's carry-in 4 was right to forbid
+it as a *cleanliness* frontier while leaving it usable as a *contamination*
+warning.
+
+### Homonyms inside this KB itself
+
+Run `-w` with the unbounded count beside it, per pass 41 defect 3.
+**`SEC` = 60 `-w` hits but 1,277 unbounded** — a **21× contamination ratio**,
+the worst this KB has measured, because `sec` is a substring of `second`,
+`section`, `security` and `securities`, **all of them plane vocabulary**.
+`MCA` = **0 `-w` / 3 unbounded**. `10-K` and `financial reporting` = **0 and 0**,
+so the plane's most ordinary English phrase appears nowhere in a 2.7 MB KB
+about financial services.
 
 ## 2026-12-18 (pass 41)
 

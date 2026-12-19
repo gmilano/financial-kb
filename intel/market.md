@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Financial Services AI — Market Intelligence
@@ -2084,6 +2084,64 @@ Canadian mortgage engagement cannot be priced off this section.**
 LL-2026-04, CFPB Circular 2026-03, the Freddie Mac Selling Guide) were **not
 read in this environment**, so the dates are "as reported."
 
+
+
+#### Pass 42 (2026-12-19) — filing: the regulator's own code is open, Apache-2.0, written by its staff, and filed under a vendor's name
+
+**Plane: statutory structured filing (XBRL / iXBRL).** Sealed envelope
+`7753aa4539a4`. **Substrate measured: ~4,300 ★ on the US register — the richest
+regional tier on the richest plane this KB has measured.**
+
+🥇🥇 **The finding that reframes the operator question.**
+[`Arelle/EdgarRenderer`](https://github.com/Arelle/EdgarRenderer) (**163 ★**)
+carries a licence file stating it was *"created by staff of the U.S. Securities
+and Exchange Commission. Data and content created by government employees within
+the scope of their employment are not subject to domestic copyright protection.
+17 U.S.C. 105 … Licensed under the Apache License, Version 2.0."* **The renderer
+behind every interactive-data filing on EDGAR is open source — and it lives in
+`Arelle/`, not `sec-gov/`. At 163 ★ it outranks every repository in the SEC's
+own organisation.** 📌 **Ownership of the ORG is not ownership of the CODE. A
+census keyed on `org:sec-gov` finds seven small repos and concludes the
+regulator publishes nothing of consequence; it would be wrong by a factor of
+four on the operator tier.**
+
+**`org:sec-gov` exists and is a compliance primitive, not a product.** Seven
+repos, **six of seven CC0-1.0**: `python-for-dera-financial-datasets` (114 ★),
+`python-for-dera-mutual-fund-risk-return-datasets` (31 ★), and — the ones that
+matter commercially — `oh`, `oes`, `ndsp` and `dmdr`, each described as *"the
+schema, sample files and PDF renderer **required under** 17 CFR 242.606 /
+242.825 / Rule 605 / Form 19b-4e."* **The obligant publishes, in the public
+domain, the artefacts its own rules compel filers to use.** 🥇 **CC0-1.0 is the
+cleanest grant in this entire KB: there is nothing to comply with.**
+
+🥇 **Canada — the standing gap, carried open since pass 39 and declared absent
+again at pass 41, is CLOSED BY MEASUREMENT.** `SEDAR` had **zero** hits in this
+KB before this pass. There are exactly two on-plane artefacts:
+[`andrewharrop/SEDARPlus`](https://github.com/andrewharrop/SEDARPlus) (**MIT**,
+verified 1,070 B → 1,020 B / `fe2a9817987f`, 6 ★, **dormant since 2023-08-05**)
+and `pudo/sedar` (33 ★, **no licence, dead since 2015-01-08**). ⚠️ **The honest
+finding is "one permissive artefact, unmaintained for 40 months", not
+"covered." Canada's filing substrate is 39 ★ nominal and 6 ★ maintained** —
+against ~4,300 ★ for its neighbour, on a comparable obligation.
+
+**Opportunity, concretely.** (1) **Fork the compliance primitives, not a
+product**: `sec-gov/*` under CC0 can be depended on without legal review, which
+is rare enough to be a differentiator in a regulated engagement.
+(2) **The SEC's own renderer is adoptable** — if a deliverable must *look like*
+EDGAR, `EdgarRenderer` **is** EDGAR, Apache-2.0.
+(3) **Canada is a greenfield with a starting point**: SEDAR+ has a permissive
+client that needs reviving, and a Canadian engagement currently has no
+maintained substrate at all.
+
+⚠️ **Sourcing**: the 2026 US regulatory posture here (Executive Order 14405,
+*Integrating Financial Technology Innovation into Regulatory Frameworks*;
+deregulation momentum) is taken from **secondary legal and consultancy
+reporting** (White & Case, Baker McKenzie). **No primary text was read** —
+`sec.gov` and `eur-lex` remain refused by this environment's network policy for
+the 25th consecutive pass. Adoption figures are from the **Cambridge CCAF 2026
+Global AI in Financial Services Report** (628 respondents, 151 jurisdictions):
+**81 % adopting, 40 % at advanced adoption, fintechs ahead of incumbents on
+agentic AI 57 % to 45 %.**
 
 ### EMEA
 
@@ -4394,6 +4452,68 @@ while operating within it is **cited as vendor-sourced and not independently
 verified.**
 
 
+
+#### Pass 42 (2026-12-19) — filing: the UK registrar publishes its entire running filing service under MIT, and it has one star
+
+**Plane: statutory structured filing.** Sealed envelope `7753aa4539a4`.
+**Substrate measured: ~370 ★ — thin for the region's market size, and the
+thinness has a cause that is not the licence.**
+
+🥇 **Companies House publishes the service it is statutorily obliged to run, in
+parts, under MIT — 630 repositories.** The accounts-filing path is complete:
+[`accounts-filing-web`](https://github.com/companieshouse/accounts-filing-web)
+(zip upload front end, pushed 2026-12-17),
+[`accounts-filing-api`](https://github.com/companieshouse/accounts-filing-api),
+[`account-validator-api`](https://github.com/companieshouse/account-validator-api)
+(**"a backend service allowing users to test XBRL validation on their accounts"**,
+MIT verified 1,072 B → 1,020 B / `fe2a9817987f`, pushed **2026-12-15**),
+`company-accounts.api.ch.gov.uk` and `company-accounts-library`.
+📌 **Star counts: 2, 0, 1, 4, 2. The UK registrar's production XBRL validator
+has ONE star.** 🥇 **This is the clearest evidence on the plane that stars
+measure readership, not importance — and that an open-source census weighted by
+stars will systematically miss the state.**
+
+🥇 **ESMA also owns an organisation and publishes code:**
+[`esef_toolkit`](https://github.com/European-Securities-Markets-Authority/esef_toolkit)
+(9 ★), licence read byte by byte at **13,827 B / `faa91abbc2c4` = EUPL-1.2**.
+⚠️ **EUPL-1.2 is OSI-approved but RECIPROCAL.** For a Globant build-on
+assessment this matters: **the EU supervisor's own tooling is NOT in the
+MIT / Apache / BSD set.** Read it; do not vendor it into a closed deliverable
+without advice.
+
+**The European reading layer is real but small and recent:**
+[`kanedata/ixbrl-parse`](https://github.com/kanedata/ixbrl-parse) (MIT, 72 ★),
+[`pyesef`](https://github.com/ggravlingen/pyesef) (MIT, 13 ★),
+[`lsalmela/xbrl-filings-api`](https://github.com/lsalmela/xbrl-filings-api)
+(MIT, 4 ★ — a client for **`filings.xbrl.org`, the consultable service that makes
+the EU corpus reachable at all**), and
+[`pm-alexandre/eurofin`](https://github.com/pm-alexandre/eurofin) (MIT, 4 ★,
+pushed **2026-12-17**, ESEF plus French INPI as library, CLI and MCP). The
+capable generators are copyleft: `dgm9704/Xoxo` (LGPL-3.0, 31 ★) and
+`cybermaggedon/ixbrl-reporter` (GPL-3.0, 36 ★).
+
+**Opportunity, concretely.** (1) 🥇 **The UK stack is the only end-to-end,
+permissive, production-operated filing intake in the world as measured by this
+KB** — it is the reference architecture for any "we need a regulated submission
+pipeline" engagement, in any jurisdiction, because somebody already solved it
+in public under MIT. (2) **ESEF tooling is a genuine permissive gap**: the
+reading side is four small MIT libraries and the writing side is GPL — an
+Apache-2.0 ESEF generator would have no competitor. (3) **Budget the EU adapter
+as a build**, not a dependency.
+
+⚠️ **Sourcing.** The **EU AI Act high-risk timing dispute that this KB has
+published as unresolved since pass 41 now has a reported resolution**: the
+**Digital Omnibus on AI, reported as Regulation (EU) 2026/1744, defers Annex III
+high-risk obligations to 2027-12-02** — the **later** of the two dates this KB
+had in conflict. **Reported by White & Case; `eur-lex` is refused by this
+environment's network policy for the 25th consecutive pass, so this is "as
+reported", not confirmed.** GDPR and DORA apply regardless of AI Act
+classification. EMEA adoption: Deloitte's 2025 EMEA Model Risk Management
+Survey finds growing AI model use with the fastest growth among smaller firms
+and persistent governance gaps; Celent/AWS report **67 % of banks planning
+customer-facing generative AI services in 2026**. **Vendor and consultancy
+sources — directional.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -6644,6 +6764,68 @@ one institutionally-owned artefact in APAC is a bank's, and it is five years
 dead: weak corroboration for H-G and it is recorded as weak.**
 
 
+
+#### Pass 42 (2026-12-19) — filing: Korea has the best-served non-US filing register in the world, and the reason is one API key
+
+**Plane: statutory structured filing.** Sealed envelope `7753aa4539a4`.
+**Substrate measured: Korea 1,259 ★ / 8 repos · India 5 ★ / 2 repos ·
+China 0 · Japan excluded by the seal (EDINET is already measured in this KB at
+41 word-boundary hits).**
+
+🥇🥇 **Korea is the headline, and it inverts the usual regional assumption.**
+The Financial Supervisory Service publishes **OpenDART, a keyed query API with
+83 endpoints**, and the open tier around it is the largest non-US filing tier
+measured anywhere:
+
+| Repo | ★ | Licence | Pushed | What it is |
+|---|---|---|---|---|
+| [`FinanceData/OpenDartReader`](https://github.com/FinanceData/OpenDartReader) | **483** | MIT | 2026-12-08 | The reference reader |
+| [`josw123/dart-fss`](https://github.com/josw123/dart-fss) | **380** | MIT | 2026-11-09 | The other mature client |
+| [`eddmpython/dartlab`](https://github.com/eddmpython/dartlab) | **233** | Apache-2.0 | 2026-12-12 | 🥇 **Korean DART *and* SEC EDGAR in one schema — the only cross-register library on the plane** |
+| [`chrisryugj/korean-dart-mcp`](https://github.com/chrisryugj/korean-dart-mcp) | **133** | MIT | 2026-10-26 | 83 endpoints behind 15 MCP tools, plus HWP/PDF → Markdown |
+| [`YoungsoonLee/korea-data-mcp`](https://github.com/YoungsoonLee/korea-data-mcp) | 10 | Apache-2.0 | 2026-11-19 | Filings **plus statutes and court rulings** — crosses into the legal plane |
+| [`na77tech-creator/aikstockdata`](https://github.com/na77tech-creator/aikstockdata) | 6 | MIT | 2026-09-22 | Disclosures **with receipt time** + post-filing price paths |
+| [`nKiNk/openKINDart`](https://github.com/nKiNk/openKINDart) | 5 | Apache-2.0 | **2026-12-16** | 🥇 **The only maintained FILER-SIDE agent on the entire plane**: writes DART `.dsd` / KIND `.ksd` files and validates the statements |
+
+⚠️ **Korea's FSS, the KRX and KIND own NO GitHub organisation** (`org:fss-kr`,
+`org:krx-kr`, `org:kind-krx` all resolve to nothing). **Every component above is
+third-party: there is no upstream to escalate to.** The regulator publishes a
+**service**, not code — and that turns out to be enough.
+
+**India is a measured thin, not a blank.** The only maintained artefact is
+[`ShantanuAnant/nse-xbrl`](https://github.com/ShantanuAnant/nse-xbrl) (MIT, 5 ★,
+NSE Integrated Filing only) plus `bhupendra05/mca-lookup` (0 ★, no licence,
+*"MCA21 company search, CIN parser & XBRL financials … no API key needed"* —
+**and the absence of an API key is the point: it works by scraping, because
+MCA21 exposes no open API**). **`org:mca-gov-in` does not exist.**
+⚠️ **`MCA` is unusable as a search key: `mca in:name` = 35,970 with 0 of the top
+5 on-plane** (Minecraft tooling, `mCaptcha`, `mcat`, `mcap`). **Use `MCA21`.**
+
+**China: searched and empty, with a control.** `CSRC 披露` = **0** on-plane;
+positive control `披露` = **431**, so the channel is live and the zero is a
+measurement, not blindness (pass 41 defect 2's standing rule). **The fleet has
+declared China an unreached gap for eleven consecutive passes on most planes;
+on this one it is reached and genuinely empty.**
+
+**Opportunity, concretely.** (1) 🥇 **A Korea engagement is better supplied than
+an EU one** — four permissive libraries over 130 ★, a cross-register join
+(`dartlab`) that lets Korea and US analytics share a layer, and the only
+filer-side agent in existence. (2) **India is the clearest greenfield on the
+plane with an actual obligation behind it** — 1.5 bn people, a mandatory XBRL
+regime, and five stars of open substrate. (3) **The absence of a regulator org
+is a maintenance risk to price in, not a blocker.**
+
+⚠️ **Sourcing, as reported.** **South Korea enacted a comprehensive, legally
+binding AI statute in January 2026** — described as the region's first.
+**Singapore's MAS requires AI-assisted red teaming on critical internet-facing
+systems from 2026-07-01** (Deloitte Q3 2026 update). **APRA (Australia)** urged
+boards to strengthen AI-risk oversight (Deloitte Q2 2026). The **Philippines**
+has a proposed AI Regulation Act creating a National AI Commission.
+**ComplyAdvantage: 54 % of APAC firms have a fully established AI assurance
+programme against 59 % globally.** FNZ/ThoughtLab rate APAC the most mature
+region for AI in wealth and asset management. **All secondary — consultancy and
+vendor reporting; no primary regulatory text was read.**
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -8830,6 +9012,77 @@ not read — this is an environment limitation, not an absence of research.**
 commercial platforms (LQN, Creditas, Kredi) with **no open-source mortgage code
 attributable to the region**. **Declared as a measured absence.**
 
+
+
+#### Pass 42 (2026-12-19) — filing: Brazil publishes the same data as Korea and has 1/420th of the substrate, and the variable is the interface
+
+**Plane: statutory structured filing.** Sealed envelope `7753aa4539a4`.
+**Substrate measured: Brazil 3 ★ / 6 repos · Mexico 0 ★ / 1 repo. The thinnest
+regional tier on the plane — and it is a MEASUREMENT, not a silence.**
+
+🥇 **The tier was invisible in English and appeared in Portuguese.** Per the
+`legal` pass-43 carry-in, the census was re-run in the language of the market.
+**`XBRL brasil` returns 0.** `CVM demonstracoes financeiras` returns **4** and
+`ITR DFP CVM` returns **11**:
+
+| Repo | ★ | Licence | Pushed |
+|---|---|---|---|
+| [`MarchPy/Falcon`](https://github.com/MarchPy/Falcon) | 2 | **none** | 2026-06-22 |
+| [`drsansao/cvmpy`](https://github.com/drsansao/cvmpy) | 1 | MIT | 2025-01-09 |
+| [`LsRuaro/projeto-dados-cvm`](https://github.com/LsRuaro/projeto-dados-cvm) | 0 | MIT | 2026-09-20 |
+| `PulseDataLabs/PulseBalancos` | 0 | **none** | **2026-12-14** |
+| `Cearafinance-Tech/financas-hub` | 0 | **none** | 2026-09-04 |
+| `marcosgfilho1/credit-radar-cvm` | 0 | **none** | 2026-12-02 |
+
+**Six repositories, four with no licence file, none above 2 ★, and every one of
+them is the same artefact: an ETL pipeline that downloads CVM's yearly ZIPs and
+flattens them.** ⚠️ **Positive control `demonstracoes` = 703, so these small
+numbers are measurements. An English-only census would have recorded LATAM as
+zero; it is 3 ★. That distinction is the difference between "unmeasured" and
+"measured thin", and this KB has now paid for the lesson twice.**
+
+**Mexico: one repo, and it is not AI.** `eddedd99/reporte_B1621` (MIT, 0 ★,
+2021-10-13) generates the CNBV's **B-1621** regulatory report from XLS to TXT.
+🔴 **Searched and not found: any maintained Mexican filing substrate.**
+⚠️ `CNBV` unqualified returns 117 results, but the specific query
+`CNBV reporte regulatorio` returns **1** — **per this KB's own standing rule the
+unqualified count is index noise and is not quoted as a finding.**
+
+🥇🥇 **The mechanism, and it corrects an imported law.** This pass imported
+`3043-R2` from the `legal` line — *"a rich tier follows the obligant publishing
+a consultable SERVICE, not a TEXT"* — and measured it across five registers with
+an identical duty. **Korea's FSS publishes a keyed query API: 1,259 ★.
+Brazil's CVM publishes the same financial statements as periodic ZIP archives:
+3 ★. A ratio of 420 : 1 on the same obligation, with licence, language, market
+size and regulatory stringency all held loosely constant.**
+
+📌 **But the polarity INVERTS by regime inside one country, and that is the
+correction.** `legal` pass 43 found **Brazil the WINNER** of its plane precisely
+because Siscomex *is* a consultable service. Here Brazil is the loser. ⇒ **"The
+obligant publishes a service" is a property of the (country, REGIME) pair, not
+of the country. The same state runs a queryable customs service and a filing
+cabinet for securities disclosure.** The two industries agree on the mechanism
+and disagree on the unit; the unit is the fix.
+
+**Opportunity, concretely.** (1) 🥇 **The highest-leverage open-source
+contribution available anywhere on this plane is a licensed, maintained
+Brazilian CVM client** — six people have built the same ETL privately and none
+of them licensed it. (2) **Price a Brazilian or Mexican filing engagement with
+the ingest as a BUILD**, not as a dependency: there is nothing adoptable.
+(3) **The regional argument to make to a client is the interface, not the
+backlog**: CVM's data is complete and public; it is the *query layer* that is
+missing, and that is a tractable deliverable.
+
+⚠️ **Sourcing, as reported.** **Mexico has no dedicated AI-specific financial
+regulation** (Chambers *Fintech 2026*, Mexico): authorities review model
+governance and bias under existing risk and consumer-protection rules.
+Finnovista's Fintech Radar via Finnosummit puts **Mexican fintech AI adoption at
+77 % for 2026, up from 60 % in 2025**, against **66 % for Colombia in 2025** —
+**single-radar figures, directional only.** Evident's **AI Index for Banks,
+LATAM edition (July 2026)** ranks 20 major Latin American banks. The **IDB**
+contributes a perspective on AI for supervision to the CCAF 2026 report.
+**Regional regulatory fragmentation is the most-cited barrier.** No primary
+regulatory text was read.
 
 ### Global / cross-region
 
@@ -11043,6 +11296,78 @@ opposite answer, and is entitled to it.** **Mass floor: the whole CSD side is
 the money question it replaces: can an outsider run this code against the real
 system without asking anyone's permission? If not, expect no open tier, however
 much money is involved.**
+
+
+#### Pass 42 (2026-12-19) — filing: the cross-region law is that a query interface, not a licence, decides whether a compulsory corpus becomes an ecosystem
+
+**Plane: statutory structured filing.** Sealed envelope `7753aa4539a4`,
+15,553 B, written `2026-12-19T02:37:23Z` before the first search.
+
+**The one table a cross-region engagement should start from.** Seven registers,
+one duty — publish structured company financial statements — differing mainly in
+how the obligant republishes the corpus:
+
+| Region | Register | Obligant's interface | Verified purpose-built tier |
+|---|---|---|---|
+| North America | **US SEC EDGAR** | free JSON APIs + bulk | **~4,300 ★** |
+| APAC | **Korea OpenDART** | **keyed API, 83 endpoints** | **1,259 ★ / 8 repos** |
+| EMEA | ESEF + UK Companies House | taxonomy + manual; UK public APIs; `filings.xbrl.org` | ~370 ★ |
+| North America | **Canada SEDAR+** | portal | **39 ★ / 2 (6 ★ maintained)** |
+| APAC | India MCA21 / NSE | portal, **no open API** | **5 ★ / 2** |
+| LATAM | **Brazil CVM** | **bulk ZIP/CSV** | **3 ★ / 6** |
+| LATAM | Mexico CNBV | portal + XLS | **0 ★ / 1** |
+| APAC | China CSRC | — | **0** (searched in Chinese; control `披露` = 431) |
+
+🥇 **Korea : Brazil = 420 : 1 on the same obligation.** Licence, language, market
+size and regulatory stringency do not order this table. **The interface does.**
+⇒ **Scoping rule, stated as a number: a register with a keyed query API carries
+a 100×–400× larger open substrate than one publishing the same data as periodic
+archives. Check the interface before quoting the engagement.**
+
+**The role distribution, which is the same in every region.**
+
+| Role | Repos | ★ | Mass | Repos |
+|---|---|---|---|---|
+| CONSUMER (no duty) | 26 | **4,797** | **77.2 %** | 52.0 % |
+| ADVERTISER (vendor) | 7 | 1,000 | 16.1 % | 14.0 % |
+| OPERATOR (compels/receives) | 14 | 397 | 6.4 % | **28.0 %** |
+| **FILER (legally obliged)** | 3 | **18** | **0.3 %** | 6.0 % |
+
+🥇 **The party under the legal duty holds three tenths of one per cent of the
+open-source mass on the plane created by that duty.** And the operator's repo
+share is **4.4× its mass share** — regulators write plenty of code nobody stars
+(the UK registrar's production XBRL validator has **one** star). ⇒ **Stars
+measure readership; repo count measures obligation; and on this plane they are
+anti-correlated, so the choice of instrument decides the verdict.**
+
+**Where the state actually publishes code, measured not assumed.**
+
+| Obligant | Owns a GitHub org? | Publishes its own filing code? | Licence |
+|---|---|---|---|
+| **US SEC** | **yes** (`sec-gov`, 7 repos) **and ALSO under `Arelle/`** | **yes** — schemas + PDF renderers its own rules require, **and `EdgarRenderer`, written by SEC staff** | **CC0-1.0** / **Apache-2.0** |
+| **UK Companies House** | **yes** (630 repos) | **yes** — the entire accounts-filing service incl. the XBRL validator | **MIT** |
+| **ESMA** | **yes** | **yes** — `esef_toolkit` | **EUPL-1.2 (reciprocal)** |
+| **XBRL US** (standards body) | yes (27 repos) | **code yes, taxonomies NO LICENCE AT ALL** | Apache-2.0 / **none** |
+| Korea FSS · KRX · India MCA | **no** | no — publishes a **service** instead | — |
+| Canada CSA · Brazil CVM · Mexico CNBV | **no** | no | — |
+
+📌 **Three of the four obligants that own an org publish real code, so the
+hypothesis that "the obligant publishes only a text" is refuted on this plane.
+What the thin regions lack is not a willing regulator — it is a QUERY
+INTERFACE.**
+
+### Gap register — pass 42 additions (2026-12-19)
+
+| ID | Gap | Status |
+|---|---|---|
+| **`3042-G1`** | **Primary legal texts STILL unread** — `eur-lex`, `sec.gov` and every normative host refused by this environment's network policy for the **25th consecutive pass**. Every date and figure in the regional sections above is **"as reported"** from secondary legal/consultancy sources | **OPEN — structural, declared each pass** |
+| **`3042-G2`** | **The EU AI Act Annex III timing**, published as a live conflict since pass 41, now has a **reported** resolution (Digital Omnibus, reported as Regulation (EU) 2026/1744, deferring to **2027-12-02** — the later of the two disputed dates). **Reported, not confirmed from the text** | **PARTIALLY CLOSED — as reported** |
+| **`3042-G3`** | **`antonheitz/xBRL-Forge` (8 ★) licence bytes NOT READ.** It is the most capable-looking permissive-adjacent iXBRL/taxonomy **generator** on the plane and its field says `NOASSERTION`, which this KB has twice found to conceal copyleft | **OPEN — named so the next pass can close it in one fetch** |
+| **`3042-G4`** | **No repository placed by OWNER GEOGRAPHY.** `gh api users/{login}` denied for the 25th pass. Regions above are placed by the **register the artefact addresses**, which is a different and narrower claim | **OPEN — method limit, declared** |
+| **`3042-G5`** | **Japan/EDINET deliberately excluded** by the sealed text because this KB already holds 41 `-w` hits on it. **Not a measurement — an exclusion.** A future pass comparing EDINET's interface to OpenDART's would test the interface law on two APAC registers | **OPEN BY CHOICE** |
+| **`3042-G6`** | **`xbrlus/cafr` and `xbrlus/acfr` carry NO licence file** (enumerated with `git ls-tree`, not guessed). Whether XBRL US intends its taxonomies to be freely redistributable is **unknown and unasked** — the question is real and no human was watching this run to authorise asking it | **OPEN — contact deliberately NOT made** |
+| **`3042-G7`** | **`redikod/ixbrl-demo` reports `pushed_at: null` with `archived: false`** — a repo that exists, is not archived, and has never been pushed. **A new anomaly kind. Printed, not resolved, not averaged** | **OPEN — anomaly published** |
+| **`3042-G8`** | **Brazil has six independent private re-implementations of the same CVM ETL and no licensed one.** The highest-leverage open-source contribution on the plane, and nobody has made it | **OPEN — and it is an OPPORTUNITY, not just a gap** |
 
 ### Gap register — what closed this pass and what is still open
 

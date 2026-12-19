@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Financial Services AI — Current Trends
@@ -9291,3 +9291,132 @@ ranks are contaminated** by large unrelated repos whose READMEs mention it, the
 best on-plane hit being a 2022 **essay**, not software. ⇒ **APAC on this plane is
 genuinely thin — roughly 15 ★ of on-plane material — but it is now THIN BY
 MEASUREMENT instead of thin by blindness.**
+
+## Pass 42 (2026-12-19) — the statutory filing plane: the duty-bearer writes nothing, the reader writes everything, and what makes a corpus generative is a KEYED API, not a licence
+
+**Sealed envelope `7753aa4539a4`, 15,553 B, written `2026-12-19T02:37:23Z`
+before the first search.** Figures measured first-hand via
+`search/repositories`, `search/code`, `git ls-remote` and licence **bytes**;
+method and its three measured blind spots are in `agents/top.md`.
+
+### 35. The economic surplus of a compulsory corpus sits with whoever reads it
+
+A statutory filing corpus is **compulsory to produce and free to consume**. On
+that structure, the open-source mass distributes almost exactly inversely to
+legal obligation:
+
+| Role | Repos | ★ | Mass share | Repo share |
+|---|---|---|---|---|
+| CONSUMER (no duty, reads the corpus) | 26 | **4,797** | **77.2 %** | 52.0 % |
+| ADVERTISER (vendor tooling sold around it) | 7 | 1,000 | 16.1 % | 14.0 % |
+| OPERATOR (compels / receives the filing) | 14 | 397 | 6.4 % | **28.0 %** |
+| FILER (**legally obliged to file**) | 3 | **18** | **0.3 %** | 6.0 % |
+
+**The party under the obligation holds three tenths of one per cent.** The
+party with no obligation holds three quarters. 🥇 **And the operator's two
+numbers disagree by a factor of four and a half: 28 % of the repositories,
+6.4 % of the stars. Regulators write a great deal of code that nobody stars.**
+📌 ⇒ **Stars measure READERSHIP. Repo count measures OBLIGATION. Choosing one as
+the instrument decides the verdict — the third consecutive pass in which the
+definition, not the arithmetic, settles the result.**
+
+### 36. 🥇🥇 The discriminator is a KEYED, QUERYABLE API — and the same country does both
+
+This pass imported `3043-R2` from the `legal` line (*"a rich tier follows the
+obligant publishing a consultable SERVICE, not a TEXT"*) and measured it on
+five regimes that impose the **same** duty — publish structured company
+financial statements — and differ only in **how the obligant republishes the
+corpus**:
+
+| Obligant | How the corpus is published | Verified purpose-built tier |
+|---|---|---|
+| **US SEC** | free JSON APIs (`submissions`, `frames`) + bulk | **~4,300 ★** |
+| **Korea FSS** | **keyed API — OpenDART, 83 endpoints** | **1,259 ★ / 8 repos** |
+| **EU / ESMA** | taxonomy + Reporting Manual (text) + `filings.xbrl.org` | ~370 ★ |
+| **Canada CSA** | SEDAR+ portal | **39 ★ / 2 repos, 6 ★ maintained** |
+| **Brazil CVM** | **bulk ZIP/CSV only, no query API** | **3 ★ / 6 repos** |
+| **Mexico CNBV** | portal + XLS | **0 ★ / 1 repo** |
+| **India MCA** | MCA21 portal, no open API | **5 ★ / 2 repos** |
+
+**Korea's tier is 420× Brazil's on an identical obligation.** The mechanism is
+not licence, not language, not GDP and not regulatory stringency — it is
+**whether the obligant exposes a query interface or a filing cabinet.** Brazil
+publishes the data; it publishes it as yearly ZIPs, and what grew around it is
+**six one-person ETL pipelines, four of them with no licence file and none
+above 2 ★**.
+
+🥇 **And this REFINES `3043-R2` rather than confirming it, because the polarity
+inverts by regime inside one country.** `legal` pass 43 found Brazil the
+*winner* of its plane precisely because Siscomex is a consultable service.
+Here Brazil is the *loser*. ⇒ **"Publishes a service" is a property of the
+(country, REGIME) pair, not of the country. The same state runs a queryable
+customs service and a ZIP dump for securities filings.** The fleet's two
+industries agree on the mechanism and disagree on the unit, and the unit is the
+correction.
+
+### 37. The regulator's code exists — and a census of its org will miss it
+
+`Arelle/EdgarRenderer` (**163 ★, Apache-2.0**) states in its own licence file
+that it was *"created by staff of the U.S. Securities and Exchange Commission"*
+under 17 U.S.C. 105. **The renderer behind every interactive-data filing on
+EDGAR is open source and lives in a third party's organisation.** A census keyed
+on `org:sec-gov` finds seven small repos and would conclude the SEC publishes
+nothing of consequence. 📌 **Ownership of the ORG is not ownership of the CODE.
+On this plane that single assumption is worth a factor of four in the operator
+tier.**
+
+Meanwhile **ESMA** (`esef_toolkit`, EUPL-1.2) and **Companies House**
+(630 repos, overwhelmingly MIT, including `account-validator-api` pushed
+2026-12-15) publish under their own names, and **Korea's FSS, the KRX and
+India's MCA own no GitHub organisation at all.**
+
+### 38. Industry context for 2026, as reported
+
+- **Adoption is broad and shallow.** The Cambridge CCAF *2026 Global AI in
+  Financial Services Report* (628 institutions, vendors and regulators across
+  151 jurisdictions, April 2026) puts **81 % of firms adopting AI at some
+  level** and **40 % at advanced adoption**, against roughly half that among
+  regulators. **Four of the top five use cases are back-office**, and **55 % of
+  industry and 63 % of regulators say the value of AI deployment is hard to
+  measure.**
+- **Fintechs lead incumbents on agentic AI 57 % to 45 %** — the same figure this
+  KB carried at §1, now reconfirmed from the CCAF report directly.
+- **Regulators are the laggard cohort, and they are the OPERATORS of this
+  plane.** That is consistent with what was measured here: operator repos are
+  numerous, small, and starless.
+- **The EU AI Act high-risk timing dispute this KB has published as unresolved
+  since pass 41 now has a reported resolution**: the **Digital Omnibus on AI,
+  reported as Regulation (EU) 2026/1744, defers Annex III high-risk obligations
+  to 2027-12-02.** ⚠️ **Taken from secondary legal reporting (White & Case);
+  `eur-lex` is refused by this environment's network policy for the 25th
+  consecutive pass. Published as reported, not as confirmed** — but note it
+  matches the later of the two dates this KB had in dispute.
+- **Deregulation momentum in the US**: Baker McKenzie expects it to gain pace in
+  2026, and Executive Order 14405 (*Integrating Financial Technology Innovation
+  into Regulatory Frameworks*) is reported to direct agencies to promote AI
+  adoption rather than principally constrain it. **As reported.**
+
+### 39. A clean regulatory acronym on GitHub is a SMALL one
+
+Seven index-collision probes this pass (`#395`–`#401`, detail in
+`agents/trending.md`) give a clean inverse: **the only two terms with 3 of 3
+on-plane heads are the two smallest counts** — `iXBRL` (**61** results, head
+`Arelle/ixbrl-viewer`) and `ESEF` (**180**, head `trr266/esef-website`). Every
+term above 500 returned **0 of 3**: `DFP` 3,743 (a dplyr clone, an iOS audio
+player), `ITR` 14,333 (`iTransformer`, 2,260 ★), `CFSS` 559 (Cloudflare's PKI
+toolkit at 9,540 ★ — **a head that exceeds its own `total_count`, by
+substring**), `DERA` 5,786 (Rails benchmarks), `SIRS` 1,848 (an infrared
+dataset).
+
+📌 **So pass 41's carry-in — "do not use result count as a cleanliness frontier"
+— is right, and the sign is now measured: a HIGH count reliably predicts
+contamination, while a LOW count predicts nothing on its own. Count is
+informative in exactly one direction.**
+
+🥇 **And `ITR` is a species this KB has not recorded: TWO COUNTRIES' STATUTORY
+FILING ACRONYMS COLLIDE ON THE SAME THREE LETTERS** — Brazil's *Informações
+Trimestrais* and India's *Income Tax Return*, the latter genuinely present at
+rank 3 (`karanb192/itr-wala`, "File your Indian income tax return from your
+terminal") — **and the index awards the term to neither: it goes to a neural
+network architecture.** Two regimes, one acronym, and a third party holds the
+index.

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Financial Services AI Agents — Curated Top Set
@@ -3531,3 +3531,102 @@ Red Hat). Only the first is substrate, and the `license` field cannot tell them
 apart.** For a studio engagement the practical consequence is blunt: **the
 agentic layer on this plane must be built, and the open assets are worth reading,
 not forking.**
+
+## Pass 42 (2026-12-19) — statutory filing intake: the obligated party writes almost nothing, the reader writes everything, and the regulator's own code is filed under someone else's name
+
+**Plane:** XBRL / iXBRL / xBRL-CSV statutory filing — taxonomy, filing rules,
+validator and intake. Sealed envelope `7753aa4539a4`, **15,553 B**, written
+`2026-12-19T02:37:23Z` **before the first search**, recomputed byte-identical at
+close. **Verification this pass: `git ls-remote --exit-code` rc=0 on 27 of 27,
+2 invented controls rc=128; `--symref` read before any byte fetch (8 of 27 on
+`master`); licence files ENUMERATED with `git ls-tree` on 10 of 10 clones.**
+
+> ### ⚠️ The nominated plane was PRE-ANSWERED, for the third consecutive pass
+>
+> The pre-search census of this KB's 8 content files returned **`xbrl` 101
+> word-boundary hits in 8 of 8 files**, `arelle` 75, `taxonomy` 84, `filing`
+> 163, `ixbrl` 23. `Arelle/Arelle` was already here with its licence read byte
+> by byte. **The plane was therefore REOPENED AND NARROWED, not re-searched**:
+> the processor and parser layers, the EBA xBRL-CSV path, ESRS, and Japan's
+> EDINET are excluded in writing. What this pass adds is the **intake** layer —
+> the obligant's own artefacts and the non-US/non-EU registers, which the census
+> measured at **zero** (`SEDAR` 0, `XBRL International` 0, `OIM` 0,
+> `taxonomy-packages` 0, `filing rules` 0, `xbrlus` 0).
+
+### The four roles, and why the fourth one matters
+
+Pass 41 could not tell an **operator** from an **advertiser**. Measuring this
+plane forced a **fourth** role that the sealed text did not name: the **FILER**,
+the party on whom the legal duty actually falls.
+
+| Role | Repos | ★ | Share of mass |
+|---|---|---|---|
+| **CONSUMER** — reads the corpus, owes nothing | 26 | **4,797** | **77.2 %** |
+| **ADVERTISER** — vendor tooling sold around the intake | 7 | 1,000 | 16.1 % |
+| **OPERATOR** — compels or receives the filing | 14 | 397 | **6.4 %** |
+| **FILER** — legally obliged to file | 3 | **18** | **0.3 %** |
+
+🥇 **The party under the obligation has the thinnest tier on the entire plane:
+18 ★ across 3 repos.** The party with no obligation at all holds 77 %.
+📌 **But by REPO COUNT the operator holds 28 % (14 of 50) against 6.4 % of mass
+— operators write plenty of code that nobody stars.** ⇒ **Stars measure
+READERSHIP; repo count measures OBLIGATION. On this plane they are
+anti-correlated, and whichever one you pick as the instrument decides the
+verdict** — the third consecutive pass in which that is the finding.
+
+### 🥇🥇 The regulator's own code exists and is filed under a third party's name
+
+`Arelle/EdgarRenderer`'s `LICENSE.md`, read byte by byte (**3,206 B raw /
+3,172 B cut / `8c51bb2d3293`**), states in its own words:
+
+> *"Edgar™ Renderer was created by **staff of the U.S. Securities and Exchange
+> Commission**. Data and content created by government employees within the
+> scope of their employment are not subject to domestic copyright protection.
+> 17 U.S.C. 105. … Licensed under the **Apache License, Version 2.0**."*
+
+**The renderer that displays every interactive-data filing on EDGAR is written
+by SEC staff, is Apache-2.0, and lives in `Arelle/`, not in `sec-gov/`. At
+163 ★ it outranks every repository in the SEC's own org.** 📌 **A census keyed
+on `org:sec-gov` finds seven small repos and concludes the regulator publishes
+nothing. OWNERSHIP OF THE ORG IS NOT OWNERSHIP OF THE CODE, and this is the
+single most expensive measurement error available on this plane.**
+
+### Agents and MCP servers on the plane — permissive, maintained, verified
+
+| Agent / server | Repo | Licence (BYTES, not API) | ★ | Pushed | Branch | Role | Region | What it is |
+|---|---|---|---|---|---|---|---|---|
+| korean-dart-mcp | https://github.com/chrisryugj/korean-dart-mcp | MIT | 133 | 2026-10-26 | `main` | CONSUMER | APAC | **83 OpenDART endpoints collapsed into 15 MCP tools** — disclosures, financials, holdings, XBRL, plus HWP/PDF attachment-to-Markdown. The richest regulator-corpus MCP surface found on this plane |
+| secedgar-mcp-server | https://github.com/cyanheads/secedgar-mcp-server | Apache-2.0 | 12 | 2026-12-15 | `main` | CONSUMER | North America | EDGAR filings, XBRL financials and company data over MCP, STDIO or Streamable HTTP. The clean-licence US counterpart to the AGPL `sec-edgar-mcp` this KB already carries |
+| korea-data-mcp | https://github.com/YoungsoonLee/korea-data-mcp | Apache-2.0 | 10 | 2026-11-19 | `main` | CONSUMER | APAC | Korean public data over MCP: corporate filings, prices, statutes, court rulings. **Crosses the filing plane into the legal one** |
+| openKINDart | https://github.com/nKiNk/openKINDart | Apache-2.0 | 5 | 2026-12-16 | `main` | **FILER** | APAC | 🥇 **The only maintained FILER-SIDE agent found anywhere on this plane.** Writes DART `.dsd` and KIND `.ksd` disclosure files, validates the financial statements, and wraps it in an MCP/agent workflow. **The duty-bearer's tool, and it exists exactly once** |
+| ixbrl (agent skill) | https://github.com/MaxSchoon/ixbrl | Apache-2.0 | 4 | 2026-12-13 | `main` | **FILER** | EMEA | An iXBRL skill for agents whose stated discipline is that **every rule is traced to the regulator that published it**. Narrow and honest; 4 ★ |
+| aikstockdata | https://github.com/na77tech-creator/aikstockdata | MIT | 6 | 2026-09-22 | `main` | CONSUMER | APAC | DART disclosures **with receipt time** and post-filing price paths, as JSON + remote MCP, no API key. Receipt time is the detail event studies need and almost nothing exposes |
+| canlicapital (`canli-mcp`) | https://github.com/arhancanli/canlicapital | MIT | 6 | 2026-12-16 | `main` | CONSUMER | North America | 443 finance tools over MCP including SEC filings, insider trades and 13F. Breadth over depth — listed for the filing tools, not the strategy lab |
+| FundamentalTracker | https://github.com/AmirDehkordi/FundamentalTracker | MIT | 5 | 2026-10-26 | `main` | CONSUMER | North America | SEC-filing fundamentals dashboard with a grounded tool-calling analyst. A worked reference for "agent over a filing corpus" |
+
+**Eight rows, all real, all `ls-remote` rc=0, all permissive, all maintained.**
+Larger agentic artefacts on the plane were **excluded in writing** rather than
+padded in: `agentii-ai/agentii-investment-intelligence` (217 ★, Apache-2.0) and
+`SEC-API-io/sec-api-python` (327 ★, MIT) are **ADVERTISER** rows — both exist to
+sell the owner's hosted data — and `GeiserX/awesome-europe` (161 ★, CC0-1.0) is
+an **awesome-list**, excluded by the sealed deployability class.
+`matthelmer/edinet-tools` (61 ★, MIT) is **on the EDINET plane the seal
+excluded**. `The-FinAI/FinAuditing` (7 ★, MIT) is a **benchmark**, not substrate.
+
+### Measured and excluded — written down so the next pass does not re-search
+
+- **`DART`, `MCA`, `OIM` are unusable as search keys.** `dart in:name` = 107,910
+  with **0 of the top 5 on-plane** (the carrier is the **Dart programming
+  language**: `dart-lang/sdk` 11,379 ★, `dart-sass` 4,245 ★, plus `darts` the
+  time-series library and `darts` the architecture search). `mca in:name` =
+  35,970, **0 of 5** (Minecraft `mcaselector` 5,052 ★, `mCaptcha`, `mcat`,
+  `mcap`). `oim in:name` = 1,784, **0 of 5** (`OimoPhysics`, a 3D physics
+  engine). **Use `OpenDART`, `전자공시`, `MCA21` and `Open Information Model`
+  instead.**
+- **Korea's FSS, the KRX and India's MCA own NO GitHub organisation** —
+  `org:fss-kr`, `org:krx-kr`, `org:kind-krx`, `org:mca-gov-in` all resolve to
+  nothing. **ESMA and Companies House and the SEC do.**
+- **`gh api repos/{owner}/{repo}` is DENIED in this session for the 25th
+  consecutive pass**, and the refusal names session access policy explicitly.
+  `search/repositories`, `search/code` and `git clone` against public third
+  parties all work. **A metadata miss is not evidence.**

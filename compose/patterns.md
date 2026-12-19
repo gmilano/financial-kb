@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Composition Patterns — Financial Services
@@ -7791,3 +7791,127 @@ advertises. Harvest the topology, own the code.**
 | `thoughtbot/appraisal` | 1,323 | A **Ruby dependency-testing library** — the top hit for `appraisal` |
 | `google/loaner` | 172 | **Chromebook** loaner management, archived |
 | `macadmins/escrow-buddy` | 307 | **FileVault key** escrow, not financial escrow |
+
+### Pattern 42.1 — The filing-intake build, and the honest shape of it
+
+**Plane:** statutory structured filing (XBRL / iXBRL / xBRL-CSV).
+**Shape: fork the regulator's validator, compose the standards body's rules,
+BUILD the filer-side generator.** Every component below is `ls-remote` rc=0 and
+licence-verified by bytes this pass.
+
+| Layer | Component | Licence | ★ | Why this one |
+|---|---|---|---|---|
+| Validation | [`companieshouse/account-validator-api`](https://github.com/companieshouse/account-validator-api) | **MIT** (1,072 B → 1,020 B / `fe2a9817987f`) | 1 | The UK registrar's **own** XBRL validation backend, pushed 2026-12-15. You are forking the thing the regulator actually runs |
+| Intake | [`companieshouse/accounts-filing-api`](https://github.com/companieshouse/accounts-filing-api) + [`accounts-filing-web`](https://github.com/companieshouse/accounts-filing-web) | MIT | 0 · 2 | Zip-upload submission path, front end and API, as separate services |
+| Rules | [`xbrlus/xule`](https://github.com/xbrlus/xule) | **Apache-2.0** (11,357 B raw, verbatim) | 38 | Filing rules as **rules**, not as code. This is the layer a client's deviations live in |
+| Processing | [`Arelle/Arelle`](https://github.com/Arelle/Arelle) | Apache-2.0 by reference (3,989 B / `861a085eb200`) | 269 | The reference processor. ⚠️ **Check each plug-in's licence separately — ESEF and ESRS validation are plug-ins** |
+| Rendering | [`Arelle/EdgarRenderer`](https://github.com/Arelle/EdgarRenderer) | **Apache-2.0** (3,206 B / `8c51bb2d3293`) | 163 | Written by SEC staff. If the deliverable must look like EDGAR, this *is* EDGAR |
+| Reading | [`greedo/python-xbrl`](https://github.com/greedo/python-xbrl) | **Apache-2.0** | 235 | **Use this, not `py-xbrl` (GPL-3.0, 156 ★)**, when the parser ships to a client |
+| Agent surface | [`cyanheads/secedgar-mcp-server`](https://github.com/cyanheads/secedgar-mcp-server) | Apache-2.0 | 12 | MCP over EDGAR filings and XBRL financials, STDIO or HTTP |
+
+**Wiring:** `accounts-filing-web` → `accounts-filing-api` → `account-validator-api`
+(which calls Arelle) → `xule` for the client-specific rule pack → EdgarRenderer
+or `ixbrl-viewer` for human review → MCP server for the agentic layer over the
+accepted corpus. **The one box you must build is the generator** — see 42.2.
+
+🔴 **Price it honestly: there are 50 maintained permissive repos on this plane
+and 6,212 ★, but 2,983 of those stars are ONE repo (`edgartools`, 48.0 %) and
+the entire FILER-side tier is 18 ★ across 3 repos.** The substrate is rich for
+*reading* filings and nearly empty for *producing* them.
+
+### Pattern 42.2 — The generator is the deliverable, because nobody has published one
+
+**The gap, measured not asserted.** Permissive + maintained + deployable
+filer-side generators found: **zero**. The whole tier:
+
+| Repo | ★ | Licence | Status |
+|---|---|---|---|
+| [`antonheitz/xBRL-Forge`](https://github.com/antonheitz/xBRL-Forge) | 8 | `NOASSERTION` — **bytes not read, so not claimed** | pushed 2026-12-16 |
+| [`JacquesUrlusNBA/ReportPackageHashGenerator`](https://github.com/JacquesUrlusNBA/ReportPackageHashGenerator) | 2 | Unlicense | narrow: report-package hashing only |
+| [`iarsslen/xbrl-parser`](https://github.com/iarsslen/xbrl-parser) | 1 | NONE | **dead since 2019-02-08** |
+
+The capable generators are copyleft or single-jurisdiction:
+[`cybermaggedon/ixbrl-reporter`](https://github.com/cybermaggedon/ixbrl-reporter)
+(**GPL-3.0**, 36 ★ — the most complete generator in existence on this plane) and
+[`nKiNk/openKINDart`](https://github.com/nKiNk/openKINDart) (Apache-2.0, 5 ★,
+**Korea only**, and the only maintained filer-side *agent* anywhere on the plane).
+
+**Recipe.** Take the client's ledger → map to the regulator's taxonomy (hand-built;
+`xbrlus/cafr` and `xbrlus/acfr` show the shape, **and carry no licence file at
+all**, so treat them as reference, not as input) → emit iXBRL → validate against
+`account-validator-api`/Arelle → cross-check the output with `xule` rules →
+submit. **The mapping and the emitter are the billable build. Say so in the
+estimate: the reading side is a dependency, the writing side is a project.**
+
+### Pattern 42.3 — Reading a regulator's corpus: pick the register by its INTERFACE, not its market
+
+**The single most actionable finding of this pass.** The size and quality of the
+open substrate over a filing register tracks **whether the obligant exposes a
+keyed query API**, not the market's size:
+
+| Register | Interface | Substrate to stand on |
+|---|---|---|
+| **US SEC** | free JSON APIs | [`edgartools`](https://github.com/dgunning/edgartools) **MIT, 2,983 ★** — take it and go |
+| **Korea FSS** | **OpenDART keyed API** | [`OpenDartReader`](https://github.com/FinanceData/OpenDartReader) MIT 483 ★ · [`dart-fss`](https://github.com/josw123/dart-fss) MIT 380 ★ · [`dartlab`](https://github.com/eddmpython/dartlab) Apache-2.0 233 ★ (**DART + EDGAR in one interface**) · [`korean-dart-mcp`](https://github.com/chrisryugj/korean-dart-mcp) MIT 133 ★ |
+| **EU / ESMA** | taxonomy + `filings.xbrl.org` | [`pyesef`](https://github.com/ggravlingen/pyesef) MIT 13 ★ · [`xbrl-filings-api`](https://github.com/lsalmela/xbrl-filings-api) MIT 4 ★ · [`eurofin`](https://github.com/pm-alexandre/eurofin) MIT 4 ★ — **thin; budget for the adapter** |
+| **UK** | Companies House public APIs | [`kanedata/ixbrl-parse`](https://github.com/kanedata/ixbrl-parse) MIT 72 ★ |
+| **Canada CSA** | SEDAR+ portal | [`SEDARPlus`](https://github.com/andrewharrop/SEDARPlus) **MIT, 6 ★, dormant 40 months** — a starting point, not a dependency |
+| **India** | MCA21 portal | [`nse-xbrl`](https://github.com/ShantanuAnant/nse-xbrl) MIT 5 ★ (NSE integrated filing only) |
+| **Brazil CVM** | **bulk ZIP/CSV only** | **nothing adoptable: 3 ★ across 6 repos, 4 with no licence file.** Budget the ingest as a build |
+
+**Rule of thumb for scoping, stated as a number: a register with a keyed query
+API carries a 100×–400× larger open substrate than one that publishes the same
+data as periodic archives.** Check the interface before quoting the engagement.
+
+### Pattern 42.4 — The Korean filing stack, which is the best-served non-US register in the world
+
+Not obvious, and worth naming because it inverts the usual regional assumption.
+**Korea has four permissive libraries over its filing register at 133 ★ and
+above**, a cross-register library, an MCP server with 83 endpoints behind 15
+tools, a disclosure dataset carrying **receipt time** (what event studies
+actually need), and **the only maintained filer-side agent on the plane**.
+
+```
+openKINDart (Apache-2.0)        <- WRITE: .dsd/.ksd disclosure files + FS validation
+      ^
+OpenDART keyed API (FSS)        <- the regulator's consultable service
+      v
+OpenDartReader (MIT, 483)  dart-fss (MIT, 380)   <- READ: two mature clients
+      v
+dartlab (Apache-2.0, 233)       <- normalise DART *and* SEC EDGAR into one schema
+      v
+korean-dart-mcp (MIT, 133)      <- 83 endpoints -> 15 MCP tools, + HWP/PDF -> Markdown
+aikstockdata (MIT, 6)           <- disclosures WITH RECEIPT TIME + post-filing price paths
+```
+
+**Why it composes:** `dartlab` is the join — one schema over two registers — so a
+Korea engagement and a US engagement can share an analytics layer.
+⚠️ **Korea's FSS owns no GitHub organisation**: every component above is
+third-party, so there is no upstream to escalate to. Plan maintenance
+accordingly.
+
+### Pattern 42.5 — What NOT to build on, with the reason
+
+- 🔴 **Anything keyed on the strings `DART`, `MCA` or `OIM`.** `dart in:name` =
+  107,910 with **0 of the top 5 on-plane** (the Dart language SDK, `dart-sass`,
+  two unrelated `darts` libraries). `mca` = 35,970, 0 of 5 (Minecraft tooling,
+  `mCaptcha`). `oim` = 1,784, 0 of 5 (a 3D physics engine). **Use `OpenDART`,
+  `전자공시`, `MCA21`, `Open Information Model`.**
+- 🔴 **`xbrlus/cafr` and `xbrlus/acfr` as code dependencies.** `git ls-tree`
+  enumerated **no licence file at all** in either, inside the same org whose
+  processor is clean Apache-2.0. **A taxonomy is a normative text, not a
+  library.**
+- 🔴 **`European-Securities-Markets-Authority/esef_toolkit` as a vendored
+  component.** EUPL-1.2 is OSI-approved but **reciprocal**. Read it; do not ship
+  it inside a closed deliverable without advice.
+- 🔴 **Any Arelle plug-in whose licence you have not read separately.** Arelle's
+  own notice is clean; **ESEF and ESRS validation are plug-ins** and this KB has
+  warned about them since pass 24. The warning survives this pass unchanged.
+- 🔴 **`antonheitz/xBRL-Forge`** until someone reads its bytes. It is the most
+  capable-looking permissive-adjacent generator on the plane and its licence
+  field says `NOASSERTION`, which this KB has repeatedly found to conceal
+  copyleft (`larsiusprime/openavmkit`, 101 ★, turned out AGPL + commercial).
+- 🔴 **`SEC-API-io/sec-api-python` (327 ★) and `agentii-ai/agentii-investment-intelligence`
+  (217 ★)** as *substrate*. Both are MIT/Apache-2.0 and both are **ADVERTISER**
+  rows: SDKs for the owner's paid hosted data. The licence is clean; the
+  **dependency is a subscription**.

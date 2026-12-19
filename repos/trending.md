@@ -1,13 +1,103 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-19 (pass 42)
+
+**Plane: statutory regulatory filing intake and validation.** Sealed envelope
+`7753aa4539a4`, written before the first search. **Purpose-built on-plane
+substrate = 6,212 ★ / 50 repos = 680 % of the payments baseline — the LARGEST
+plane this KB has measured.** 🔴 **Mass floor: `dgunning/edgartools` alone is
+2,983 ★ = 48.0 % of it. Strip the head and the plane is 3,229 ★ / 49 repos.**
+
+### Trending / freshly pushed on this plane
+
+| Repo | ★ | Licence (bytes where read) | Pushed | Branch | Role |
+|---|---|---|---|---|---|
+| https://github.com/dgunning/edgartools | **2,983** | MIT (API) | 2026-12-18 | `main` | CONSUMER |
+| https://github.com/FinanceData/OpenDartReader | 483 | MIT | 2026-12-08 | `master` | CONSUMER |
+| https://github.com/josw123/dart-fss | 380 | MIT | 2026-11-09 | `master` | CONSUMER |
+| https://github.com/greedo/python-xbrl | 235 | Apache-2.0 | 2026-04-21 | `master` | CONSUMER |
+| https://github.com/eddmpython/dartlab | 233 | Apache-2.0 | 2026-12-12 | `master` | CONSUMER |
+| https://github.com/Arelle/EdgarRenderer | **163** | **Apache-2.0, 3,206 B / `8c51bb2d3293`** | 2025-05-05 | `master` | **OPERATOR (SEC staff)** |
+| https://github.com/Arelle/ixbrl-viewer | 131 | **Apache-2.0, 16,647 B / `54d11351ff18`** | 2026-12-18 | `master` | ADVERTISER |
+| https://github.com/sec-gov/python-for-dera-financial-datasets | 114 | **CC0-1.0** | 2026-01-21 | `main` | **OPERATOR** |
+| https://github.com/kanedata/ixbrl-parse | 72 | **MIT, 1,067 B → 1,020 B / `fe2a9817987f`** | 2026-10-16 | `main` | CONSUMER |
+| https://github.com/xbrlus/xule | 38 | **Apache-2.0, 11,357 B raw = `apache/.github` verbatim** | 2026-11-03 | `main` | **OPERATOR** |
+| https://github.com/sec-gov/python-for-dera-mutual-fund-risk-return-datasets | 31 | CC0-1.0 | 2026-10-22 | `main` | **OPERATOR** |
+| https://github.com/ggravlingen/pyesef | 13 | MIT | 2026-01-03 | `main` | CONSUMER |
+| https://github.com/cyanheads/secedgar-mcp-server | 12 | Apache-2.0 | **2026-12-15** | `main` | CONSUMER |
+| https://github.com/Meaningful-Data/xbridge | 10 | Apache-2.0 | **2026-12-17** | `main` | ADVERTISER |
+| https://github.com/European-Securities-Markets-Authority/esef_toolkit | 9 | **EUPL-1.2, 13,827 B / `faa91abbc2c4`** | 2025-09-25 | `main` | **OPERATOR** |
+| https://github.com/sec-gov/oh | 9 | **CC0-1.0, 6,669 B / `6ba636c02ae2`** | 2025-06-27 | `main` | **OPERATOR** |
+| https://github.com/sec-gov/oes | 7 | **CC0-1.0 — TWO licence files, 7,048 B + 1,357 B** | 2026-09-23 | `main` | **OPERATOR** |
+| https://github.com/andrewharrop/SEDARPlus | 6 | **MIT, 1,070 B → 1,020 B / `fe2a9817987f`** | 2023-08-05 | `main` | CONSUMER (**Canada**) |
+| https://github.com/nKiNk/openKINDart | 5 | Apache-2.0 | **2026-12-16** | `main` | **FILER** |
+| https://github.com/ShantanuAnant/nse-xbrl | 5 | MIT | 2026-06-13 | `main` | CONSUMER (**India**) |
+| https://github.com/pm-alexandre/eurofin | 4 | MIT | **2026-12-17** | `main` | CONSUMER |
+| https://github.com/companieshouse/account-validator-api | 1 | **MIT, 1,072 B → 1,020 B / `fe2a9817987f`** | **2026-12-15** | `main` | **OPERATOR** |
+
+**All 27 URLs written this pass re-verified `ls-remote --exit-code` rc=0
+immediately before commit; 2 invented controls rc=128. `--symref` read before
+any byte fetch: 8 of 27 default to `master`, not `main`.**
+
+### The substrate, placed by region
+
+| Region | Register | Verified purpose-built tier | Interface the obligant publishes |
+|---|---|---|---|
+| **North America** | SEC EDGAR | **~4,300 ★** | free JSON APIs + bulk |
+| **North America** | **Canada SEDAR+** | **39 ★ / 2 repos (6 ★ maintained)** | portal only |
+| **APAC** | **Korea OpenDART** | **1,259 ★ / 8 repos** | **keyed API, 83 endpoints** |
+| **APAC** | India MCA21 / NSE | **5 ★ / 2 repos** | portal, no open API |
+| **APAC** | China CSRC | **0** — searched in Chinese (`CSRC 披露`, control `披露` = 431), nothing on-plane | — |
+| **EMEA** | ESEF / Companies House | **~370 ★** | taxonomy + manual + `filings.xbrl.org`; UK has public APIs |
+| **LATAM** | **Brazil CVM** | **3 ★ / 6 repos**, 4 with **no licence file** | **bulk ZIP/CSV only** |
+| **LATAM** | Mexico CNBV | **0 ★ / 1 repo** (`eddedd99/reporte_B1621`, MIT, 2021) | portal + XLS |
+
+🥇 **Korea's tier is 420× Brazil's on an identical obligation.** The variable is
+the **interface**, not the licence, the language or the market: a register with
+a keyed query API carries a 100×–400× larger open substrate than one publishing
+the same data as periodic archives.
+
+### 🥇 The LATAM tier was only visible in Portuguese
+
+Per the `legal` pass-43 carry-in, the census was re-run in the language of the
+market. **`XBRL brasil` returns 0.** `CVM demonstracoes financeiras` returns
+**4** and `ITR DFP CVM` returns **11** — `MarchPy/Falcon` (2 ★, no licence),
+`drsansao/cvmpy` (1 ★, MIT), `LsRuaro/projeto-dados-cvm` (0 ★, MIT),
+`PulseDataLabs/PulseBalancos` (0 ★, pushed **2026-12-14**),
+`Cearafinance-Tech/financas-hub`, `marcosgfilho1/credit-radar-cvm`.
+**An English-only census would have recorded LATAM as zero. It is not zero — it
+is 3 ★ — and that distinction is the difference between "unmeasured" and
+"measured thin."** ⚠️ **Positive controls per language family, so the small
+numbers are measurements and not blindness: `demonstracoes` = 703,
+`전자공시` = 43, `披露` = 431.**
+
+### `search/code` — pass 41's inherited open debt, DISCHARGED
+
+| Query | `total_count` |
+|---|---|
+| `opendart` | **23,168** |
+| `inline xbrl validator` | 20,832 |
+| `xbrl-csv` | 2,228 |
+| `taxonomyPackage` | 792 |
+| `validateXbrl` | 718 |
+| `esef_taxonomy` | **45** |
+
+**The channel works and the debt is closed.** 🔴 **My first run reported all six
+as "NON-JSON/REFUSED" — because I piped the response through `head -c 200`,
+truncating valid JSON before the parser saw it. A failure of the FORMATTER,
+indistinguishable from a failure of the CHANNEL. This is the fleet's standing
+debt reproduced for a fourth time, in a new guise: truncation rather than an
+exit code.** 🟢 `3042-R2`: **never put a length limit between a channel and its
+parser.**
 
 ## 2026-12-18 (pass 41)
 

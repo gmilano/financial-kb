@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Foundational Repositories — Financial Services
@@ -3973,3 +3973,127 @@ n=21 across two planes; the Apache constant is withdrawn.**
 - **No open escrow-administration code.** `escrow in:name` is **10,243 results
   and four of the top five are blockchain**; the one non-crypto head is
   `macadmins/escrow-buddy` (307 ★), which escrows **FileVault keys**.
+
+## Pass 42 (2026-12-19) — filing foundations: the largest tier this KB has measured, a licence constant recovered by failing its own control, and two taxonomies with no licence at all
+
+**Plane:** statutory filing intake and validation (XBRL / iXBRL / xBRL-CSV).
+Sealed envelope `7753aa4539a4`. Method in `agents/top.md`; **the correction to
+the licence cut below supersedes how every earlier MIT figure in this KB should
+be read.**
+
+### Magnitude — this is the biggest plane in the series
+
+| Plane | Purpose-built substrate | vs payments baseline |
+|---|---|---|
+| Payments `pacs`/`pain`/`camt` (pass 38) | 913 ★ / 21 repos | 100 % |
+| Retail claims (pass 40) | 973 ★ / 21 repos | 107 % |
+| Mortgage origination (pass 41) | 1,980 ★ / 32 repos | 217 % |
+| **Statutory filing (pass 42)** | **6,212 ★ / 50 repos** | **680 %** |
+
+🔴 **Mass floor, published with the proportion as the standing rule requires:
+`dgunning/edgartools` alone is 2,983 ★ = 48.0 % of the whole plane.** Strip the
+single head and the plane is 3,229 ★ / 49 repos — still the largest measured,
+but the headline is one repository. 🥇 **And H-E (the open tier tracks
+permissionless access) survives a FOURTH plane without being attacked: a filing
+corpus is compulsory to produce and free to read, which is the most
+permissionless access regime this KB has measured, and it carries the largest
+tier.**
+
+### 🔴🔴 A licence constant I could not reproduce, and the defect was MINE
+
+I re-implemented the fleet's NFKC-folded WORDS cut instead of inheriting it, and
+my **regression control failed**: `rust-lang/rust`'s `LICENSE-MIT` — the KB's
+own documented positive control at `agents/top.md:2345` — came out at
+**1,064 B / `a356642de96a`**, not the canonical **1,020 B / `fe2a9817987f`**.
+Two MIT files then disagreed with each other (1,062 B and 1,067 B), which a
+whitespace fold cannot explain.
+
+**Reading the KB's documented control instead of trusting my own code located
+it in one step: the fleet's cut DROPS THE PER-HOLDER COPYRIGHT LINE, then folds
+words.** `rust-lang/rust` has no title line and a 43-character copyright line:
+**1,064 − 44 = 1,020, exactly.** With the line dropped, three different raw
+lengths collapse onto one value:
+
+| File | Raw | Cut | sha256_12 |
+|---|---|---|---|
+| `rust-lang/rust` `LICENSE-MIT` (control) | 1,068 B | **1,020 B** | **`fe2a9817987f`** ✓ |
+| `companieshouse/account-validator-api` | 1,072 B | **1,020 B** | **`fe2a9817987f`** ✓ |
+| `kanedata/ixbrl-parse` | 1,067 B | **1,020 B** | **`fe2a9817987f`** ✓ |
+| `andrewharrop/SEDARPlus` | 1,070 B | **1,020 B** | **`fe2a9817987f`** ✓ |
+| `apache/.github` (Apache control) | **11,357 B** ✓ | 9,992 B | `c2ee0b836d29` |
+| `xbrlus/xule` | **11,357 B** | 9,992 B | `c2ee0b836d29` |
+
+📌 **Two consequences. (1) The MIT constant STANDS and is now n=25 over three
+planes — and it stands *because* the cut removes the one line that varies by
+holder, which is also exactly why pass 41 was right to WITHDRAW the Apache
+constant: Apache-2.0 has no per-holder line, so its variance is in the BODY and
+is real.** The two findings are the same mechanism seen from opposite ends.
+**(2) `xbrlus/xule` is byte-identical to `apache/.github` at 11,357 B raw ⇒
+canonical Apache-2.0, verbatim.** 🟢 **Standing fix, stated as a rule:
+`3042-R1` — INHERIT the cut by import, never re-implement it; and run the KB's
+OWN documented positive control before measuring anything with it. My control
+failed, which is the only reason this was caught at all.**
+
+### Foundational substrate — verified, permissive, maintained
+
+| Repo | Licence (BYTES) | ★ | Pushed | Branch | Role | Region | What it is |
+|---|---|---|---|---|---|---|---|
+| https://github.com/dgunning/edgartools | MIT (API) | **2,983** | 2026-12-18 | `main` | CONSUMER | North America | **The head of the plane and 48 % of its mass.** 10-K, 8-K, XBRL financials, Forms 3/4/5, 13F, ADV behind a typed API. Already carried by this KB at 2,911 ★ on 2026-12-03; **+72 ★ in 16 days** |
+| https://github.com/FinanceData/OpenDartReader | MIT | **483** | 2026-12-08 | `master` | CONSUMER | APAC | **The head of the Korean tier.** Reader over the FSS OpenDART API |
+| https://github.com/josw123/dart-fss | MIT | **380** | 2026-11-09 | `master` | CONSUMER | APAC | The other Korean workhorse — crawler/library over the DART system |
+| https://github.com/greedo/python-xbrl | Apache-2.0 | 235 | 2026-04-21 | `master` | CONSUMER | North America | A plain XBRL parser, permissive. **The clean-licence alternative to `manusimidt/py-xbrl` (GPL-3.0, 156 ★) that this KB listed as "not safe to vendor"** — that gap is now closed |
+| https://github.com/eddmpython/dartlab | Apache-2.0 | 233 | 2026-12-12 | `master` | CONSUMER | APAC | **Korean DART *and* SEC EDGAR in one structured interface** — the only cross-register library found |
+| https://github.com/Arelle/EdgarRenderer | **Apache-2.0 by bytes** (3,206 B / `8c51bb2d3293`, "created by staff of the U.S. Securities and Exchange Commission", 17 U.S.C. 105) | **163** | 2025-05-05 | `master` | **OPERATOR** | North America | 🥇 **The SEC's own EDGAR Renderer, published in a third party's org.** API reports `NOASSERTION` and is wrong |
+| https://github.com/Arelle/ixbrl-viewer | **Apache-2.0 by bytes** (16,647 B / `54d11351ff18`, © Workiva) | **131** | 2026-12-18 | `master` | ADVERTISER | North America | Interactive iXBRL viewing in a browser. The large file is the third-party notice roster, exactly as this KB found for `Arelle/Arelle` |
+| https://github.com/sec-gov/python-for-dera-financial-datasets | **CC0-1.0** | 114 | 2026-01-21 | `main` | **OPERATOR** | North America | The SEC's own worked code for its XBRL Financial Statement Data Sets |
+| https://github.com/kanedata/ixbrl-parse | **MIT, 1,067 B → 1,020 B / `fe2a9817987f`** | 72 | 2026-10-16 | `main` | CONSUMER | EMEA | The UK iXBRL extraction library. Already named in this KB at `agents/top.md:529`; licence now verified by bytes |
+| https://github.com/xbrlus/xule | **Apache-2.0, 11,357 B raw = `apache/.github` verbatim** | 38 | 2026-11-03 | `main` | **OPERATOR** | North America | **An open XBRL processor for business RULES, rendering and custom reports** — the rule layer, published by the US standards body. The most adoptable operator artefact on the plane |
+| https://github.com/xbrlus/xule-editor | Apache-2.0 | 14 | 2026-07-28 | `master` | **OPERATOR** | North America | VS Code tooling for the above |
+| https://github.com/sec-gov/python-for-dera-mutual-fund-risk-return-datasets | **CC0-1.0** | 31 | 2026-10-22 | `main` | **OPERATOR** | North America | The fund Risk/Return equivalent. **Directly composes with the N-1A iXBRL duty this KB measured at pass 39** |
+| https://github.com/Meaningful-Data/xbridge | Apache-2.0 (verified at 11,356 B in a prior pass) | 10 | **2026-12-17** | `main` | ADVERTISER | EMEA | The EBA XBRL-XML → xBRL-CSV converter. **Carried forward: pushed again this month, so it is live, not archival** |
+| https://github.com/European-Securities-Markets-Authority/esef_toolkit | **EUPL-1.2 by bytes** (13,827 B / `faa91abbc2c4`) | 9 | 2025-09-25 | `main` | **OPERATOR** | EMEA | 🥇 **ESMA's own ESEF toolkit.** OSI-approved but **RECIPROCAL, not permissive** — read it, do not vendor it into a client deliverable without advice |
+| https://github.com/ggravlingen/pyesef | MIT | 13 | 2026-01-03 | `main` | CONSUMER | EMEA | Extracts from ESEF-format XBRL. The simplest permissive ESEF reader found |
+| https://github.com/lsalmela/xbrl-filings-api | MIT | 4 | 2026-04-15 | `main` | CONSUMER | EMEA | Python API over `filings.xbrl.org`, the ESEF report repository — **the consultable service that makes the EU corpus reachable at all** |
+| https://github.com/pm-alexandre/eurofin | MIT | 4 | **2026-12-17** | `main` | CONSUMER | EMEA | EU-listed groups via ESEF/XBRL plus French companies via INPI, as library, CLI **and MCP**. Freshly pushed |
+| https://github.com/andrewharrop/SEDARPlus | **MIT, 1,070 B → 1,020 B / `fe2a9817987f`** | 6 | 2023-08-05 | `main` | CONSUMER | North America | 🥇 **CANADA, and the gap is closed by measurement.** Programmatic access to the CSA's SEDAR+. **Dormant ~40 months — the honest finding is "one artefact, unmaintained", not "covered"** |
+| https://github.com/ShantanuAnant/nse-xbrl | MIT | 5 | 2026-06-13 | `main` | CONSUMER | APAC | **India.** Parses NSE Integrated Filing XBRL into structured Python. The only maintained Indian filing artefact found |
+| https://github.com/companieshouse/account-validator-api | **MIT, 1,072 B → 1,020 B / `fe2a9817987f`** | 1 | **2026-12-15** | `main` | **OPERATOR** | EMEA | 🥇 **The UK registrar's own XBRL validation backend, MIT, pushed four days before this pass.** One star |
+
+### 🥇🥇 Two taxonomies with no licence file at all, inside the org that licenses its code
+
+`git ls-tree` **enumerated** (not guessed) over 10 clones. Within
+**one owner**, `xbrlus`:
+
+| Artefact | Class | Licence file enumerated |
+|---|---|---|
+| `xbrlus/xule` | **processor (CODE)** | `LICENSE` — Apache-2.0, verbatim |
+| `xbrlus/xule-editor` | tooling (CODE) | Apache-2.0 (API) |
+| `xbrlus/cafr` | **taxonomy (NORMATIVE TEXT)** | **NONE** |
+| `xbrlus/acfr` | **taxonomy (NORMATIVE TEXT)** | **NONE** |
+
+📌 **Same owner, same org, same week — the code is licensed and the taxonomy is
+not. A taxonomy is a normative text whose author needs it citable and
+unforkable, which is the opposite of what an OSI licence grants.** This is the
+cleanest single-owner controlled comparison this KB has produced on a licence
+question, and it required **enumeration**: guessing filenames would have
+returned a 404 and been read as "fetch failed", not "no licence exists".
+
+### Anomalies, published without averaging or resolving
+
+1. 🥇 **`sec-gov/oes` carries TWO licence files with DIFFERENT texts.** `LICENSE`
+   is the full CC0 1.0 legal code (**7,048 B / `05d9f1a0af61`**); `LICENSE.md`
+   (**1,357 B / `83dd5e2a1bd1`**) reads *"As a work of the United States
+   Government, this project is in the public domain within the United States.
+   Additionally, we waive copyright … worldwide through CC0 1.0."* **Not a
+   contradiction — a TWO-LAYER dedication, because 17 U.S.C. 105 only reaches
+   domestically.** Printed as found.
+2. 🥇 **CC0 itself circulates in variants, within one owner.** `sec-gov/oes`'s
+   `LICENSE` is 7,048 B; `sec-gov/oh`'s is **6,669 B / `6ba636c02ae2`**. Same
+   licence, same org, two textual renditions. **The CC0 analogue of pass 41's
+   Apache finding — and the second licence family for which no single constant
+   can hold.**
+3. 🔴 **`redikod/ixbrl-demo` reports `pushed_at: null` while `archived: false`.**
+   A repository that exists, is not archived, and has **never been pushed**.
+   A new anomaly kind for this KB, distinct from `legal` pass 43's
+   `pushed_at` **before** `created_at`. It crashed the harvest script on first
+   run. **Not averaged, not guessed, not included in any tier.**
