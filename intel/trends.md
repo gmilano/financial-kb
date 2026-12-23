@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Financial Services AI — Current Trends
@@ -9645,3 +9645,136 @@ risk**, with sandboxes the expected mitigation.
 > **numeric maximum**, per the rule already recorded in `compose/patterns.md`.
 > **The duplicate is NOT renumbered**, for the same reason the duplicate pattern
 > IDs are not: existing cross-references resolve to specific occupants.
+
+## 39. Compulsion by law does not create an open tier — callability without authorisation does (pass 44, 2026-12-23)
+
+**The open tier of a regulated interface is gated by who may CALL it, not by how
+many parties want to.** Measured on payment initiation, the most heavily
+compelled interface in retail finance:
+
+| Surface | Head artefact | ★ | Licence | Who may call it |
+|---|---|---|---|---|
+| Unregulated agentic rails | `x402-foundation/x402` | **6,882** | **Apache-2.0** | anyone with an HTTP client |
+| Regulated bank write path (code) | `adorsys/xs2a` | 154 | 🔴 AGPL-3.0 | **a licensed PISP only** |
+| UK regulated write path, live 2026-06-02 | 4 repos | **0** | — | a licensed PISP only |
+
+`x402` by itself outweighs the entire regulated write-path open tier
+(≈ 4,000 ★, of which **75.7 % is one unlicensed central-bank spec**). Every bank
+in Europe is *compelled* to expose a payment-initiation endpoint, the spec is
+identical across all of them, and the question *"initiate a payment from an
+arbitrary account"* is asked by many parties about many accounts — maximal
+reusability by `3043-R1`, and a poor tier.
+
+🔴 **`3043-R1` is therefore REFUTED IN ITS STRONG FORM, and the hypothesis this
+KB retired as settled beats the one that replaced it.** **H-E** — *the open tier
+tracks permissionless access* — had survived four planes and was explicitly not
+re-attacked by pass 44's envelope. It predicts this split exactly. **The
+correction: `3043-R1` is not wrong, it is INCOMPLETE. Reusability is necessary;
+permissionless callability is the gate.** A shared question asked by many parties
+builds no tier if the asking requires a licence. `3043-R1` keeps the weak form;
+**H-E is restored as the binding constraint** and must not be retired again.
+
+📌 **Corollary with a time dimension — the open tier tracks LIVENESS, not
+legislation.** The two regions that regulate the write path most heavily (EU, UK)
+have the poorest open tiers on it; the two where it is simply live and callable
+at scale (India ~1.8 bn e-mandate transactions/month, Brazil with published Pix
+Automático volumes) have the deepest. Reusability requires that the thing be
+callable **today**.
+
+## 40. Two regions converged independently on a consent DASHBOARD, and nobody has implemented one in the open (pass 44, 2026-12-23)
+
+**EMEA** — under the **PSR** (adopted; Parliament second reading reported
+**2026-12-15**; binding ~late 2028), PISPs are reported to access accounts
+**through a dashboard** rather than through bilateral ASPSP connections.
+**APAC** — **NPCI** is reported to be building a centralised API so that every
+third-party UPI app can display a user's **entire list of active e-mandates in
+one unified dashboard** (reported plan, no launch date).
+
+**Two regions, no shared instrument, no shared legal tradition — Europe arriving
+by regulation and India by scheme API — converge on the same object: a single
+consent surface the payer can see and revoke in one place.** Neither the UK nor
+Brazil reaches it; **Pix Automático instead caps consent at authorisation**
+(maximum amount and periodicity fixed in the payer's bank app), which is a
+materially different design.
+
+🥇 **This is the most reusable component on the plane and it does not exist in
+open source.** One consent-dashboard abstraction with a per-scheme adapter
+satisfies a future EU statutory requirement and a live Indian scheme
+requirement. **Class D (consent/mandate store) is entirely Indian and entirely
+failure-recovery; class D for Europe is empty.** Shape of the same finding as
+`gaming` c59's session timer — *every region that regulates converges on one
+mechanism and the parameter is free* — reached on an unrelated plane.
+
+## 41. The acronym-length floor: a regulatory acronym under five characters cannot be used as a search probe (pass 44, 2026-12-23)
+
+Five probes on one plane, with a positive control, and the relationship is
+monotone:
+
+| Probe | Chars | `total_count` | On plane | Namespace owner |
+|---|---|---|---|---|
+| `SCA in:name` | 3 | **687,953** | **0 of 6** | `scalability`, `scan`, `scalar`, `scala`, `scaler` |
+| `VRP in:name` | 3 | **9,598** | **0 of 6** | Google **V**ulnerability **R**eward **P**rogram (1,715 ★), VR perf, Vehicle Routing |
+| `AISP in:name` | 4 | **2,458** | **0 of 8** | **AI**+`sp` |
+| `PISP in:name` | 4 | **459** | **0 of 8** | **Pi**+`sp` — Raspberry Pi tooling, all eight |
+| `FAPI in:name` | 4 | **1,389** | **0 of 7** | Chinese **发票 `fapiao`** — *invoice* |
+| `ASPSP in:name` | **5** | **33** | **4 of 6** | **nobody; the plane keeps it** |
+
+**The mechanism is RE-SEGMENTATION, not acronym-versus-acronym rivalry: the
+token is absorbed as a substring of a longer ordinary word or brand.** This is
+the **fifth named noise species in this fleet and the first that is PREDICTIVE
+rather than descriptive** — `energy` c64 measured TOKENISATION, `enterprise` c65
+SATURATION, `gaming` c59 OCCUPATION, pass 43 of this KB SELF-DEVOURING
+VOCABULARY, and **none of those four tells you in advance whether a given probe
+will work. This one does, from the character count alone.**
+
+🥇🥇 **And the same defect lives inside the licence detector, where it is worse.**
+`gaming` c59's `2059g-R2` established that a licence detector must read the
+**grant phrase**, not the title, because canonical bodies exist that never name
+themselves. Adopting the rule here, a gate asserted the title anchor would
+**miss** an untitled MIT body. **It does not miss — it FIRES, because the MIT
+grant contains the words `without limitation` and `LIMITATION` contains `MIT`.**
+**A false positive reached by the wrong evidence is strictly worse than a miss,
+because a miss is visible in the output and this is not.** With word boundaries
+the anchor returns `UNKNOWN` and becomes an honest miss again. ⇒ **`MIT` inside
+`LIMITATION` and `SCA` inside `SCALABILITY` are one phenomenon**, and this KB had
+been carrying them as two unrelated defects in two different instruments.
+
+**Operational rule for the fleet:** probe the **expansion**, never the acronym,
+below five characters — `payment initiation service provider`, not `PISP`;
+`variable recurring payments`, not `VRP`. **And put a word boundary on every
+uppercase needle in every licence detector.**
+
+## 42. Three repositories holding 3,188 ★ of a national payment system grant nothing, and the SDKs on top of them look clean (pass 44, 2026-12-23)
+
+Enumerated with `ls-tree` over the whole tree at `HEAD`:
+
+| Repo | ★ | Tree entries | Licence |
+|---|---|---|---|
+| `bacen/pix-api` | **3,027** | **5** | 🔴 **NO LICENCE FILE** |
+| `OpenBanking-Brasil/mock-api` | 91 | 8 | 🔴 **NO LICENCE FILE** |
+| `OpenBanking-Brasil/specs-seguranca` | 70 | 35 | 🔴 **NO LICENCE FILE** |
+
+**The API specification that Brazil's instant-payment arrangement runs on is the
+most-starred payment-initiation artefact on earth by roughly 20×, it is published
+by the Banco Central do Brasil, and it grants nothing** — not `NOASSERTION`, not
+a custom licence, not a government dedication, **no file**. The mock API the
+national conformance process depends on and the security specifications beside it
+are in the same state.
+
+🔴 **The dangerous part is downstream.** The eight Pix SDKs built on these specs
+ship **clean MIT grants of their own**, which say nothing whatever about the
+specification they encode. **A licence audit that walks the dependency tree sees
+eight green rows and never reaches the unlicensed thing at the root.** In every
+prior plane this KB has measured, unlicensed artefacts were hobby repositories;
+**here they are the national standard.**
+
+📌 **Three structural consequences, recorded for reuse:**
+1. **A licence audit must reach the SPEC, not stop at the SDK.** Nothing in a
+   package manifest will take it there.
+2. **"The regulator published it openly" is not a licence.** Pass 43 found the
+   enforcer publishing its whole penalty service under MIT; **the obligant here
+   published the whole arrangement under nothing.** Publication mode and grant
+   are independent variables and this KB had been treating them as one.
+3. **A jurisdiction's open tier can be deep and legally unusable at the same
+   time.** LATAM has the deepest tier on this plane by count and the largest
+   unpriced exposure at its root.

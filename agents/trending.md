@@ -1,13 +1,148 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-23 (pass 44)
+
+**Plane: THE WRITE PATH — payment initiation.** Sealed envelope `bbaf5ac80a54`,
+**14,541 B**, written `2026-12-23T01:38:08Z` before the first search and
+`cmp`-verified byte-identical at close. The pass-43 nomination named this plane
+and predicted it **RICH**; the pre-search census then split it, and the
+narrowing came from the numbers rather than from the instruction.
+
+🔴 **The census finding that decided the narrowing: this KB had written `Pix`
+155 times in 8 of 8 files, `settlement` 233 times in 8 of 8 and `ISO 20022` 133
+times in 8 of 8 — and had NEVER ONCE NAMED THE PARTY THAT INITIATES A PAYMENT ON
+SOMEBODY ELSE'S ACCOUNT.** `PISP` **0**, `AISP` **0**, `ASPSP` **2**. The three
+roles PSD2 invented score **2 hits in 2 files** between them, against **521 hits
+in 8 of 8** for the rails they move money over. **The KB knew the pipe, the
+message format and the national scheme, and did not know who is allowed to push
+a payment down it. A rail without an actor is the one artefact an agentic
+engagement cannot be built from, because an agent IS an actor.**
+
+### 🥇🥇🥇 The finding that splits the plane in two, and the halves share no code
+
+| Half | Head artefact | ★ | Licence | Pushed |
+|---|---|---|---|---|
+| **Unregulated agentic write path** | `x402-foundation/x402` | **6,882** | **Apache-2.0** | **2026-12-22** |
+| **Regulated bank write path** | `bacen/pix-api` (a SPEC) | 3,027 | 🔴 **NO LICENCE FILE** | 2026-12-18 |
+| — its most-starred actual CODE | `adorsys/xs2a` | 154 | 🔴 **AGPL-3.0** | 2026-07-20 |
+| — the UK, whose cVRP went live 2026-06-02 | 4 repos | **0 ★** | — | — |
+
+**`x402-foundation/x402` by itself outweighs the entire regulated write-path
+open tier (≈ 4,000 ★, of which 75.7 % is one unlicensed central-bank spec).**
+The protocol no financial regulator authored beats, single-handedly, every piece
+of open code written for the one that fifteen years of European payments law
+compelled into existence. **x402 moved to a Linux Foundation-hosted foundation
+in July 2026; AP2 v0.2 (28 April 2026) added "Human Not Present" payments and
+moved to the FIDO Alliance.**
+
+⇒ **`3043-R1` IS REFUTED IN ITS STRONG FORM, AND ITS OWN ANCESTOR BEATS IT.**
+`3043-R1` says the open tier measures **reusability** — many parties asking the
+same question about many accounts. By that rule the regulated write path should
+be the richest surface in finance: every bank in Europe is *compelled* to expose
+it and the spec is identical across all of them. It is poor. **H-E — "the open
+tier tracks permissionless access" — which this KB had retired as settled after
+four planes, predicts the measured split exactly.** You cannot call a PISP
+endpoint without an FCA or BaFin authorisation, which makes the regulated write
+path the **least** permissionless surface in finance; x402 is an HTTP header
+anyone can implement. 📌 **Compulsion by law does not create an open tier.
+Callability without authorisation does.**
+
+### 🥇🥇 Two brand-new MIT agents advertise the absence of the write path as a feature
+
+`intel/trends.md` §3 has recorded for several passes that *"every
+permissively-licensed open-banking agent asset found here is read-only by
+design"*. Until today that was an inference from reading code. **It is now a
+self-report, twice, from unrelated authors:**
+
+| Repo | Created | Licence (BY BYTES) | Its own description |
+|---|---|---|---|
+| https://github.com/quisharoo/open-banking-mcp | **2026-11-15** | **MIT**, 1,086 → cut **1,020 / `fe2a9817987f`** | *"A local, **read-only** MCP server that lets your AI agent read your own bank"* |
+| https://github.com/razvangirgiz/bilan | **2026-12-05** | **MIT**, 1,075 → cut **1,020 / `fe2a9817987f`** | *"Local-first, **read-only** multi-currency Open Banking ledger & universal MCP"* |
+
+**Five weeks apart, two authors, the same restriction stated in the shop
+window.** And the hole is exact: **`payment initiation agent
+created:>2026-11-01` returns `total_count: 0`** — not one repository created in
+the last seven weeks names both halves of this plane.
+
+### 🥇 The recurring-write agents are all Indian, and they exist to handle FAILURE
+
+Seven class-D artefacts, six created **September–December 2026**, and **five of
+the seven exist to handle a mandate that already failed** — "retry sequencer",
+"silent mandate death", "recovery engine". Reported NPCI figures put top-ten
+banks at ~**1.8 bn UPI e-mandate transactions in July 2026**, ~**3×** the 585 mn
+a year earlier, with ~**70 % failing**, mostly for want of funds at the moment
+the mandate fires. **A tripling volume with a majority-failure rate produces
+seven recovery agents and no initiation library.** Table and licences in
+`verticals/solutions.md`.
+
+### 🥇🥇 `44-R1` — THE ACRONYM-LENGTH FLOOR, the first noise law that PREDICTS
+
+| Probe | Chars | `total_count` | On plane | Namespace owner |
+|---|---|---|---|---|
+| `SCA in:name` | 3 | **687,953** | **0 of 6** | `scalability`, `scan`, `scalar`, `scala` |
+| `VRP in:name` | 3 | **9,598** | **0 of 6** | Google **V**ulnerability **R**eward **P**rogram (1,715 ★) first, Vehicle Routing Problem third |
+| `AISP in:name` | 4 | **2,458** | **0 of 8** | **AI**+`sp` |
+| `PISP in:name` | 4 | **459** | **0 of 8** | **Pi**+`sp` — Raspberry Pi tooling, all eight |
+| `ASPSP in:name` | **5** | **33** | **4 of 6** | **the plane keeps it** |
+
+**The mechanism is RE-SEGMENTATION, not acronym rivalry** — the token is
+absorbed as a substring of a longer ordinary word or brand. **Fifth named noise
+species and the first that is predictive**: `energy` c64 measured TOKENISATION,
+`enterprise` c65 SATURATION, `gaming` c59 OCCUPATION, pass 43 here
+SELF-DEVOURING VOCABULARY, and **none of the four tells you in advance whether a
+probe will work. This one does, from the character count.** The envelope sealed
+`VRP` as lost to the Vehicle Routing Problem and it is lost to a **bug bounty
+programme** first, so the species is right and the occupant was wrong.
+
+🥇 **And the same defect was found inside this pass's own licence detector.**
+A gate asserted the title anchor would **miss** an untitled MIT body. **It fires
+instead — because the MIT grant says `without limitation`, and `LIMITATION`
+contains `MIT`.** A false positive reached by the wrong evidence is worse than a
+miss, because a miss is visible in the output. **`MIT` inside `LIMITATION` and
+`SCA` inside `SCALABILITY` are one phenomenon**, and this KB had been carrying
+them as two unrelated defects.
+
+### 🔴 The legal answer to agentic payments is a role nobody can search for
+
+A **Clifford Chance** roundtable note (August 2026) argues agent-initiated
+payments need **no new liability regime** — only *"application of existing
+**PISP** rules to a new authorisation mechanism."* **This KB had written `PISP`
+zero times in zero files, and `PISP in:name` returns 459 repositories of
+Raspberry Pi tooling.** ⇒ **The answer the lawyers give is a role that neither
+this knowledge base nor GitHub's index can name.** Meanwhile the loss allocation
+that *is* settled runs the other way: the **Visa Rules** of **18 April 2026**
+reportedly hold a cardholder answerable for an agent's actions *"as if the
+Cardholder initiated the Transaction"*, with **no agent-specific dispute
+condition**; **AP2 puts dispute resolution out of scope**; **HM Treasury's
+14 July 2026 plan** recommends a trust framework covering agent-transaction
+liability. ⚠️ All secondary-grade — **5 of 5 primary hosts refused**
+(`connect_rejected, HTTP 403`; **0 `ENOTFOUND`**, counted separately).
+
+### 🎯 Envelope marker and what it cost
+
+**9 predictions · 2 clean hits · 2 number-hit-mechanism-refuted · 3 splits ·
+2 outright refutations.** The
+envelope said *"expect to lose two"* and **exactly two were lost outright**, for
+the second consecutive pass. The **declared losable line `44-P3` was indeed
+lost** — and **in a region the envelope did not name**, so *"naming the losable
+line does not locate the loss"* **reproduces for a second consecutive pass and
+is now a rule rather than an observation.** Full scoring in
+`compose/predictions_pass44.md`.
+
+🔴 **The most instructive loss is `44-P1`.** Its number is a **HIT** on both
+sealed instruments and its **mechanism is refuted**: the plane is rich, and rich
+for reasons that contradict the mechanism predicted. **Scored as one line it
+would have been a win and would have taught nothing.** Seventh consecutive pass
+in which separating `C` from `M` paid.
 
 ## 2026-12-19 (pass 43)
 

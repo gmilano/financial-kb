@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Vertical Platforms — Financial Services
@@ -9,6 +9,122 @@ updated: 2026-12-19
 > Working systems to start from and put an agentic layer on top of — the
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
+
+## Pass 44 (2026-12-23) — a deployable mock bank, a core banking system, and the one recurring-mandate tier on earth (it is Indian)
+
+> The brief asks for real customisable systems — the **Odoo / OpenMRS / Moodle**
+> class, something a studio can fork and put an agentic layer on. On the write
+> path there are **three** such things and they sit at different layers.
+> Licences read **byte by byte** after the filename was **enumerated with
+> `ls-tree`**. New cell: `ARCH?`.
+
+### 1. The deployable ASPSP you can develop a PISP against — and it is AGPL-3.0
+
+**`adorsys/XS2A-Sandbox` is a whole PSD2-compatible banking system emulator**:
+an ASPSP you run yourself, exposing the Berlin Group NextGenPSD2 interface, so a
+third-party initiation client can be built and tested without a bank in the
+loop. This is the closest thing on the plane to "fork it and build on top".
+
+| Component | Repo | Licence (BY BYTES) | ★ | `ARCH?` | Branch | Layer |
+|---|---|---|---|---|---|---|
+| Bank emulator | https://github.com/adorsys/XS2A-Sandbox | 🔴 **AGPL-3.0**, 34,523 → cut **33,449 B / `beb168f408de`** | 81 | F | **`support-14.x`** | **The mock ASPSP — runnable** |
+| XS2A core | https://github.com/adorsys/xs2a | 🔴 **AGPL-3.0**, byte-identical | 154 | F | **`support-22.x`** | The interface implementation |
+| TPP-side client | https://github.com/petafuel/styx | ⚠️ **Apache-2.0, APPENDIX ABSENT** — 10,763 → 9,525 / `e95aadc7eaa9` | 22 | F | `main` | The initiating client |
+| Bank-side reference | https://github.com/OpenBankingToolkit/openbanking-aspsp | **Apache-2.0** canonical, 11,357 → 10,056 / `bc84cb6435e7` | 8 | F | `master` | ForgeRock ASPSP |
+
+🔴 **Read the licence column before the star column.** The two artefacts that
+make this a *platform* rather than a *library* are **AGPL-3.0**, and a payment
+initiation service is network-served by definition — **the exact deployment
+shape the AGPL's network clause was written for.** A client engagement that
+forks `XS2A-Sandbox` for anything beyond a development sandbox inherits a
+source-disclosure obligation over the running service.
+📌 **The permissive escape is `OpenBankingToolkit/openbanking-aspsp` (8 ★) on
+the bank side and `petafuel/styx` (22 ★) on the client side.** That is a
+30-star permissive platform against a 235-star copyleft one. **State this to a
+client before the architecture is drawn, not after.**
+
+### 2. The core banking system underneath — Apache Fineract, and the licence-file trap in it
+
+**Apache Fineract** remains the Fineract-for-banking answer to Odoo-for-ERP: a
+cloud-ready core banking system covering customer data, loan and savings
+portfolios, real-time accounting and payments orchestration, donated by
+**Mifos.org** and an **Apache Top-Level Project since April 2017**, used by small
+and medium financial institutions in dozens of countries.
+
+| Component | Repo | Licence (BY BYTES) | ★ | `ARCH?` | Branch | Layer |
+|---|---|---|---|---|---|---|
+| Core | https://github.com/apache/fineract | **Apache-2.0** — ⚠️ **the real grant is `LICENSE_RELEASE` (12,387 B → appendix-cut **9,007 / `f87b9863f290`**, canonical); `APACHE_LICENSETEXT.md` is a **749-byte POINTER**, not a grant | — | F | **`develop`** | Core banking |
+| Web app | https://github.com/openMF/web-app | **MPL-2.0**, 16,725 → cut **15,565 B / `a7fae6cb34ec`** | — | F | **`dev`** | Operator UI |
+| PISP app | https://github.com/openMF/mifos-x-open-banking-pisp-app | **MPL-2.0**, 16,726 → cut **15,566 B / `e8ba82e63ba9`** | 6 | F | `main` | **Third-party payment initiation (PISP, Open Banking, 3PPI)** |
+
+🥇 **`openMF/mifos-x-open-banking-pisp-app` is the only open-source artefact
+found anywhere that names itself a PISP application and resolves.** Six stars.
+It sits on a core banking system that a studio can deploy, which makes it the
+one place where the *whole* write path — bank, ledger and initiator — is
+forkable from a single family. **MPL-2.0: file-level copyleft, far more
+tractable than AGPL for a commercial engagement.**
+
+⚠️ **Two MPL bodies, 16,725 B and 16,726 B, cutting to `a7fae6cb34ec` and
+`e8ba82e63ba9` — one byte apart in raw and DIFFERENT after the cut.** Printed as
+found, not reconciled. **A one-byte raw difference that survives normalisation
+is a different document, and this KB does not average.**
+
+### 3. The recurring-mandate tier — it exists, it is agentic, and it is entirely Indian
+
+**The envelope sealed `44-P3` as a declared losable line: that the recurring
+write (class D) would be barer than the one-off write by ≥ 10 repositories,
+with a floor that the line is LOST if class D reaches 5. CLASS D REACHED SEVEN.
+THE LINE IS LOST OUTRIGHT, AND IT IS LOST IN A REGION THE ENVELOPE DID NOT
+NAME.**
+
+The envelope expected the loss to come from **UK commercial VRP**, which went
+live on **2 June 2026**. UK VRP's open tier is **nine repositories and zero of
+eight heads on plane**. The loss came from **UPI AutoPay** instead.
+
+| Repo | Licence (BY BYTES) | ★ | `ARCH?` | What it does |
+|---|---|---|---|---|
+| https://github.com/wangshen233/upi-zero-link | **MIT**, 1,083 → **cut 1,020 / `fe2a9817987f`** ✓ | **73** | F | ₹0 UPI AutoPay **mandate link extractor — protocol-level, no browser**. The head of the class |
+| https://github.com/Exohubb/mandateops | **MIT**, 1,080 → **cut 1,020 / `fe2a9817987f`** ✓ | 1 | F | *"AI-assisted UPI AutoPay **Mandate Retry Sequencer**"* |
+| https://github.com/AyishikD/PayP | 🔴 **GPL-3.0**, 35,149 → cut **34,042 B / `ebd05ddbbfe1`** | 1 | F | *"UPI-style payments API: transfers, **AutoPay mandates**, row-locked balances"* |
+| https://github.com/Kiran460309/ai-revenue-recovery | 🔴 **NO LICENCE FILE IN TREE** (`ls-tree`: 8 entries) | 1 | F | *"Autonomous, Policy-Bounded Recurring Billing Recovery Engine for India's 850M+ UPI AutoPay"* |
+| https://github.com/shraddha-1210/avirata | 🔴 **NO LICENCE FILE IN TREE** (`ls-tree`: 20 entries) | 1 | F | *"**Silent Mandate Death** Recovery Agent that catches UPI AutoPay mandates before they die"* |
+| https://github.com/AdityaWagh19/Aegis | no licence badge (bytes unread) | 1 | F | Recovery and diagnosis platform for **failed Razorpay UPI AutoPay** mandates |
+| https://github.com/Yashvbhasme/AutoPaise | no licence badge (bytes unread) | 0 | F | UPI AutoPay Mandate Management Platform |
+
+🥇🥇🥇 **THE SHAPE OF THIS TABLE IS THE FINDING. Five of the seven exist to
+handle a mandate that FAILED, and four of those five call themselves agents.**
+"Retry sequencer", "silent mandate death", "recovery engine", "recovery and
+diagnosis platform". ⇒ **The open-source recurring-write tier is not an
+initiation tier at all — it is a FAILURE-RECOVERY tier.**
+
+📌 **And the reported numbers say why.** Secondary coverage of NPCI data puts the
+top ten banks at roughly **1.8 billion UPI e-mandate transactions in July 2026**,
+about **3× the 585 million** a year earlier — with one report stating that
+**around 70 % fail**, predominantly because funds are not there at the moment the
+mandate fires. **A tripling volume with a majority-failure rate is exactly the
+market that produces seven independent recovery agents and no initiation
+library.** ⚠️ Volume and failure figures are **secondary-grade** — NPCI's own
+host is refused from this environment (see the sourcing note below).
+
+🔴 **The licence picture is poor and must be said: of the seven, two are MIT by
+bytes, one is GPL-3.0, two have NO LICENCE FILE and two were not byte-read.**
+**Only `upi-zero-link` and `mandateops` are safely buildable-on**, and six of the
+seven were created between **September and December 2026**. This is a tier three
+months old, and Globant should treat it as a signal of demand rather than as
+dependable substrate.
+
+### What a studio actually gets, by region — stated as capability, not as hope
+
+| Region | Forkable platform on the write path | Licence reality |
+|---|---|---|
+| **EMEA** | `XS2A-Sandbox` + `xs2a` (runnable mock bank) | 🔴 **AGPL-3.0** — permissive escape is 30 ★ total |
+| **LATAM** | `o2b2-auth-server` + the six Efí SDKs; `bacen/pix-api` as the spec | ⚠️ MIT code **on an unlicensed spec** (3,188 ★ of Brazilian infrastructure with no grant) |
+| **APAC** | the seven UPI AutoPay recovery agents | ⚠️ 2 of 7 clean MIT, 2 with no licence file |
+| **North America** | 🔴 **NOTHING.** There is no US write-path platform, because there is no US write-path mandate — §1033 is a READ-access rule and it is **enjoined** | — |
+
+**That last row is the informed gap this pass exists to write down.** North
+America's absence from this table is not a search failure; it is the measured
+consequence of a regulatory fact, and it is set out in `intel/market.md`.
 
 ## Pass 43 (2026-12-19) — a complete running government penalty service, MIT, forkable today
 

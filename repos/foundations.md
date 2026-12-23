@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Foundational Repositories — Financial Services
@@ -10,6 +10,145 @@ updated: 2026-12-19
 > ledgers. These are the libraries a studio engagement stands on.
 > Verification method, including the three channel defects measured this pass,
 > is documented in `agents/top.md` — read it before trusting a license here.
+
+## Pass 44 (2026-12-23) — the substrate under payment initiation, and the licence fork that decides every engagement on it
+
+> Nothing in this KB can **move** money without this layer, and in 43 passes it
+> had never been measured. Before this pass `PISP`, `AISP`, `VRP`,
+> `variable recurring`, `e-mandate`, `direct debit`, `standing order`,
+> `idempotency` and `account servicing` each scored **0 word-boundary hits in 0
+> of 8 content files**, against `settlement` **233 in 8 of 8**.
+> Verification method, including this pass's three instrument findings, is in
+> `agents/top.md` — **read it before trusting a licence here.**
+
+**Sealed instruments, and both say RICH.** COUNT **≈ 40 distinct purpose-built
+on-plane repositories** (frontier: ≥ 13 lenient / ≥ 25 demanding). MASS
+**≈ 4,000 ★** (frontier: ≥ 1,000 / ≥ 3,000). The envelope named COUNT as the
+tie-break and it is not needed — the two instruments agree for the first time in
+three passes.
+
+🔴 **And the mass instrument is degenerate anyway, worse than the case that
+caused the tie-break to be sealed.** `bacen/pix-api` alone is **3,027 ★ = 75.7 %
+of the plane's entire mass.** Pass 42's plane was 48.0 % one repo and that was
+judged enough to make mass untrustworthy. **This is half again as concentrated.**
+⇒ Report the plane as RICH **by count**, and treat its star mass as a statement
+about one repository in Brasília.
+
+### 🥇🥇🥇 The head of the write path is a central bank's API specification, and it has NO LICENCE
+
+| Repo | Licence (BY BYTES) | ★ | `ARCH?` | Branch | Region | Role on the plane |
+|---|---|---|---|---|---|---|
+| https://github.com/bacen/pix-api | 🔴 **NO LICENCE FILE IN TREE** — `ls-tree` enumerated **5 entries at HEAD** and none is a licence under any spelling | **3,027** | F | `master` | LATAM | **A · SPEC.** The API of the Brazilian instant-payment arrangement, published by the **Banco Central do Brasil**. **The most-starred artefact on the write path anywhere on earth, by 20×** |
+
+**The single most important licence fact this KB has recorded about payments
+infrastructure: the specification that 150 million Brazilians' payments run
+through is published on GitHub with no grant of any kind.** Not `NOASSERTION`,
+not a custom licence, not a government dedication — **no file**. Proved by
+enumeration over the whole tree, not by guessing nine filenames.
+
+📌 **What that means for a studio, stated plainly:** you may read it, and you
+have no written permission to redistribute it. Every Pix client in the table
+below has copied structure out of it. **This is the largest unpriced legal
+exposure on the plane and nobody downstream is flagging it** — the eight SDKs
+built on it all ship clean MIT grants of their own, which says nothing about the
+spec they encode.
+
+### 🥇🥇 The EMEA substrate is real, maintained, and COPYLEFT at the head
+
+| Repo | Licence (BY BYTES) | ★ | `ARCH?` | Branch | Class | Role in a build |
+|---|---|---|---|---|---|---|
+| https://github.com/adorsys/xs2a | 🔴 **AGPL-3.0** — 34,523 → cut **33,449 B / `beb168f408de`** | **154** | F | **`support-22.x`** | B/C | **The reference NextGenPSD2 XS2A implementation.** The most-starred piece of *code* (as against spec) on the regulated plane |
+| https://github.com/adorsys/XS2A-Sandbox | 🔴 **AGPL-3.0** — byte-identical, **33,449 B / `beb168f408de`** | 81 | F | **`support-14.x`** | E | PSD2-compatible **banking system emulator** — a whole mock ASPSP to develop against |
+| https://github.com/bankproxy/bankproxy | 🔴 **AGPL-3.0** — byte-identical, **33,449 B / `beb168f408de`** | 10 | F | `main` | C | *"Access bank transactions **and initiate payments** with a unified HTTP API."* One of only two artefacts on the plane whose description claims the write path |
+| https://github.com/petafuel/styx | ⚠️ **Apache-2.0, MUTILATED** — 10,763 B, **no `APPENDIX:` line**, cut **9,525 B / `e95aadc7eaa9`** vs canonical 10,056 / `bc84cb6435e7` | 22 | F | `main` | C | Berlin Group NextGenPSD2 **client**. The most capable permissive TPP-side artefact found |
+| https://github.com/TBCBank/TBC.OpenBanking.Jws | ⚠️ **MIT, NON-CANONICAL** — 1,124 → cut **1,063 B / `d81be8908a89`**, 43 B over this KB's constant | 16 | F | `master` | A/C | JWS message signing for Open Banking. **Georgian bank, pushed 2026-12-10 — the most recently maintained permissive artefact on the plane** |
+| https://github.com/diegojfer/js-nextgen-psd2 | **MIT** — 1,090 → **cut 1,020 B / `fe2a9817987f`** ✓ | 8 | F | `master` | C | Berlin Group NextGenPSD2 JS implementation |
+| https://github.com/OpenBankingToolkit/openbanking-aspsp | **Apache-2.0** — 11,357 → cut 10,056 / `bc84cb6435e7` ✓ canonical | 8 | F | `master` | **B** | **ForgeRock's ASPSP side** — a bank-side implementation that *accepts* an initiation. **One of two class-B artefacts in existence on this plane** |
+| https://github.com/openbankingproject-ch/obp-apis | ⚠️ **CC-BY-4.0 by badge; bytes read 17,068 B → cut 16,807 / `da9bbd28dd78`, matching NO software-licence grant phrase** | 31 | F | `master` | A | Swiss Open Banking community APIs. **A documentation licence on an API spec — not a software grant** |
+| https://github.com/tuatarapl/polish-api-aspsp-mock | **MIT** — `LICENSE.md`, 1,057 → **cut 1,020 B / `fe2a9817987f`** ✓ | 2 | F | **`develop`** | E | Mock ASPSP exposing the **Polish API** interface |
+| https://github.com/babbtx/mock-simple-aspsp | NO LICENCE badge (bytes unread — no grant to claim) | 4 | F | — | E | Mock Open Banking ASPSP API server |
+
+🔴🔴 **THE LICENCE ADVISORY FOR THIS PLANE, AND IT IS THE WHOLE ADVISORY:
+EMEA's write-path substrate is 245 ★ of AGPL-3.0 against 62 ★ of permissive, and
+the three AGPL bodies are BYTE-IDENTICAL to one another.** `adorsys/xs2a` (154),
+`XS2A-Sandbox` (81) and `bankproxy` (10) are three unrelated organisations
+shipping **the same 34,523-byte AGPL file**, cut to the same
+`beb168f408de`. ⇒ **There is no permissive reference implementation of European
+payment initiation.** A studio that starts from the reference inherits AGPL-3.0
+across a network-served payment service, which is the single worst place in a
+stack to inherit it. **The permissive tier is a signer, a JS client and a
+mutilated Apache client — useful parts, not a platform.**
+
+📌 **Exactly the shape pass 39 measured for tokenised securities** (*"there is no
+permissive reference implementation of a regulated security token"*, T-REX
+GPL-3.0 / CMTAT MPL-2.0). **Second independent reproduction, on an unrelated
+plane, of the law that the REFERENCE implementation of a regulated European
+instrument is copyleft while its periphery is permissive.**
+
+### 🥇 LATAM: eight MIT SDKs, a mock, an auth server, and the agent layer
+
+| Repo | Licence (BY BYTES) | ★ | `ARCH?` | Class | Role in a build |
+|---|---|---|---|---|---|
+| https://github.com/OpenBanking-Brasil/mock-api | 🔴 **NO LICENCE FILE IN TREE** (`ls-tree`: 8 entries) | 91 | F | E | Docker image of the Open Banking Brasil mock API — **the conformance substrate, unlicensed** |
+| https://github.com/OpenBanking-Brasil/specs-seguranca | 🔴 **NO LICENCE FILE IN TREE** (`ls-tree`: 35 entries) | 70 | F | A | The **security** specifications of Open Banking Brasil. **Also unlicensed** |
+| https://github.com/gerencianet/gn-api-sdk-php | MIT badge (bytes unread) | 86 | F | C | PHP SDK for Pix charge issuance — found **only** in Portuguese |
+| https://github.com/douglac/banco-mcp | **MIT** — 1,066 → **cut 1,020 / `fe2a9817987f`** ✓ | 38 | F | C | **Open Finance MCP** for Itaú, Bradesco, Santander, Nubank, Inter |
+| https://github.com/efipay/sdk-php-apis-efi | MIT badge (bytes unread) | 37 | F | C | Efí Pay Pix SDK — **PHP**. One of six sibling SDKs |
+| https://github.com/ranierimazili/o2b2-auth-server | **MIT** — 1,070 → **cut 1,020 / `fe2a9817987f`** ✓ | 10 | F | **B** | *"The open Open Banking Brasil project"* — **the second and last class-B artefact on the plane** |
+| https://github.com/efipay/sdk-python-apis-efi | MIT badge | 20 | F | C | Efí Pay Pix SDK — Python |
+| https://github.com/efipay/sdk-dart-apis-efi | MIT badge | 9 | F | C | Efí Pay Pix SDK — Dart |
+| https://github.com/efipay/sdk-java-apis-efi | MIT badge | 6 | F | C | Efí Pay Pix SDK — Java |
+| https://github.com/efipay/sdk-ruby-apis-efi | MIT badge | 5 | F | C | Efí Pay Pix SDK — Ruby |
+| https://github.com/efipay/sdk-dotnet-apis-efi | MIT badge | 5 | F | C | Efí Pay Pix SDK — .NET |
+
+⚠️ **The two Open Banking Brasil repositories that the whole Brazilian
+conformance process depends on carry NO LICENCE FILE EITHER.** Three of the
+plane's four most-starred LATAM artefacts — `bacen/pix-api` (3,027),
+`mock-api` (91), `specs-seguranca` (70) — are **unlicensed by enumeration**.
+**3,188 ★ of Brazilian payment infrastructure with no grant between them.** That
+is not an oversight pattern this KB has seen anywhere else: in every prior plane
+the unlicensed artefacts were hobby repos, not the national standard.
+
+### 🔴 The archived rows — the new `ARCH?` cell earning its place immediately
+
+**Three repositories that resolve under `ls-remote`, read a clean permissive
+licence by bytes, and are read-only.** Every machine channel this KB used before
+today would have printed them as healthy dependencies.
+
+| Repo | Licence (BY BYTES) | ★ | Why it mattered |
+|---|---|---|---|
+| https://github.com/apigee/openbanking-br | **Apache-2.0**, 11,357 → 10,056 / `bc84cb6435e7` ✓ canonical | 22 | **Google/Apigee's reference implementation of Open Banking for Brazil — ARCHIVED.** A major vendor's reference for a live national scheme, frozen |
+| https://github.com/mateusjunges/laravel-pix | **MIT**, 1,070 → **cut 1,020 / `fe2a9817987f`** ✓ | **115** | The most-starred Pix *library* (as against spec). **Archived; last push 2021-12-14** |
+| https://github.com/apiplaybook/open-banking-brasil | **MIT** at **`LICENCE`** — British spelling, 1,132 → **cut 1,020 / `fe2a9817987f`** ✓ | 39 | Archived 2021. **Found only because the filename was ENUMERATED** — a nine-name guess list that includes `LICENSE` and `LICENCE.txt` but not bare `LICENCE` misses it, which is pass 43's exact defect |
+
+🥇 **`44-P8` is paid and `gaming`'s premise is corrected in the same pass.** The
+nomination asked for an `ARCHIVED?` cell resolved **by HTML**, because
+`ls-remote` and the licence bytes both report a frozen repo as healthy. True —
+and **`search/repositories` carries `archived` first-hand and is not denied
+here.** The cell costs one API field, not an HTML fetch.
+
+### What was searched and NOT found — declared, because silence looks like coverage
+
+- 🔴 **The UK — the one market whose commercial write path went LIVE this year —
+  has an open tier of FOUR repositories and ZERO stars.**
+  `open banking uk payment initiation api` → `total_count: 4`, every one at
+  **0 ★**: `api-evangelist/open-banking-uk`, `api-evangelist/bud-co`,
+  `api-evangelist/yapily` (third-party **API profiles**, not clients) and
+  `Velocity-BPA/n8n-nodes-truelayer` (`NOASSERTION`). **Commercial VRP went live
+  2 June 2026 and open source has not followed it.**
+- 🔴 **`variable recurring payments` → `total_count: 9`, and 0 of 8 heads is a
+  UK VRP artefact** — they are WooCommerce and CiviCRM subscription plugins. The
+  one closest to the plane, `mattwire/…variablerecurpayments`, is **archived
+  since 2019**.
+- 🔴 **No class-D (consent/mandate store) artefact exists for EUROPE at all.**
+  Class D is **entirely Indian**, and it is listed in `verticals/solutions.md`.
+- **No artefact placed by OWNER GEOGRAPHY** — `gh api users/{login}` is denied.
+  Regions are placed by **the scheme the artefact addresses**, the narrower
+  claim (`3042-G4`, carried forward unresolved for a fourth pass).
+- **`gh api repos/{owner}/{repo}` denied 2 of 2, 27th consecutive pass**, and the
+  refusal text names `add_repo` as the remedy — **a per-repository scope check,
+  not a rate limit.** `search/repositories`, `search/code`, `git ls-remote` and
+  blobless `git clone` all work. **A metadata miss is not evidence.**
 
 ## Pass 43 (2026-12-19) — the layer under every deadline: business days, holidays and day counts
 

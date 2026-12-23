@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Composition Patterns — Financial Services
@@ -8167,3 +8167,209 @@ nomination with a number.
    quantitative input to residual risk that open source does supply.
 4. **Do not quote the ADVERTISER tier either.** It is also zero: not one
    licensed vendor-published deadline tracker exists on this plane.
+
+## Pattern 160 — The agentic payment initiator, built on the only permissive regulated substrate that exists
+
+**Problem.** A client wants an agent that can *pay*, not just *read*, against
+European bank accounts under PSD2 today and the PSR from ~2028.
+
+**The constraint that decides everything, measured in pass 44:** the reference
+implementation of European payment initiation is **AGPL-3.0**
+(`adorsys/xs2a`, 154 ★; `XS2A-Sandbox`, 81 ★; `bankproxy`, 10 ★ — **all three
+shipping the byte-identical 34,523 B body, cut 33,449 / `beb168f408de`**), and a
+payment initiation service is network-served by definition. **245 ★ copyleft
+against 62 ★ permissive.**
+
+**The permissive stack, and it is three parts:**
+
+| Layer | Repo | Licence (BY BYTES) | ★ |
+|---|---|---|---|
+| TPP-side client | `petafuel/styx` | ⚠️ **Apache-2.0, APPENDIX absent** — 10,763 → 9,525 / `e95aadc7eaa9` | 22 |
+| Bank-side reference | `OpenBankingToolkit/openbanking-aspsp` | **Apache-2.0** canonical, 11,357 → 10,056 / `bc84cb6435e7` | 8 |
+| Message signing | `TBCBank/TBC.OpenBanking.Jws` | ⚠️ **MIT, non-canonical** — 1,124 → **1,063 / `d81be8908a89`** | 16 |
+| JS client (alternative) | `diegojfer/js-nextgen-psd2` | **MIT** → cut **1,020 / `fe2a9817987f`** ✓ | 8 |
+| Agent surface | `modelcontextprotocol` + `douglac/banco-mcp` as the worked example | **MIT** → cut **1,020** ✓ | 38 |
+
+**Wiring.** `styx` holds the Berlin Group NextGenPSD2 conversation; wrap its
+initiation call as a **single MCP tool with a hard-coded consent ceiling**, and
+sign with `TBC.OpenBanking.Jws`. Develop against `XS2A-Sandbox` **as a sandbox
+only** — running it in production is what triggers the AGPL network clause — then
+point the same client at the real ASPSP. `openbanking-aspsp` is the permissive
+bank-side reference if the client *is* the bank.
+
+🔴 **Two licence warnings that a badge reader will not give you.** `styx`'s Apache
+body has **no `APPENDIX:` line** — 594 B short of canonical — so it is a
+**mutilated grant** and should go to legal before it ships in a deliverable.
+`TBC.OpenBanking.Jws` cuts **43 B over** this KB's MIT constant: a modified or
+extended MIT. **Both read clean on GitHub's licence badge.**
+
+📌 **Do not start from `adorsys/xs2a` because it is the most-starred.** On this
+plane the star order and the licence order are inverted, and `xs2a`'s HEAD is
+**`support-22.x`**, not `main` — a default clone takes the wrong branch.
+
+## Pattern 161 — The mandate lifecycle service, which is the only thing APAC's write path is short of
+
+**Problem.** Indian UPI AutoPay volume is reported at ~**1.8 bn** e-mandate
+transactions/month across the top ten banks (~**3×** year on year) with
+reportedly ~**70 % failing**, mostly for want of funds at the instant the mandate
+fires. Regulators are reported to have asked NPCI about unauthorised deductions
+and about difficulty cancelling.
+
+**What exists (pass 44, first-hand), and why it is not a platform:** seven
+class-D repositories, **six created September–December 2026**, and **five of the
+seven exist to handle a mandate that already failed** — `Exohubb/mandateops`
+("Retry Sequencer", MIT ✓), `shraddha-1210/avirata` ("Silent Mandate Death
+Recovery Agent", **no licence file**), `Kiran460309/ai-revenue-recovery`
+("Autonomous, Policy-Bounded Recurring Billing Recovery Engine", **no licence
+file**), `AdityaWagh19/Aegis`, `Yashvbhasme/AutoPaise`.
+**Only `wangshen233/upi-zero-link` (73 ★, MIT ✓, protocol-level mandate link
+extraction, no browser) and `mandateops` (MIT ✓) are safely buildable-on.**
+
+**The recipe — build, do not fork:**
+1. **Mandate store** keyed on the scheme's mandate identifier, with the payer's
+   cap and periodicity as first-class fields (take the shape from **Pix
+   Automático**, which is the only scheme that caps consent at authorisation).
+2. **Pre-flight balance probe** before the debit window — this single step
+   addresses the dominant reported failure cause and no open artefact does it.
+3. **Retry scheduler** — take the sequencing idea from `mandateops` (MIT) rather
+   than the code, which is hackathon-grade.
+4. **Revocation + audit trail** answering the regulator's two named complaints:
+   every deduction traceable to an authorisation, and cancellation that
+   completes in one call.
+5. **Agent surface** last: expose 2–4 MCP tools over the store, never over the
+   rail.
+
+🥇 **Why this is sellable:** seven independent teams built a fragment of this in
+four months and **not one shipped it under a licence a client can take** (2 of 7
+clean MIT, 1 GPL-3.0, 2 with no licence file, 2 unread). **The demand is
+demonstrated and the supply is unusable — which is the definition of a build
+engagement.**
+
+## Pattern 162 — The consent dashboard, specified by two regulators and implemented by nobody
+
+**Problem.** Two regions converged independently on the same object (pass 44,
+`intel/trends.md` §40): the **PSR** is reported to have PISPs access accounts
+**through a dashboard** rather than bilateral ASPSP connections, and **NPCI** is
+reported to be building a centralised API so every UPI app shows a user's
+**entire list of active e-mandates in one unified dashboard.**
+
+**There is no open-source implementation in either region. Class D for Europe is
+empty.**
+
+**The recipe:** one **scheme-agnostic consent core** — `{payer, payee, cap,
+periodicity, scheme, mandate_id, status, created, revoked}` — plus a thin adapter
+per scheme:
+
+| Adapter | Build against | Licence of the substrate |
+|---|---|---|
+| Berlin Group / PSD2 | `petafuel/styx` (Apache, mutilated) + `XS2A-Sandbox` for tests | ⚠️ sandbox is AGPL — **tests only** |
+| UK Open Banking / cVRP | **nothing exists** — 4 repos, 0 ★ | — |
+| UPI AutoPay | `wangshen233/upi-zero-link` (MIT ✓) | ✓ |
+| Pix Automático | `ranierimazili/o2b2-auth-server` (MIT ✓) + `bacen/pix-api` spec | 🔴 **spec unlicensed** |
+
+📌 **Sequence the adapters by LIVENESS, not by market size**: UPI and Pix first
+(live, callable, volumes published), Berlin Group second (live, copyleft
+substrate), PSR third (adopted, binds ~2028), UK fourth (live since 2026-06-02
+but Wave 1 sector-restricted and with a zero-star open tier), **North America
+never — there is no write-path mandate to adapt to.**
+
+## Pattern 163 — Reading the agentic rails without betting the engagement on them
+
+**The measurement (pass 44):** the unregulated agentic write path is **richer
+than the regulated one by 20×** — `x402-foundation/x402` **6,882 ★ Apache-2.0**,
+pushed 2026-12-22, now in a **Linux Foundation**-hosted foundation (July 2026);
+`google-agentic-commerce/a2a-x402` **574 ★ Apache-2.0**; `qntx/r402` **155 ★**
+with a **double grant** (`LICENSE-APACHE` + `LICENSE-MIT`, both canonical by
+bytes); `daydreamsai/lucid-agents` **199 ★ MIT ✓**; `vishalmysore/ap2java`
+**MIT ✓**; `aws-samples/sample-agentic-serverless-payments` **MIT-0** (947 →
+cut **796 / `35fc34e76861`**).
+
+**What to take and what to leave.**
+- **Take the CONSENT MODEL.** AP2's signed-mandate shape (Intent/Cart, and
+  v0.2's *"Human Not Present"* from 28 April 2026) is the best-specified
+  statement of *what the human agreed to* on either side of the plane. **AP2
+  moved to the FIDO Alliance**; treat the spec as stable.
+- **Leave the SETTLEMENT RAIL** unless the client wants crypto. x402 settles
+  machine-to-machine over HTTP 402; it does not touch a bank account and is not
+  a PISP.
+- 🔴 **Do not let it decide liability.** **AP2 puts dispute resolution out of
+  scope.** The **Visa Rules** of 18 April 2026 reportedly make the cardholder
+  answerable *"as if the Cardholder initiated the Transaction"*, with **no
+  agent-specific dispute condition**; **Regulation E** does not reach an agent
+  exceeding its mandate; **no CFPB or FTC guidance exists**. ⇒ **Signed intent
+  is being standardised and loss allocation is not.**
+
+🥇 **The composition that actually pays:** use **AP2's mandate object as the
+internal consent schema** of Pattern 162, and bind it to a **regulated rail** via
+`styx` or `upi-zero-link`. The client gets the agentic industry's authorisation
+semantics on a rail a regulator recognises — **which is exactly the combination
+neither half of the plane ships today.**
+
+## Pattern 164 — Auditing a licence on this plane, where three machine channels disagree with each other
+
+**Why a pattern and not a note:** on this plane a badge, a byte count and a
+resolvable `HEAD` can all be green while the artefact is unusable. Pass 44
+measured four distinct ways that happens.
+
+1. **ENUMERATE the filename, never guess.** `ls-tree` on a blobless
+   `--no-checkout` clone. Guessing scored 5 wrong of 28 in pass 43. This pass it
+   found **`LICENCE`** bare (`apiplaybook/open-banking-brasil`), **`LICENSE.md`**
+   (`tuatarapl/polish-api-aspsp-mock`), **two grants in one repo**
+   (`qntx/r402`), and — on the Apache Software Foundation's own flagship —
+   **`APACHE_LICENSETEXT.md` as a 749-byte POINTER with the real 12,387-byte
+   grant at `LICENSE_RELEASE`.** A guess list of any length picks the wrong one.
+2. **CUT, then compare.** This KB's MIT constant is **1,020 B /
+   `fe2a9817987f`** (`agents/top.md`). Thirteen of fourteen MIT-family bodies
+   reached it **from eleven distinct raw byte counts**. 🔴 **Never import a
+   sister KB's constant** — `legal`'s is 1,022 / `21a2121221d2` and pass 43 lost
+   a sealed prediction by carrying it across (`3043-R3`).
+3. **A CUT MISS IS A FINDING.** `TBCBank/TBC.OpenBanking.Jws` cuts to **1,063 /
+   `d81be8908a89`**, 43 B over the constant; `petafuel/styx`'s Apache body has
+   **no `APPENDIX:` line**. **Both read clean on the badge.** And the Apache
+   appendix strip is **ONE-WAY**: it reconciles a body that *extends* the
+   appendix (`apache/fineract`, 12,387 → **9,007 / `f87b9863f290`**, exactly
+   canonical) and is a **no-op** on one that deletes its header (`styx`,
+   9,525 either way).
+4. **READ THE GRANT PHRASE, NOT THE TITLE — with a word boundary.** Canonical
+   bodies exist that never name themselves (`2059g-R2`), **and the title anchor
+   does not merely miss them: `LIMITATION` contains `MIT`, so it fires on the
+   MIT grant sentence itself.** A false positive from the wrong evidence is
+   worse than a miss.
+5. **Add the `ARCH?` cell.** Three rows on this plane resolve, read clean
+   permissive grants, and are **archived** — including **Google/Apigee's
+   reference implementation of Open Banking for Brazil**. `search/repositories`
+   carries `archived` first-hand; **no HTML needed**, contrary to the
+   nomination that asked for the cell.
+6. 🔴 **Walk the audit to the SPEC, not just the SDK.** Eight Pix SDKs ship clean
+   MIT over **three unlicensed repositories holding 3,188 ★ of Brazilian national
+   payment infrastructure**. **Nothing in a package manifest takes an auditor
+   there.**
+
+Instrument: `compose/code/p44-the-write-path/writepath.py` — **17 gates, GREEN
+17/17**, importable (`3043-R6`), inheriting `cut`/`cut_id`/`exists` from pass 43
+rather than re-implementing them (`3042-R1`).
+
+## Pattern 165 — Pricing an engagement on a plane whose open tier is rich, legal, and in the wrong place
+
+**The commercial shape of the write path, by region, from pass 44's
+measurements:**
+
+| Region | What a studio can FORK | What it must BUILD | What kills the deal |
+|---|---|---|---|
+| **EMEA** | `styx` + `openbanking-aspsp` (**30 ★ permissive**) | conformance, PSR-dashboard migration | 🔴 starting from the 235 ★ AGPL reference on a network-served service |
+| **LATAM** | `o2b2-auth-server`, 6 Efí SDKs, `banco-mcp` (**all MIT ✓**) | Pix Automático mandate lifecycle | 🔴 the **spec at the root grants nothing**; 3 of the best-known blocks are **archived** |
+| **APAC** | effectively nothing (2 of 7 clean MIT) | the whole mandate lifecycle | ⚠️ treating a 4-month-old hackathon tier as substrate |
+| **UK** | nothing — **4 repos, 0 ★** | everything, against a live scheme | ⚠️ Wave 2 timing is **unsettled** (H2 2026 vs 2027) |
+| **North America** | nothing on bank rails | the **policy layer** the card rules leave to the account holder | 🔴 selling "build to the mandated interface" — **there is none** |
+
+**The pricing rule this plane teaches:** on a compelled interface, **the open
+tier is poorest exactly where the regulation is densest**, so the fork-versus-
+build ratio inverts relative to market size. **Price EMEA and the UK as build
+engagements with a compliance surface; price LATAM as a fork engagement with a
+legal review at the root; price APAC as a build engagement against demonstrated
+demand; and price North America as a contract-and-policy engagement, because its
+write path is private network rules rather than an API.**
+
+📌 **And say the licence sentence before the architecture is drawn, not after.**
+On this plane the star order and the licence order are inverted in three regions
+out of five.

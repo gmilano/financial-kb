@@ -1,13 +1,225 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Financial Services AI Agents — Curated Top Set
 
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
+
+## Pass 44 (2026-12-23) — the write path: the actor is missing, and the agents that do exist initiate on rails no regulator wrote
+
+> Plane: **THE WRITE PATH** — payment initiation. Sealed envelope
+> `bbaf5ac80a54` (14,541 B, `2026-12-23T01:38:08Z`), written before the first
+> search and `cmp`-verified byte-identical at close.
+> Every row below resolved under `git ls-remote --symref --exit-code`, had its
+> licence filename **enumerated with `ls-tree`** on a blobless, checkout-less
+> clone, and its licence body **read byte by byte and cut**. Two invented
+> control slugs were refused. **New cell this pass: `ARCH?`** — see the method
+> note at the foot of this section.
+
+**The honest shape, stated before the tables: the plane splits in two and the
+halves do not touch.** The **regulated** bank write path — the thing PSD2
+invented, the CMA mandated and the PSR is about to re-legislate — has almost no
+agentic layer. The **unregulated agentic** write path has a 6,882 ★ Apache-2.0
+protocol that shipped a commit yesterday. They solve the same sentence — *move
+money on somebody's behalf without them clicking* — and they share no code, no
+vocabulary and no licence family.
+
+### 🥇🥇🥇 The five agents on the regulated write path, and that is the population
+
+**The brief asks for a minimum of five. The regulated plane yields exactly five
+artefacts with an agentic purpose and the honest statement is that this is the
+population, not a selection from it.** Everything else on that half of the plane
+is an SDK, a mock or a schema.
+
+| Agent / artefact | Repo | Licence (BY BYTES) | ★ | `ARCH?` | Class · Role | What it actually does |
+|---|---|---|---|---|---|---|
+| **Open Finance MCP for Brazil** | https://github.com/douglac/banco-mcp | **MIT**, raw 1,066 → **cut 1,020 B / `fe2a9817987f`** | 38 | **F** | C · TPP-SIDE | Open Finance MCP server for Claude and Cursor against Itaú, Bradesco, Santander, Nubank and Inter. **The most-starred agentic artefact anywhere on the regulated write path, and it is Brazilian** |
+| **UPI AutoPay mandate extractor** | https://github.com/wangshen233/upi-zero-link | **MIT**, raw 1,083 → **cut 1,020 B / `fe2a9817987f`** | 73 | **F** | D · CONSUMER | ₹0 UPI AutoPay **mandate link extractor, protocol-level, no browser**. The only artefact on the plane that treats a recurring mandate as a machine object rather than a screen |
+| **Mandate retry sequencer** | https://github.com/Exohubb/mandateops | **MIT**, raw 1,080 → **cut 1,020 B / `fe2a9817987f`** | 1 | **F** | D · DUTY-BEARER | *"AI-assisted UPI AutoPay Mandate Retry Sequencer."* Built for a hackathon; it is nonetheless the only agent found that acts on a **failed** recurring debit, which is 70 % of them |
+| **Read-only Open Banking MCP** | https://github.com/quisharoo/open-banking-mcp | **MIT**, raw 1,086 → **cut 1,020 B / `fe2a9817987f`** | 0 | **F** | C · CONSUMER | *"A local, **read-only** MCP server that lets your AI agent read your own bank."* **Its own description names the restriction** |
+| **Open Banking ledger + MCP** | https://github.com/razvangirgiz/bilan | **MIT**, raw 1,075 → **cut 1,020 B / `fe2a9817987f`** | 0 | **F** | C · CONSUMER | *"Local-first, **read-only** multi-currency Open Banking ledger & universal MCP."* Created five weeks after the row above, same restriction, independently stated |
+
+🔴🔴 **THE FINDING THIS TABLE EXISTS TO CARRY: two of the five say READ-ONLY in
+their own one-line description.** This KB's `intel/trends.md` §3 has recorded for
+several passes that *"every permissively-licensed open-banking agent asset found
+here is read-only by design"*, and until this pass that was an inference drawn
+from reading the code. **It is now a self-report.** Two MIT MCP servers, created
+2026-11-15 and 2026-12-05 by unrelated authors, each advertise the absence of the
+write path **as a feature**. ⇒ The write path is not merely unbuilt in open
+source; **its builders market not having built it.**
+
+📌 And the hole is exact: `payment initiation agent created:>2026-11-01` returns
+**`total_count: 0`**. Not one repository created in the last seven weeks names
+both halves of this pass's plane.
+
+### 🥇🥇🥇 The other half: the agentic write path is RICH, Apache-2.0, and runs on rails no financial regulator wrote
+
+Discovered mid-pass and **counted separately from the sealed instruments**,
+because the envelope's classes A–E are defined over ASPSP/TPP/consent and these
+are not that. Folding them in would have flattered `44-P1`; they are reported
+beside it instead.
+
+| Agent / artefact | Repo | Licence (BY BYTES) | ★ | `ARCH?` | What it actually does |
+|---|---|---|---|---|---|
+| **x402** | https://github.com/x402-foundation/x402 | **Apache-2.0**, raw **11,324** → cut 10,056 B / `bc84cb6435e7` | **6,882** | **F** | *"A payments protocol for the internet. Built on HTTP."* Revives **HTTP 402 Payment Required** as the settlement primitive for machine-to-machine calls. Moved to a **Linux Foundation**-hosted foundation in **July 2026**. Pushed **2026-12-22** |
+| **A2A × x402 extension** | https://github.com/google-agentic-commerce/a2a-x402 | **Apache-2.0**, raw 11,357 → cut 10,056 B / `bc84cb6435e7` | 574 | **F** | Brings x402 settlement into the **Agent-to-Agent** protocol. Google's agentic-commerce org |
+| **Lucid Agents commerce SDK** | https://github.com/daydreamsai/lucid-agents | **MIT**, raw 1,070 → **cut 1,020 B / `fe2a9817987f`** | 199 | **F** | *"Bootstrap AI agents in 60 seconds that can pay, sell…"* The nearest thing to a drop-in agentic payer |
+| **r402** | https://github.com/qntx/r402 | ⚠️ **DOUBLE GRANT** — `LICENSE-APACHE` **Apache-2.0** (11,357 → 10,056 / `bc84cb6435e7`) **and** `LICENSE-MIT` **MIT** (1,061 → **1,020 / `fe2a9817987f`**) | 155 | **F** | Rust SDK for x402. **Both files found by enumeration; a nine-name guess list would have reported one of them** |
+| **AP2 for Java** | https://github.com/vishalmysore/ap2java | **MIT**, raw 1,063 → **cut 1,020 B / `fe2a9817987f`** | 7 | **F** | Java implementation of Google's **Agent Payments Protocol (AP2)**, built on A2A |
+| **Serverless agentic payments** | https://github.com/aws-samples/sample-agentic-serverless-payments | ⚠️ **MIT-0**, raw 947 → **cut 796 B / `35fc34e76861`** — **below this KB's MIT constant, correctly** | 12 | **F** | AWS reference implementation for pay-per-call agentic commerce. **The cut separates MIT-0 from MIT; the grant phrase cannot** |
+| **Agentic commerce index** | https://github.com/sthamann/awesome-agentic-commerce | **CC0-1.0**, raw **7,049** → cut 6,886 B / `05d9f1a0af61` | 131 | **F** | Curated daily across UCP, ACP, AP2, MCP and x402. **A map, not a dependency** |
+
+🥇 **`x402-foundation/x402` alone carries 6,882 ★ — more than the ENTIRE
+regulated write-path open tier (≈ 4,000 ★, and 75.7 % of that is one unlicensed
+central-bank spec repo).** The protocol that no financial regulator authored
+outweighs, by itself, every piece of open code written for the one that fifteen
+years of European payments law compelled into existence.
+
+### 🔴 The commercial fact that makes the split matter, and it is a legal one
+
+A **Clifford Chance** roundtable note (August 2026) argues that agent-initiated
+payments need **no new liability regime** — only *"application of existing
+**PISP** rules to a new authorisation mechanism."*
+
+**This KB had written `PISP` exactly ZERO times in ZERO of eight files before
+today**, and the open-source index cannot find the role either: `PISP in:name`
+returns **459** repositories and **0 of 8** head results is a payment-initiation
+service provider (they are Raspberry Pi tools — `pisper`, `pispeedtrap`,
+`pispy`, `pisponder`). ⇒ **The answer the lawyers give to the agentic-payments
+question is a role that neither this knowledge base nor GitHub's index can
+name.** That is the gap a studio is paid to close, and it is stated here as a
+gap rather than a capability.
+
+Beside it, the loss allocation that **is** settled points the other way: the
+**Visa Rules** edition of **18 April 2026** reportedly makes a cardholder
+answerable for an agent's actions *"as if the Cardholder initiated the
+Transaction"*, and the same rulebook is reported to contain **no dispute
+condition specific to an agent-initiated purchase**. **AP2 v0.2** (28 April
+2026) added *"Human Not Present"* payments and **moved to the FIDO Alliance**;
+AP2 itself puts dispute resolution **out of scope**. ⚠️ All four of those are
+**secondary-grade** — see the sourcing note in `intel/market.md`.
+
+### Verification method and the three instrument findings of this pass
+
+**First-hand, 2026-12-23.** `git ls-remote --symref --exit-code` for resolution;
+**`ls-tree` on a blobless `--no-checkout` clone** to enumerate the licence
+filename; `raw.githubusercontent.com` for the body; this KB's own cut
+(`agents/top.md`, pass 26 method, **1,020 B / `fe2a9817987f`**). Instrument and
+gates: `compose/code/p44-the-write-path/` — **17 gates, GREEN 17/17**, run
+before the commit.
+
+1. 🥇🥇🥇 **`44-R1` — THE ACRONYM-LENGTH FLOOR. A regulatory acronym shorter
+   than five characters cannot be used as a search probe, and the relationship
+   is monotone over five probes on one plane.**
+
+   | Probe | Chars | `total_count` | On plane | Who owns the namespace |
+   |---|---|---|---|---|
+   | `SCA in:name` | 3 | **687,953** | **0 of 6** | `scalability`, `scan`, `scalar`, `scala`, `scaler` |
+   | `VRP in:name` | 3 | **9,598** | **0 of 6** | Google **V**ulnerability **R**eward **P**rogram (1,715 ★), VR performance, Vehicle Routing Problem |
+   | `AISP in:name` | 4 | **2,458** | **0 of 8** | **AI**+`sp` — AI Image Signal Processing, `AiSpider`, `AISphereView` |
+   | `PISP in:name` | 4 | **459** | **0 of 8** | **Pi**+`sp` — Raspberry Pi tooling, every one of the top eight |
+   | `ASPSP in:name` | **5** | **33** | **4 of 6** | **nobody — the plane keeps it** |
+
+   📌 **The mechanism is not acronym-versus-acronym rivalry, which is what the
+   envelope sealed. It is RE-SEGMENTATION: the token is absorbed as a substring
+   of a longer ordinary word or brand.** `VRP` was predicted to be lost to the
+   Vehicle Routing Problem and is in fact lost to a **bug bounty programme**
+   first. **Fifth named noise species and the first that is PREDICTIVE rather
+   than descriptive** — `energy` c64 measured TOKENISATION, `enterprise` c65
+   SATURATION, `gaming` c59 OCCUPATION, pass 43 of this KB
+   SELF-DEVOURING-VOCABULARY, and none of those four tells you in advance
+   whether a given probe will work. **This one does, from the character count.**
+
+2. 🥇🥇 **`44-R2` — THE SAME DEFECT IS INSIDE THE LICENCE DETECTOR, and it is
+   worse than `gaming` recorded.** `gaming` c59's `2059g-R2` established that a
+   licence detector must read the **grant phrase**, not the title, because
+   canonical bodies exist that never name themselves. Adopting that rule here,
+   a gate asserted the title anchor would **MISS** an untitled MIT body. **It
+   does not miss. It FIRES — because the MIT grant contains the words `without
+   limitation`, and `LIMITATION` contains `MIT`.**
+   **A false positive reached by the wrong evidence is strictly worse than a
+   miss, because a miss is visible in the output and this is not.** The
+   expectation was corrected to the measured truth, the data was inspected
+   before the test was touched, and `family_by_title_wb` isolates the cause:
+   with word boundaries the anchor returns `UNKNOWN` and becomes an honest
+   miss again. ⇒ **`MIT` inside `LIMITATION` and `SCA` inside `SCALABILITY` are
+   ONE phenomenon.** This KB had been carrying them as two unrelated defects.
+
+3. 🥇🥇 **`44-R3` — CARRY-IN 4 IS ANSWERED, AND THE ANSWER IS *ONE-WAY*.**
+   Pass 43 verified the mechanism (84 words located) and left the
+   generalisation open: does stripping the APPENDIX make the Apache family
+   single-valued? Measured on three bodies, and the answer separates into two
+   cases that behave oppositely.
+
+   | Body | Raw | Cut | **Apache-cut** | APPENDIX marker |
+   |---|---|---|---|---|
+   | `OpenBankingToolkit/openbanking-aspsp` (canonical) | 11,357 | 10,056 / `bc84cb6435e7` | **9,007 / `f87b9863f290`** | present |
+   | `apache/fineract`, `LICENSE_RELEASE` — **EXTENDED** | **12,387** | 11,077 / `6e3ca7c96844` | **9,007 / `f87b9863f290`** ✅ **converges** | present |
+   | `petafuel/styx` — **MUTILATED** | 10,763 | 9,525 / `e95aadc7eaa9` | **9,525 / `e95aadc7eaa9`** 🔴 **no-op** | **absent** |
+
+   ⇒ **The strip reconciles a body that ADDS to the appendix and cannot
+   reconcile one that DELETES the appendix's header.** It is delimited by the
+   `APPENDIX:` line, so it can only remove what follows a marker that is there.
+   Fineract carries **1,030 raw bytes more** than canonical and lands **exactly**
+   on `9,007 / f87b9863f290`; styx carries 594 fewer, has no marker, and the
+   instrument does nothing at all. **So carry-in 4's generalisation holds in the
+   additive direction and fails in the subtractive one** — and the subtractive
+   case is the dangerous one, because `styx`'s Apache body is **missing text a
+   grant needs** while reading as healthy on every badge.
+   📌 **The anchor this pass chose for Apache-2.0 — the word `APPENDIX` — is
+   therefore the one part of the licence that projects actually delete.** The
+   replacement to test next is the warranty sentence, which nobody edits.
+   🥇 **And Fineract reproduces `energy` c64's finding exactly**: enumeration
+   found the Apache Software Foundation's own flagship shipping
+   **`APACHE_LICENSETEXT.md` as a 749-byte POINTER** (grant phrase absent,
+   title present — the anchors disagree) **with the real 12,387-byte grant at
+   `LICENSE_RELEASE`.** Two licence-shaped files, one of them not a grant.
+   **A guess list of any length picks the wrong one.**
+
+⚠️ **Cut MISSES, treated as findings per carry-in 7 and not retried silently.**
+Of fourteen MIT-family bodies read, **thirteen reach 1,020 B / `fe2a9817987f`
+from eleven distinct raw byte counts** (1,057 · 1,061 · 1,063 · 1,066 · 1,070
+×3 · 1,075 · 1,080 · 1,083 · 1,086 · 1,090 · 1,132). **One does not:
+`TBCBank/TBC.OpenBanking.Jws`, raw 1,124 → cut 1,063 B / `d81be8908a89`.** A modified or extended MIT grant,
+43 B over the constant, flagged rather than rounded. **This is the row a
+licence-badge reader would have passed clean.**
+
+⚠️ **`aws-samples/sample-agentic-serverless-payments` cuts to 796 B /
+`35fc34e76861`** — far below the constant, and **correctly**: it is **MIT-0**,
+MIT with the attribution clause removed. **The grant-phrase detector calls it
+MIT** (MIT-0 also says *"without restriction"*) **and only the cut separates
+them.** A limitation of this pass's own instrument, published beside its
+successes.
+
+⚠️ **A THIRD CC0 RENDITION.** Pass 43 recorded that CC0 circulates in variants
+inside a single owner — `sec-gov/oes` at **7,048 B** and `sec-gov/oh` at
+**6,669 B**. `sthamann/awesome-agentic-commerce` reads **7,049 B** →
+cut **6,886 B / `05d9f1a0af61`**. **Three renditions, three owners, one
+licence.** The pass-43 conclusion that no single constant can hold for CC0
+**reproduces, independently, on an unrelated plane**.
+
+⚠️ **Branches that are not `main` or `master`, recorded because a clone will
+otherwise silently take the wrong one:** `adorsys/xs2a` → **`support-22.x`**,
+`adorsys/XS2A-Sandbox` → **`support-14.x`**,
+`tuatarapl/polish-api-aspsp-mock` → **`develop`**.
+
+🥇 **`ARCH?` — THE NEW CELL, AND A CORRECTION TO THE NOMINATION THAT ASKED FOR
+IT.** `gaming` c59 nominated this cell fleet-wide and specified **HTML** as the
+channel, on the measured ground that `git ls-remote` and the licence bytes both
+report an archived repository as healthy. Both observations hold and **the
+conclusion does not: a third machine channel carries the flag.**
+`search/repositories` is not denied in this session and returns `archived`
+first-hand — **no HTML needed.** The cell is paid in the pass that received the
+nomination, and three archived rows were caught by it; they are listed in
+`verticals/solutions.md` and `repos/foundations.md` rather than recommended here.
+
+**Negative controls: 2 of 2 correctly DEAD** — `gmilano/control-inventado-pass44`
+and **`adorsys/xs2a-payment-initiation-core`**, the better control because the
+org is real, the name is plausible and the repository does not exist.
 
 ## Pass 43 (2026-12-19) — the consequence layer: five agentic artefacts, and that is all that exists
 

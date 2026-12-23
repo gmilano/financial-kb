@@ -1,13 +1,119 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-23 (pass 44)
+
+**Plane: THE WRITE PATH — payment initiation.** Sealed envelope `bbaf5ac80a54`,
+**14,541 B**, `2026-12-23T01:38:08Z`, written before the first search.
+**≈ 40 purpose-built on-plane repositories, ≈ 4,000 ★ between them** — and
+**75.7 % of that mass is one repository.**
+
+### 🔴 The two sealed instruments AGREED for the first time in three passes, and the agreement is worthless
+
+| Instrument | Frontier sealed (doubled) | Measured | Verdict |
+|---|---|---|---|
+| **COUNT** of on-plane repos | RICH ≥ 13 lenient / ≥ 25 demanding | **≈ 40** | ✅ **RICH at both frontiers** |
+| **MASS** in stars | RICH ≥ 1,000 lenient / ≥ 3,000 demanding | **≈ 4,000 ★** | ✅ **RICH at both frontiers** |
+
+The envelope named **COUNT** as the tie-break and it was not needed. 🔴 **But the
+mass instrument is degenerate on its own terms and more so than the case that
+caused the tie-break to exist: `bacen/pix-api` alone is 3,027 ★ = 75.7 % of the
+plane**, against pass 42's 48.0 %, which was already judged enough to make mass
+untrustworthy. ⇒ **The plane is RICH by count; its star mass is a statement
+about one repository in Brasília.** Recorded this way so that a later pass
+cannot cite "4,000 ★ of payment-initiation substrate" as if it were a tier.
+
+### 🥇🥇🥇 Three unlicensed repositories hold 3,188 ★ of Brazil's national payment infrastructure
+
+Enumerated with `ls-tree` over the whole tree at `HEAD` — **not** guessed from a
+filename list:
+
+| Repo | ★ | Tree entries | Licence |
+|---|---|---|---|
+| https://github.com/bacen/pix-api | **3,027** | 5 | 🔴 **NO LICENCE FILE** |
+| https://github.com/OpenBanking-Brasil/mock-api | 91 | 8 | 🔴 **NO LICENCE FILE** |
+| https://github.com/OpenBanking-Brasil/specs-seguranca | 70 | 35 | 🔴 **NO LICENCE FILE** |
+
+**The specification that 150 million people's payments run through, the mock API
+the conformance process depends on, and the security specs beside it — none of
+the three grants anything.** In every prior plane this KB has measured, the
+unlicensed artefacts were hobby repositories. **Here they are the national
+standard**, and the eight MIT SDKs built on top of them ship clean grants of
+their own that say nothing about the spec they encode.
+
+### 🥇🥇 The EMEA substrate: three unrelated orgs shipping ONE byte-identical AGPL file
+
+`adorsys/xs2a` (154 ★), `adorsys/XS2A-Sandbox` (81 ★) and `bankproxy/bankproxy`
+(10 ★) all carry **34,523 B → cut 33,449 B / `beb168f408de`**. **245 ★ of
+copyleft against 62 ★ of permissive on the European write path.** ⇒ **There is
+no permissive reference implementation of European payment initiation** —
+📌 the **second independent reproduction**, on an unrelated plane, of pass 39's
+tokenised-securities law that *the reference implementation of a regulated
+European instrument is copyleft while its periphery is permissive*.
+
+### 🔴 The `ARCH?` cell caught three on its first outing — and corrected the nomination that asked for it
+
+| Repo | ★ | Licence (clean by bytes) | Status |
+|---|---|---|---|
+| https://github.com/mateusjunges/laravel-pix | **115** | MIT → cut **1,020 / `fe2a9817987f`** | **ARCHIVED**, last push 2021-12-14 |
+| https://github.com/apiplaybook/open-banking-brasil | 39 | MIT at **`LICENCE`** (British spelling) → cut 1,020 | **ARCHIVED** |
+| https://github.com/apigee/openbanking-br | 22 | Apache-2.0 canonical, 11,357 → 10,056 | **ARCHIVED** — Google/Apigee's reference implementation of Open Banking for Brazil |
+
+All three resolve under `ls-remote` and read clean permissive grants. **Every
+machine channel this KB used before today printed them as healthy.** `gaming`
+c59 nominated this cell fleet-wide and specified **HTML** as the channel;
+**measured here, `search/repositories` carries `archived` first-hand and is not
+denied — the cell costs one API field, not a page fetch.** Nomination paid and
+premise corrected in the same pass.
+
+### Noise and index-collision probes `#449`–`#456`
+
+Numbered from **`max(shared field 448, this KB's local maximum 401) + 1`**.
+⚠️ **The shared `noise_series_next` in `rotation.json` was 448 while this KB's
+own local maximum was 401 — an offset of 47 in the opposite direction to pass
+43's (shared 395 vs local 293).** Not averaged, not silently corrected; the
+field is set to **456** and `noise_series_by_industry.financial` to **456**.
+
+| # | Probe | `total_count` | On plane | Occupant |
+|---|---|---|---|---|
+| `#449` | `SCA in:name` | 687,953 | 0 of 6 | `scalability`, `scan`, `scalar`, `scala`, `scaler` |
+| `#450` | `VRP in:name` | 9,598 | 0 of 6 | Google Vulnerability Reward Program, VR perf, Vehicle Routing |
+| `#451` | `AISP in:name` | 2,458 | 0 of 8 | AI Image Signal Processing, `AiSpider` |
+| `#452` | `PISP in:name` | 459 | 0 of 8 | Raspberry Pi tooling, all eight |
+| `#453` | `FAPI in:name` | 1,389 | 0 of 7 | 🥇 Chinese **发票 `fapiao`** (invoice) — a cross-language absorption |
+| `#454` | `ASPSP in:name` | **33** | **4 of 6** | **nobody** |
+| `#455` | `variable recurring payments` | **9** | 0 of 8 | WooCommerce / CiviCRM subscription plugins |
+| `#456` | `payment initiation agent created:>2026-11-01` | **0** | — | **empty — the only probe this pass that returned nothing at all** |
+
+🥇 **`#453` is the prettiest and the most on-topic: `FAPI` — the Financial-grade
+API profile that secures every Open Banking deployment on earth — is devoured by
+the romanisation of the Chinese word for INVOICE.** A financial term eaten by a
+financial term in another language.
+
+### Negative controls
+
+**2 of 2 correctly DEAD**: `gmilano/control-inventado-pass44`, and
+**`adorsys/xs2a-payment-initiation-core`** — the better control, because the org
+is real, the name is entirely plausible and the repository does not exist.
+
+### Channels, counted separately and never pooled
+
+- **`gh api repos/{owner}/{repo}`: 403 on 2 of 2, 27th consecutive pass.** The
+  refusal names `add_repo` as the remedy — **a per-repository scope check, not a
+  rate limit.** It has never varied.
+- **Primary normative hosts: 5 of 5 `connect_rejected, HTTP 403`; 0
+  `ENOTFOUND`.** `openbanking.org.uk`, `berlin-group.org`, `bcb.gov.br`,
+  `npci.org.in`, `eur-lex.europa.eu`. **No primary text was read this pass.**
+- **Working:** `search/repositories`, `git ls-remote --symref --exit-code`,
+  blobless `git clone --no-checkout` + `ls-tree`, `raw.githubusercontent.com`.
 
 ## 2026-12-19 (pass 43)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Financial Services AI — Market Intelligence
@@ -2200,6 +2200,84 @@ with no open starting point to fork and no incumbent to displace.** Note the
 honest counterweight: a plane this empty in the world's largest capital market
 is weak evidence of demand, and `3043-R1` suggests why — a penalty is one
 filer's liability, so nobody publishes the solver.
+
+
+#### Pass 44 (2026-12-23) — the write path: North America is the one region with NO write-path mandate, and its only open-banking rule is a READ rule that a court has enjoined
+
+> Plane: **payment initiation**. Sealed envelope `bbaf5ac80a54`, 14,541 B,
+> `2026-12-23T01:38:08Z`. ⚠️ **Every legal statement in this block is
+> secondary-grade**: 5 of 5 primary hosts were refused
+> (`connect_rejected, HTTP 403`; **0 `ENOTFOUND`**, counted separately), and
+> `sec.gov`, `openbanking.org.uk`, `berlin-group.org`, `bcb.gov.br`,
+> `npci.org.in` and `eur-lex.europa.eu` were **not read**. Code facts
+> (licences, stars, archived flags, branches) are **first-hand**.
+
+**The regulatory position, as reported.** The CFPB's **Section 1033** personal
+financial data rule is **enjoined, not repealed** — a Kentucky federal court
+barred the CFPB from enforcing it in **October 2025** while the agency
+reconsiders. The **April 2026** first compliance date (largest providers) passed
+**without enforcement**; the published schedule running to **April 2030** for the
+smallest is stayed. The CFPB sent a proposed revision to **OMB/OIRA on
+2026-08-04**, and as of late November 2026 **nothing amending Part 1033 had been
+published in the Federal Register**; one source expects no final rule before
+2027. Because the injunction binds only the CFPB, commentators note **state
+attorneys general** could in principle act, and **New York has introduced its own
+open-banking bills**.
+
+🔴🔴 **The finding, and it is structural rather than topical: §1033 is a DATA
+ACCESS rule. It is about reading an account, not about initiating a payment from
+one. So the United States does not have a stayed write-path mandate — it has no
+write-path mandate at all, and the read-path rule it does have is enjoined.**
+Every other region in this file has a compelled, consultable, write-capable bank
+endpoint; North America's "pay by bank" runs on **private network rules and
+commercial agreements**, not on a statutory access right.
+
+**What that predicts, and the prediction is confirmed in the same pass:** the
+North American row of `verticals/solutions.md` is **empty**. There is no US
+write-path platform to fork, because there is no US write-path interface to
+build against. ⇒ **This is an informed gap, not a search failure**, and it is the
+cleanest instance this KB has measured of open supply following a *legal object*
+rather than a market size: the largest financial market on earth contributes
+approximately nothing to the open tier of the plane.
+
+**Where the liability actually sits, as reported.** In the absence of a statutory
+write path, the allocation for agent-initiated payments comes from **card network
+rules**: the **Visa Rules** edition of **18 April 2026** is reported to make a
+cardholder answerable for an agent's actions *"as if the Cardholder initiated
+the Transaction"*, and the same rulebook is reported to contain **no dispute
+condition specific to an agent-initiated purchase** — such disputes run through
+the existing card-not-present process. **Regulation E** is reported not to treat
+a transfer as unauthorised where the consumer gave the access device to the
+person who initiated it, until permission is revoked; **neither Regulation E nor
+Regulation Z addresses an agent exceeding its mandate**, and one review found
+**no CFPB or FTC guidance on agent-initiated payments**. ⚠️ Reported, not
+confirmed — the Visa rulebook was not read.
+
+📌 **Commercial reading for a North America engagement.** The write path here is
+a **contract problem, not an API problem**. A studio cannot sell "build to the
+mandated interface" because there is none; it can sell **the policy layer that
+the card rules leave to the account holder** — spend ceilings, revocation,
+per-agent mandates and an audit trail that survives a dispute in which the
+cardholder is presumed responsible. **That is the inverse of the EMEA engagement
+shape in the next section**, where the interface is specified and the liability
+split is being legislated.
+
+**Adoption, as reported (unchanged in kind from pass 43, re-verified).** Cambridge
+CCAF's April 2026 report: **81 %** of surveyed financial-services firms adopting
+AI at some level, fintechs ahead of incumbents, industry ahead of regulators.
+Deloitte's March 2026 survey puts **at least moderate agentic AI adoption in
+financial services at 21 %**, *below* the cross-industry pattern. **FINOS Common
+Controls for AI Services** continues to be the named industry-coordination
+vehicle (Citi, Morgan Stanley, Bank of America) — **reported, not read**
+(`3043-G1`, carried forward for a second pass).
+
+**Open supply measured this pass, first-hand:** **zero** class-B (bank-side) and
+**zero** class-D (consent/mandate) artefacts addressed to a US scheme. The only
+North America-domiciled artefacts on the plane are
+`aws-samples/sample-agentic-serverless-payments` (**MIT-0**, 947 → cut
+**796 B / `35fc34e76861`**, 12 ★) and Google's `a2a-x402` (**Apache-2.0**
+canonical, 574 ★) — **both on the UNREGULATED agentic rails, neither touching a
+bank account.**
 
 ### EMEA
 
@@ -4644,6 +4722,110 @@ nobody enjoys. ⚠️ Honest constraint: the code is bound to GOV.UK Design Syst
 patterns and Companies House internal services, so outside the UK **take the
 state machine, not the repository.**
 
+
+#### Pass 44 (2026-12-23) — the write path: PSD3/PSR was adopted eight days ago, the interface it specifies is a DASHBOARD, and the open tier for the current regime is one AGPL file shipped by three orgs
+
+> Plane: **payment initiation**. Sealed envelope `bbaf5ac80a54`. ⚠️ **Legal
+> statements secondary-grade**: `berlin-group.org`, `eur-lex.europa.eu` and
+> `openbanking.org.uk` all returned `connect_rejected, HTTP 403`. **No primary
+> text read.** Code facts first-hand.
+
+**The regulatory position, and the dates CONFLICT — printed both ways rather
+than reconciled.** Sources agree the trilogue is over and that **PSD3 and the
+PSR have been formally adopted**, with only signature and Official Journal
+publication outstanding. On the sequence they disagree:
+
+| Reported step | Date | Source grade |
+|---|---|---|
+| Council final compromise texts published | **2026-04-23** | trade/legal commentary |
+| Parliament ECON committee approval, early second reading | **2026-05-05** | trade/legal commentary |
+| Parliament adoption at second reading | **2026-12-15** | two independent law-firm notes |
+| 🔴 **Conflicting:** Council first-reading position adopted | **2026-10-29** | one tracker — **does not fit the April texts above** |
+
+**Application**: a **21-month** clock from entry into force (20 days after OJ
+publication) points to roughly **late 2028** assuming early-2027 publication.
+⇒ **The EU has just finished legislating a write path that does not bind for
+about two more years.**
+
+🥇🥇🥇 **THE CONVERGENCE, AND IT IS THIS PASS'S SHARPEST CROSS-REGION FINDING.
+Under the PSR, PISPs are reported to access accounts THROUGH A DASHBOARD rather
+than through bilateral ASPSP connections. Independently, India's NPCI is
+reported to be building a centralised API so that every UPI app can display a
+user's entire list of active e-mandates in ONE UNIFIED DASHBOARD.** Two regions,
+no shared instrument, no shared legal tradition — **Europe arriving by
+regulation and India by scheme API — converge on the same object: a single
+consent surface that the payer can see and revoke in one place.** Neither region
+copied the other, and the same shape appears in neither the UK nor Brazil.
+📌 **For a studio this is the reusable component of the decade on this plane**:
+one consent-dashboard abstraction with a per-scheme adapter covers the EU's
+future statutory requirement and India's live scheme requirement. The full
+cross-region treatment is in the **Global / cross-region** section below.
+
+**Capital and scope, as reported:** initial capital for payment initiation
+remains **EUR 50,000**, unchanged from PSD2.
+
+**The UK, measured separately because it is no longer the same regime.**
+**Commercial VRP went live on 2026-06-02** — Wave 1 of the **UK Payments
+Initiative (UKPI)**, an industry-owned company **incorporated December 2025** and
+backed by **31 founding firms**. Wave 1 is deliberately narrow: energy, utilities
+and telecoms, regulated financial services, e-money institutions, government and
+registered charities. **Wave 2 — general e-commerce and subscriptions — has no
+settled date**: one source says H2 2026, another says 2027. **Sweeping VRP** is
+older and separate, available since 2022 under the CMA's open-banking remedies;
+VRPs are reported at about **16 % of open banking payments**, overwhelmingly
+sweeping rather than commercial. ⚠️ Reported; `openbanking.org.uk` refused.
+
+🔴🔴 **AND HERE IS THE MEASUREMENT THAT MATTERS: the UK's commercial write path
+went LIVE this year and its open tier is FOUR repositories with ZERO stars
+between them.** `open banking uk payment initiation api` → `total_count: 4`:
+`api-evangelist/open-banking-uk`, `api-evangelist/bud-co`,
+`api-evangelist/yapily` — all three third-party **API profiles**, not clients —
+and `Velocity-BPA/n8n-nodes-truelayer` (`NOASSERTION`). `variable recurring
+payments` → `total_count: 9`, **0 of 8 heads on plane** (WooCommerce and CiviCRM
+subscription plugins; the nearest,
+`mattwire/uk.co.mjwconsult.variablerecurpayments`, is **archived since 2019**).
+
+**The open tier for the CURRENT European regime, first-hand and read by bytes.**
+
+| Repo | ★ | Licence (BY BYTES) | `ARCH?` | Branch | Class |
+|---|---|---|---|---|---|
+| `adorsys/xs2a` | **154** | 🔴 **AGPL-3.0**, 34,523 → cut **33,449 / `beb168f408de`** | F | **`support-22.x`** | B/C |
+| `adorsys/XS2A-Sandbox` | 81 | 🔴 **AGPL-3.0**, byte-identical | F | **`support-14.x`** | E |
+| `openbankingproject-ch/obp-apis` | 31 | ⚠️ **CC-BY-4.0** badge; 17,068 B read, **matches no software grant phrase** | F | `master` | A |
+| `petafuel/styx` | 22 | ⚠️ **Apache-2.0 with the APPENDIX ABSENT**, 10,763 → 9,525 / `e95aadc7eaa9` | F | `main` | C |
+| `TBCBank/TBC.OpenBanking.Jws` | 16 | ⚠️ **MIT, NON-CANONICAL** — 1,124 → **1,063 / `d81be8908a89`** | F | `master` | A/C |
+| `bankproxy/bankproxy` | 10 | 🔴 **AGPL-3.0**, byte-identical to `xs2a` | F | `main` | C |
+| `diegojfer/js-nextgen-psd2` | 8 | **MIT** → cut **1,020 / `fe2a9817987f`** ✓ | F | `master` | C |
+| `OpenBankingToolkit/openbanking-aspsp` | 8 | **Apache-2.0** canonical, 11,357 → 10,056 | F | `master` | **B** |
+| `tuatarapl/polish-api-aspsp-mock` | 2 | **MIT** at `LICENSE.md` → cut **1,020** ✓ | F | **`develop`** | E |
+
+🔴 **245 ★ of AGPL-3.0 against 62 ★ of permissive, and the three AGPL bodies are
+BYTE-IDENTICAL.** Three unrelated organisations shipping one 34,523-byte file.
+⇒ **There is no permissive reference implementation of European payment
+initiation**, and a payment initiation service is network-served by definition —
+**the exact deployment shape the AGPL's network clause exists for.**
+📌 **Second independent reproduction of pass 39's law** (T-REX GPL-3.0 /
+CMTAT MPL-2.0): *the reference implementation of a regulated European instrument
+is copyleft while its periphery is permissive.* **Two planes, two instruments,
+same shape.**
+
+**Adoption, as reported.** AWS/Celent: **67 % of EMEA banks** planning
+customer-facing generative AI services in 2026. Cambridge CCAF across 628
+institutions and 151 jurisdictions: industry ahead of regulators, fintechs ahead
+of incumbents **47 % to 30 %** on advanced adoption. **Data privacy is the top
+perceived AI risk at 73 %** across all stakeholder groups. The **Digital Omnibus,
+Regulation (EU) 2026/1744**, postpones Annex III high-risk obligations to
+**2027-12-02** (`3042-G2` — **reported, not confirmed**, now in its third pass).
+**Deregulation is expected to gain momentum in 2026** (Baker McKenzie).
+
+**Commercial reading for an EMEA engagement.** The interface is specified and the
+liability split is being legislated, so the sellable work is **conformance and
+migration**: build against the current XS2A surface while designing for the PSR
+dashboard, and **do it on `styx` + `openbanking-aspsp` (30 ★ permissive) rather
+than on `xs2a` + `XS2A-Sandbox` (235 ★ AGPL)** unless the client accepts source
+disclosure over a network service. **That sentence is the whole licence advisory
+and it should be said before the architecture is drawn.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -7019,6 +7201,96 @@ for statutory interest plus damages. ⚠️ Constraint: both are one-author
 repositories with no stars, so treat them as **specifications with working code
 attached**, not as dependencies.
 
+
+#### Pass 44 (2026-12-23) — the write path: APAC owns the ONLY recurring-mandate tier in open source, it is entirely Indian, and five of its seven artefacts exist to handle FAILURE
+
+> Plane: **payment initiation**. Sealed envelope `bbaf5ac80a54`. ⚠️ **Legal and
+> volume statements secondary-grade** — `npci.org.in` returned
+> `connect_rejected, HTTP 403` and **no NPCI publication was read**. Code facts
+> first-hand.
+
+**The scheme, as reported.** **UPI AutoPay** is India's recurring-mandate
+instrument, and the reported volumes are the largest numbers on this plane
+anywhere in the world:
+
+| Period | Top-10 banks, UPI e-mandate transactions | Year-earlier | Multiple |
+|---|---|---|---|
+| **July 2026** | **~1.80 bn** | 585 mn | **~3.1×** |
+| May 2026 | ~1.60 bn | 577 mn | ~2.8× |
+| November 2025 | ~926 mn | 530.5 mn (Nov 2024) | ~1.7× |
+
+🔴 **And one report states that around 70 % FAIL**, predominantly because funds
+are not present at the instant the mandate fires. Regulators are reported to
+have asked NPCI to examine complaints about **incorrect or unauthorised
+deductions** and **difficulty cancelling** recurring mandates. ⚠️ All figures are
+secondary coverage of NPCI data; the primary host is refused here.
+
+**Two reported scheme developments, both unlaunched:**
+1. **Mandate PORTABILITY** — moving an eligible mandate between UPI apps without
+   cancelling and recreating it, extended also to **merchant-side** portability
+   between payment service providers. **No launch date; eligibility criteria
+   unspecified.**
+2. **A unified e-mandate DASHBOARD** — a centralised API letting every
+   third-party UPI app display a user's entire list of active mandates in one
+   place. 🥇 **This is the same object the EU's PSR is reported to require of
+   PISPs, reached independently** — see the Global / cross-region section.
+
+🥇🥇🥇 **THE OPEN TIER TRACKS THE SCHEME EXACTLY, AND IT IS THE ONLY CLASS-D
+TIER ON EARTH.** The sealed envelope declared `44-P3` a **losable line**: that the
+recurring write would be barer than the one-off write by ≥ 10 repositories, with
+a floor that **the line is lost outright if class D reaches 5**. **It reached
+seven. The line is lost** — and **the envelope expected the loss to come from UK
+commercial VRP, which went live 2026-06-02 and whose open tier is nine
+repositories with zero on plane.** The loss came from India.
+
+| Repo | ★ | Licence (BY BYTES) | Created | What it does |
+|---|---|---|---|---|
+| `wangshen233/upi-zero-link` | **73** | **MIT**, 1,083 → cut **1,020 / `fe2a9817987f`** ✓ | 2026 | ₹0 AutoPay **mandate link extractor, protocol-level, no browser** |
+| `Exohubb/mandateops` | 1 | **MIT**, 1,080 → cut **1,020** ✓ | 2026-09 | *"AI-assisted UPI AutoPay **Mandate Retry Sequencer**"* |
+| `AyishikD/PayP` | 1 | 🔴 **GPL-3.0**, 35,149 → cut **34,042 / `ebd05ddbbfe1`** | 2026-10 | Transfers, **AutoPay mandates**, row-locked balances |
+| `Kiran460309/ai-revenue-recovery` | 1 | 🔴 **NO LICENCE FILE** (`ls-tree`: 8) | 2026-12 | *"Autonomous, Policy-Bounded Recurring Billing Recovery Engine for India's 850M+ UPI AutoPay"* |
+| `shraddha-1210/avirata` | 1 | 🔴 **NO LICENCE FILE** (`ls-tree`: 20) | 2026-09 | *"**Silent Mandate Death** Recovery Agent"* |
+| `AdityaWagh19/Aegis` | 1 | no badge (bytes unread) | 2026-09 | Recovery for **failed Razorpay UPI AutoPay** mandates |
+| `Yashvbhasme/AutoPaise` | 0 | no badge (bytes unread) | 2026-06 | AutoPay Mandate Management Platform |
+
+📌 **FIVE OF THE SEVEN EXIST TO HANDLE A MANDATE THAT ALREADY FAILED, AND FOUR OF
+THOSE FIVE CALL THEMSELVES AGENTS.** ⇒ **The world's only open recurring-write
+tier is not an initiation tier. It is a failure-recovery tier** — which is
+precisely what a 3× volume increase against a ~70 % failure rate would produce.
+**The market did not need code to start a mandate (the bank app does that); it
+needed code to rescue one.**
+
+🔴 **The licence picture is poor and is stated rather than smoothed: 2 of 7 clean
+MIT, 1 GPL-3.0, 2 with no licence file at all, 2 unread.** Six of seven were
+created **September–December 2026**. **Globant should read this tier as a demand
+signal, not as dependable substrate** — the only two rows safe to build on are
+`upi-zero-link` and `mandateops`.
+
+**Regulation of AI itself, as reported, unchanged in kind from pass 43:**
+South Korea's **Basic Act on AI** (January 2026) is described as the region's
+first comprehensive legally binding AI statute; **MAS** will require key
+financial institutions to run **AI-assisted red teaming** on critical
+internet-facing systems **from 2026-07-01**; **Hong Kong** has issued a
+discussion paper on **agentic AI governance in banking** and **Taiwan's FSC** ran
+a 30-day consultation on secure agentic AI use; the **Philippines** has a
+proposed AI Regulation Act creating a National AI Commission. **Little explicit
+private-sector regulation targets agentic AI directly in major APAC markets.**
+Adoption: FNZ/ThoughtLab put APAC as the most mature region for AI in wealth and
+asset management (generative AI among APAC leaders projected 43 % → 75 % over
+three years; **agentic 11 % → 22 %**); **Taiwan's FSC survey of 383 institutions
+puts overall adoption at 43 %, with domestic banks at 87 %**; ComplyAdvantage
+reports **54 %** of APAC firms with a fully established AI assurance programme
+against **59 %** globally. ⚠️ Vendor and consultancy surveys, not comparable
+across studies.
+
+**Commercial reading for an APAC engagement.** The sellable artefact is the
+**mandate lifecycle**: pre-flight balance checks, retry scheduling against the
+scheme's rules, revocation, and an audit trail that answers the regulator's two
+named complaints (unauthorised deduction, failure to cancel). **Seven teams built
+a piece of this in four months and none of them built it on a licence a client
+can take.** That is a build-not-fork engagement, and the reason is in the licence
+column, not the star column.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -9365,6 +9637,105 @@ damaged — and implement against `olejnikk/bizdays` (JVM, clean MIT),
 also computes exact interest) or `igorgbr/bizdays` (Elixir, clean MIT, ships the
 same ANBIMA calendar).
 
+
+#### Pass 44 (2026-12-23) — the write path: Brazil runs the richest recurring write path in the Americas and publishes its specification with NO LICENCE AT ALL
+
+> Plane: **payment initiation**. Sealed envelope `bbaf5ac80a54`. ⚠️ **Legal and
+> volume statements secondary-grade** — `bcb.gov.br` returned
+> `connect_rejected, HTTP 403`; the BCB's own **Pix Automático FAQ PDF** exists
+> and **was not read**. Code facts first-hand.
+
+**The scheme, as reported, with a date conflict printed both ways.**
+**Pix Automático** is the recurring-debit modality of the Pix arrangement: the
+payer gives a **single authorisation inside their own bank's app**, fixing the
+receiver, a **maximum amount** and a **periodicity**, after which charges run
+without further manual approval.
+
+| Reported fact | Value | Conflict |
+|---|---|---|
+| In operation since | **June 2025** | 🔴 another source says the BCB announced release on **2026-03-05** — **not reconciled** |
+| Q2 2026 volume | **R$ 3.5 bn across 9.5 mn transactions** | blog citing BCB data, not the BCB |
+| Receivers | ~1,000 (end 2025) → **14,000 (August 2026)** | same source |
+| Receiver eligibility | **CNPJ active ≥ 6 months**; natural persons may **pay only** | BCB FAQ, quoted secondhand |
+| Addressing | uses the receiver's **bank details, not Pix keys**; periodic payments to a Pix key must use **Pix Agendado recorrente** | BCB FAQ, secondhand |
+| Salary accounts | usable for Pix Automático from **2027-07-01** | single regional outlet |
+
+🥇 **Structurally, Pix Automático is the LATAM analogue of UPI AutoPay and of UK
+commercial VRP, and it is the only one of the three with published volume
+figures.** It is also the only one whose consent object is **capped by the payer
+in advance** (maximum amount + periodicity set at authorisation), which is a
+materially different consent design from the UK's and from the EU's.
+
+🔴🔴🔴 **AND HERE IS THE FINDING OF THE PASS FOR THIS REGION: three repositories
+holding 3,188 ★ of Brazilian national payment infrastructure carry NO LICENCE
+FILE.** Enumerated with `ls-tree` over the whole tree at `HEAD`, not guessed:
+
+| Repo | ★ | Tree entries | Licence |
+|---|---|---|---|
+| https://github.com/bacen/pix-api | **3,027** | **5** | 🔴 **NO LICENCE FILE** |
+| https://github.com/OpenBanking-Brasil/mock-api | 91 | 8 | 🔴 **NO LICENCE FILE** |
+| https://github.com/OpenBanking-Brasil/specs-seguranca | 70 | 35 | 🔴 **NO LICENCE FILE** |
+
+**`bacen/pix-api` is the most-starred payment-initiation artefact on earth by
+roughly 20×, it is published by the Banco Central do Brasil, and it grants
+nothing.** Not `NOASSERTION`, not a custom licence, not a government dedication —
+**no file.** The `mock-api` that the Brazilian conformance process depends on and
+the security specifications beside it are in the same state. 📌 **In every prior
+plane this KB has measured, the unlicensed artefacts were hobby repositories.
+Here they are the national standard**, and the eight MIT SDKs built on top ship
+clean grants of their own that say nothing whatever about the specification they
+encode. ⇒ **This is the largest unpriced legal exposure on the plane and nobody
+downstream is flagging it.**
+
+**The LATAM open tier, first-hand.** It is the deepest on the plane by count:
+
+| Repo | ★ | Licence (BY BYTES) | `ARCH?` | Class |
+|---|---|---|---|---|
+| `bacen/pix-api` | **3,027** | 🔴 **none** | F | A |
+| `mateusjunges/laravel-pix` | **115** | **MIT** → cut **1,020 / `fe2a9817987f`** ✓ | 🔴 **T — ARCHIVED** | C |
+| `OpenBanking-Brasil/mock-api` | 91 | 🔴 **none** | F | E |
+| `gerencianet/gn-api-sdk-php` | 86 | MIT badge | F | C |
+| `OpenBanking-Brasil/specs-seguranca` | 70 | 🔴 **none** | F | A |
+| `apiplaybook/open-banking-brasil` | 39 | **MIT** at **`LICENCE`** → cut **1,020** ✓ | 🔴 **T — ARCHIVED** | E |
+| **`douglac/banco-mcp`** | **38** | **MIT**, 1,066 → cut **1,020** ✓ | F | **C · the agent layer** |
+| `efipay/sdk-php-apis-efi` + 5 siblings | 82 total | MIT badges | F | C |
+| `apigee/openbanking-br` | 22 | **Apache-2.0** canonical | 🔴 **T — ARCHIVED** | E |
+| `ranierimazili/o2b2-auth-server` | 10 | **MIT**, 1,070 → cut **1,020** ✓ | F | **B** |
+
+🥇 **`44-P6` HIT, fourth independent reproduction: the English census cannot see
+this tier.** `pix iniciacao pagamento` returns **7** results — the entire
+**Efí Pay SDK family** in PHP, Python, Dart, Java, Ruby and .NET — and
+**`gerencianet/gn-api-sdk-php` (86 ★) and `douglac/banco-mcp` (38 ★) are
+invisible to every English query run this pass.** `banco-mcp` is the
+**most-starred agentic artefact anywhere on the regulated write path**, in any
+region, and it is reachable only in Portuguese. **Fourth reproduction across
+three KBs; the rule that a census must run in the language of the market is no
+longer provisional.**
+
+🔴 **Three of the region's most-starred artefacts are ARCHIVED**, including
+**Google/Apigee's reference implementation of Open Banking for Brazil** — a major
+vendor's reference for a live national scheme, frozen, reading clean Apache-2.0
+by bytes on every machine channel this KB used before today.
+
+**Regulation and adoption, as reported.** Mexico still has **no AI-specific
+financial rule**; authorities are increasingly scrutinising model governance,
+explainability and bias under general risk-management and consumer-protection
+standards (Chambers). **Finnovista** reports Mexico's adoption rising **60 %
+(2025) → 77 % (2026)**, Colombia at 66 % (2025). **Evident's AI Index for LATAM**
+ranks 20 major banks on four pillars. The Cambridge CCAF report carries an **IDB**
+section on AI for supervision in Latin America. **Fragmented regulation remains
+the named regional barrier**, alongside infrastructure gaps and talent retention.
+⚠️ Vendor- and survey-grade.
+
+**Commercial reading for a LATAM engagement.** Brazil is the only market on this
+plane where **bank, spec, mock, auth server and an MCP agent layer all exist in
+the open**, so it is the cheapest place on earth to build a working
+payment-initiation demonstrator. **Two caveats decide the engagement**: the
+specification underneath it grants nothing, so **redistribution of spec-derived
+artefacts needs legal sign-off, not an engineer's judgement**; and three of the
+best-known building blocks are archived, so **the `ARCH?` column must be read
+before the ★ column.**
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -11619,6 +11990,120 @@ consecutive pass** — and recorded more precisely than before: the message is
 *"GitHub access to this repository is not enabled for this session"*, a
 **per-repository scope check that names `add_repo` as the remedy**. It is not,
 and has never been, a rate limit.
+
+
+#### Pass 44 (2026-12-23) — the write path: the cross-region law is that COMPULSION does not create an open tier, and the hypothesis this KB retired as settled beats the one that replaced it
+
+> Plane: **payment initiation**. Sealed envelope `bbaf5ac80a54`, 14,541 B,
+> `2026-12-23T01:38:08Z`, `cmp`-verified byte-identical at close.
+
+### 🥇🥇🥇 The law, stated as a single sentence
+
+**Compulsion by law does not create an open tier. Callability without
+authorisation does.**
+
+The sealed envelope attacked `3043-R1` — *the open tier measures REUSABILITY,
+not openness* — **in its strong form**, and published the prediction that rule
+makes: the regulated write path is a mandatory, consultable, write-capable
+service that **every** bank in a market is compelled to expose, with an identical
+spec across all of them, asked about **many** accounts by **many** parties. By
+`3043-R1` that is maximal reusability, so the tier should be the richest surface
+in finance. **It is not.** Measured:
+
+| Surface | Head artefact | ★ | Licence | Callable by |
+|---|---|---|---|---|
+| **Unregulated agentic rails** | `x402-foundation/x402` | **6,882** | **Apache-2.0** | **anyone with an HTTP client** |
+| Regulated bank write path — *code* | `adorsys/xs2a` | 154 | 🔴 AGPL-3.0 | **a licensed PISP only** |
+| Regulated bank write path — UK, live since 2026-06-02 | 4 repos | **0** | — | a licensed PISP only |
+
+**`x402` alone outweighs the entire regulated write-path open tier**, whose
+≈ 4,000 ★ is **75.7 % one unlicensed central-bank specification**.
+
+⇒ **`3043-R1` IS REFUTED IN ITS STRONG FORM, AND ITS OWN ANCESTOR BEATS IT.**
+**H-E — "the open tier tracks permissionless access" — had survived four planes
+and been set aside as settled; the envelope explicitly declined to re-attack
+it.** It predicts the measured split exactly. You cannot call a PISP endpoint at
+all without an FCA or BaFin authorisation, which makes the regulated write path
+**the least permissionless surface in finance**, while x402 is an HTTP header.
+📌 **The correction to carry forward: `3043-R1` is not wrong, it is
+INCOMPLETE — reusability is necessary and permissionless callability is the
+gate. A shared question asked by many parties builds no tier if the asking
+requires a licence.** `3043-R1` keeps the weak form; H-E is restored as the
+binding constraint. **A retired hypothesis beating its replacement is a first
+for this KB and the reason the envelope's refusal to re-attack it is recorded as
+a defect below.**
+
+### 🥇🥇🥇 The convergence: two regions, no shared instrument, one object — A DASHBOARD
+
+| Region | Instrument | The object | Status |
+|---|---|---|---|
+| **EMEA** | **PSR** (adopted, Parliament 2nd reading reported **2026-12-15**) | PISPs access accounts **through a dashboard**, not bilateral ASPSP connections | **binds ~late 2028** |
+| **APAC** | **NPCI scheme API** (reported, unlaunched) | A centralised API so **every** UPI app shows a user's **entire list of active e-mandates in one unified dashboard** | reported plan, **no date** |
+| **LATAM** | Pix Automático | consent **capped by the payer at authorisation** (max amount + periodicity) — **no dashboard** | **live**, volumes published |
+| **North America** | — | **no write-path mandate exists**; §1033 is a READ rule and is **enjoined** | — |
+
+**Europe arrives at the consent dashboard by regulation and India by scheme
+API. Neither copied the other; the UK and Brazil reach neither.** 📌 **This is
+the single most reusable component on the plane**: one consent-dashboard
+abstraction with a per-scheme adapter satisfies a future EU statutory
+requirement and a live Indian scheme requirement, and there is **no open-source
+implementation of it in either region.** Class D is **entirely Indian and
+entirely failure-recovery**; class D for Europe is **empty**.
+
+### The regional asymmetry of this plane, in one table
+
+| Region | Write path mandated? | Live? | Open tier | Licence head | Class D |
+|---|---|---|---|---|---|
+| **North America** | 🔴 **no** (read-only rule, enjoined) | — | **~0 on-bank** | MIT-0 / Apache on **crypto rails only** | **0** |
+| **EMEA** | ✅ yes (PSD2 now, PSR ~2028) | ✅ yes | 9 repos, **307 ★** | 🔴 **AGPL-3.0** (245 of 307 ★) | **0** |
+| **UK** | ✅ yes (cVRP Wave 1) | ✅ **2026-06-02** | **4 repos, 0 ★** | — | **0** |
+| **APAC** | ✅ scheme-level (UPI AutoPay) | ✅ yes, **~1.8 bn/mo** | **7 repos** | ⚠️ 2 MIT, 1 GPL, 2 **unlicensed** | **7 — all of them** |
+| **LATAM** | ✅ yes (Pix / Open Finance) | ✅ yes | **deepest by count** | 🔴 **spec unlicensed (3,188 ★)** | 0 (Pix Automático has no open tier) |
+
+🔴 **Read the first two data columns against the last three. The two regions that
+regulate the write path most heavily — the EU and the UK — have the poorest open
+tiers on it. The two where it is simply LIVE AND CALLABLE at scale — India and
+Brazil — have the deepest.** ⇒ **The open tier tracks LIVENESS, not
+legislation**, which is the time-dimension of the permissionless-access rule:
+reusability requires that the thing be callable *today*.
+
+### 🔴 The legal answer to agentic payments is a role nobody can search for
+
+A **Clifford Chance** roundtable note (August 2026) argues agent-initiated
+payments need **no new liability regime** — only *"application of existing
+**PISP** rules to a new authorisation mechanism."* **This KB had written `PISP`
+zero times in zero of eight files**, and `PISP in:name` returns **459**
+repositories of which **0 of 8** heads is a payment-initiation service provider.
+**The answer the lawyers give is a role that neither this knowledge base nor
+GitHub's index can name.** Beside it, the settled allocation points the other
+way: the **Visa Rules** of **18 April 2026** reportedly make a cardholder
+answerable *"as if the Cardholder initiated the Transaction"* with **no
+agent-specific dispute condition**; **Regulation E** does not reach an agent
+exceeding its mandate; **no CFPB or FTC guidance exists**; **AP2 puts dispute
+resolution out of scope** while giving signed proof of what was authorised;
+**HM Treasury's 14 July 2026 plan** recommends a trust framework covering
+agent-transaction liability. ⇒ **Signed intent is being standardised and loss
+allocation is not**, and the one body of rules the lawyers point to is
+unsearchable. **That gap is the engagement.**
+
+### What this pass did NOT measure, declared so nobody re-derives it
+
+- **No primary normative text was read. 5 of 5 hosts `connect_rejected, HTTP
+  403`; 0 `ENOTFOUND`** — counted separately, never pooled, **27th consecutive
+  pass**. The BCB's Pix Automático FAQ PDF **exists and was not read**.
+- **Two date conflicts printed both ways and NOT reconciled**: the PSD3/PSR
+  Council sequence (final compromise texts 2026-04-23 vs first-reading position
+  2026-10-29) and Pix Automático's start (June 2025 vs 2026-03-05).
+- **No repository placed by OWNER GEOGRAPHY** — `gh api users/{login}` denied.
+  Regions are placed by **the scheme the artefact addresses** (`3042-G4`,
+  carried forward unresolved, **fourth pass**).
+- **UK VRP volume share (~16 % of open banking payments) and Wave 2 timing are
+  single- or conflicting-sourced**; Wave 2 is reported as H2 2026 by one source
+  and 2027 by another.
+- **FINOS Common Controls reported, not read** (`3043-G1`, second pass).
+- **Canada, Mexico, Japan, China and Singapore were searched on this plane and
+  no class-B, C, D or E artefact was found addressed to their schemes.**
+  Declared as gaps, not inferred as absences.
 
 ## Regional asymmetry — the summary
 
