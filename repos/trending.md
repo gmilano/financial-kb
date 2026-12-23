@@ -9,6 +9,66 @@ updated: 2026-12-23
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-23 (pass 45)
+
+**Plane: REVOCATION.** Sealed envelope `741f455a87ab`, 8,144 B, committed before
+the first search. **≈ 30 purpose-built on-plane repositories, ≈ 157 ★ between
+them** — against the pass-44 write-path baseline of ≈ 4,000 ★. **The entire
+plane is 3.9 % of the plane next to it.**
+
+### 🥇🥇🥇 Every probe word on this plane is owned by a different industry — three probes, three captors, zero finance at the head
+
+This is the pass's instrument headline. `legal` `3047-R4` established that a high
+`total_count` means the term is **captured** by something else. This plane shows
+the defect is not term-specific but **plane-specific**:
+
+| Probe | `total_count` | Who owns the head of the list | Finance hits in top 8 |
+|---|---|---|---|
+| `revocation` | **2,808** | **PKI / X.509** — `python-tuf` (1,734 ★), `TinyPKI`, `crlite`, `portecle`, OCSP and CRL tooling. **16 of the top 20 are credential revocation.** | **0** |
+| `VRP` | **10,842** | 🔴 **TWO rival captors at once** — **vehicle routing** (`VROOM` 1,955 ★, `timefold-solver` 1,906 ★, `jsprit` 1,843 ★, `PyVRP` 754 ★) **and bug bounty** (`bounty-targets-data` 4,054 ★, `awesome-google-vrp-writeups` 1,715 ★) | **0** |
+| `consent management platform` | **299** | **Adtech / cookies** — `Never-Consent` (257 ★, archived), `appnexus/cmp` (IAB TCF), `guardian/consent-management-platform` | **0** |
+| `standing order cancellation` | **0** | — | **0** |
+| `mandate cancellation` | **3** | the plane itself — **head repo has 0 ★** | 3 |
+
+⇒ 🥇🥇🥇 **`45-R6`: on this plane the vocabulary is not ambiguous, it is
+OCCUPIED — by three different industries in three different directions. A
+researcher who probes `revocation`, `VRP` and `consent` and reads the head of
+each list concludes the plane is busy. It is empty.** The only probes that
+returned the plane are the ones nobody else wants: `mandate cancellation` (3) and
+`direct debit mandate` (27).
+
+🔑 **And note the shape of the `VRP` result: this is the first probe in this KB's
+history captured by TWO unrelated expansions simultaneously.** `44-R1` said never
+probe an acronym under five characters; this strengthens it — **a 3-character
+acronym can be owned by more than one industry at the same time, so there is no
+"the" homograph to subtract.** `45-P4` sealed this and it fired.
+
+### What is actually on the plane, by mass
+
+| ★ | Repo | Licence (bytes read) | Note |
+|---|---|---|---|
+| **73** | `wangshen233/upi-zero-link` | **MIT**, 1,083 B | UPI AutoPay mandate link extractor, protocol-level — **the head of the whole plane** |
+| 23 | `VerenigingCampusKabel/python-sepa` | **MIT**, 1,090 B | SEPA Direct Debit mandate files |
+| 17 | `initPM/open-banking-financial-insights` | **MIT**, 1,067 B | consent surface, prototype |
+| 13 | `OpenBankProject/OBP-Hola` | **AGPL-3.0**, 34,523 B | consent flow against a bank API |
+| 12 | `stripe-archive/au-becs-debit-payment` | **MIT**, 1,101 B | 🔴 archived — AU BECS DD mandates |
+| 2 | `microsoft/Consent-Package` | **MIT** + **CC-BY-SA-4.0** docs | double grant |
+| 1 | `mojaloop/thirdparty-sdk` | **Apache-2.0 by 616-byte notice** | 🔴 **scheme-grade consent + revocation, at ONE star** |
+| 1 each | `nowo-tech/SepaPaymentBundle` · `lobbenedesign/psd3-open-banking-gw` · `gvdiniz/consent-tracker` · `Royalpuskar/consent-ledger` · `Exohubb/mandateops` | **MIT**, 1,056–1,080 B | the primitive, at toy scale |
+| 0 | `mattwire/uk.co.mjwconsult.variablerecurpayments` | `NOASSERTION`, **archived** | 🔴 **the only repository on earth named for VRP is a dead CiviCRM extension** |
+
+**The head of this plane is 73 ★. The head of the write path next door is ~3,000 ★.**
+
+### 🥇🥇 `apache/fineract` — gap `3034-G3` closed, and the grant depends on the artefact
+
+Pass 44 guessed **7 root spellings** and found no licence file. **One `ls-tree`
+enumeration returns four:** `LICENSE_SOURCE` (12,315 B), `LICENSE_RELEASE`
+(12,387 B), `NOTICE_SOURCE`, `NOTICE_RELEASE`. They differ by **72 B** and the
+difference is substantive — the source exception list names **jQuery v1.7 (MIT)**;
+the release list defers to a `licenses/` directory **that does not exist until
+`generateLicenseReport` has been run**. ⇒ **`45-R4`: the grant is a function of
+WHICH ARTEFACT you take.** 7 guesses → 0; 1 enumeration → 4.
+
 ## 2026-12-23 (pass 44)
 
 **Plane: THE WRITE PATH — payment initiation.** Sealed envelope `bbaf5ac80a54`,

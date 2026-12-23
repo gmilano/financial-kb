@@ -9,6 +9,115 @@ updated: 2026-12-23
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
 
+## Pass 45 (2026-12-23) — revocation: the plane where every probe word belongs to another industry, and the only agents being built revoke AI authority rather than payment mandates
+
+> Plane: **REVOCATION** — mandate cancellation, consent withdrawal, the right to
+> stop a recurring debit. Nominated by pass 44 as the cleanest discriminator
+> available between the two surviving hypotheses. Sealed envelope
+> `741f455a87ab` (8,144 B), committed **before the first search**.
+> Every row below resolved under `git ls-remote --symref --exit-code`, had its
+> licence filename **enumerated with `ls-tree`** on a blobless, checkout-less
+> clone, and its licence body **read byte by byte and cut**. **Three** invented
+> control slugs were refused. 🔴 **Method correction this pass: `curl -sI` on
+> `github.com` is NOT an existence channel here — see the foot of this section.**
+
+🥇🥇🥇 **The headline, and it is the whole plane in one line: the only agentic
+artefacts with real stars on this plane revoke an AI AGENT's authority, not a
+payment mandate — 550 ★ against 157 ★.** Payment mandates have been legally
+revocable in the EU since PSD2 art. 64 and the open tier for stopping one is
+**rounding error**; agent-authority revocation did not exist as a category two
+years ago and already carries three and a half times the mass.
+
+### The verified agentic tier — 6 rows, every licence read as bytes
+
+| Agent | Repo | Licence (bytes read) | ★ | `ARCH?` | What it actually does |
+|---|---|---|---|---|---|
+| **nhi-authority** | `github.com/jaiyeoladev/nhi-authority` | **Apache-2.0**, 11,358 B, canonical body | **321** | active | Computes the *effective authority* of non-human and AI-agent identities — i.e. what a credential still entitles the holder to do after revocation upstream |
+| **caracal** | `github.com/Garudex-Labs/caracal` | **Apache-2.0**, **11,345 B (−13 B, non-canonical — decomposed below)** | **229** | active | "Authority, not credentials, for AI agents": policy-approved actions with revocable scope |
+| **Personal Agent Protocol** | `github.com/MRJonam91/PersonalAgentProtocol` | **Apache-2.0**, 11,358 B, canonical | 2 | active | Deterministic, scoped delegation for personal agents, revocation as a first-class verb |
+| **MandateOps** | `github.com/Exohubb/mandateops` | **MIT**, 1,080 B | 1 | active | AI-assisted **UPI AutoPay mandate retry sequencer** — the only agent found that acts on a real payment mandate lifecycle |
+| **Mandate Mirror** | `github.com/Ritu-parna-j/mandate-mirror` | 🔴 **MIT, TRUNCATED at 687 B** — grant intact, **liability clause deleted** | 0 | active | UPI AutoPay consent verification |
+| **GenPark subscription autopilot** | `github.com/Alpha-Park/genpark-agentic-recurrent-subscription-autopilot-skill` | **MIT**, 1,088 B | 0 | active | Agentic recurring-subscription governance and price-hike watch |
+
+**Mass of the payment-mandate half: 1 + 0 + 0 = 1 ★. Mass of the agent-authority
+half: 321 + 229 + 2 = 552 ★.** Both halves were found with the same method on the
+same day. **That ratio is the finding, not the absolute numbers.**
+
+### 🔴 Five real on-plane repositories that are NOT adoptable, named so nobody re-derives them
+
+Each resolved under `ls-remote`; each enumerated with `ls-tree`; each has
+**no licence file of any spelling at the repository root**, so Globant cannot
+build on it whatever the README says:
+
+`shraddha-1210/avirata` (a "silent mandate death recovery agent"),
+`Yashvbhasme/AutoPaise` (UPI AutoPay mandate management platform),
+`shivangipriya/autopay-exit` (keeps every UPI AutoPay mandate in one list),
+`Kiran460309/ai-revenue-recovery`, `AdityaWagh19/Aegis` (failed-mandate recovery).
+
+🥇 **The shape is worth naming: five independent authors, all within weeks, all
+building the same thing — an agent that notices a recurring mandate has DIED and
+chases it. Nobody is building the agent that CANCELS one on request.** The
+market is solving the merchant's problem (lost revenue) and not the payer's
+(stopping the debit). **This is the clearest demand asymmetry this KB has
+measured, and it is visible only because the licence check forced the repos to be
+enumerated rather than counted.**
+
+### 🥇🥇 The 13-byte Apache delta, fully decomposed — the first time this KB has accounted for one
+
+`legal` pass 47 found a 621-byte AGPL delta and could localise it only to "the
+copyright notice". This pass the delta is **fully decomposed, to the byte**:
+
+`Garudex-Labs/caracal` is **11,345 B** against the canonical **11,358 B**:
+
+1. **−1 B** — no leading blank line before the centred `Apache License` header
+   (header starts at byte **33**, not **34**)
+2. **−11 B** — the appendix placeholder is **FILLED IN**:
+   `Copyright [2026] [Garudex Labs]` replaces `Copyright [yyyy] [name of copyright owner]`
+3. **−1 B** — no trailing newline
+
+**−1 −11 −1 = −13 B, exactly.** 🔑 **And item 2 is the licence's own
+instruction**: the Apache appendix tells you to replace the bracketed fields.
+⇒ 🥇🥇🥇 **`45-R1`: a byte-count licence classifier flags COMPLIANCE as
+MUTILATION.** Pass 43's trend 37 ("the cut now detects mutilated licences") is
+therefore **half right and dangerously so**: short does not mean damaged.
+
+### 🥇🥇🥇 And the case that proves it — the one row where short DOES mean damaged
+
+`Ritu-parna-j/mandate-mirror` is **687 B** of a ~1,065 B MIT. It is not a
+formatting difference. The file ends:
+
+> `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.`
+
+and **stops there.** Canonical MIT continues `, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY… IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY…`
+
+⇒ 🔴🔴 **The permission grant survives and the limitation of liability does
+not.** A studio reading the badge, the header, or the byte count ships this.
+**A truncated MIT is strictly worse than no licence at all**, because no licence
+stops you and this one invites you in with the indemnity removed.
+
+⇒ 🥇🥇🥇 **`45-R2`: ANCHOR THE LICENCE CUT TO THE LAST CLAUSE, NEVER THE FIRST.**
+Both `caracal` (−13 B, compliant) and `mandate-mirror` (−378 B, mutilated) are
+"short" and begin identically. **Only the tail distinguishes them, and every
+channel this fleet has used reads the head.**
+
+### 🔴 Method correction, measured with controls: `curl -sI` on `github.com` is not an existence test
+
+The standing brief says to verify every URL with `curl -sI`. **Measured this
+pass, with both controls:**
+
+| Channel | Real target | Invented target | Discriminates? |
+|---|---|---|---|
+| `curl -sI https://github.com/<slug>` | **403** (`apache/fineract`) | **403** (`this-org-does-not-exist-45/ghost-mandate-svc`) | 🔴 **NO — uniform 403 at the proxy** |
+| `git ls-remote --symref --exit-code` | **resolves + names default branch** | **refuses** (3 of 3 invented) | ✅ **YES** |
+| `raw.githubusercontent.com` | **200** (`fineract/LICENSE_SOURCE`) | **404** (`fineract/LICENSE_NOT_A_FILE`) | ✅ **YES** |
+| `api.github.com` direct | **403** | **403** | 🔴 NO (use `gh`, which is proxy-configured) |
+
+⇒ **`45-R3`: a 403 is not a 404 and carries NO information about existence.** Any
+pass that "verified" a URL by getting 403 and moving on verified nothing. Every
+row in this pass was verified on the two channels that have a negative control.
+
 ## Pass 44 (2026-12-23) — the write path: the actor is missing, and the agents that do exist initiate on rails no regulator wrote
 
 > Plane: **THE WRITE PATH** — payment initiation. Sealed envelope

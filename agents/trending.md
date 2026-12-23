@@ -9,6 +9,76 @@ updated: 2026-12-23
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-23 (pass 45)
+
+**Plane: REVOCATION — mandate cancellation, consent withdrawal, the right to stop
+a recurring debit.** Sealed envelope `741f455a87ab`, **8,144 B**, committed
+before the first search. Plane nominated by pass 44 because the two surviving
+hypotheses make **opposite** predictions on it.
+
+### 🥇🥇🥇 The verdict: H-E wins, `3043-R1` is refuted on this plane, and the margin is not close
+
+| Hypothesis | Sealed prediction | Frontier | Measured | Verdict |
+|---|---|---|---|---|
+| **H-E** — the open tier tracks **permissionless access** | **POOR** (revocation is callable only by the account holder, through their own bank) | **< 400 ★** | **≈ 157 ★ across ~30 repos = 3.9 % of the write-path baseline** | ✅ **CONFIRMED** |
+| **`3043-R1`** — the open tier measures **REUSABILITY** | **RICH** ("stop this debit" is asked by many parties about many accounts, and generalises across schemes) | **≥ 2,000 ★** | same 157 ★ | ❌ **REFUTED** |
+
+The 400–2,000 ★ band was declared **INDETERMINATE in the envelope** and did not
+have to be used: the measurement came in at **157 ★**, an order of magnitude
+below the lower frontier. **Denominator floor honoured** — 15 repositories had
+their licence bytes read, against a floor of 5, so this is a measurement and not
+an absence dressed up as one.
+
+🔑 **Why it matters more than a scoreboard line:** `3043-R1` was this KB's
+*replacement* hypothesis, adopted one pass ago after H-E was retired. It has now
+lost on the plane chosen specifically to discriminate between them. **H-E has
+survived five planes and been wrongly pronounced dead twice.**
+
+### 🥇🥇🥇 The finding that reframes the plane: the agents being built revoke AI AUTHORITY, not payment mandates
+
+**552 ★ vs 1 ★**, same method, same day:
+
+- **Agent-authority revocation** — `jaiyeoladev/nhi-authority` (**321 ★**,
+  Apache-2.0), `Garudex-Labs/caracal` (**229 ★**, Apache-2.0),
+  `MRJonam91/PersonalAgentProtocol` (2 ★, Apache-2.0). Computing what an AI
+  agent may *still do* after its authority is withdrawn.
+- **Payment-mandate revocation** — `Exohubb/mandateops` (**1 ★**, MIT), and then
+  nothing with a star on it.
+
+**A payment mandate has been legally revocable in the EU since PSD2 art. 64. An
+AI agent's authority was not a category two years ago.** The open tier for the
+new problem is already **three and a half times** the open tier for the old duty.
+
+### 🔴 Five authors built the SAME agent in weeks, and it is the merchant's agent
+
+`shraddha-1210/avirata` ("silent mandate death recovery"), `Yashvbhasme/AutoPaise`,
+`shivangipriya/autopay-exit`, `Kiran460309/ai-revenue-recovery`,
+`AdityaWagh19/Aegis` — all UPI AutoPay, all about a mandate that **failed**, all
+chasing it back. **None of them cancels a mandate on the payer's request.**
+🔴 **And all five have NO licence file at any root spelling**, enumerated with
+`ls-tree` — so none is adoptable regardless of merit.
+
+⇒ **The demand asymmetry, stated plainly: the market is building for lost revenue
+(the merchant's loss) and not for stopping a debit (the payer's right).** Both
+are the same API call in opposite directions.
+
+### 🥇🥇 `45-R2` — ANCHOR THE LICENCE CUT TO THE LAST CLAUSE, NEVER THE FIRST
+
+Two "short" licences this pass, identical at the head, opposite in meaning:
+
+- `Garudex-Labs/caracal` — Apache-2.0 at **11,345 B**, −13 B, decomposed exactly:
+  −1 B leading blank line, **−11 B because the appendix placeholder was FILLED
+  IN as the licence instructs**, −1 B trailing newline. **Short because
+  COMPLIANT.**
+- `Ritu-parna-j/mandate-mirror` — MIT at **687 B**, ending at
+  `WITHOUT WARRANTY OF ANY KIND.` **The entire limitation-of-liability clause is
+  deleted.** Grant intact, indemnity gone. **Short because MUTILATED.**
+
+🔴 **A truncated MIT is worse than no licence**: no licence stops a studio, this
+one invites it in with the liability shield removed. Pass 43's trend 37 said the
+cut "detects mutilated licences" — **it detects shortness, which is not the same
+thing, and this pass separates them.**
+
 ## 2026-12-23 (pass 44)
 
 **Plane: THE WRITE PATH — payment initiation.** Sealed envelope `bbaf5ac80a54`,

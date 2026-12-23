@@ -10,6 +10,68 @@ updated: 2026-12-23
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
 
+## Pass 45 (2026-12-23) — four forkable systems hold a mandate; not one of them ships the screen two regulators ordered
+
+> The brief asks for the **Odoo / OpenMRS / Moodle** class — real systems a
+> studio can fork and put an agentic layer on. On the revocation plane there are
+> **four**, and the gap between what they do and what the rules require is the
+> engagement. Licences **enumerated then read as bytes**; method in
+> `agents/top.md`.
+
+### 1. Apache Fineract — the system that actually holds the standing instruction
+**`github.com/apache/fineract` · Apache-2.0 · `ARCH?` active**
+🔴 **Licence is `LICENSE_SOURCE` (12,315 B) *and* `LICENSE_RELEASE` (12,387 B);
+there is no `LICENSE`** — see `repos/foundations.md` this pass, which closes gap
+`3034-G3`. Fineract is where a mandate, a standing instruction or a recurring
+deposit lives in a real institution. **What it does not have is a payer-facing
+revocation surface**; cancelling is an operator action through the admin API.
+⇒ The fork is: expose cancellation as a *customer* right with an audit trail.
+
+### 2. Mojaloop third-party (PISP) — the only scheme-grade consent lifecycle in the open
+**`github.com/mojaloop/thirdparty-sdk` + `thirdparty-api-svc` · Apache-2.0 **by
+616-byte application notice** · `ARCH?` active · **1 ★ each**
+Account linking, consent grant, consent **revocation** — specified at scheme
+level, implemented, deployable, and carrying **one star**. 🔴 **`thirdparty-api-bc`
+is DEPRECATED and archived**, so do not start there. This is the single most
+underweighted artefact this KB has found: **national-scheme-grade code for
+exactly the duty every region writes, at 1 ★, reporting `NOASSERTION`.**
+
+### 3. Open Bank Project (OBP-Hola) — the consent flow you can run against a bank API today
+**`github.com/OpenBankProject/OBP-Hola` · AGPL-3.0, 34,523 B · `ARCH?` active · 13 ★**
+Java/Spring Boot, demonstrates and tests open-banking consent end to end.
+🔴 **AGPL-3.0 is the licence fork that decides the engagement**: fine for an
+internal bank deployment, fatal for a SaaS consent product unless the client
+accepts network copyleft. Pair it with Fineract (Apache-2.0) rather than building
+on it.
+
+### 4. Microsoft Consent-Package — the consent store, with a double grant
+**`github.com/microsoft/Consent-Package` · `LICENSE` MIT (1,141 B) + `LICENSE_DOCS`
+CC-BY-SA-4.0 (20,138 B) · `ARCH?` active · 2 ★**
+An OSS, developer-focused consent-management platform sample: consent records,
+scopes, expiry, withdrawal. **Generic, not financial** — which on this plane is an
+advantage, because nothing financial exists. 🥇 **The double grant is the
+engagement risk nobody reads: the CODE is MIT and the DOCS are share-alike.**
+Lift the code; do not lift the docs into a client deliverable.
+
+### 🔴 The thing that does not exist, stated as an absence because an absence is information
+
+**There is no forkable, maintained, open-source CONSENT DASHBOARD for financial
+services.** Measured, not assumed:
+
+- `consent dashboard` → **255 repos**; the head of the list is `108api` (a Python
+  file), an **eMule fork**, and a cookie-consent widget. **Zero financial.**
+- `consent management platform` → **299 repos**; the head is `Never-Consent`
+  (257 ★, MIT, **archived** — a tool to *refuse* consent), IAB TCF reference
+  implementations (`appnexus/cmp`, Apache-2.0, 82 ★) and `guardian/consent-management-platform`.
+  **Every one of them is adtech/cookies. Zero financial.**
+- `standing order cancellation` → **0 repositories. Total zero.**
+
+Meanwhile **the UK Open Banking Customer Experience Guidelines require an AIS
+consent dashboard with a revoke control, and an ASPSP access dashboard**, and
+**Brazil's Open Finance requires revocation in the institution's own app**.
+⇒ **Two regulators ordered the same screen and the open tier contains a cookie
+banner.** That is the vertical opportunity on this plane, and it is the whole of it.
+
 ## Pass 44 (2026-12-23) — a deployable mock bank, a core banking system, and the one recurring-mandate tier on earth (it is Indian)
 
 > The brief asks for real customisable systems — the **Odoo / OpenMRS / Moodle**

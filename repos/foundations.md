@@ -11,6 +11,92 @@ updated: 2026-12-23
 > Verification method, including the three channel defects measured this pass,
 > is documented in `agents/top.md` — read it before trusting a license here.
 
+## Pass 45 (2026-12-23) — the substrate under revocation, and the ASF flagship's grant turns out to be a function of WHICH ARTEFACT YOU TAKE
+
+> The layer under "stop this debit": mandate files, consent services and the
+> core systems that hold a standing instruction. Verification method, including
+> this pass's **three** instrument findings, is in `agents/top.md` — **read it
+> before trusting a licence here.** Licence filenames **enumerated with
+> `ls-tree`**, bodies **read byte by byte and cut at the LAST clause** (`45-R2`).
+
+### The verified substrate — 11 rows
+
+| Repo | Licence (bytes read) | ★ | `ARCH?` | Why it is the substrate for revocation |
+|---|---|---|---|---|
+| `github.com/apache/fineract` | **Apache-2.0** — ⚠️ **`LICENSE_SOURCE` 12,315 B *and* `LICENSE_RELEASE` 12,387 B. There is no `LICENSE`.** | ~1.4k | active | The core system that actually holds a standing instruction. Mandates live here or nowhere |
+| `github.com/VerenigingCampusKabel/python-sepa` | **MIT**, 1,090 B (`LICENSE.md`) | 23 | active | Parses and builds **SEPA Direct Debit** and credit-transfer files — the mandate as a document |
+| `github.com/initPM/open-banking-financial-insights` | **MIT**, 1,067 B | 17 | active | Open-banking aggregation prototype that simulates the consent surface end to end |
+| `github.com/OpenBankProject/OBP-Hola` | **AGPL-3.0**, **34,523 B** (header at byte 20) | 13 | active | Java/Spring reference for exercising open-banking consent flows against a bank API |
+| `github.com/stripe-archive/au-becs-debit-payment` | **MIT**, 1,101 B | 12 | 🔴 **archived** | AU BECS **direct debit mandate** collection — the reference for a real national DD mandate |
+| `github.com/microsoft/Consent-Package` | 🥇 **DOUBLE GRANT: `LICENSE` = MIT (1,141 B), `LICENSE_DOCS` = CC-BY-SA-4.0 (20,138 B)** | 2 | active | Developer-focused consent-management platform sample — the closest thing to a reusable consent store |
+| `github.com/mojaloop/thirdparty-sdk` | 🔴 **Apache-2.0 BY APPLICATION NOTICE — `LICENSE.md` is 616 B and contains no licence text** | 1 | active | **The only scheme-grade third-party (PISP) consent lifecycle implementation on earth** |
+| `github.com/mojaloop/thirdparty-api-svc` | 🔴 same 616 B notice pattern | 1 | active | Mojaloop Third Party API service v1 — account linking, consent grant and revocation |
+| `github.com/nowo-tech/SepaPaymentBundle` | **MIT**, 1,067 B | 1 | active | Symfony bundle: IBAN validation and SEPA **mandate** management |
+| `github.com/lobbenedesign/psd3-open-banking-gw` | **MIT**, 1,065 B | 1 | active | Gateway with an explicit **PSD3/PSR consent lifecycle** — the only repo naming PSD3 and meaning it |
+| `github.com/gvdiniz/consent-tracker` · `github.com/Royalpuskar/consent-ledger` | **MIT**, 1,056 B · **MIT**, 1,077 B | 1 · 1 | active | Consent records with expiry and revocation policy — the primitive, at toy scale |
+
+### 🥇🥇🥇 Gap `3034-G3` is CLOSED, and the answer is a licence state this fleet has never recorded
+
+Pass 44 reported: *"`apache/fineract` serves no licence file at **7 root
+spellings** on `develop`, though its badge reads Apache-2.0."* It guessed seven
+filenames and got seven 404s. **One `ls-tree` enumeration answers it:**
+
+```
+LICENSE_RELEASE   LICENSE_SOURCE   NOTICE_RELEASE   NOTICE_SOURCE
+```
+
+**There is no file called `LICENSE`. There are two, and they are different
+documents.** Both carry the canonical Apache-2.0 body and then diverge by
+**exactly 72 B**, measured with `diff`:
+
+- `LICENSE_SOURCE` (12,315 B) — *"The exceptions for **source** release are as
+  follows"* → names **jQuery v1.7 under MIT**, bundled in the API docs
+- `LICENSE_RELEASE` (12,387 B) — *"The exceptions for **binary** release are as
+  follows"* → *"third party jars … You can find details of all third party
+  licenses in the `licenses` directory **(if the `generateLicenseReport` Gradle
+  task has been run)**"*
+
+⇒ 🥇🥇🥇 **`45-R4`: THE GRANT IS A FUNCTION OF THE ARTEFACT YOU TAKE, NOT OF THE
+PROJECT.** Clone the source and you are under one exception list; take the
+binary and you are under another, **whose contents do not exist until you run a
+build task.** A studio that vendors a Fineract *release* cannot enumerate its own
+third-party obligations without running Gradle first.
+
+🔑 **And the counterfactual is measured, not asserted: 7 guesses → 0 files;
+1 enumeration → 4 files.** This is the strongest evidence the fleet has for
+"enumerate, never guess", and it closes a gap that stood for an industry pass.
+
+### 🥇🥇 The Mojaloop state — `legal`'s 11th licence state, independently reproduced in a second industry
+
+`mojaloop/thirdparty-sdk/LICENSE.md` is **616 B** and reads, in full, as a
+copyright line plus *"made available … under the Apache License, Version 2.0 …
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0"*.
+
+**It is the Apache APPLICATION NOTICE, not the Apache licence.** `legal` pass 47
+found this once (`mayan-edms`, 585 B) and called it the fleet's 11th licence
+state. **This is an independent reproduction in a different industry, on a
+different foundation's flagship** — so it is a *pattern*, not an artefact of one
+project. Both are **decidable and permissive**; both read `NOASSERTION` to the
+machine channel.
+
+⇒ **`45-R5`: when `LICENSE*` is under ~1,000 B and names a licence by URL, the
+project is permissive and the classifier is blind. Size plus a URL is a
+SIGNATURE, not an absence.** And the consequence here is sharp: **the only
+scheme-grade consent-and-revocation implementation in open source is Apache-2.0
+and every automated tool will tell a studio its licence is unknown.**
+
+### 🔴 Correction to a figure this KB inherited from `legal`: AGPL-3.0 has no canonical byte count
+
+`legal` pass 47 published AGPL-3.0 at **35,140 B**, then corrected it to
+**34,519 B** (`archivematica`) vs **35,140 B** (`courtlistener`), a 621 B spread.
+**This pass adds a third independent value: `OBP-Hola` = 34,523 B**, with the
+`GNU AFFERO GENERAL PUBLIC LICENSE` header at **byte 20**.
+
+**34,519 · 34,523 · 35,140** — three files, three sizes, one SPDX id, and the
+two closest differ by **4 bytes**. ⇒ **The byte count MARKS and never DECIDES,
+and a 4-byte difference is indistinguishable from a trailing newline.** Any gate
+that asserts a licence from its size is asserting from noise.
+
 ## Pass 44 (2026-12-23) — the substrate under payment initiation, and the licence fork that decides every engagement on it
 
 > Nothing in this KB can **move** money without this layer, and in 43 passes it

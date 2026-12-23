@@ -8373,3 +8373,139 @@ write path is private network rules rather than an API.**
 📌 **And say the licence sentence before the architecture is drawn, not after.**
 On this plane the star order and the licence order are inverted in three regions
 out of five.
+
+## Pattern 166 — The payer-facing revocation surface, built on the one scheme-grade implementation that exists
+
+**Problem.** A bank or AISP must let a customer see and stop every ongoing
+authority over their account. The UK CEG specifies the screen; Brazil's Open
+Finance requires it in the institution's own app; §1033 requires access to end
+immediately on request. **No open-source financial consent dashboard exists**
+(measured: `consent dashboard` → 255 repos, head is an eMule fork; `consent
+management platform` → 299 repos, all adtech).
+
+**Wiring — three repositories, all permissive, all licence-verified this pass:**
+
+1. **Consent store** — `github.com/microsoft/Consent-Package` (**MIT**, 1,141 B).
+   Gives you consent records, scopes, expiry and withdrawal as a data model.
+   🔴 **Take the CODE only: `LICENSE_DOCS` is CC-BY-SA-4.0 (20,138 B)** — do not
+   paste its documentation into a client deliverable.
+2. **Scheme-grade consent lifecycle** — `github.com/mojaloop/thirdparty-sdk` +
+   `thirdparty-api-svc` (**Apache-2.0 by 616-byte application notice**, 1 ★ each).
+   Account linking, consent grant and **revocation**, already modelled the way a
+   scheme models it. 🔴 **Do NOT start from `thirdparty-api-bc` — DEPRECATED and
+   archived.** Expect your SCA/licence scanner to report `NOASSERTION`; attach the
+   616-byte notice to the architecture decision record pre-emptively.
+3. **System of record** — `github.com/apache/fineract` (**Apache-2.0**, via
+   `LICENSE_SOURCE`). Holds the standing instruction being revoked.
+   🔴 If you vendor a **release** rather than the source, your third-party
+   obligations are in `LICENSE_RELEASE` and are **not enumerable until you run the
+   `generateLicenseReport` Gradle task** — run it in CI and commit the output.
+
+**Do NOT wire in** `OpenBankProject/OBP-Hola` for a SaaS product: it is
+**AGPL-3.0** (34,523 B, verified). Fine for an in-bank deployment, fatal for a
+multi-tenant consent service unless the client accepts network copyleft.
+
+**Acceptance criteria are written by the regulator, which is the rare part:** the
+UK CEG (AIS consent dashboard, v4.0 draft1, 2026-03-18) gives you the *manage*
+control, the revoke-or-reconfirm choice, the ASPSP access dashboard and the CBPII
+dashboard. **Test against the guideline, not against a story.**
+
+## Pattern 167 — The carve-out engine: what a revocation does NOT reach, per rail
+
+**Problem.** Every region says revocation is "immediate". None of them means the
+same thing, and the question a payer actually asks — *"what about the debit due
+tomorrow?"* — has a different answer per rail. A revocation product that answers
+it wrongly fails in the direction of taking money after being told to stop.
+
+**The table the engine encodes (measured pass 45, every row a published rule):**
+
+| Rail / regime | Revocation takes effect | What it does NOT reach |
+|---|---|---|
+| **Pix Automático (BR)** | immediately on the authorisation | 🔴 **schedules due the SAME DAY**; a scheduled charge is cancellable only **until 23:59 the day before** |
+| **PSD2 art. 64 (EU)** | up to the point of **irrevocability** | any payment already past irrevocability; **the EBA states no cancellation mechanics exist** (Q&A 2024_7017) |
+| **CFPB §1033 (US)** | immediately, deletion as default | — but the authority **also dies by itself at one year** unless renewed |
+| **UPI AutoPay (IN)** | per NPCI mandate lifecycle | unmeasured — `3045-G1`, and the AA/DPDP consent-manager precedence is unresolved |
+
+**Build.** A pure function `reach(rail, mandate, now) → {cancelled[], surviving[]}`
+with the carve-outs as data, not code, plus a per-rail fixture suite. **Brazil is
+the only jurisdiction where this can be tested for correctness rather than argued
+about, because it is the only one that publishes the boundary** — so build and
+validate on Pix Automático first, then generalise.
+
+**Sell it as** the thing that stops the support ticket "I cancelled and you still
+took the money", which is a complaint with a regulator attached in all four
+regions.
+
+## Pattern 168 — The renewal clock (North America only, and nobody has open-sourced one)
+
+**Problem.** §1033 makes a third-party authorisation **expire after one year**,
+renewable. This is the only revocation-by-timeout in the world and it is a
+*product* requirement disguised as a compliance clause: every US aggregation
+product needs a pre-expiry notice, a renewal journey, and evidence that access
+actually stopped on the day the authority lapsed.
+
+**Wiring.** `microsoft/Consent-Package` (MIT) for the record and its expiry field;
+`github.com/gvdiniz/consent-tracker` (MIT, 1,056 B) or
+`github.com/Royalpuskar/consent-ledger` (MIT, 1,077 B) as a reference for
+expiry-and-revocation policy at toy scale — **read them, do not depend on them**
+(1 ★ each). The clock itself is ~200 lines and does not exist in the open.
+
+🔴 **Scope caveat that must appear in the proposal:** the §1033 compliance
+schedule is **enjoined and under reconsideration**, with a replacement proposal at
+OIRA since 2026-08-06 and two incompatible published compliance dates
+(2026-04-01 phase-in; 2026-06-30 after a court order). **Price the clock as
+build-now-activate-later**, and say why in writing.
+
+## Pattern 169 — The licence cut, anchored to the LAST clause (supersedes the cut step of Pattern 24 and Pattern 158)
+
+**Why it changed.** Pattern 24 and Pattern 158 cut licences at the head: match the
+canonical opening, compare the byte count, decide. **Pass 45 broke that with two
+files that are identical at the head and opposite in meaning.**
+
+**The procedure, in order, with the fixtures that prove each step:**
+
+1. **Enumerate, never guess.** `git clone --filter=blob:none --no-checkout` then
+   `git ls-tree HEAD --name-only | grep -iE '^(licen[cs]e|copying|notice|unlicense)'`.
+   **Fixture: `apache/fineract` — 7 guessed spellings returned 0 files; one
+   enumeration returned `LICENSE_SOURCE`, `LICENSE_RELEASE`, `NOTICE_SOURCE`,
+   `NOTICE_RELEASE`.**
+2. **Read the bytes.** `raw.githubusercontent.com/<slug>/<default-branch>/<file>`.
+   Positive control: a real file returns **200**. Negative control: an invented
+   filename returns **404**. 🔴 **Never use `curl -sI https://github.com/<slug>`:
+   it returns 403 for a real repository and 403 for an invented one.**
+3. 🥇 **Cut at the LAST clause, not the first.** For MIT, require the liability
+   sentence (`IN NO EVENT SHALL…`), not just `MIT License`.
+   **Fixture: `Ritu-parna-j/mandate-mirror` — 687 B, header says MIT, grant
+   intact, `IN NO EVENT SHALL…` ABSENT.** A head-anchored cut passes it.
+4. **Treat a sub-1,000-byte file that names a licence by URL as an APPLICATION
+   NOTICE, i.e. permissive-and-decidable, not as an absence.**
+   **Fixture: `mojaloop/thirdparty-sdk/LICENSE.md`, 616 B, Apache-2.0.**
+5. **Never assert from size.** **Fixture: three AGPL-3.0 files at 34,519 /
+   34,523 / 35,140 B; two Apache-2.0 files at 11,345 / 11,358 B where the short
+   one is short BECAUSE IT COMPLIED** with the appendix instruction.
+6. **Word-boundary every uppercase needle** (`MIT` inside `LIMITATION`).
+
+## Pattern 170 — Probing a plane whose vocabulary belongs to someone else
+
+**Problem.** Before quoting a client "there is nothing open source for this", you
+have to distinguish *empty* from *unsearchable*. On the revocation plane the three
+obvious probe words are each owned by a different industry, so every probe returns
+a busy list and none of it is yours.
+
+**The gate, three greps and a read:**
+
+1. **Probe the term, then READ the head of the list** — do not count it.
+   `revocation` → 2,808 repos, **16 of the top 20 are PKI**; `consent management
+   platform` → 299, **all adtech**; `VRP` → 10,842, **vehicle routing AND bug
+   bounty simultaneously**.
+2. **Probe the PERIPHRASIS nobody else wants.** `mandate cancellation` → **3
+   repos** and all three are on-plane. **The small number is the good signal**
+   (`legal` `3047-R4`).
+3. **Probe the expansion, never an acronym under five characters** (`44-R1`) —
+   and note that under five characters there may be **no single captor to
+   subtract**.
+4. **Probe in the language of the market** (fifth reproduction): the Brazilian
+   mechanism is findable as *revogação / cancelamento do Pix Automático* and not
+   otherwise.
+5. **Write the zero down.** `standing order cancellation` → **0 repositories**.
+   A measured zero is a finding; an unrun query is not.

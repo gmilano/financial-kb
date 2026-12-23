@@ -2279,6 +2279,40 @@ North America-domiciled artefacts on the plane are
 canonical, 574 ★) — **both on the UNREGULATED agentic rails, neither touching a
 bank account.**
 
+#### Pass 45 (2026-12-23) — revocation: the only region where a consent DIES OF OLD AGE, and the rule that says so is enjoined
+
+**The instrument.** The CFPB's Personal Financial Data Rights rule (§1033, final
+October 2024) is the only instrument measured this pass that gives revocation
+**two** mechanisms rather than one:
+
+- **On request** — when a consumer revokes access, **data access must end
+  immediately**, and deletion is the default practice.
+- 🥇 **On the clock** — third-party authorisation **expires after one year** and
+  must be **renewed**. Nobody has to act for the authority to die.
+
+⇒ **North America is the only region on earth where a payment/data authority
+revokes ITSELF.** Everywhere else revocation is an act the payer performs; here
+it is also an event the calendar performs.
+
+🔴 **And the rule is suspended.** The compliance schedule that began phasing in
+for the largest providers on **2026-04-01** was **enjoined and the rule put under
+reconsideration**; one source reports a first compliance date of **2026-06-30
+following a court order**, another reports the injunction with no date. **The two
+dates are recorded as published and NOT averaged** (this KB's standing rule). A
+replacement proposal has been at **OIRA since 2026-08-06** and the reconsideration
+explicitly reopens **who may request data, cost allocation, data security and
+privacy** — i.e. the consent and revocation terms themselves are in play.
+
+**Supply.** Zero. No US-origin repository on this plane carries a star.
+`microsoft/Consent-Package` (MIT, 2 ★) is American and **generic, not financial**.
+`stripe-archive/au-becs-debit-payment` (MIT, 12 ★) is American-authored and
+**archived**, and its subject is Australian.
+
+**Opportunity.** The one-year expiry is a *product* requirement disguised as a
+compliance clause: every US aggregation product needs a renewal journey, a
+pre-expiry notice and an evidence trail proving the authority lapsed on time.
+**Nobody open-sources a renewal clock.** Sell the clock, not the dashboard.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4826,6 +4860,51 @@ than on `xs2a` + `XS2A-Sandbox` (235 ★ AGPL)** unless the client accepts sourc
 disclosure over a network service. **That sentence is the whole licence advisory
 and it should be said before the architecture is drawn.**
 
+#### Pass 45 (2026-12-23) — revocation: the region that wrote the right and then declined to say how to CANCEL anything
+
+**The instrument.** PSD2 art. 64 is the oldest revocation right measured on this
+plane: the payer **may withdraw consent at any time, but only up to the point at
+which the payment becomes irrevocable**, and — the clause that matters —
+**withdrawal of consent for a SERIES of payments renders every subsequent payment
+in that series unauthorised.** The right is therefore anchored to a *payment-level
+event*, not to a date and not to a schedule.
+
+🔴 **And the regulator has said, in terms, that the mechanics do not exist.** EBA
+Q&A **2024_7017** records that **PSD2 and the RTS contain no explicit requirement
+on cancelling future-dated payments**; the Commission's Q&A answers the question
+by pointing back at the art. 64 revocation right, exercisable either through a
+payment initiation provider or directly with the bank. ⇒ **The EU has a right to
+revoke and no specified way to cancel.** That is not a gap in this KB — it is a
+gap the supervisor published.
+
+**Pending.** PSD3 and the PSR were **provisionally agreed 2025-11-27**; the PSR
+takes over the conduct rules and the rights and obligations of the parties. The
+consent-withdrawal wording appears in a **Council working document (WK-8383-2025)
+which is a draft** and does not settle the standing-order position. 🔴 **Do not
+publish a PSD3 revocation rule**: the final consolidated text was not read this
+pass (see `3035-G2`, structural).
+
+🥇 **The UK, by contrast, is the only jurisdiction on earth that specifies the
+SCREEN.** The Open Banking Customer Experience Guidelines (AIS consent dashboard,
+v4.0 draft1, dated **2026-03-18**) require an AISP to give the user a dashboard
+to **view and revoke** ongoing consents, with a *manage* control that revokes
+(disconnects) or reconfirms; ASPSPs owe a parallel **access dashboard**; and CBPIIs
+owe one for confirmation-of-funds consents. **VRP consents are in scope.**
+
+**Supply.** `OpenBankProject/OBP-Hola` (**AGPL-3.0**, 34,523 B, 13 ★) and
+`lobbenedesign/psd3-open-banking-gw` (**MIT**, 1,065 B, 1 ★ — the only repository
+in the world that names PSD3 and implements a consent lifecycle).
+`VerenigingCampusKabel/python-sepa` (**MIT**, 23 ★) handles the SEPA Direct Debit
+mandate as a file. 🔴 **The only repository named for VRP is
+`mattwire/uk.co.mjwconsult.variablerecurpayments` — a CiviCRM extension, 0 ★,
+`NOASSERTION`, ARCHIVED.** The UK wrote the most detailed revocation UX on earth
+and its open tier is a dead plugin.
+
+**Opportunity.** The CEG is a *specification of a screen* — the rarest thing in
+regulation and the easiest thing to sell. Build the dashboard once against the
+CEG, keep it Apache-2.0, and it resells into every AISP, ASPSP and CBPII in the UK
+with the acceptance criteria already written by the regulator.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -7291,6 +7370,42 @@ a piece of this in four months and none of them built it on a licence a client
 can take.** That is a build-not-fork engagement, and the reason is in the licence
 column, not the star column.
 
+#### Pass 45 (2026-12-23) — revocation: the only region with real mandate CODE, and a consent-manager contradiction nobody has resolved
+
+**India.** The RBI's Account Aggregator framework (Master Direction —
+NBFC-AA Directions) is consent-based by construction, and the **DPDP Act** now
+sits on top of it. 🥇 **The contradiction, reported June 2026: India has two
+statutory consent intermediaries with different masters** — the RBI's *Account
+Aggregator* and the DPDP Rules' *Consent Manager*. Whose revocation binds, and
+whether one revocation reaches the other, is **unresolved in the sources read**.
+For a studio this is not academic: it decides whether one API call or two
+discharges a withdrawal.
+
+🥇🥇 **APAC is the only region on this plane with purpose-built code that has
+users.** UPI AutoPay mandates carry the head of the entire global plane:
+`wangshen233/upi-zero-link` (**MIT**, 1,083 B, **73 ★**), plus
+`Exohubb/mandateops` (**MIT**, 1 ★) and a cluster of five further UPI AutoPay
+mandate repositories — **every one of which has NO licence file at any root
+spelling** (enumerated with `ls-tree`): `avirata`, `AutoPaise`, `autopay-exit`,
+`ai-revenue-recovery`, `Aegis`. 🔴 **Real code, zero adoptability.**
+
+**Australia.** The CDR is expanding to **non-bank lending**, and the sources
+disagree on when: Treasury material says *operational by mid-2026*, a March 2026
+law review says *from November 2026*. **Recorded as disputed, not averaged.** A
+February 2026 academic critique finds the Australian model constrained by **rigid
+consent mechanisms**, complex accreditation and compliance cost — i.e. the
+complaint is about the consent machinery itself, which is this plane.
+
+🔴 **Declared gap, not silence:** no 2026 primary text on **revocation mechanics**
+was located for either India or Australia. The RBI's current AA directions and
+Australia's Consumer Data Standards (which do specify withdrawal) were **not read**
+— they are the cheapest closure available next pass.
+
+**Opportunity.** India is the only market where a revocation product has an
+installed base to attach to (UPI AutoPay). The sellable artefact is **the
+cancellation journey the five existing repos do not build** — they all chase
+*failed* mandates for the merchant; none cancels one for the payer.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -9736,6 +9851,48 @@ artefacts needs legal sign-off, not an engineer's judgement**; and three of the
 best-known building blocks are archived, so **the `ARCH?` column must be read
 before the ★ column.**
 
+#### Pass 45 (2026-12-23) — revocation: the only region that publishes the CARVE-OUT, and it is in the central bank's own mechanism
+
+🥇🥇🥇 **Brazil is the only jurisdiction measured on this plane that states, in
+the mechanism itself, the exact boundary where revocation STOPS WORKING.** Every
+other region says revocation is immediate, or immediate-ish, and leaves the edge
+to implementations. The BCB writes the edge down:
+
+- **Pix Automático** was created by **Resolução BCB 402 (July 2024)**.
+- The payer may cancel a **scheduled charge** in their bank's app **until 23:59
+  of the day before** the payment.
+- Cancelling the **authorisation** itself is **immediate** and cancels existing
+  schedules — 🔴 **EXCEPT those due the same day.**
+- **September 2025:** CMN and BCB made the use of Pix Automático **mandatory for
+  authorising AND cancelling** interbank debit where the receiver is not an
+  institution authorised by the BCB.
+- **Resolução BCB 587 (2026-09-18):** from **2027-07-01** a *conta-salário* may
+  initiate Pix transactions, but **only Pix Automático** ones.
+
+⇒ **`45-L1`: the only published answer on earth to "what happens to the debit that
+is already in flight when I revoke" is Brazilian, and the answer is: it still
+happens.** The EU anchors to irrevocability and never defines it operationally;
+the US says "immediately" and leaves same-day silent; Brazil publishes the clock.
+
+**Open Finance (data).** Revocation is performed in the institution's own app or
+internet banking, under *Open Finance* or *Privacidade*, and **takes effect
+immediately on confirmation**; revoking a **payment** consent automatically
+revokes the data-sharing view. From **June 2026** the BCB allowed balance- and
+limit-sharing for *Pix por aproximação*, and specified that the customer may
+cancel **only the balance sharing** while keeping the account link active —
+🥇 **a partial revocation, which no other region measured this pass offers.**
+
+**Supply.** 🔴 **Zero.** No Brazilian or LATAM repository on this plane resolved,
+licensed or otherwise — against `Pix` appearing **202 times in 8 of 8 files** of
+this KB. **The region with the most precisely specified revocation mechanism on
+earth has no open implementation of it.** That is the opportunity in one line.
+
+**Opportunity.** Build the **carve-out table** as a product: a cancellation
+service that knows, per rail and per jurisdiction, which already-scheduled debits
+a revocation does and does not reach. Brazil is the only place where the
+specification is published, which makes it the only place where such a service can
+be *tested for correctness* rather than argued about.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -12105,6 +12262,67 @@ unsearchable. **That gap is the engagement.**
   no class-B, C, D or E artefact was found addressed to their schemes.**
   Declared as gaps, not inferred as absences.
 
+#### Pass 45 (2026-12-23) — revocation: four regions, one right, FOUR DIFFERENT ANCHORS — and the open tier is 3.9 % of the plane next door
+
+🥇🥇🥇 **The cross-region law of this plane: every region grants a right to
+revoke, and not one of them anchors it to the same event. The disagreement is not
+about WHETHER, and not even about HOW FAST — it is about WHAT THE CLOCK IS
+ATTACHED TO.**
+
+| Region | Instrument | Revocation is anchored to… | The thing only this region writes |
+|---|---|---|---|
+| **EMEA** | PSD2 art. 64 (+ UK CEG) | **the payment's irrevocability** — a *payment-level* event | the **SCREEN** (UK CEG dashboards), and an EBA Q&A admitting **no cancellation mechanics exist** |
+| **North America** | CFPB §1033 | **immediately, AND a one-year expiry** — a *time-level* event | the **TIMEOUT**: authority that dies with nobody acting |
+| **LATAM** | Res. BCB 402 / 587, Pix Automático | **immediately, except schedules due the same day** — a *schedule-level* event | the **CARVE-OUT**: the published boundary where revocation does not reach |
+| **APAC** | RBI AA Directions + DPDP Rules; AU CDR | **the consent artefact held by an intermediary** — an *artefact-level* event | the **CONTRADICTION**: two statutory consent intermediaries, unresolved precedence |
+
+🔑 **Read as a single sentence: EMEA revokes a PAYMENT, North America revokes a
+PERMISSION, LATAM revokes a SCHEDULE, and APAC revokes a RECORD HELD BY SOMEONE
+ELSE.** A studio that builds "revocation" once and ports it has built four
+different things badly. **This is the design consequence, and it is billable:
+the anchor, not the latency, determines the data model.**
+
+🥇🥇 **And it refines `legal` pass 47's headline rather than repeating it.**
+`legal` found that comparing retention regimes by their *number* inverts once you
+order by the *anchor*. Here there are no numbers to be fooled by — **every region
+says "immediately"** — and the anchors still disagree completely. ⇒ **`45-R7`: the
+anchor beats the number even when the numbers are IDENTICAL. "Immediately" is not
+a specification; it is four specifications wearing one word.**
+
+### The supply side, measured against the adjacent plane
+
+| | Write path (pass 44) | **Revocation (this pass)** |
+|---|---|---|
+| Purpose-built repos | ≈ 40 | **≈ 30** |
+| Total mass | ≈ 4,000 ★ | **≈ 157 ★** |
+| Head repo | ≈ 3,000 ★ | **73 ★** (`upi-zero-link`) |
+| Scheme-grade implementation | several | **one, at 1 ★** (`mojaloop/thirdparty-sdk`) |
+| Regulator-specified artefact | consent dashboard (2 regions) | **same dashboard, still zero implementations** |
+
+**3.9 %.** The duty to *start* a payment and the duty to *stop* one are the same
+API in opposite directions, written by the same regulators in the same
+instruments — and one has twenty-five times the code.
+
+🔴 **Pass 44's trend 40 is RE-MEASURED AND STILL TRUE, which is itself the
+finding:** two regulators independently converged on a consent dashboard and
+**nobody has implemented one in the open.** A year of two regulators asking has
+produced `consent dashboard` → 255 repos whose head is an **eMule fork** and a
+**cookie banner**, and `consent management platform` → 299 repos that are **all
+adtech**. ⇒ **The absence is stable, not a sampling artefact.**
+
+### What this pass did NOT measure, declared so nobody re-derives it
+
+- **No primary regulatory text was read.** 9th consecutive pass (`3035-G2`,
+  structural). Every instrument above — §1033, PSD2 art. 64, EBA Q&A 2024_7017,
+  the UK CEG, Res. BCB 402/587, the RBI AA Directions, the AU CDR — is a
+  **search-engine extract or a secondary source** and is marked as such.
+- **`finos.org` / `linuxfoundation.org` remain unreachable** (`ENOTFOUND` on a
+  third channel this pass). `3034-G1` is **ENVIRONMENT, not research debt**.
+- **MEA: nothing again** — no product and no regulatory layer located. *n*-th
+  consecutive pass (`3033-G6`, `3034-G8`).
+- **Canada: unmeasured on this plane** (`3034-G5`, *n*-th consecutive).
+- **No third-party code executed** (`3034-G2`, ENVIRONMENT).
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -13431,3 +13649,21 @@ them as tasks; raise them as settings.**
 | **`3035-G8`** | Whether the **FiDA withdrawal is final**: the Commission's intent is reported (2026-11-04) but trackers disagree and the notice itself is unreadable | **OPEN** |
 | **`3035-G9`** | Whether the **§1033 reproposal reverses the data-access fee ban** — reported, not confirmed; it changes the unit economics of every US aggregation product | **OPEN — highest commercial value of the open gaps** |
 | **`3035-G10`** | **`3038-G9` closed from `legal` by index, and this pass found the closure's predicate was wrong**: "93 % **contribute**" vs the Linux Foundation's own "93 % **permit** contribution." The FINOS primary PDF remains unreadable (`finos.org`, `linuxfoundation.org` refused) | **PARTIALLY CORRECTED — figure stands, predicate fixed (`35.12`)** |
+
+### Gap register — pass 45 additions (2026-12-23)
+
+Appended, not renumbered, per this register's standing convention. These are
+`financial`'s own ids in this KB's measured `30NN-Gn` form.
+
+| id | Gap | Status |
+| --- | --- | --- |
+| **`3045-G1`** | **The India consent-manager contradiction is unresolved**: the RBI Account Aggregator and the DPDP Rules' Consent Manager are two statutory consent intermediaries, and whether a revocation at one binds the other is not stated in any source read. **It decides whether one API call or two discharges a withdrawal** | **OPEN — highest commercial value of this pass's gaps** |
+| **`3045-G2`** | **Australia's Consumer Data Standards were NOT read**, though they do specify withdrawal mechanics. The CDR non-bank-lending date is **disputed** (mid-2026 vs November 2026) and recorded unresolved | **OPEN — cheapest closure available next pass** |
+| **`3045-G3`** | **The PSD3/PSR final consolidated text on consent withdrawal and standing orders is unread.** Provisional agreement 2025-11-27; the only located wording is a Council **working document** (WK-8383-2025) that does not settle it. 🔴 **Do not publish a PSD3 revocation rule** | **OPEN — HIGH propagation risk** |
+| **`3045-G4`** | **EBA Q&A 2024_7017 is cited from a search extract, not read at source.** It is the load-bearing citation for "the EU specifies no cancellation mechanics" — **the single most important primary document of this pass** | **OPEN — the cheapest high-value gap** |
+| **`3045-G5`** | **The §1033 one-year expiry is sourced to a vendor explainer, not the rule text.** The whole North America finding (revocation by timeout) rests on it | **OPEN — verify before any client deck** |
+| **`3045-G6`** | **`3034-G3` CLOSED this pass** — `apache/fineract` serves `LICENSE_SOURCE` and `LICENSE_RELEASE`, not `LICENSE`. Closed by **enumeration**, after pass 44 guessed 7 spellings | ✅ **CLOSED** |
+| **`3045-G7`** | **`3034-G1` re-confirmed on a THIRD channel** — `linuxfoundation.org` now `ENOTFOUND` as well as `finos.org`. **ENVIRONMENT: ask the user to allow the host.** 22nd consecutive pass deferred | **OPEN — ENVIRONMENT, not research debt** |
+| **`3045-G8`** | **MEA and Canada unmeasured on this plane** (`3033-G6`, `3034-G5`, `3034-G8`), *n*-th consecutive pass, carried forward rather than quietly dropped | **OPEN — nth consecutive** |
+| **`3045-G9`** | 🔴 **`curl -sI` on `github.com` returns 403 for a REAL repo and 403 for an INVENTED one.** The brief's prescribed URL check cannot discriminate in this environment. Measured with both controls; `ls-remote` and `raw.githubusercontent.com` substituted | ✅ **CLOSED as a method defect — `45-R3`** |
+| **`3045-G10`** | **The ~157 ★ plane mass excludes repositories with no licence file** (five UPI AutoPay repos). If adoptability is dropped as a criterion the mass rises by ~5 ★ and **the verdict does not change** — stated so the frontier cannot be re-litigated | **CLOSED — sensitivity declared** |

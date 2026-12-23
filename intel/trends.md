@@ -9778,3 +9778,169 @@ prior plane this KB has measured, unlicensed artefacts were hobby repositories;
 3. **A jurisdiction's open tier can be deep and legally unusable at the same
    time.** LATAM has the deepest tier on this plane by count and the largest
    unpriced exposure at its root.
+
+## 43. Revocation is specified everywhere and built nowhere — 3.9 % of the code of the duty beside it (pass 45, 2026-12-23)
+
+Four regions grant a right to revoke a payment mandate or a data consent. The
+open tier that implements any of it is **≈ 157 ★ across ≈ 30 purpose-built
+repositories**, against the pass-44 write-path baseline of **≈ 4,000 ★ across
+≈ 40**. The head of the entire plane is **73 ★**
+(`wangshen233/upi-zero-link`, MIT); the head of the write path is ≈ 3,000 ★.
+
+**Starting a payment and stopping one are the same API in opposite directions,
+written by the same regulators in the same instruments. One has twenty-five times
+the code.** This is the cleanest demand asymmetry this KB has measured.
+
+## 44. The anchor beats the number even when every number is identical (pass 45, 2026-12-23)
+
+`legal` pass 47 found that ordering retention regimes by their stated duration
+inverts once you order by the **anchor** the clock hangs from. This plane removes
+the numbers entirely — **all four regions say revocation is "immediate"** — and
+the anchors still disagree completely:
+
+- **EMEA** anchors to the **payment's irrevocability** (PSD2 art. 64) — a payment
+- **North America** anchors to **immediacy plus a one-year expiry** (CFPB §1033) — a clock
+- **LATAM** anchors to **immediacy except same-day schedules** (Res. BCB 402) — a schedule
+- **APAC** anchors to **a consent record held by an intermediary** (RBI AA / DPDP) — a record
+
+⇒ **`45-R7`: "immediately" is not a specification; it is four specifications
+wearing one word.** EMEA revokes a *payment*, NA revokes a *permission*, LATAM
+revokes a *schedule*, APAC revokes a *record someone else holds*. Build it once
+and port it and you have built four things badly. **The anchor, not the latency,
+determines the data model** — and that is a schema requirement, which is billable.
+
+## 45. On some planes the vocabulary is not ambiguous — it is OCCUPIED, by several industries at once (pass 45, 2026-12-23)
+
+`legal` `3047-R4` established that a high `total_count` means the term is
+**captured** by something else. This plane generalises it: the capture is not
+term-specific, it is **plane-specific** — every probe word belongs to a different
+industry:
+
+| Probe | `total_count` | Captor | Finance in top 8 |
+|---|---|---|---|
+| `revocation` | 2,808 | **PKI/X.509** — 16 of top 20 are certificate or credential revocation | **0** |
+| `VRP` | 10,842 | 🔴 **TWO captors at once** — vehicle routing (VROOM, jsprit, PyVRP, timefold) **and** bug bounty (`bounty-targets-data` 4,054 ★) | **0** |
+| `consent management platform` | 299 | **Adtech/cookies** — IAB TCF implementations, `Never-Consent` (257 ★, archived) | **0** |
+| `standing order cancellation` | **0** | — | 0 |
+| `mandate cancellation` | **3** | the plane itself, head repo at **0 ★** | 3 |
+
+⇒ **`45-R6`: a researcher who probes the three obvious words and reads the head of
+each list concludes the plane is busy. It is empty.** And the `VRP` result is new
+in kind — **the first probe in this KB's history captured by two unrelated
+expansions simultaneously**, so `44-R1`'s acronym floor strengthens: under five
+characters there is not even a single homograph to subtract.
+
+## 46. A short licence is as likely to be COMPLIANCE as mutilation, and only the last clause tells you which (pass 45, 2026-12-23)
+
+Pass 43's trend 37 held that the licence cut had "stopped identifying licences and
+started detecting mutilated ones." **Half right, and dangerously so.** Two short
+licences this pass, identical at the head:
+
+- `Garudex-Labs/caracal` — Apache-2.0 at **11,345 B**, −13 B from canonical,
+  decomposed to the byte: **−1 B** leading blank line, **−11 B because the
+  appendix placeholder was FILLED IN exactly as the licence instructs**, **−1 B**
+  trailing newline. **Short because compliant.**
+- `Ritu-parna-j/mandate-mirror` — MIT at **687 B**, stopping dead at
+  `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.` **The whole
+  limitation-of-liability clause is deleted.** Grant intact, indemnity gone.
+  **Short because mutilated.**
+
+⇒ **`45-R1`: a byte-count classifier flags compliance as mutilation.**
+⇒ **`45-R2`: ANCHOR THE CUT TO THE LAST CLAUSE, NEVER THE FIRST.** Every channel
+this fleet has used reads the head, and the head of these two files is the same.
+🔴 **A truncated MIT is strictly worse than no licence at all**: no licence stops a
+studio; this one invites it in with the liability shield removed.
+
+**Third independent AGPL byte value, too:** `OBP-Hola` = **34,523 B** against
+`legal`'s `archivematica` 34,519 B and `courtlistener` 35,140 B. Three files,
+three sizes, one SPDX id, **the closest two differing by 4 bytes.** The byte count
+marks and never decides.
+
+## 47. The grant is a function of WHICH ARTEFACT you take, not of the project (pass 45, 2026-12-23)
+
+`apache/fineract` carries no file named `LICENSE`. Enumerated with `ls-tree` it
+carries four: **`LICENSE_SOURCE` (12,315 B), `LICENSE_RELEASE` (12,387 B),
+`NOTICE_SOURCE`, `NOTICE_RELEASE`.** Both licence files hold the canonical
+Apache-2.0 body and then diverge by exactly **72 B**: the source exception list
+names **jQuery v1.7 under MIT**; the release list defers to a `licenses/`
+directory **that does not exist until the `generateLicenseReport` Gradle task has
+been run**.
+
+⇒ **`45-R4`: clone the source and you are under one exception list; vendor the
+binary and you are under another, whose contents you cannot enumerate without
+running a build.** This closes gap `3034-G3`, open since pass 34, and it does so
+with a measured counterfactual: **pass 44 guessed 7 root spellings and got 0
+files; one enumeration returned 4.**
+
+**And the 11th licence state reproduces in a second industry.** `legal` pass 47
+found `mayan-edms` serving Apache's *application notice* (585 B) instead of the
+licence text. `mojaloop/thirdparty-sdk` does the same at **616 B** — permissive,
+decidable, and invisible to every machine classifier, all three reporting
+`NOASSERTION`. ⇒ **`45-R5`: `LICENSE*` under ~1,000 B that names a licence by URL
+is a SIGNATURE of permissiveness, not an absence of one.** The consequence here is
+sharp: **the only scheme-grade consent-and-revocation implementation in open
+source is Apache-2.0, and every tool will tell a studio its licence is unknown.**
+
+## 48. The open tier is being built for the AI agent's authority, not the payer's mandate (pass 45, 2026-12-23)
+
+Same method, same day, both halves of the word "revocation":
+
+- **Revoking an AI agent's authority** — `jaiyeoladev/nhi-authority` (**321 ★**,
+  Apache-2.0), `Garudex-Labs/caracal` (**229 ★**, Apache-2.0),
+  `MRJonam91/PersonalAgentProtocol` (2 ★, Apache-2.0) = **552 ★**
+- **Revoking a payment mandate** — `Exohubb/mandateops` (1 ★, MIT), and then
+  nothing with a star = **1 ★**
+
+A payment mandate has been legally revocable in the EU since PSD2 art. 64. An AI
+agent's authority was not a category two years ago. **The new problem already has
+three and a half times the code of the decade-old duty.**
+
+🔴 **And the five independent UPI AutoPay repositories built within weeks of each
+other are all the MERCHANT's agent** — they detect a mandate that *failed* and
+chase it (`avirata`, "silent mandate death recovery"; `ai-revenue-recovery`;
+`Aegis`; `AutoPaise`; `autopay-exit`). **Not one cancels a mandate on the payer's
+request.** All five also have **no licence file at any root spelling**, so none is
+adoptable. **The market is solving lost revenue, not the right to stop paying.**
+
+## 49. Scorecard — the pass-45 sealed envelope, eight predictions (pass 45, 2026-12-23)
+
+Envelope `741f455a87ab`, 8,144 B, committed **before the first search** and
+`cmp`-verified byte-identical at close.
+
+| id | Sealed | Measured | Verdict |
+|---|---|---|---|
+| **`45-P1`** | on-plane mass **< 400 ★** ⇒ H-E; **≥ 2,000 ★** ⇒ `3043-R1`; 400–2,000 **INDETERMINATE** | **≈ 157 ★ / ~30 repos = 3.9 %** of the write-path baseline | ✅ **HIT — H-E CONFIRMED, `3043-R1` REFUTED.** An order of magnitude below the lower frontier; the indeterminate band never had to be used |
+| **`45-P2`** | **VOID unless ≥ 5** repositories verify | **15** had their licence bytes read | ✅ **FLOOR HONOURED** — this is a measurement, not an absence |
+| **`45-P3`** | **≥ 60 %** of the top 20 `revocation` hits are PKI/credential | **16 of 20 = 80 %**, and **0 of 20** are payment revocation | ✅ **HIT** |
+| **`45-P4`** | bare `VRP` returns a majority off-topic | **10,842 repos; top 8 are vehicle routing + bug bounty; 0 payments** | ✅ **HIT, and stronger than sealed** — two captors at once, which the envelope did not anticipate |
+| **`45-P5`** | **≥ 2** regions specify a revocation right/dashboard, **0** implement one in the open | **4 of 4 specify; 0 implement.** `consent dashboard` head = an eMule fork and a cookie banner | ✅ **HIT** |
+| **`45-P6`** | head on-plane repo is **IN or UK** | head is `wangshen233/upi-zero-link`, **73 ★** — UPI AutoPay (India) | ✅ **HIT on the sealed terms**, ⚠️ **with an honest wrinkle: the subject is Indian, the owner handle is not.** The envelope said "Indian or UK" of the *repo*; I scored the plane, which is the weaker reading |
+| **`45-P7`** | 🔴 **the named losable line** — LATAM writes a **cancellation duty**, not a dashboard | Brazil writes **both a duty and the only published CARVE-OUT on earth** (same-day schedules survive; 23:59 day-before cut-off) | ✅ **HIT, and it is the pass's best finding** — the third time running that naming the losable line did not locate the loss |
+| **`45-P8`** | **≥ 1** badge/bytes mismatch or non-canonical grant | **3**: `mojaloop` (`NOASSERTION` → Apache-2.0 by 616-byte notice), `caracal` (−13 B, compliant), `mandate-mirror` (687 B, **mutilated**) | ✅ **HIT** |
+
+**8 of 8 on the sealed terms — and that is a WARNING, not a triumph.**
+
+🥇🥇🥇 **The lesson is `leg-3047-R7` turned on its author.** `legal` pass 47
+established that a prediction about the **existence** of a datum is exhausted the
+moment the datum appears, and that only predictions about **structure** inform.
+This envelope took that advice and still wrote six predictions that were, in
+substance, about presence or absence — and all six landed, because **an empty
+plane makes absence-predictions trivially correct.** The two that did work as
+structure (`45-P4`'s captor, `45-P7`'s carve-out) **both came back different from
+what was sealed and both taught something**; the six that "hit" taught nothing.
+
+⇒ **`45-R8`: a perfect scorecard on a poor plane measures the plane, not the
+forecaster. Score the predictions that CHANGED SHAPE, not the ones that
+survived.** Pass 44 scored 8 hits / 1 refuted / 2 split and said the single
+refutation was worth more than the eight; this pass has **zero refutations and is
+therefore weaker evidence about its own hypotheses than pass 44 was.**
+
+📌 **Nomination for pass 46, with the discriminator stated in advance.** The plane
+is **DELEGATION-TO-AN-AGENT: who is liable when an autonomous agent initiates or
+cancels a payment it was authorised to make.** `45-R6` predicts the vocabulary is
+occupied (and this pass already found the captor is *agent identity*, at 552 ★).
+**H-E predicts a POOR tier** (liability is adjudicated by permissioned parties);
+**`3043-R1` is now refuted on one plane and must be re-stated or dropped — do not
+quietly carry it.** 🥇 **And the cheap, high-value carry-in: `3045-G4`, the EBA
+Q&A 2024_7017, is the load-bearing citation of this whole pass and was read only
+as a search extract.**
