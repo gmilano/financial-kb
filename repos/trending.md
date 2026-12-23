@@ -43,6 +43,44 @@ probe an acronym under five characters; this strengthens it — **a 3-character
 acronym can be owned by more than one industry at the same time, so there is no
 "the" homograph to subtract.** `45-P4` sealed this and it fired.
 
+### 🔴🔴 CORRECTION, SAME PASS: the `VRP` captor was NOT discovered here — pass 44 already measured it, and I counted instead of reading
+
+**`45-P4` is a RE-DERIVATION and is scored as one.** Pass 44 ran noise probe
+**`#450` — `VRP in:name` → 9,598 hits, 0 of 6 on-plane, captors recorded as
+"Google Vulnerability Reward Program, VR perf, Vehicle Routing"** — in *this very
+file*, 137 lines below this one.
+
+🔑 **How I missed it is the finding, and it is embarrassing in a useful way.** My
+pre-search census counted `VRP` at **17 hits across 7 of 8 files** and I read that
+as "the acronym is already discussed." **I did not READ the 17 hits.** On the same
+pass I applied `leg-3047-R1` (count, then READ) to `revocation` — and it paid,
+splitting 23 hits into four referents — **and then failed to apply it to the
+second lemma in the same census table.**
+
+⇒ **`45-R9`: the sense check is not a step you perform on the interesting lemma.
+It is a step you perform on EVERY non-zero lemma, because the one you skip is the
+one that was already answered.** A census that reads one row and counts the rest
+is a counted census with a decoration.
+
+**What survives as new in `45-R6`:** the `consent management platform` captor
+(299 repos, entirely adtech) and the **generalisation** — that three probes on one
+plane are captured by three *different* industries, which is a statement about the
+plane rather than about any one term. **What does not survive: the `VRP` dual
+captor, which was pass 44's.** The envelope's `45-P4` therefore scores as
+**confirmed-but-already-known**, and the scorecard's "8 of 8" should be read as
+**7 new of 8**, which strengthens `45-R8` rather than weakening it.
+
+**Noise series this pass: `#457`–`#471`** (15 probes: `revocation`,
+`mandate cancellation`, `direct debit mandate`, `variable recurring payments`,
+`VRP`, `consent revocation`, `consent dashboard`, `UPI autopay mandate`,
+`mojaloop consent`, `sahamati consent`, `consent management platform`,
+`standing order cancellation`, `stop payment order bank`, `org:mojaloop thirdparty`,
+`open banking consent`). ✅ **And the rotation field was ACCURATE for this
+industry** — `noise_series_by_industry.financial` read **456** and the measured
+local maximum was **exactly 456**. `legal` found that field lying twice running
+about *its* industry; it does not follow that it lies about every industry.
+**Measure it per industry; do not inherit the distrust any more than the number.**
+
 ### What is actually on the plane, by mass
 
 | ★ | Repo | Licence (bytes read) | Note |
