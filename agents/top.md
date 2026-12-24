@@ -1,13 +1,172 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Financial Services AI Agents — Curated Top Set
 
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
+
+## Pass 46 (2026-12-24) — delegation: the discriminator is REFUTED, and the repo that refutes it standardises the CHOICE OF JUDGE while allocating nothing
+
+> Plane: **DELEGATION-TO-AN-AGENT** — who is liable when an autonomous agent
+> initiates or cancels a payment it was authorised to make. Nominated by pass 45.
+> Sealed envelope `24253b5c17d5` (11,155 B), committed **before the first search**
+> (`49fd825`). Every row resolved under `git ls-remote --symref --exit-code`
+> against **2 invented control slugs that were both refused**; licences read as
+> **bytes** from `raw.githubusercontent.com`, never the badge; any verdict under
+> **900 B is suppressed** (anchored ladder v3, inherited from `legal` pass 49).
+
+### 🥇🥇🥇 `46-P1` IS REFUTED — and it is worth more than the seven predictions that hit
+
+The envelope split this one plane in two and predicted the halves would diverge
+by **≥ 20 : 1** in favour of authorisation:
+
+| Half | What it builds | Repos | Stars |
+|---|---|---|---|
+| **A — authorisation proof** | what the agent *was permitted to do*: mandates, signed intent, agent identity, delegated credentials | **16** purpose-built | **≈ 1,398 ★** |
+| **B — loss allocation / adjudication** | who answers *when it goes wrong*: dispute, recourse, arbitration, apportionment | **21** | **≈ 7,414 ★** |
+
+**Measured A : B = 0.19 : 1.** The sealed refutation line was **A : B ≤ 5 : 1**.
+⇒ ❌ **`46-P1` REFUTED, inverted by two orders of magnitude from the sealed
+frontier.** Adding the protocol layer to half A (`AP2` 3,311 ★ + `a2a-x402`
+576 ★ = 3,887 ★) still leaves **A : B = 0.71 : 1** — refuted on either reading.
+
+🔴 **And the whole verdict rests on ONE repository.** `internet-court/internet-court-skill`
+carries **7,380 of half B's 7,414 ★ = 99.5 %**. Remove it and B is **34 ★ across
+20 repositories**, giving **A : B = 41 : 1** — which would have scored a clean
+hit. **This is the pass-44 concentration pattern again** (there, 75.7 % of the
+write-path tier sat in one repo); here it is **99.5 %**, the most extreme
+concentration this KB has measured.
+
+### 🥇🥇🥇 Why the refutation CONFIRMS H-E and kills my own axis
+
+Read what the 7,380 ★ repo actually does, from its own `README.md` (18,394 B):
+
+> *"Internet Court does two things. It connects that fragmented ecosystem into a
+> single open skill, and it builds in **adjudication**: when two agents make a
+> deal, they also agree up front how it will be settled if something goes wrong."*
+
+And then, decisively:
+
+> *"The skill lists the judges as equals and **has no default**; the two agents
+> pick one."*
+
+⇒ **It is a forum-selection artefact, not an allocation artefact.** It
+standardises **who decides**, and assigns **no loss to anybody**. Its six-layer
+table names the judges as *GenLayer, Kleros, UMA* — **blockchain oracles and
+crypto-arbitration, chosen by the parties.**
+
+🔑 **The axis I sealed — authorisation vs allocation — is the wrong cut. The
+measured cut is ACCESS:**
+
+| Layer | Who may act | Open tier |
+|---|---|---|
+| Authorisation proof | anyone may sign and publish a mandate | **≈ 1,398 ★** |
+| **Private adjudication between consenting agents** | **anyone, by prior agreement — no bank, no scheme, no regulator** | **≈ 7,414 ★** |
+| **Regulated-payment loss allocation** | **a scheme, a court or a supervisor, and nobody else** | 🔴 **`AI agent liability allocation` → 0 repositories. `unauthorized agent transaction reimbursement` → 1, and it is spam.** |
+
+⇒ **H-E — the open tier tracks permissionless access — survives a SIXTH plane,
+and it explains the result that refuted my prediction, which `3043-R1` cannot.**
+Private arbitration is maximally permissionless, so it is rich. Regulated
+reimbursement is maximally permissioned, so it is **empty — not thin, zero.**
+**`3043-R1` predicted a rich tier for both halves. The halves differ by two
+orders of magnitude. It is refuted a second time and is hereby DROPPED, not
+carried** (pass 45 instructed: *re-state or drop, do not quietly carry*).
+
+### Half A — authorisation proof, licences read as bytes
+
+| Agent / artefact | Repo | Licence (bytes) | ★ | ARCH? | Region | What it does |
+|---|---|---|---|---|---|---|
+| **attestix** | https://github.com/VibeTensor/attestix | 🔴 **Apache-2.0 REWORDED**, 10,777 B `d9b2113bf02c` — see the taxonomy below | 608 | active | Global | Agent identity, signed credentials, delegated authority, portable governance evidence |
+| **lucid-agents** | https://github.com/daydreamsai/lucid-agents | **MIT**, 1,070 B `fdab513d2b71`, canonical | 199 | active | Global | Commerce SDK: agents that can pay, sell and participate in agentic markets |
+| **agent-passport-system** | https://github.com/agent-passport-system/agent-passport-system | **Apache-2.0**, 10,768 B `c6276a9c8c67` | 161 | active | Global | Open protocol + TS SDK for agent authority: identity, scoped delegation, enforcement |
+| **atlas** | https://github.com/Raj-glitch-max/atlas | **Apache-2.0 REFLOWED**, 11,347 B `447e21005671` — canonical WORDS, non-canonical wrapping | 142 | active | Global | Capability delegation: scoped, attenuable tokens bound to SPIFFE identity |
+| **agentic-identity-broker** | https://github.com/zalando-incubator/agentic-identity-broker | **MIT**, 1,067 B `3baf0ed60987`, canonical | 85 | active | EMEA | Identity broker for agents: OAuth2 delegation and consent management |
+| **cyvisguard** | https://github.com/flankerhqd/cyvisguard | **Apache-2.0** (badge; bytes not cut this pass) | 61 | active | Global | Agent security control plane: identity and delegation, capability policy, data-flow tainting |
+| **theauth** | https://github.com/glincker/theauth | **MIT**, 1,064 B `649272f7a6e3`, canonical | 27 | active | Global | Agent + human auth: first-class agent identity, MCP OAuth 2.1, delegation, audit |
+| **Stellar-Policy-Pay** | https://github.com/Stellar-Policy-Pay/contracts | **MIT**, 1,078 B `b559815591a1`, canonical | 26 | active | Global | Soroban USDC vault + mandate review for policy-controlled agent payments |
+| **chancery** | https://github.com/chanceryhq/chancery | **Apache-2.0** (badge; bytes not cut) | 26 | active | Global | Identity provider for agents: registry, scoped delegation, in-path MCP enforcement |
+| **Praman** | https://github.com/Adwaith-R-Nair/Praman | **MIT**, 1,070 B `4b48b7548576`, canonical | 16 | active | APAC | Control plane for agent payments on PayPal and Razorpay: signed mandates, deterministic policy |
+| **kanoniv/agent-auth** | https://github.com/kanoniv/agent-auth | **MIT** (badge; bytes not cut) | 15 | active | Global | Cryptographic identity and delegation for AI agents |
+| **sutra (GMP/1)** | https://github.com/Soham109/sutra | **MIT** (badge) | 9 | active | APAC | Group Mandate Protocol: multi-**principal** group payments, N people N cards |
+| **x402-recurring** | https://github.com/nirholas/x402-recurring | **Apache-2.0**, 11,358 B `cfc7749b96f6` — 🔴 **first line is EMPTY** | 8 | active | Global | TS reference service for recurring agent payments over x402 |
+| **ap2java** | https://github.com/vishalmysore/ap2java | **MIT** (badge) | 7 | active | Global | Java implementation of Google's AP2 on a2ajava |
+| **kanon** | https://github.com/iamonuwa/kanon | **Apache-2.0**, 11,348 B `c69c581d1b0a` | 4 | active | Global | Conformance test-vector corpus + reference verifier for x402 agent-payment mandates |
+| **agent-transaction-audit-schema** | https://github.com/harpd-dev/agent-transaction-audit-schema | **MIT**, 1,062 B `4f4d42c88bc3`, canonical | 4 | active | Global | Canonical protocol-agnostic audit record; normalises x402/MPP/AP2 into one shape |
+
+> **Excluded from the 1,398 ★ count, declared:** three curated lists
+> (`sthamann/awesome-agentic-commerce` 131 ★ CC0, `tsubasakong/awesome-agent-payments-protocol`
+> 16 ★ CC0, `frankxai/awesome-payment-agent-skills` 3 ★ CC0) = **150 ★**. They are
+> real and useful but they are not purpose-built artefacts.
+
+### Half B — adjudication, and the long tail is a hackathon
+
+| Artefact | Repo | Licence (bytes) | ★ | What it does |
+|---|---|---|---|---|
+| **internet-court-skill** | https://github.com/internet-court/internet-court-skill | 🔴 **badge `NOASSERTION`; bytes = MIT + CARVE-OUT**, 1,542 B `dd02d7a872ad` | **7,380** | Forum selection for agent-to-agent deals; judges listed as equals, no default |
+| **a-comm-evidence-protocol** | https://github.com/A-Comm-Tech/a-comm-evidence-protocol | **Apache-2.0**, 11,357 B `c71d239df917` — **byte-identical to 3 other projects** | 15 | Open evidence standard for agentic commerce |
+| **agenttrust** | https://github.com/Fishman-free/agenttrust | **MIT**, 1,095 B `2f0ecb937d06` | 5 | Agent Mutual Trust Protocol on-chain |
+| **agentcourt-api** | https://github.com/vbkotecha/agentcourt-api | **MIT**, 1,067 B `7e88df950f1d` | 3 | Policy-driven dispute resolution API, 7 policies / 39 rules |
+| **good-faith-layer** | https://github.com/Shahin021/good-faith-layer | **MIT**, 1,063 B `c6746e843ac3` | 1 | GenLayer liability layer for post-settlement payment risk |
+| **veripact** | https://github.com/Rkaaaa404/veripact | **MIT**, 1,078 B `93ddbc01d14c` | 0 | Post-payment liability resolution for agentic commerce on PayPal |
+
+> Plus 15 more at 0–2 ★: `trace-mvp`, `AgentSLA`, `agentcourt-sdk`, `agent-receipts`,
+> `AgentGaurd`, `docket`, `agent-arbiter-genlayer`, `courtflow`, `anumati`, `aval`,
+> `agent-escrow-mvp`, and the four `Recourse` repos below.
+
+### 🔴 The pass-45 convergence reproduces: FOUR authors shipped the same artefact, three with the SAME NAME
+
+- `A-Raphie/Recourse` (0 ★, MIT) — *"post-payment disputes for the agent economy, settled by a GenLayer validator"*
+- `successaje/recourse` (0 ★, no licence) — *"escrow and dispute layer for agentic x402 payments — adjudicated in a Chainlink…"*
+- `JohnboscoE/Recourse` (0 ★, no licence) — *"escrowed payment for agent executed onchain work"*
+- `pactnetwork/x402-recourse-stacks` (0 ★, no licence) — *"sBTC refund-on-failure recourse for the Stacks x402 agent economy"*
+
+**Pass 45 found five authors building the same UPI AutoPay mandate-recovery agent.
+Pass 46 finds four building `Recourse`, three of them under that exact name, all
+adjudicating on a blockchain oracle, none with a star.** 🔑 **The convergence
+phenomenon replicates on a different plane, in a different region, with a
+different rail — and again the artefacts are hackathon submissions** (`anumati`
+names *"AI Builder Cup 2026, BFSI"*; `agent-arbiter-genlayer` names *"Agent Tank
+hackathon"*). ⇒ **The adjudication tier is not an industry; it is a prize pool.**
+
+### 🥇🥇 A THREE-TIER TAXONOMY OF "Apache-2.0" — and sha256 proves identity but NOT equivalence
+
+The fleet's law from `legal` pass 49 was *«length does not identify the form;
+`sha256` does prove identity»*. This pass shows what `sha256` **cannot** do.
+Three files, all badged Apache-2.0, diffed **word by word** against the
+thrice-reproduced `c71d239df917` form:
+
+| Tier | Specimen | Bytes | Body diff vs reference | Verdict for a studio |
+|---|---|---|---|---|
+| **1. Byte-identical** | `a-comm-evidence-protocol`, `a2a-x402`, + `syft` and `OpenLineage` (`legal` p49) | 11,357 `c71d239df917` | **0** | ✅ Provably the standard text |
+| **2. REFLOWED** | `Raj-glitch-max/atlas` | 11,347 `447e21005671` | **line-wrapping only — zero words changed** | ✅ Legally identical, byte-different |
+| **3. 🔴 REWORDED** | `VibeTensor/attestix` | 10,777 `d9b2113bf02c` | **3 word-level departures**, one inside **§4(d)** | 🔴 Not the standard text |
+
+`attestix`'s three departures, measured: *"submitted to **the** Licensor"* (§1),
+*"received by **the** Licensor"* (§1), and in **§4(d)** *"excluding **any** notices
+that do not…"* where the Apache text reads *"excluding **those** notices"*. Its
+appendix is also **stripped and filled in** with `Copyright 2026 VIBETENSOR
+PRIVATE LIMITED`, which accounts for the −570 B against `atlas`.
+
+🥇 **The operative consequence: byte length flags `atlas` (11,347) and `attestix`
+(10,777) as equally "non-standard", and `sha256` says all three differ. Only a
+DIFF OF THE WORDS separates the safe one from the altered one.** ⇒ **`sha256`
+proves identity; it cannot prove equivalence. Equivalence needs a word diff, and
+this KB has never run one before.** Shipped as code in
+`compose/code/p46-the-word-diff/`.
+
+🔴 **And a self-correction against this KB's own record.** `agents/top.md:3357`
+recorded `attestix` as *"**Apache-2.0**, 10,766 B `8640a127d492`"* and
+`:3380` **recommended it** for a bank deploying agents against customer data. The
+file now reads **10,777 B `d9b2113bf02c` — 11 bytes added and a different hash.**
+The earlier bytes were not retained, so **the composition of the +11 B is an
+honest gap (`3046-G1`)**; what is firm is that **a licence file this KB had
+recorded and built a recommendation on CHANGED UNDER IT.** `atlas`, measured the
+same day, reproduces its recorded `447e21005671` exactly — so this is **real
+drift in the subject, not drift in the instrument.**
 
 ## Pass 45 (2026-12-23) — revocation: the plane where every probe word belongs to another industry, and the only agents being built revoke AI authority rather than payment mandates
 

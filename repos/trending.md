@@ -1,13 +1,77 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Financial Repos — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-24 (pass 46)
+
+**Plane: DELEGATION-TO-AN-AGENT.** Sealed envelope `24253b5c17d5`, 11,155 B,
+committed before the first search. **37 purpose-built on-plane repositories,
+≈ 8,812 ★ between them** — but the distribution is the finding, not the total.
+
+### 🔴 The most extreme concentration this KB has measured: 83.7 % in one repo
+
+| Tier | Repos | Stars | Share |
+|---|---|---|---|
+| `internet-court/internet-court-skill` alone | **1** | **7,380** | **83.7 %** |
+| Half A — authorisation proof | 16 | ≈ 1,398 | 15.9 % |
+| Half B — all adjudication EXCEPT internet-court | 20 | **34** | **0.4 %** |
+
+Against pass 44's write-path baseline (≈ 4,000 ★ / ≈ 40 repos, 75.7 % in one
+repo) and pass 45's revocation plane (≈ 157 ★ / ≈ 30 repos). **This plane is
+2.2× the write-path baseline in stars and it is one repository.**
+
+### 🥇🥇🥇 `AI agent liability allocation` returns ZERO repositories
+
+Not thin — **zero**. Six half-B needles were run and each recorded
+(`repos/foundations.md`); the richest, `agent escrow adjudication`, has a
+**2 ★** second place behind `internet-court`. The adjudication tier that does
+exist routes to **GenLayer, Kleros and UMA** — crypto arbitration chosen by the
+parties — and **none of it touches a regulated payment rail.**
+
+### New this week — the protocol layer is maintained, the adjudication layer is a hackathon
+
+**Pushed 2026-12-23 (the day before this pass):** `google-agentic-commerce/AP2`
+(3,311 ★), `google-agentic-commerce/a2a-x402` (576 ★), `apache/fineract`
+(2,751 ★), `kleros/kleros-v2` (83 ★). **All four are the substrate.**
+
+**The adjudication tail, by contrast, is prize-pool code:** `anumati` names *"AI
+Builder Cup 2026, BFSI"*; `agent-arbiter-genlayer` names *"Agent Tank hackathon"*;
+`veripact` names its team. **Four authors shipped `Recourse`, three under that
+exact name, all at 0 ★** — the pass-45 convergence phenomenon reproducing on a new
+plane.
+
+### 🔴 Stale and unlicensed, enumerated
+
+- `mojaloop/pisp-project` — **last pushed 2026-02-15, ten months cold**, badge
+  `NOASSERTION`, licence **756 B → verdict SUPPRESSED (< 900 B, ladder v3)**. The
+  only repository on earth named for the **PISP** role that Clifford Chance says
+  resolves this entire plane.
+- **9 of 21 half-B repos have no licence file at any root spelling**, enumerated:
+  `trace-mvp`, `AgentSLA`, `agentcourt-sdk`, `agent-arbiter-genlayer`, `anumati`,
+  `successaje/recourse`, `JohnboscoE/Recourse`, `x402-recourse-stacks`,
+  `agent-escrow-mvp`. ⇒ **43 % of the adjudication tier is unadoptable regardless
+  of merit.**
+
+### `PISP` — the acronym floor reproduces EXACTLY, eight passes later
+
+`PISP in:name` → **459 repositories**, the identical total pass 38 measured.
+**0 of 10 heads is a payment-initiation service provider**; the captor is
+**Raspberry Pi** (`pispeedtrap`, `pisponder`, `PiSpy`, `PiSpot`, `PiSphere`) plus
+a lisp-for-PHP. First genuine PISP sits at **rank 10, 11 ★**
+(`yapily/yapily-demo-pisp-flutter`).
+
+🥇 **And the expansion does NOT rescue it:** `payment initiation service provider`
+→ **8 repositories total.** Pass 45 established that the acronym fails and the
+expansion works (`VRP` → `variable recurring payments`). **At four characters the
+expansion fails too** — so the rule is not *"use the expansion"*; it is
+**the role is unbuilt, and no query shape will conjure it.**
 
 ## 2026-12-23 (pass 45)
 

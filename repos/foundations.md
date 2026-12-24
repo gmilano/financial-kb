@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Foundational Repositories — Financial Services
@@ -10,6 +10,93 @@ updated: 2026-12-23
 > ledgers. These are the libraries a studio engagement stands on.
 > Verification method, including the three channel defects measured this pass,
 > is documented in `agents/top.md` — read it before trusting a license here.
+
+## Pass 46 (2026-12-24) — the substrate under delegation, and Apache's own flagship has five licence artefacts instead of one
+
+> The layer under *"who answers for what the agent did"*: the protocol specs that
+> carry the mandate, the cores that hold the account, and the arbitration
+> platforms the open tier actually routes to. **Licences enumerated with `ls-tree`
+> then read as bytes**, verdicts suppressed below 900 B; method and this pass's
+> **four** instrument findings are in `agents/top.md` — **read it before trusting
+> a licence here.**
+
+### The protocol substrate — this is where half A's mass really lives
+
+| Repo | Licence (bytes) | ★ | ARCH? | Region | Why it is foundational |
+|---|---|---|---|---|---|
+| [`google-agentic-commerce/AP2`](https://github.com/google-agentic-commerce/AP2) | **Apache-2.0**, 11,359 B `b1d2870f1a00` — 🔴 **first line EMPTY** | **3,311** | active, pushed 2026-12-23 | Global | The mandate chain: Checkout Mandate + Payment Mandate + Receipts. **The canonical authorisation-proof artefact.** |
+| [`google-agentic-commerce/a2a-x402`](https://github.com/google-agentic-commerce/a2a-x402) | **Apache-2.0**, 11,357 B `c71d239df917` — **byte-identical to 3 other projects** | 576 | active, pushed 2026-12-23 | Global | x402 extension bringing crypto payments to A2A |
+| [`apache/fineract`](https://github.com/apache/fineract) | 🔴 **NO `LICENSE` FILE — five artefacts, see below** | **2,751** | active, pushed 2026-12-23, branch `develop` | Global | The core banking platform. Holds the account the agent spends from. |
+| [`kleros/kleros-v2`](https://github.com/kleros/kleros-v2) | **MIT**, 1,063 B `5a6e80b540a1`, canonical | 83 | active, pushed 2026-12-23, branch `dev` | EMEA | **A named judge in `internet-court`'s own table** — deployed decentralised arbitration |
+| [`mojaloop/pisp-project`](https://github.com/mojaloop/pisp-project) | ⚠️ **756 B — VERDICT SUPPRESSED (ladder v3)**, `c655d345b00f`, badge `NOASSERTION` | 9 | **stale: pushed 2026-02-15**, branch `master` | Global | The only repo on earth named for the PISP role the lawyers say answers this plane |
+| [`iamonuwa/kanon`](https://github.com/iamonuwa/kanon) | **Apache-2.0**, 11,348 B `c69c581d1b0a` | 4 | active | Global | Conformance test vectors + reference verifier for x402 mandates — **the substrate's test suite** |
+
+🔴 **Three of six are not on `main`** (`develop`, `dev`, `master`) — `P10`-class
+finding, **12th consecutive**.
+
+### 🥇🥇 `apache/fineract`: the grant is a function of WHICH ARTEFACT YOU TAKE
+
+A 7-spelling root probe (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`,
+`COPYING`, `LICENSE-MIT`, `LICENSE-APACHE`) returned **HTTP 404 on all seven**.
+`ls-tree` on a blobless clone found **five**:
+
+| Artefact | Bytes | sha256-12 | Governs |
+|---|---|---|---|
+| `APACHE_LICENSETEXT.md` | 749 | `1420334db7dc` | ⚠️ **suppressed, < 900 B — a header, not a grant** |
+| **`LICENSE_SOURCE`** | **12,315** | `7e3b13f42d05` | **the source tree you fork** |
+| **`LICENSE_RELEASE`** | **12,387** | `c86b4df35bc4` | **the release artefact you ship** |
+| `NOTICE_SOURCE` | 169 | `058cce5d20dc` | attribution, source |
+| `NOTICE_RELEASE` | 357 | `25ed2574396d` | attribution, release |
+
+🔵 **CREDIT WHERE IT IS DUE — THIS IS NOT A DISCOVERY.** Pass 45 already closed
+`3034-G3` with exactly this: *"`apache/fineract` serves `LICENSE_SOURCE` and
+`LICENSE_RELEASE`, not `LICENSE`"* (`intel/market.md`, gap register pass 45).
+**Re-deriving that and calling it new is the error this KB corrected in its last
+commit before this pass.** What pass 46 adds, and only this:
+
+🔴 **The two manifests are DIFFERENT FILES, measured: `LICENSE_SOURCE` 12,315 B
+`7e3b13f42d05` vs `LICENSE_RELEASE` 12,387 B `c86b4df35bc4` — +72 B, different
+hash. And `NOTICE_SOURCE` 169 B vs `NOTICE_RELEASE` 357 B — +188 B.** Pass 45
+established *which filenames exist*; **pass 46 establishes that their CONTENTS
+disagree.** ⇒ **A Globant engagement that forks Fineract and ships a built release
+is governed by TWO different manifests, and which one applies depends on which
+artefact the client receives.** Practical rule: **for any ASF project read
+`LICENSE_*` and `NOTICE_*`, never `LICENSE` — and diff the two.**
+
+### 🔴 The substrate under *allocation* does not exist — stated as a measurement, not an impression
+
+`46-P2` required **≥ 6 distinct half-B needles**, each recorded. All six:
+
+| Needle | Total repos | Head of the tier |
+|---|---|---|
+| `agentic commerce dispute resolution` | 24 | `internet-court` 7,380 ★, then **5 ★** |
+| `agent escrow adjudication` | 26 | `internet-court`, then **2 ★** |
+| `agent transaction dispute` | 51 | 🔴 captured: head is **NiceHash ToS, 87 ★** |
+| `agent payment liability` | **10** | 🔴 **entirely spam**; first real repo **1 ★** |
+| `agent payment recourse` | **5** | 🔴 **every one at 0 ★** |
+| **`AI agent liability allocation`** | 🔴 **0** | **nothing exists** |
+
+⇒ **The floor is honoured and the absence is therefore a MEASUREMENT: there is no
+open substrate for allocating loss on an agent-initiated payment.** The nearest
+thing — `harpd-dev/agent-transaction-audit-schema` (4 ★, MIT 1,062 B
+`4f4d42c88bc3`) — normalises x402/MPP/AP2 into one audit record and **assigns
+loss to nobody.** It records; it does not allocate. **That is the whole plane in
+one repository.**
+
+### 🥇 Three MIT pairs: same byte length, different hash
+
+| Bytes | Repo A | Repo B |
+|---|---|---|
+| **1,067** | `zalando-incubator/agentic-identity-broker` `3baf0ed60987` | `vbkotecha/agentcourt-api` `7e88df950f1d` |
+| **1,070** | `daydreamsai/lucid-agents` `fdab513d2b71` | `Adwaith-R-Nair/Praman` `4b48b7548576` |
+| **1,078** | `Stellar-Policy-Pay/contracts` `b559815591a1` | `Rkaaaa404/veripact` `93ddbc01d14c` |
+
+**Three independent pairs in one pass.** `legal` pass 49's law — *length does not
+identify the form* — is now **replicated three times over in a single census**,
+and the cause is visible: the copyright line differs in length while the grant is
+identical. ⇒ **Confirms the converse too: within MIT, equal length does NOT imply
+equal text, and unequal hash does NOT imply unequal rights.** Only the word diff
+decides — see `compose/code/p46-the-word-diff/`.
 
 ## Pass 45 (2026-12-23) — the substrate under revocation, and the ASF flagship's grant turns out to be a function of WHICH ARTEFACT YOU TAKE
 

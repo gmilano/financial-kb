@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Vertical Platforms — Financial Services
@@ -9,6 +9,59 @@ updated: 2026-12-23
 > Working systems to start from and put an agentic layer on top of — the
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
+
+## Pass 46 (2026-12-24) — four forkable systems touch this plane; the one that adjudicates is crypto, and the one that holds the account has five licences
+
+> The brief asks for the **Odoo / OpenMRS / Moodle** class — real systems a studio
+> can fork and put an agentic layer on. On the delegation plane there are **four**,
+> they sit at **different layers of the same transaction**, and none of them
+> allocates a loss. Licences **enumerated then read as bytes**; method in
+> `agents/top.md`.
+
+| Platform | Repo | Licence (bytes) | ★ | ARCH? | Region | What a studio gets |
+|---|---|---|---|---|---|---|
+| **Apache Fineract** | [`apache/fineract`](https://github.com/apache/fineract) | 🔴 **no `LICENSE`; `LICENSE_SOURCE` 12,315 B `7e3b13f42d05` ≠ `LICENSE_RELEASE` 12,387 B `c86b4df35bc4`** | **2,751** | active, `develop` | Global | **The account the agent spends from.** Core banking: clients, accounts, loans, savings, a real ledger. The only platform here that can hold a regulated balance. |
+| **Internet Court Skill** | [`internet-court/internet-court-skill`](https://github.com/internet-court/internet-court-skill) | 🔴 **badge `NOASSERTION`; bytes MIT 1,542 B `dd02d7a872ad` with a `vendored/` CARVE-OUT** | **7,380** | active | Global | **A ready-made six-layer agentic-commerce stack** with 33 consortium members' skills vendored in, plus forum selection. **Fork the router; you do NOT get the vendored skills under MIT.** |
+| **Kleros v2** | [`kleros/kleros-v2`](https://github.com/kleros/kleros-v2) | **MIT**, 1,063 B `5a6e80b540a1`, canonical | 83 | active, `dev` | EMEA | **A deployed arbitration system** — juror staking, voting, evidence on IPFS, Curate. A named judge in Internet Court's own table. |
+| **Mojaloop PISP** | [`mojaloop/pisp-project`](https://github.com/mojaloop/pisp-project) | ⚠️ **756 B — SUPPRESSED (< 900 B)**, `c655d345b00f` | 9 | 🔴 **stale, pushed 2026-02-15** | Global | Payment-initiation integration for Mojaloop. **The only forkable artefact named for the PISP role.** Ten months cold. |
+
+### 🔴 The gap between what these do and what the rules require — that gap is the engagement
+
+Every one of the four handles **authorisation and evidence**. **Not one of them
+implements an allocation rule**, and the instruments measured this pass
+(`intel/market.md`) now require exactly that:
+
+- **North America** — Wells Fargo's Online Access Agreement **§15, effective
+  2026-11-24**, makes liability run **until the bank is NOTIFIED that the agent's
+  authority is revoked**. 🔑 **None of these four platforms emits a notified-revocation
+  receipt.** Fineract can hold the mandate; it has no concept of *"and here is
+  proof I told you I revoked it, timestamped."*
+- **EMEA** — Payments Europe's position is that liability should rest with
+  **whoever exercises control over the function or decision**. **None of the four
+  records who held control at the moment of the act.**
+- **APAC** — EPAA/HSBC's working group exists precisely because the legal
+  ambiguity is unresolved; **there is nothing to implement yet.**
+- **LATAM** — Brazil has the **mechanics** (Pix + Open Finance + a BCB-authorised
+  ITP) and **no allocation rule at all.**
+
+### 🥇 The forkable stack this pass actually recommends, and its licence boundary drawn exactly
+
+**Fineract (`LICENSE_SOURCE`) for the account · AP2 for the mandate chain ·
+`agent-transaction-audit-schema` for the normalised record · Kleros v2 only if
+the client genuinely wants private arbitration.**
+
+🔴 **Do NOT fork `internet-court` wholesale.** Its MIT covers *"the root `SKILL.md`
+router, `README.md`, and everything under `integrations/`"* and explicitly **not**
+`vendored/`, where each of 33 members' skills carries its own licence and its own
+`LICENSE` file. **The 7,380 ★ is a consortium index, and a studio that forks it
+inherits 33 licence reviews, not one.**
+
+🔴 **And do NOT read `apache/fineract`'s `LICENSE`** — there isn't one (pass 45
+established this, closing `3034-G3`). Read **`LICENSE_SOURCE` 12,315 B
+`7e3b13f42d05`** if you fork, **`LICENSE_RELEASE` 12,387 B `c86b4df35bc4`** if you
+ship a build. 🔴 **Pass 46's addition: they are not just different names, they are
+different CONTENTS — +72 B and a different hash — so the two must be diffed, not
+assumed equivalent.**
 
 ## Pass 45 (2026-12-23) — four forkable systems hold a mandate; not one of them ships the screen two regulators ordered
 

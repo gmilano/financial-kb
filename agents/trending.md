@@ -1,13 +1,149 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Financial AI Agents — Trending Log
 
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
+
+## 2026-12-24 (pass 46)
+
+**Plane: DELEGATION-TO-AN-AGENT — who is liable when an autonomous agent initiates
+or cancels a payment it was authorised to make.** Sealed envelope `24253b5c17d5`,
+**11,155 B**, committed before the first search (`49fd825`) and `cmp`-verified
+byte-identical at close. Plane nominated by pass 45.
+
+### 🥇🥇🥇 The discriminator was REFUTED, and that is the pass
+
+| Half | Repos | Stars | Sealed | Measured |
+|---|---|---|---|---|
+| **A — authorisation proof** | 16 | **≈ 1,398 ★** | — | — |
+| **B — adjudication / allocation** | 21 | **≈ 7,414 ★** | — | — |
+| **Ratio A : B** | | | **≥ 20 : 1** | 🔴 **0.19 : 1** |
+
+❌ **`46-P1` REFUTED**, inverted two orders of magnitude from the sealed frontier.
+🔴 **99.5 % of half B is ONE repository** (`internet-court/internet-court-skill`,
+**7,380 ★**); without it B is **34 ★ across 20 repos** and the ratio is **41 : 1**,
+a clean hit. **The most extreme single-repo concentration this KB has measured**
+(pass 44's write path was 75.7 %).
+
+### 🥇🥇🥇 The refutation CONFIRMS H-E and kills the axis that produced it
+
+`internet-court` adjudicates — but its own README says the skill *"lists the
+judges as equals and **has no default**; the two agents pick one."* **It
+standardises the CHOICE OF FORUM and allocates no loss to anybody.** Its named
+judges are **GenLayer, Kleros and UMA** — crypto arbitration.
+
+⇒ **The real cut is not authorisation vs allocation. It is ACCESS:** private
+adjudication between consenting agents is **permissionless** (7,414 ★);
+**regulated-payment loss allocation is permissioned and measures ZERO** —
+`AI agent liability allocation` returns **0 repositories**, and
+`unauthorized agent transaction reimbursement` returns **1, which is spam**.
+**H-E survives a sixth plane; `3043-R1`, refuted a second time, is DROPPED.**
+
+### 🥇🥇 The three-tier Apache taxonomy: `sha256` proves identity, never equivalence
+
+Word-by-word diffs against the thrice-reproduced `c71d239df917` form:
+**byte-identical** (`a-comm-evidence-protocol`, `a2a-x402`, + `syft`/`OpenLineage`
+from `legal` p49) · **REFLOWED** (`atlas` 11,347 B — line wrapping only, **zero
+words changed**) · 🔴 **REWORDED** (`attestix` 10,777 B — **three word-level
+departures, one inside §4(d)**, appendix stripped and filled in).
+**Byte length calls `atlas` and `attestix` equally non-standard and `sha256` says
+all three differ; only a WORD DIFF separates the safe one from the altered one.**
+
+### 🔴 A licence file CHANGED under this KB, and the control proves it is the subject not the instrument
+
+`agents/top.md:3357` recorded `attestix` at **10,766 B `8640a127d492`** and
+`:3380` recommended it to banks. It now reads **10,777 B `d9b2113bf02c`**.
+`atlas`, measured the same day, **reproduces its recorded `447e21005671`
+exactly.** ⇒ **Real drift in the subject.** Composition of the +11 B is an honest
+gap (`3046-G1`) — the old bytes were not retained.
+
+### 🥇🥇 `apache/fineract` has NO `LICENSE` FILE — it has FIVE licence artefacts, and source ≠ release
+
+Enumerated with `ls-tree` on a blobless clone after a 7-spelling root probe
+returned **nothing**:
+
+| Artefact | Bytes | sha256-12 |
+|---|---|---|
+| `APACHE_LICENSETEXT.md` | 749 | `1420334db7dc` (**suppressed, < 900 B**) |
+| **`LICENSE_SOURCE`** | **12,315** | `7e3b13f42d05` |
+| **`LICENSE_RELEASE`** | **12,387** | `c86b4df35bc4` |
+| `NOTICE_SOURCE` | 169 | `058cce5d20dc` |
+| `NOTICE_RELEASE` | 357 | `25ed2574396d` |
+
+🔵 **Pass 45 already closed `3034-G3` with the filenames — this is NOT a new
+discovery and is not published as one.** What is new: 🔴 **the two manifests are
+DIFFERENT FILES — `LICENSE_SOURCE` 12,315 B `7e3b13f42d05` vs `LICENSE_RELEASE`
+12,387 B `c86b4df35bc4`, +72 B; `NOTICE_SOURCE` 169 B vs `NOTICE_RELEASE` 357 B,
++188 B.** Pass 45 found *which files exist*; **pass 46 finds that their contents
+disagree.** Fork the source and `LICENSE_SOURCE` governs; ship a release and
+`LICENSE_RELEASE` does. 🔴 **And my own 7-spelling harness returned "NO LICENCE"
+on Apache's flagship — a measured false negative of this pass's own instrument,
+caught by method commitment 1.**
+
+### `46-P7` ✅ (14th consecutive) — four badge↔bytes disagreements
+
+1. `internet-court` — badge **`NOASSERTION`**, bytes **MIT + an explicit carve-out**:
+   *"This MIT license applies ONLY to the Internet Court–authored parts… It does
+   NOT apply to anything under `vendored/`."* **One repo, N licence regimes** —
+   `legal` p49's `arc-kit` law reproduces, and here the vendored set spans **33
+   consortium members**.
+2. `attestix` — badge Apache-2.0, bytes **reworded**.
+3. `mojaloop/pisp-project` — **756 B, verdict SUPPRESSED by ladder v3.** The gate
+   fired on real data for the second consecutive fleet pass.
+4. `apache/fineract` — badge Apache-2.0, **no `LICENSE` file at all**.
+
+### 🔴 The spam captor reproduces across industries
+
+`legal` pass 49 named **SPAM-OCCUPIED** as a fifth probe-failure mode. Here
+`agent payment liability` returns **10 repos** whose entire star mass is
+**NiceHash terms of service (87 ★)** and **Google Analytics ToS pasted into a
+repo (26 ★)**. **A plane can be simultaneously empty of code and occupied by
+boilerplate with stars.**
+
+### 🥇 `46-P3` ✅ with a captor the envelope did not anticipate
+
+Of the first 20 `liability` hits: **13 of 20 (65 %)** are accounting/ledger/
+actuarial or legal-document tooling, **0 of 20** are agent liability. But **6 of
+20 are penetration-testing and malware tools** whose README carries a *liability
+disclaimer* (`fluxion`, `HackerExploit-v2`, `WH-BotNet`, `default-creds`,
+`oddsandendpoints-scripts`, `BuckshotRoulette`'s *"General Release of Liability"*).
+
+🔑 **Unifying law, and it explains this KB's own census contamination:
+`liability` appears most often where someone is DISCLAIMING it, not where someone
+is BEARING it.** Captor #1 in the pre-search census was the **limitation-of-liability
+clause of an open source licence** — 45 passes of licence auditing wrote the lemma
+into all 8 files. **Same mechanism, two corpora.**
+
+### 🔴 `46-R2` — the gate failed its adversarial test on the first run, 4th consecutive fleet pass
+
+`compose/code/p46-the-word-diff/` ships the word-diff gate **with** its
+adversarial suite: 2 controls + **6 planted defects**, offline. 🔴 **The POSITIVE
+CONTROL failed first run** — reflowing a licence returned `SUPPRESSED` instead of
+`REFLOWED`, because the compact surrogate reference dropped below the 900 B floor
+once its whitespace was collapsed. **The control was testing the floor instead of
+the reflow.** Fixed, and the failure is kept on the record: **the floor is
+evaluated on raw bytes before anything else, so for genuinely short grants this
+gate answers "unjudged", never "safe".**
+
+**Verified on real bytes, reference = `c71d239df917`:** `a2a-x402` → `IDENTICAL`
+· `atlas` → `REFLOWED` (**10 B differ, 0 words**) · `attestix` → `REWORDED`
+(**3 departures, each named, including §4(d)'s `those`→`any`**) ·
+`mojaloop/pisp-project` → `SUPPRESSED` (756 B). **All four published verdicts
+reproduce from the tool.**
+
+### Series at close
+
+**Pattern P171–P174 · trend 50–54 · pass 46.** Envelope `24253b5c17d5`
+(11,155 B), sealed `49fd825`, `cmp`-identical at close.
+**Scorecard: 7 HIT · 1 REFUTED** — and per `45-R8` the one refutation is the only
+line that taught anything. **This envelope was built so it COULD be refuted
+(`46-P2`'s asymmetric floor makes an empty plane score VOID, not a win), and it
+was.**
 
 ## 2026-12-23 (pass 45)
 

@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Financial Services AI — Market Intelligence
@@ -2312,6 +2312,53 @@ privacy** — i.e. the consent and revocation terms themselves are in play.
 compliance clause: every US aggregation product needs a renewal journey, a
 pre-expiry notice and an evidence trail proving the authority lapsed on time.
 **Nobody open-sources a renewal clock.** Sell the clock, not the dashboard.
+
+#### Pass 46 (2026-12-24) — delegation: the region that allocated agent liability in a DEPOSIT ACCOUNT AGREEMENT, and made notified revocation the boundary
+
+**Regulatory posture on this plane: no statute, no scheme dispute right — and the
+allocation happened anyway, in private contract.**
+
+- 🥇🥇🥇 **Wells Fargo's Online Access Agreement, §15, effective 2026-11-24.**
+  Reported terms: transactions a customer's third-party AI agent initiates are
+  treated as **customer-authorised**, the bank **does not monitor, screen or
+  review** agent activity, and **§15(e)** reads *"Your use of any AI Agent is AT
+  YOUR OWN RISK."* 🔑 **The decisive mechanic: liability reportedly continues
+  until Wells Fargo is NOTIFIED that authorisation has been revoked — not until
+  the customer switches the agent off.**
+- **Citi** is reported to have adopted similar language; **Bank of America** is
+  reported to be limiting agent access to consumer deposits while it develops
+  protocols to determine liability for AI-authorised payments.
+- 🔴 **A California agency is reported to be probing these clauses**, and former
+  CFPB Director Chopra's stated position is that liability should sit with **the
+  institution or the AI developer**, not the customer, where an agent acts beyond
+  what the customer approved. ⇒ **The allocation is contested, not settled.**
+- **Regulation E** caps consumer liability for *unauthorised* electronic fund
+  transfers, and commentary converges on the gap: **an AUTHORISED agent that makes
+  a transaction the customer never intended has no slot in Reg E.** Reg E also
+  **excludes wire transfers entirely**, which matters because the Wells Fargo
+  terms reach treasury and A/P flows.
+- **Visa's rules** are reported to make a cardholder answerable as if they had
+  initiated the transaction, with **no agent-specific dispute condition**.
+  ⚠️ **Sources conflict on the date** — this KB recorded **18 April 2026** at
+  `market.md:12235`; sources this pass say **October 2026**. **Not resolved; logged
+  as `3046-G2`.**
+
+🥇🥇🥇 **THE FINDING THAT JOINS PASS 45 TO PASS 46, AND IT IS THE ENGAGEMENT.**
+Pass 45's plane was **revocation**; this pass's is **liability**. Wells Fargo
+welds them: **liability ends at the moment of NOTIFIED REVOCATION, and the burden
+of proving that notice sits with the customer** — *"Wells Fargo wants customers to
+prove they've revoked AI agents."* ⇒ **The revocation receipt IS the liability
+boundary.** Pass 45 measured that the open tier builds **agent-authority
+revocation at 552 ★** and payment-mandate revocation at **1 ★**; pass 46 measures
+that **nothing at all records the NOTICE.** 🔑 **A timestamped, non-repudiable
+"I revoked this agent and here is proof you were told" receipt is a product that
+the largest retail bank in the United States has just made load-bearing, and that
+no open artefact emits.**
+
+🔵 **Region-placed and licence-clean:** nothing in half A is US-origin at the head.
+`zalando-incubator/agentic-identity-broker` (85 ★, MIT) is EMEA; `Praman` (16 ★,
+MIT) and `sutra` (9 ★, MIT) are APAC. **The region with the sharpest contractual
+liability rule has no regional open tier answering it.**
 
 ### EMEA
 
@@ -4905,6 +4952,48 @@ regulation and the easiest thing to sell. Build the dashboard once against the
 CEG, keep it Apache-2.0, and it resells into every AISP, ASPSP and CBPII in the UK
 with the acceptance criteria already written by the regulator.
 
+#### Pass 46 (2026-12-24) — delegation: the region whose answer is "whoever had control", which is the same anchor `legal` found in the AI Act
+
+**Regulatory posture on this plane: the most instruments of any region, and not
+one of them names an AI agent.**
+
+- **PSD3 / PSR were not designed for agents.** Multiple law firms converge:
+  the framework **still assumes a human initiated the purchase**, and neither
+  instrument explicitly addresses agentic payments. **Ashurst** frames the central
+  question as **who is liable for unauthorised transactions initiated by an AI
+  agent**, and answers that it is *"likely to need contractual resolution"*.
+  🔑 **That is the same answer North America already implemented — by contract —
+  which makes EMEA's open question NA's settled practice.**
+- 🥇🥇 **Payments Europe's position: liability should rest with the institution or
+  individual exercising CONTROL over the relevant function or decision.**
+  🔑 **This is the same anchor `legal` pass 49 measured in the AI Act — art. 26(6)
+  binds the deployer to keep logs *"insofar as the logs are under their control"*.
+  Two different legal planes, two different instruments, one shared test: CONTROL,
+  not role.** ⇒ **Cross-industry convergence, and it is actionable: the deliverable
+  is an artefact that records who held control at the instant of the act.**
+- ⚠️ **The EU Product Liability Directive treats AI software as a product**, with
+  **implementation due by December 2026 — this month.** This is the closest thing
+  to an in-force liability instrument reaching agents anywhere in the world.
+  🔵 **It is not payment-specific and does not allocate between payer, PSP and
+  agent operator**, so it does not refute `46-P5`; but it is the single most
+  consequential near-term date on this plane and **this KB had not recorded it.**
+  **Primary text not read (host blocked) — logged as `3046-G3`.**
+- **PSD3/PSR status is genuinely unclear across sources.** One reports final
+  compromise texts April 2026 and ECON approval May 2026; this KB recorded
+  Parliament second reading **2026-12-15** and binding ~late 2028
+  (`intel/trends.md` §40). **Not resolved this pass; `3046-G4`.**
+- **Adoption is early.** Payments Europe describes European agentic solutions as
+  at an early stage. ⚠️ One outlet claims **live agentic rails across 30+
+  European banks** and a July 2026 ING/Worldline/Visa agentic payment in Germany;
+  **single less-authoritative source, treated as unverified (`3046-G5`).**
+
+🔵 **EMEA is the only region with an open artefact placed in it on this plane:**
+`zalando-incubator/agentic-identity-broker` (85 ★, **MIT 1,067 B `3baf0ed60987`**,
+canonical) — OAuth2 delegation and consent management, from a German retailer's
+incubator, and `kleros/kleros-v2` (83 ★, **MIT 1,063 B `5a6e80b540a1`**), a
+deployed arbitration system. ⇒ **The region that asks "who had control?" has the
+only identity-broker in the census — the exact component that could answer it.**
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -7406,6 +7495,44 @@ installed base to attach to (UPI AutoPay). The sellable artefact is **the
 cancellation journey the five existing repos do not build** — they all chase
 *failed* mandates for the merchant; none cancels one for the payer.
 
+#### Pass 46 (2026-12-24) — delegation: the region that built a WORKING GROUP instead of a rule, and the only region with its own open tier
+
+**Regulatory posture on this plane: the most self-aware, and deliberately
+pre-normative.**
+
+- 🥇🥇 **The Emerging Payments Association Asia launched an AI & Agentic Payments
+  Working Group with HSBC as a founding member** — reported as **APAC's first**,
+  created specifically to address *the legal ambiguity created when autonomous
+  software initiates financial transactions*. 🔑 **It is chartered to produce
+  shared standards, not binding rules, so it does not settle who bears
+  liability — it is the formal admission that nobody knows.**
+- **MAS has NOT created a separate regulatory category for AI-initiated
+  payments.** 🔵 **And a correction to this KB's own APAC record:**
+  `market.md` recorded *"Singapore / MAS issued Guidelines on AI Risk Management
+  on 7 October 2026"*. Sources this pass report the guidelines **take effect
+  7 October 2027**, with MAS intending to **consult the industry in 2027 on
+  further guidance for agentic AI specifically**. **Issuance and effect are
+  different events and this KB had conflated them.** ⚠️ Secondary sources, not
+  the MAS text (host not reached) — **`3046-G6`**.
+- **Agents are already transacting here.** The **first authenticated agentic
+  transaction in Southeast Asia** is reported in Singapore, **March 2026**;
+  **DBS announced an agentic payments pilot with Visa in February**; Global
+  Payments reports **three of the top five agentic-commerce adopting countries
+  are APAC**. ⚠️ Vendor and press material — directional.
+- **India:** the search returned **no agentic-payments liability rule for India at
+  all** — only volume (UPI ≈ **15 bn transactions/month**). 🔴 **Written down as a
+  gap, not as coverage: `3046-G7`.** This matters because pass 44 and pass 45 both
+  measured India as holding **the only recurring-mandate open tier on earth**, so
+  the region with the deepest implementation has the thinnest liability rule.
+
+🥇 **APAC is the only region with purpose-built open artefacts of its own on this
+plane**, both permissive and both small: `Adwaith-R-Nair/Praman` (16 ★, **MIT
+1,070 B `4b48b7548576`**) — a control plane for agent payments on **PayPal and
+Razorpay** with signed mandates and a deterministic policy engine — and
+`Soham109/sutra` (9 ★, MIT), the **Group Mandate Protocol** for multi-**principal**
+group payments. ⇒ **The region builds the mandate; it does not build the
+allocation. Same shape as every other region.**
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -9893,6 +10020,48 @@ a revocation does and does not reach. Brazil is the only place where the
 specification is published, which makes it the only place where such a service can
 be *tested for correctness* rather than argued about.
 
+#### Pass 46 (2026-12-24) — delegation: the named losable line held for a THIRD pass — Brazil ships the mechanics and writes no allocation rule
+
+**Regulatory posture on this plane: the most operational infrastructure in the
+world and the least law.**
+
+**`46-P6` was the sealed losable line: LATAM's contribution would be a concrete
+operational fact rather than a liability rule, and Brazil would write no agent
+liability allocation whatsoever. ✅ HIT.**
+
+- 🔴 **No Brazilian legal regime defines who answers for a transaction carried out
+  autonomously by an AI agent.** Reported directly: Brazil *"ainda não tem um
+  regime jurídico específico para definir quem responde"*. **Voto BCB 105/2026**
+  (September 2026) amends the **Pix Regulation** and, in the extract available,
+  **does not address AI agents.**
+- 🥇 **What Brazil has instead is the rail, live and authorised.** **Iniciador**
+  launched (May 2026) **Brazil's first agentic-payments MCP on Pix**, operating
+  **authorised by the Banco Central as an ITP — `iniciador de transação de
+  pagamento`.** **Visa** ran its first Brazilian agentic transaction in **March
+  2026** and launched **Visa Agentic Ready** with **Banco do Brasil, Bradesco,
+  Santander and XP**; **Mastercard** ran agentic payments on **Itaú and Santander**
+  cards. First controlled-environment agent-driven purchase tests: **March 2026**.
+- **The sector's open question is whether the BCB will act at all**, and published
+  scenario work splits between high regulation with interoperability, and
+  concentration among large incumbents.
+
+🥇🥇🥇 **AND THE FINDING THAT CLOSES `46-P4` IN THE MOST SATISFYING WAY AVAILABLE.**
+Clifford Chance's answer to this entire plane is *"apply existing **PISP** rules to
+a new authorisation mechanism"*. This pass re-measured `PISP in:name`: **459
+repositories, 0 of 10 heads a payment-initiation service provider, the captor is
+Raspberry Pi**, and the expansion returns **8 repositories total**. 🔑 **The role
+the lawyers point to is unsearchable on GitHub — and in Brazil it is a licensed,
+named, operating entity shipping an agentic MCP on Pix under BCB authorisation.**
+⇒ **The unbuildable role is not unbuilt. It is regulated, live in São Paulo, and
+GitHub simply cannot name it.** ⚠️ `bcb.gov.br` not read (host blocked);
+all LATAM normative detail is secondary — **`3046-G8`**, and the 28th consecutive
+pass with no primary LATAM text.
+
+🔴 **Open tier placed in LATAM on this plane: ZERO repositories.** Stated as a
+measurement: no half-A or half-B artefact in the 37-repo census has a LATAM
+origin. **The region with the world's most advanced live agentic payment rail
+contributes no open code to either half of this plane.**
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -12323,6 +12492,87 @@ adtech**. ⇒ **The absence is stable, not a sampling artefact.**
 - **Canada: unmeasured on this plane** (`3034-G5`, *n*-th consecutive).
 - **No third-party code executed** (`3034-G2`, ENVIRONMENT).
 
+#### Pass 46 (2026-12-24) — delegation: four regions, four different instruments, one shared refusal to name who pays
+
+**`46-P5` ✅ HIT: zero of four regions has an in-force, agent-specific
+payment-liability statute, and three of four have no agent-specific instrument at
+all.** What exists instead, by instrument type:
+
+| Region | Instrument on this plane | Type | In force | Allocates loss? |
+|---|---|---|---|---|
+| **North America** | Wells Fargo Online Access Agreement **§15**; Visa rules | 🔴 **private contract** + scheme rule | **YES — 2026-11-24** | ✅ **Yes — onto the customer**, until notified revocation |
+| **EMEA** | PSD3/PSR (not law); Payments Europe position; **Product Liability Directive** | statute pending + industry position | PLD implementation **due Dec 2026** | ❌ No payment-specific allocation |
+| **APAC** | EPAA/HSBC working group; MAS guidelines (effect **2027**) | 🔵 **pre-normative working group** | ❌ Not yet | ❌ No — chartered to produce standards, not rules |
+| **LATAM** | Pix regulation (Voto BCB 105/2026); ITP authorisation | operational rail | YES, but silent on agents | ❌ No |
+
+🥇🥇🥇 **THE CROSS-REGION LAW OF THIS PASS: THE ONLY BINDING ALLOCATION IN THE
+WORLD IS A CONTRACT OF ADHESION, AND IT RUNS THE OPPOSITE WAY FROM EVERY
+REGULATORY INSTINCT.** Three regions are consulting, legislating or convening —
+all of them oriented, where they say anything, toward **control** (EMEA) or
+**institutional accountability** (the FTC chair's reported position that firms
+remain accountable for AI-driven payments; Chopra's that liability belongs with
+the institution or the developer). **Meanwhile the one rule actually in force
+assigns the loss to the consumer by amended terms of service, and it took effect
+on 24 November 2026.** ⇒ **Regulation is moving toward the institution; contract
+has already moved to the customer; and the gap between them is where every
+engagement on this plane lives.**
+
+🔑 **The operative asymmetry for a studio: the obligation is DOCUMENTARY, not
+computational.** Nobody needs a model that decides who pays. Every instrument
+measured — Wells Fargo's notice requirement, Payments Europe's control test,
+AP2's own `### Dispute` verification steps — needs **the same artefact: a
+non-repudiable record of who authorised what, who held control, and when
+authority ended.** That artefact is **`agent-transaction-audit-schema` (4 ★,
+MIT)** and **AP2's mandate chain**, and it is the only part of this plane that is
+both built and permissively licensed.
+
+### 🥇🥇 AP2's own bytes: the evidence is MANDATORY and the consequence is OUT OF SCOPE
+
+**`46-P8` ✅ HIT, in primary bytes** — `docs/ap2/specification.md`, **17,172 B**,
+read from a blobless clone of `google-agentic-commerce/AP2` (`HEAD e1ea56db72a6`).
+Pass 38 asserted from commentary that AP2 puts dispute resolution out of scope;
+the specification says so itself, and more precisely:
+
+> *"In the case of a dispute, the Checkout Mandate and Receipt, and Payment
+> Mandate and Receipt can be brought together to provide a non-repudiable picture
+> of the transaction. **Specific details of how this is used for dispute
+> resolution, retention, and retrieval requirements are outside the scope of this
+> specification.**"*
+
+🔴 **And the word `liable` / `liability` / `liabilities` appears ZERO times in the
+entire specification**, word-boundary counted — **while a `### Dispute` section
+prescribes five verification steps with `MUST`.** ⇒ **AP2 makes verifying the
+evidence mandatory and declines, in its own text, to say what the evidence proves
+about who pays.** 🔑 **Sharper than pass 38 could state it: dispute resolution is
+not wholesale out of scope — the VERIFICATION is in scope and normative; only the
+CONSEQUENCE is excluded.**
+
+🔴 **Worse, and new:** the spec states *"Roles MAY always delegate their
+responsibilities to another party"* and repeats it for every role. **AP2 permits
+unlimited delegation of responsibility and never names a party who bears loss.**
+⇒ **The responsibility chain in the world's leading agent-payment standard is
+infinitely delegable and terminally unassigned** — which is the payments analogue
+of what `legal` pass 49 measured about the unnamed *operator*: **the subject who
+must answer is the one thing the artefact does not name.**
+
+### Adoption, measured by someone other than a vendor
+
+- **Cambridge CCAF (April 2026, 628 institutions across 151 jurisdictions — the
+  largest sample available):** agentic AI in **active adoption among 52 %** of
+  respondents; **fintechs 57 % vs traditional institutions 45 %.**
+- **Deloitte (March 2026):** only **21 %** report at least moderate agentic
+  adoption, **71 %** plan deployment within two years, and 🔴 **fewer than a
+  quarter (23 %) have a mature governance model for autonomous agents.**
+- **Capgemini:** nearly **50 %** of banks and insurers are creating roles to
+  supervise AI agents.
+- ⚠️ **The 21 %–52 % spread is not a contradiction to resolve**: the samples and
+  the definition of "agentic" differ. **Cite the sample with the figure, always.**
+
+⇒ 🔑 **The governance figure is the sellable one: 71 % will deploy within two
+years and 23 % can govern it. That is the gap, it is measured by a Big Four
+sample rather than a vendor, and the instrument it needs is the same audit record
+every region's rule is converging on.**
+
 ## Regional asymmetry — the summary
 
 | Region | Binding AI-in-finance rules | Hard date to sell against | Posture |
@@ -13649,6 +13899,27 @@ them as tasks; raise them as settings.**
 | **`3035-G8`** | Whether the **FiDA withdrawal is final**: the Commission's intent is reported (2026-11-04) but trackers disagree and the notice itself is unreadable | **OPEN** |
 | **`3035-G9`** | Whether the **§1033 reproposal reverses the data-access fee ban** — reported, not confirmed; it changes the unit economics of every US aggregation product | **OPEN — highest commercial value of the open gaps** |
 | **`3035-G10`** | **`3038-G9` closed from `legal` by index, and this pass found the closure's predicate was wrong**: "93 % **contribute**" vs the Linux Foundation's own "93 % **permit** contribution." The FINOS primary PDF remains unreadable (`finos.org`, `linuxfoundation.org` refused) | **PARTIALLY CORRECTED — figure stands, predicate fixed (`35.12`)** |
+
+### Gap register — pass 46 additions (2026-12-24)
+
+| ID | Gap | Status |
+|---|---|---|
+| **`3046-G1`** | **`VibeTensor/attestix`'s licence CHANGED under this KB** — recorded at `agents/top.md:3357` as **10,766 B `8640a127d492`**, now **10,777 B `d9b2113bf02c`**. The earlier bytes were not retained, so **the composition of the +11 B cannot be reconstructed.** The control (`atlas`) reproduced its recorded hash exactly, so this is drift in the subject, not the instrument | **OPEN — and the lesson is instrumental: this KB records byte length and hash but never the BYTES, so no change can ever be decomposed. Consider retaining licence blobs for the head of each tier** |
+| **`3046-G2`** | **The Visa agentic rule's date is in conflict.** This KB recorded **18 April 2026** (`market.md`, pass 38); sources this pass report **October 2026**. Both are secondary; the primary (Visa Core Rules) is not reachable | **OPEN — one of the two published dates in this KB is wrong** |
+| **`3046-G3`** | 🥇 **The EU Product Liability Directive treats AI software as a product, with implementation due December 2026 — this month — and this KB had never recorded it.** It is the closest thing to an in-force liability instrument reaching AI agents anywhere. Primary text not read | **OPEN — highest-value single carry-in for the next financial pass** |
+| **`3046-G4`** | **PSD3/PSR legislative status disagrees across sources** — April 2026 compromise texts + May 2026 ECON approval (this pass) vs Parliament second reading 2026-12-15 and binding ~late 2028 (this KB, pass 44) | **OPEN** |
+| **`3046-G5`** | **"Live agentic rails across 30+ European banks" and the July 2026 ING/Worldline/Visa agentic payment in Germany** rest on a single less-authoritative outlet | **OPEN — explicitly NOT published as fact above** |
+| **`3046-G6`** | **MAS guidelines: issued October 2026 vs taking effect 7 October 2027.** This KB's APAC section conflated issuance with effect. The corrected reading (effect 2027, agentic-specific consultation in 2027) is **secondary** — the MAS text was not reached | **PARTIALLY CLOSED — correction published, source secondary** |
+| **`3046-G7`** | 🔴 **India has no measured agentic-payment liability rule.** Searched and returned nothing but transaction volume (~15 bn UPI tx/month). **Written down as a gap rather than silence** — and it matters because passes 44–45 measured India as holding the only recurring-mandate open tier on earth | **OPEN — the deepest implementation with the thinnest rule** |
+| **`3046-G8`** | **`bcb.gov.br` not read** (host blocked). Voto BCB 105/2026, the Pix Regulation amendment, and Iniciador's ITP authorisation are all secondary. **28th consecutive pass with no primary LATAM normative text** | **OPEN — structural** |
+| **`3046-G9`** | **`flankerhqd/cyvisguard` (61 ★) and `chanceryhq/chancery` (26 ★) licence bytes NOT CUT** — both badge Apache-2.0 and both sit in half A's top half. Given that this pass found one reworded Apache in the same tier, the badge is not sufficient | **OPEN — closable in two fetches** |
+| **`3046-G10`** | **No primary normative text was read on this plane, in any region. Hosts refused: `eur-lex.europa.eu`, `bcb.gov.br`, MAS, Visa Core Rules — `connect_rejected`/unreachable, counted separately from `ENOTFOUND` (0).** **28th consecutive pass.** Every instrument above is "as reported" | **OPEN — structural, declared each pass** |
+
+> 🔵 **Closed this pass:** **`3045-G4`** — pass 45 flagged the **EBA Q&A 2024_7017**
+> as load-bearing and read only as an extract. **It is NOT closed** (the host remains
+> blocked) but it is **no longer load-bearing**: this pass's EMEA finding rests on
+> Payments Europe's published position and the PLD, not on the Q&A. **Demoted, not
+> resolved.**
 
 ### Gap register — pass 45 additions (2026-12-23)
 

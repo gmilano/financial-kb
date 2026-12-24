@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Composition Patterns — Financial Services
@@ -8509,3 +8509,134 @@ a busy list and none of it is yours.
    otherwise.
 5. **Write the zero down.** `standing order cancellation` → **0 repositories**.
    A measured zero is a finding; an unrun query is not.
+
+## Pattern 171 — The notified-revocation receipt: the artefact Wells Fargo just made load-bearing and nobody has built (North America, Global)
+
+**The duty.** Wells Fargo's Online Access Agreement **§15, effective 2026-11-24**,
+reportedly runs a customer's liability for an AI agent's transactions **until the
+bank is NOTIFIED that authorisation is revoked** — not until the agent is switched
+off. Citi is reported to have followed. **The burden of proving notice sits with
+the customer.** Pass 45 measured that the open tier builds agent-authority
+revocation (**552 ★**) and payment-mandate revocation (**1 ★**); pass 46 measures
+that **nothing records the NOTICE.**
+
+**Wire it from parts that exist, all permissive:**
+
+1. **Revocation trigger** — [`zalando-incubator/agentic-identity-broker`](https://github.com/zalando-incubator/agentic-identity-broker)
+   (85 ★, **MIT 1,067 B `3baf0ed60987`**). Its OAuth2 delegation + consent
+   management already models grant and withdrawal; emit a domain event on
+   withdrawal.
+2. **Canonical record** — [`harpd-dev/agent-transaction-audit-schema`](https://github.com/harpd-dev/agent-transaction-audit-schema)
+   (4 ★, **MIT 1,062 B `4f4d42c88bc3`**). It normalises x402/MPP/AP2 into one
+   audit record. **Add one field it does not have: `authority_revoked_notice`
+   = {`notified_at`, `notified_to`, `channel`, `receipt_hash`}.**
+3. **Non-repudiation** — AP2's mandate/receipt machinery
+   ([`google-agentic-commerce/AP2`](https://github.com/google-agentic-commerce/AP2),
+   3,311 ★, **Apache-2.0 11,359 B `b1d2870f1a00`**). Sign the revocation notice
+   the same way AP2 signs a Payment Mandate, so it verifies under the spec's own
+   `### Dispute` steps.
+4. **Account of record** — [`apache/fineract`](https://github.com/apache/fineract)
+   (2,751 ★, **read `LICENSE_SOURCE` 12,315 B `7e3b13f42d05`**) holds the mandate
+   and the balance the agent spends from.
+
+**Deliverable.** A timestamped, signed, independently verifiable receipt reading
+*"authority for agent X was revoked at T and the institution was notified at T+δ
+through channel C"* — and a reconciliation report of every transaction that
+settled after T. 🔑 **This is the single most directly sellable artefact this KB
+has measured in six passes: the duty is in force, it is contractual rather than
+regulatory (so no one is waiting for a rulemaking), the burden is explicitly on
+the customer, and the open tier contains every component except the receipt
+itself.**
+
+⚠️ **Licence boundary:** all four components are MIT or Apache-2.0, so the client
+owns the result outright. **Do not pull `attestix` into this recipe** — see
+Pattern 173.
+
+## Pattern 172 — The control ledger: EMEA's "whoever exercises control" test, made into evidence (EMEA, Global)
+
+**The duty.** Payments Europe's position is that liability should rest with
+**the institution or individual exercising control over the relevant function or
+decision** — and `legal` pass 49 measured the EU AI Act anchoring the deployer's
+log duty *"insofar as the logs are under their control"*. 🔑 **Two planes, two
+instruments, one test: CONTROL. Nothing in the open tier records it.**
+
+**Recipe.**
+
+1. **Capability scoping** — [`Raj-glitch-max/atlas`](https://github.com/Raj-glitch-max/atlas)
+   (142 ★, **Apache-2.0 11,347 B `447e21005671`, REFLOWED — canonical words,
+   safe**). Scoped, attenuable tokens bound to SPIFFE identity: an attenuable
+   token *is* a machine-readable statement of how much control was handed over.
+2. **Authority envelope** — [`agent-passport-system`](https://github.com/agent-passport-system/agent-passport-system)
+   (161 ★, **Apache-2.0 10,768 B `c6276a9c8c67`**) for scoped delegation +
+   enforcement.
+3. **Policy decision point** — `open-policy-agent/opa` (already verified in this
+   KB, Pattern 133's stack) to evaluate, per transaction, **which party's policy
+   was binding at the moment of the act**.
+4. **Emit a control record per decision**: `{actor, scope, attenuation_chain,
+   policy_version, decided_by, timestamp}`.
+
+**Deliverable.** A per-transaction ledger answering *"who was exercising control
+over this decision"* in the exact terms the region's supervisors use. **Sell it
+before PSD3/PSR applies** — this KB has recommended the liability-allocation
+evidence trail for EMEA since pass 38; Pattern 172 is that trail with the control
+test made explicit.
+
+⚠️ **`3046-G4`:** PSD3/PSR status disagrees across sources. **Scope this as
+anticipatory evidence work, never as compliance with an applicable rule.**
+
+## Pattern 173 — The word diff: the licence gate that separates REFLOWED from REWORDED (fleet-wide, all industries)
+
+**Why.** This pass measured three files all badged Apache-2.0: one byte-identical
+to the canonical form, one **reflowed** (`atlas` — line wrapping only, zero words
+changed, legally identical), one **reworded** (`attestix` — three word-level
+departures, one inside **§4(d)**). **Byte length flags the reflowed and the
+reworded equally; `sha256` says all three differ.** Length and hash cannot make
+this distinction. A word diff can.
+
+**The gate, in order:**
+
+1. **Enumerate** the licence filename with `ls-tree` on a blobless clone — never
+   guess spellings. *(Pass 45 and this pass both caught `apache/fineract` this
+   way; a 7-spelling probe returns "NO LICENCE" on Apache's flagship.)*
+2. **Suppress below 900 B** — a short file is a pointer or a receipt, not a grant
+   (anchored ladder v3; it fired on `mojaloop/pisp-project`'s 756 B this pass).
+3. **Normalise whitespace, then diff the WORDS** against a reference form, where
+   the reference is one reproduced byte-identically by **≥ 3 independent
+   projects** (here `c71d239df917`, reproduced by `a2a-x402`,
+   `a-comm-evidence-protocol`, `syft` and `OpenLineage`).
+4. **Classify:** 0 word differences ⇒ **REFLOWED, safe**. ≥ 1 word difference ⇒
+   🔴 **REWORDED — read the changed clause and name it**.
+5. **Diff `LICENSE_SOURCE` against `LICENSE_RELEASE`** wherever both exist.
+
+**Shipped** with its adversarial test in `compose/code/p46-the-word-diff/`: the
+gate is proven against a planted defect (a single word changed inside §4(d) of a
+throwaway copy) **and** against `atlas`, which it must pass as safe. **A gate that
+has never caught a planted defect is not a gate.**
+
+## Pattern 174 — Fork Internet Court's router, never its `vendored/` tree (Global)
+
+**The trap.** `internet-court/internet-court-skill` is **7,380 ★** and badged
+**`NOASSERTION`**. Its bytes are **MIT, 1,542 B `dd02d7a872ad`** — and the first
+170 bytes are a carve-out:
+
+> *"This MIT license applies ONLY to the Internet Court–authored parts of this
+> package: the root `SKILL.md` router, `README.md`, and everything under
+> `integrations/`. It does NOT apply to anything under `vendored/`."*
+
+`vendored/` carries skills from **33 consortium members** (GenLayer, MetaMask,
+OKX, NEAR, Starknet, Kleros, Privy, 1inch, BNB Chain, …), **each under its own
+licence with its own `LICENSE` file**, plus a `NOTICE.md` per-component manifest.
+
+**The recipe.** Take the **router and `integrations/`** under MIT — that is a real,
+permissively licensed six-layer map of agentic commerce, and it is the best
+starting artefact on this plane. **Then replace `vendored/` with your own
+integrations**, or review all 33 licences individually. 🔴 **A studio that forks
+the repository wholesale inherits 33 licence reviews, not one** — and `legal`
+pass 49 measured the same shape in `tractorjuice/arc-kit` (one repo, three
+regimes). **Here it is one repo and up to 34.**
+
+🔑 **And know what you are buying: Internet Court routes to a judge the parties
+pick (GenLayer, Kleros, UMA) and allocates no loss. It is forum selection, not
+liability allocation.** For a regulated payment it answers nothing — the
+adjudicator it names has no authority over a bank. **Use it for agent-to-agent
+commercial disputes; do not sell it as a Reg E, PSD3 or Pix answer.**

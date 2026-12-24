@@ -1,7 +1,7 @@
 ---
 industry: financial
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Financial Services AI — Current Trends
@@ -9944,3 +9944,164 @@ occupied (and this pass already found the captor is *agent identity*, at 552 ★
 quietly carry it.** 🥇 **And the cheap, high-value carry-in: `3045-G4`, the EBA
 Q&A 2024_7017, is the load-bearing citation of this whole pass and was read only
 as a search extract.**
+
+## 50. The open tier tracks PERMISSIONLESS ADJUDICATION, and that is why a liability plane can be rich and empty at once (pass 46, 2026-12-24)
+
+The pass-46 envelope split the delegation plane into **authorisation proof** and
+**loss allocation** and predicted **A : B ≥ 20 : 1**. Measured: **A ≈ 1,398 ★ (16
+repos) vs B ≈ 7,414 ★ (21 repos) = 0.19 : 1.** ❌ **`46-P1` REFUTED**, inverted two
+orders of magnitude.
+
+🥇🥇🥇 **The refutation is the finding, because the axis was wrong and the result
+says so.** The 7,380 ★ that invert the ratio belong to
+`internet-court/internet-court-skill`, whose own README states the skill *"lists
+the judges as equals and **has no default**; the two agents pick one"*, and whose
+named judges are **GenLayer, Kleros and UMA**. **It standardises the CHOICE OF
+FORUM and allocates no loss to anyone.** The correct cut is therefore not
+authorisation-vs-allocation but **access**:
+
+| Layer | Who may act | Open tier |
+|---|---|---|
+| Authorisation proof | anyone | ≈ 1,398 ★ |
+| **Private adjudication between consenting agents** | **anyone, by prior agreement** | **≈ 7,414 ★** |
+| **Regulated-payment loss allocation** | **a scheme, a court or a supervisor** | 🔴 **ZERO repositories** |
+
+⇒ **H-E survives a sixth plane and explains the result that refuted the
+prediction; `3043-R1` predicted a rich tier for BOTH halves, the halves differ by
+two orders of magnitude, and it is hereby DROPPED** (pass 45: *re-state or drop,
+do not quietly carry*). 🔑 **Operative form: when a plane looks rich, ask which
+half of it is permissionless before concluding the market has built anything.
+On this plane, 99.5 % of the "liability" tier is one crypto-arbitration index and
+0 repositories allocate a regulated loss.**
+
+## 51. `liability` is a word that appears where it is DISCLAIMED, not where it is BORNE — and it contaminated this KB's own census (pass 46, 2026-12-24)
+
+**`46-P3` ✅ HIT**: of the first 20 GitHub `liability` hits, **13 (65 %)** are
+accounting/ledger/actuarial or legal-document tooling and **0 of 20** are agent
+liability. But the envelope named only the accounting captor; **the measurement
+found a second one it did not anticipate: 6 of 20 are penetration-testing and
+malware tools** whose README carries a liability **disclaimer** (`fluxion`,
+`HackerExploit-v2`, `WH-BotNet`, `default-creds`, `oddsandendpoints-scripts`,
+`BuckshotRoulette`'s *"General Release of Liability"*).
+
+🥇🥇 **And the same mechanism had already contaminated this KB.** The pre-search
+census found `liab*` at **99 hits across 8/8 files** — saturation equal to the
+controls — which would have declared this plane *covered*. Reading the 52 hits in
+the two largest files found **six referents**, the largest of which is 🔴 **the
+limitation-of-liability clause of an open source licence**: 45 passes of reading
+licence bytes wrote the lemma into every file. **Only 2 of ~52 are this plane, and
+both are one-line asides.**
+
+🔑 **The law, stated once: `liability` enters a corpus through boilerplate
+WAIVERS — licence clauses, tool disclaimers, terms of service — far more often
+than through subject matter. A lemma count on this word measures how much
+boilerplate a corpus contains.** ⇒ **Corollary that generalises past this word:
+a KB whose method writes a lemma into its own files cannot use that lemma to test
+its own coverage.** The instrument must be excluded from its own census.
+
+## 52. `sha256` proves identity but cannot prove EQUIVALENCE — only a word diff separates reflowed from reworded (pass 46, 2026-12-24)
+
+`legal` pass 49 established *length does not identify the form; `sha256` proves
+identity*. This pass measured what `sha256` **cannot** do. Three files, all badged
+Apache-2.0, diffed **word by word** against the form reproduced byte-identically
+by four independent projects (`c71d239df917`: `a-comm-evidence-protocol`,
+`a2a-x402`, and `syft` + `OpenLineage` from `legal` p49):
+
+| Tier | Specimen | Bytes | Body diff | Verdict |
+|---|---|---|---|---|
+| **Byte-identical** | `a2a-x402`, `a-comm-evidence-protocol` | 11,357 `c71d239df917` | 0 | ✅ provably standard |
+| **REFLOWED** | `Raj-glitch-max/atlas` | 11,347 `447e21005671` | **line wrapping only — ZERO words changed** | ✅ legally identical |
+| 🔴 **REWORDED** | `VibeTensor/attestix` | 10,777 `d9b2113bf02c` | **3 word-level departures, one in §4(d)** | 🔴 not the standard text |
+
+`attestix`: *"submitted to **the** Licensor"*, *"received by **the** Licensor"*,
+and in **§4(d)** *"excluding **any** notices"* where Apache reads *"excluding
+**those** notices"*; appendix stripped and filled with the company name (−570 B).
+
+🥇 **Byte length calls `atlas` and `attestix` equally non-standard; `sha256` says
+all three differ; only the WORD DIFF separates the safe one from the altered
+one.** Three MIT pairs the same pass make the converse point — **1,067 B, 1,070 B
+and 1,078 B each appear twice with different hashes** and identical grants.
+⇒ **Hash inequality does not imply rights inequality, and hash equality is the
+only proof of identity. Equivalence requires diffing the words.** Shipped with an
+adversarial test in `compose/code/p46-the-word-diff/`.
+
+## 53. The world's one binding agent-liability rule is a contract of adhesion, and it runs opposite to every regulatory instinct (pass 46, 2026-12-24)
+
+**`46-P5` ✅ HIT** — zero of four regions has an in-force agent-specific payment
+liability **statute**; three of four have no agent-specific instrument at all.
+What exists:
+
+| Region | Instrument | Type | In force | Allocates? |
+|---|---|---|---|---|
+| **NA** | **Wells Fargo Online Access Agreement §15** | 🔴 private contract | **YES, 2026-11-24** | ✅ **onto the customer** |
+| **EMEA** | PSD3/PSR (pending); Payments Europe position; **PLD (impl. due Dec 2026)** | statute pending | partly | ❌ |
+| **APAC** | EPAA/HSBC working group; MAS (effect 2027) | pre-normative | ❌ | ❌ |
+| **LATAM** | Pix regulation; ITP authorisation | operational rail | yes, silent on agents | ❌ |
+
+🥇🥇🥇 **Three regions are consulting or legislating, and where they say anything
+they point at the INSTITUTION or at CONTROL — Payments Europe: liability rests
+with whoever exercises control over the function or decision; the reported FTC
+and ex-CFPB positions: the firm or the developer, not the customer. The one rule
+actually in force assigns the loss to the consumer, by amended terms of service,
+effective 24 November 2026.** Citi is reported to have followed; a California
+agency is reported to be probing. ⇒ **Regulation is moving toward the institution;
+contract has already moved to the customer. The arbitrage between them is the
+engagement.**
+
+🥇 **And `46-P6`, the named losable line, HELD for a third consecutive pass:**
+LATAM shipped mechanics (Iniciador's agentic MCP on Pix, **authorised by the BCB
+as an ITP**; Visa Agentic Ready with four Brazilian banks) and **no allocation
+rule at all.** 🔑 **Which closes `46-P4` beautifully: the `PISP` role the lawyers
+say resolves this plane returns 459 GitHub repositories captured by Raspberry Pi
+and an expansion of 8 — while in Brazil it is a licensed, named, operating entity
+shipping agentic payments. The unsearchable role is live in São Paulo.**
+
+## 54. Scorecard — the pass-46 sealed envelope, eight predictions, and the one refutation is the only line that taught anything (pass 46, 2026-12-24)
+
+Envelope `24253b5c17d5`, **11,155 B**, committed before the first search
+(`49fd825`) and `cmp`-verified byte-identical at close.
+
+| id | Sealed | Measured | Verdict |
+|---|---|---|---|
+| **`46-P1`** | **A : B ≥ 20 : 1** (authorisation outweighs allocation) | **0.19 : 1** — B is 7,414 ★, of which **99.5 % is one repo** | ❌ **REFUTED, and it is the pass** |
+| **`46-P2`** | **VOID unless ≥ 5** half-A licences read; **≥ 6** half-B needles recorded | **8 licences read; 6 needles recorded** | ✅ **FLOOR HONOURED** — the absence in B is a measurement |
+| **`46-P3`** | ≥ 50 % of first 20 `liability` hits accounting/legal-doc; 0 agent liability | **13/20 = 65 %; 0/20** | ✅ **HIT**, plus an unanticipated 4th captor (**hacking-tool disclaimers**) |
+| **`46-P4`** | `PISP` majority off-topic, reproducing pass 38's 459 | **459 exactly, 8 passes later; 0/10 heads; captor = Raspberry Pi** | ✅ **HIT, and stronger: the EXPANSION also fails (8 repos)** — the envelope predicted only half of this |
+| **`46-P5`** | ≥ 3 of 4 regions empty; **0** in-force agent-liability statutes | **3 of 4 empty; 0 statutes** | ✅ **HIT** ⚠️ qualified: the **EU PLD** (impl. due Dec 2026) is in-force-adjacent but not payment-specific |
+| **`46-P6`** | 🔴 **the named losable line** — LATAM = mechanics, no allocation rule | **Pix + ITP + Visa Agentic Ready; zero allocation** | ✅ **HIT — third consecutive pass the losable line did not lose** |
+| **`46-P7`** | ≥ 1 badge/bytes disagreement | **4**: `internet-court` (`NOASSERTION`→MIT+carve-out), `attestix` (reworded), `mojaloop` (756 B suppressed), `fineract` (no `LICENSE`) | ✅ **HIT, 14th consecutive** |
+| **`46-P8`** | AP2's own bytes exclude dispute/liability from scope | **Verbatim: *"outside the scope of this specification"*; `liable`/`liability` = 0 occurrences in 17,172 B; yet `### Dispute` prescribes 5 `MUST` steps** | ✅ **HIT in primary bytes, and sharper than sealed** |
+
+**7 HIT · 1 REFUTED.**
+
+🥇🥇🥇 **`45-R8` was written one pass ago — *score the predictions that CHANGED
+SHAPE, not the ones that survived* — and it indicts this scorecard too.** Of the
+seven hits, **five were about presence or absence** and taught nothing beyond
+confirming a shape already visible. **The two that informed are `46-P4` (which came
+back STRONGER than sealed: the expansion fails as well, so the rule is not "use
+the expansion" but "the role is unbuilt") and `46-P8` (a secondary claim converted
+to primary bytes and made more precise: verification is MANDATORY, consequence is
+excluded).** And **the refuted one reorganised the plane.**
+
+🥇 **What this envelope did right, and the next pass should copy: `46-P2`'s
+ASYMMETRIC FLOOR.** Pass 45 scored 8 of 8 on an empty plane and had to admit the
+scorecard measured the plane, not the forecaster. This envelope made an empty
+plane score **VOID rather than a win**, so `46-P1` could only be won by a real
+measurement — **and it was then lost to one.** ⇒ **`46-R1`: build the envelope so
+that the cheap win is unavailable. A prediction that cannot be refuted by the
+data you are about to collect is not a prediction.**
+
+📌 **Nomination for pass 47, with the discriminator stated in advance.** The plane
+is **CUSTODY OF THE EVIDENCE — who HOLDS the mandate chain, the receipts and the
+revocation notice, and who answers when the holder loses them.** Every instrument
+this pass measured converges on one artefact (Wells Fargo needs proof of notice,
+Payments Europe needs proof of control, AP2 mandates verification and excludes the
+consequence) and **not one of them names a CUSTODIAN.** 🔑 **`legal` pass 49
+nominated exactly this for its own next pass and predicted no open schema has a
+custodian field; `financial` can test the same prediction on payment artefacts,
+which is the strongest cross-industry replication available to this fleet.**
+**H-E predicts a POOR tier** (custody of regulated payment evidence is
+permissioned). 🥇 **Cheap, high-value carry-ins: `3046-G3` (the EU Product
+Liability Directive, implementation due THIS MONTH, never recorded in this KB
+before today) and `3046-G9` (two Apache badges in half A's top half whose bytes
+were not cut — and this pass proved the badge insufficient).**
