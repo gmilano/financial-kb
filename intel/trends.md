@@ -10218,3 +10218,147 @@ file**, because the three GNU licences **name each other** — no grep order is
 safe, only the title line is; (2) `47-P7` was written down as REFUTED on a
 **partial denominator** and was in fact a HIT. **Scoring before the denominator
 closes is a defect class, and it is new to this KB.**
+
+## 59. A sectoral carve-out does not shorten a duty — it replaces it with the longer one the institution was already under (pass 48, 2026-12-24)
+
+AI Act art. 19(1) sets **at least six months** for a high-risk system's automatic
+logs. Art. 19(2), and art. 26(6) ¶2 for deployers, remove **financial
+institutions** from that regime and remit them to Union financial services law,
+where the logs are kept *"as part of the documentation kept under"* that law.
+For an investment firm that resolves to **five years, extensible to seven on a
+competent authority's request and capped at seven** (ESMA, on MiFID II art. 16(7)
+/ DR (EU) 2017/565).
+
+**Roughly a tenfold increase, delivered by an article that reads like an
+exemption.** The practical consequence is a sentence a studio should refuse to
+let a client say: **"we comply with the AI Act" is false for a regulated
+financial entity**, because the AI Act explicitly hands its retention obligation
+to a longer instrument.
+
+🔑 **Three things change at once, not one.** The *period* (6 months → 5–7 years),
+the *artefact* (a "log" becomes "documentation", with different access rules),
+and the *supervisor* (the AI authority becomes the financial supervisor). Most
+compliance tooling models only the first.
+
+⚠️ Secondary-grade: no primary text was read this pass — every non-GitHub host
+was blocked. See the sourcing warning in `agents/top.md`.
+
+## 60. The instrument was named in the draft and deleted from the final text — the word changed before the norm did, for the fourth time (pass 48, 2026-12-24)
+
+An ECB opinion on an earlier draft of AI Act art. 19(2) refers to **credit
+institutions regulated by Directive 2013/36/EU**. The final text names **no
+instrument at all** — only the generic phrase "Union financial services law".
+
+**The reference was specific and was made generic on purpose.** The effect is
+that no two institution types resolve the carve-out to the same clock, and none
+of them can resolve it from the AI Act alone.
+
+This is the fourth time the fleet has found that **the vocabulary moved before
+the obligation did**: `legal` recorded `operador`, `usuario` and `provider` as
+terms whose meaning shifted in or around drafting. 🔑 The generalisation worth
+carrying: **when a regulation refers to another body of law without numbering
+it, that de-specification is usually deliberate and always expensive**, because
+it transfers the identification work to the duty-bearer.
+
+## 61. The open tier tracks permissionless callability, not reusability — and retention is the cleanest proof yet (pass 48, 2026-12-24)
+
+Retention is the most *reusable* requirement in computing: "keep this for N
+years" generalises across every system ever built. `3043-R1` therefore predicted
+a rich open tier. **The tier is rich and it is the wrong subject entirely.**
+
+| Probe | Repos | Head is |
+|---|---|---|
+| `retention schedule` | **507** | MongoDB backup rotation (`mgob`, 761 ★) |
+| `audit log retention` | **116** | **customer-retention analytics** (`retentioneering`, 955 ★) |
+| `regulatory retention mapping` | **0** | — |
+| `mifid record keeping` | **0** | — |
+| `record retention policy engine` | **0** | — |
+
+Anyone can call a backup rotation tool. **Nobody can call a bank's retention
+schedule without a supervisory relationship**, and that tier is zero.
+
+⇒ **H-E survives an eighth plane; `3043-R1` is refuted a fourth consecutive
+time.** Reusability predicted the volume and missed the subject — and the subject
+is the entire question. 🔵 Re-stated rather than quietly dropped, per `44-R4`:
+`3043-R1` now has one surviving use, as a **predictor of noise volume**, and none
+as a predictor of what the tier is about.
+
+### The instrument-type form, which is the usable version
+
+| Duty shape | Open tier | Example |
+|---|---|---|
+| **A filing with a published machine taxonomy** | rich | DORA RoI (xBRL-CSV, EBA taxonomy) → `dora compliance` **410 repos** |
+| **An internal-governance duty** | ~zero | MiFID record-keeping → **0**; CRD → unsearchable |
+
+**Before a studio budgets discovery on a regulatory plane, ask whether the duty
+produces a filing. If it does not, assume no open tier and price accordingly.**
+
+## 62. Licence evidence gains two tiers, and one of them reads as permissive while being proprietary (pass 48, 2026-12-24)
+
+This KB's Trend 27 counted nine tiers of licence evidence and Trend 32 a tenth
+(the roster tier). Pass 48 measured two more, both on repositories a studio would
+plausibly fork.
+
+**Tier 11 — the per-directory licence map, in prose.**
+`intuitem/ciso-assistant-community` (4,817 ★, head of `dora compliance`) serves a
+**965 B `LICENSE.md`** that scopes **AGPLv3** to most of the tree, **MIT** to one
+n8n node directory, and the entire top-level **`enterprise/` directory to the
+intuitem Commercial Software License**, which *"requires a valid contract."*
+It is not DEP-5, so a manifest check does not fire; it has several licence
+titles, so a title-anchored ladder returns **whichever it reaches first** — which
+was **`MIT`**. 🔴 **The most attractive system on the plane reads as permissive
+and contains a proprietary subtree.**
+
+**Tier 12 — two grants, one per artefact.** `apache/fineract` serves **no file
+named `LICENSE`**. It serves `LICENSE_SOURCE` (**12,315 B**) and
+`LICENSE_RELEASE` (**12,387 B**). The 72-byte difference is the exceptions
+clause: the source file **names** its one non-Apache dependency; the release file
+**names nothing** and points to a directory that exists only *"if the
+`generateLicenseReport` Gradle task has been run."*
+
+⇒ This KB's **Trend 47** — the grant is a function of which artefact you take —
+in its sharpest form: *the project says so in two filenames*, and the enumeration
+duty transfers from publisher to consumer at the source/binary boundary.
+
+🔑 **The badge names a family, never a file.** Across repositories read this pass
+a single `Apache-2.0` badge covered files from **11,347 B** (`pyfolio`, ten bytes
+*under* canonical) to **12,387 B** (`fineract`), a **1,040-byte** spread.
+
+## 63. Scorecard — the pass-48 sealed envelope: 5 HIT · 1 REFUTED · 1 PARTIAL · 1 VOID (pass 48, 2026-12-24)
+
+Envelope `00ddb2ea205d`, 6,008 B, sealed `fe2804b` **before the first search**,
+`cmp`-verified byte-identical at close. **Scored only after the denominator
+closed** — pass 47's defect, not repeated.
+
+| ID | Sealed | Measured | Verdict |
+|---|---|---|---|
+| `48-P1` | art. 19(2) names **no instrument by number** | names only "Union financial services law" | ✅ **HIT** |
+| `48-P2` | financial clock **longer**, specifically **≥ 5 years** | **5 yr → 7 yr, capped at 7** | ✅ **HIT** |
+| `48-P3` | the carve-out changes the **artefact**, not only the clock | logs kept *"as part of the documentation kept under"* financial law | ✅ **HIT** |
+| `48-P4` | `mifid record keeping` **< 20** repos, head not finance | **0** repos | ⚠️ **PARTIAL** — count hit; "head not finance" is **VOID on a zero**, there is no head |
+| `48-P5` | retention-clock mapper → **0** repos | **1** — `shredsafe`, 0 ★, unlicensed, one commit | ❌ **REFUTED — and it is the find of the pass** |
+| `48-P6` | **≥ 3** badge↔bytes disagreements | **4** | ✅ **HIT** (16th consecutive) |
+| `48-P7` | **≥ 1** repo with no licence file at any spelling | `shredsafe`, `apache/fineract`, and `guix.sigs` re-confirmed | ✅ **HIT** |
+| `48-P8` | **DORA** has the richest open tier of the three instruments | DORA **410** vs MiFID **0** vs CRD unsearchable | ✅ **HIT** |
+
+🔑 **`48-P4` is scored PARTIAL, not HIT.** The number was right and the
+sub-clause was unscoreable: a zero has no head. Pass 47 marked a comparable line
+**VOID** for letting a directional impression stand in for a missing number, and
+the same discipline applies here — **half a prediction that cannot be tested is
+not half a win.**
+
+🔑 **The refuted line produced the headline for the fourth consecutive pass in
+this KB.** `48-P5` predicted zero retention mappers; there is exactly one, and
+finding it produced both the cross-KB corroboration on **S3 Object Lock** and the
+`48-P7` hit. **A sealed zero is the most productive thing this KB writes**,
+because the single counter-example is always the most on-plane artefact in
+existence.
+
+🔴 **Three of my own instruments were defective, all caught before publication:**
+command substitution silently **stripping trailing newlines** (Apache read 11,356
+against canonical 11,357 — it would have corrupted every cross-pass byte
+comparison); a spelling probe missing **`LICENSE.TXT`** on a **case-sensitive**
+host, which manufactured a **false absence** for `QuantLib`; and a title ladder
+returning the first of several licence names in a multi-licence file. **Honest
+limit: defect 1 was visible only because a known-canonical control was in the
+batch. Without one, an off-by-one is undetectable.**

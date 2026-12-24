@@ -9,6 +9,121 @@ updated: 2026-12-24
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-24 (pass 48)
+
+**Plane: the duty that changes law (AI Act art. 19(2) / 26(6) ¶2).** Noise and
+index-collision probes **`#487`–`#496`**, published from
+**`max(field 456, local max #486) + 1`** — reading `rotation.json`'s `financial`
+field alone would have **re-emitted 31 already-used ids**.
+
+### 🥇🥇🥇 The retention tier is enormous, and none of it is about records
+
+The single most useful number this pass. `3043-R1` (the open tier measures
+**reusability**) predicted a rich tier here, because "retain a thing for N
+years" is the most generic requirement in computing. **The tier is rich. It is
+also entirely the wrong industry.**
+
+| Probe | Repos | Head | ★ | What the head actually is |
+|---|---|---|---|---|
+| `retention schedule` | 507 | `stefanprodan/mgob` | 761 | **MongoDB backup rotation** |
+| `audit log retention` | 116 | `retentioneering/retentioneering-tools` | 955 | 🔴 **CUSTOMER retention analytics** |
+| `records management regulatory` | 33 | `Rastaman4e/-1` | 87 | 🔴 **NiceHash Terms of Use** |
+| `records retention banking` | 21 | `VarunKesarwani/VarunKesarwani` | 2 | 🔴 a personal **CV README** |
+| `regulatory retention mapping` | **0** | — | — | — |
+
+⇒ **H-E takes an eighth plane and `3043-R1` is refuted a fourth time.** The
+tier's size tracks *devops backup rotation*, which anyone can call; the
+regulated duty, which nobody can call without a supervisory relationship, has
+**zero**. Reusability predicted the *volume* and got the *subject* wrong — and
+on this plane the subject is the entire question.
+
+### 🔑 `48-R2` — "retention" is a TRUE CONTRONYM in this industry
+
+`retentioneering` (955 ★) is the head of `audit log retention` and is about
+**keeping customers**. The duty is about **keeping records**. Both senses are
+native to financial services, both appear in the same board pack, and
+**a census cannot separate them.**
+
+This is sharper than the KB's existing occupied-vocabulary cases
+(`operator`→k8s, `custodian`→cloud governance, `liability`→disclaimers): those
+are *other industries* borrowing a legal word. **Here both meanings belong to
+finance itself.** Added to the unusable-token register as the first
+**intra-industry** homonym.
+
+### 🔴 `Rastaman4e/-1` captures a SECOND unrelated legal probe — the "paperwork" species reproduces
+
+Pass 47 found this 87 ★ dump of **NiceHash Terms of Use** at the head of
+`product liability` (115 repos) and named the species: *a phrase that lives in
+warranty boilerplate returns repositories that are dumps of boilerplate.*
+
+**It is now also the head of `records management regulatory` (33 repos).**
+⇒ The species is **confirmed and predictive**: one Terms-of-Service dump sits at
+the head of *every* probe built from commercial-contract vocabulary. Expect it
+on any future probe containing `warranty`, `terms`, `indemnity` or `records
+management`, in any industry.
+
+### Noise and index-collision register — `#487`–`#496`
+
+| id | Probe | Repos | Captor |
+|---|---|---|---|
+| `#487` | `roi` | 32,764 | Return On Investment (`openlit`, 3,181 ★) |
+| `#488` | `crd` | 10,382 | k8s Custom Resource Definition (`cert-manager`, 14,224 ★) |
+| `#489` | `worm` | 17,599 | the wormhole (`magic-wormhole`, 23,177 ★) |
+| `#490` | `disposal` | 4,645 | 🔴 **RxJava stream teardown** (`uber/AutoDispose`, 3,336 ★) |
+| `#491` | `retention schedule` | 507 | MongoDB backups (`mgob`, 761 ★) |
+| `#492` | `audit log retention` | 116 | customer-retention analytics (955 ★) |
+| `#493` | `records management regulatory` | 33 | NiceHash Terms of Use (87 ★) |
+| `#494` | `records retention banking` | 21 | a personal CV README (2 ★) |
+| `#495` | `model risk management` | 2,335 | 🔴 **high-school robotics** (`FTC-Skystone…`, 334 ★) |
+| `#496` | `ai act logging` | 307 | 🔴 a **web-browsing agent** (`unbrowse`, 1,001 ★) |
+
+🔑 **`#490` is the one to keep.** `disposal` is the operative word of the
+qualifier this plane turns on — PLD art. 9(1)'s *"at the defendant's
+disposal"*, the sibling of AI Act art. 26(6)'s *"under their control"*. **The
+qualifier word itself is unusable as a probe**, because reactive-programming
+teardown owns it. The fleet has now measured that **both** halves of this
+qualifier family are unsearchable.
+
+🔑 **`#496` deserves a warning.** `ai act logging` returns 307 repositories and
+**its head has nothing to do with the AI Act** — three ordinary English tokens
+that co-occur in any agent README. **Anyone censusing AI Act tooling by that
+phrase is measuring noise and will report a thriving tier that does not exist.**
+
+### Trending repos, verified this pass
+
+| Repo | Licence (BYTES) | ★ | Pushed | Why it is here |
+|---|---|---|---|---|
+| https://github.com/TauricResearch/TradingAgents | **Apache-2.0** 11,357 B canonical | 127,260 | 2026-12-23 | the most-starred financial agent framework; +212 ★/day reported in Dec 2026 |
+| https://github.com/virattt/ai-hedge-fund | **MIT** 1,068 B | 65,268 | 2026-12-08 | the reference multi-agent investment stack |
+| https://github.com/pandas-dev/pandas | **BSD** 1,634 B | 50,917 | 2026-12-24 | — |
+| https://github.com/ccxt/ccxt | **MIT** 1,068 B | 45,363 | 2026-12-24 | — |
+| https://github.com/intuitem/ciso-assistant-community | 🔴 **MULTI-PROSE** 965 B — AGPL + MIT + **Commercial**, by directory | 4,817 | 2026-12-24 | head of `dora compliance` (410); **open-core trap** |
+| https://github.com/sbom-tool/sbom-tools | **MIT** 1,067 B `b94d24cbb394` | 279 | 2026-12-24 | AI-BOM/SBOM diff — the adjacent evidence plane |
+| https://github.com/OpenBankProject/OBP-API | **AGPL-3.0** 34,520 B `57c8ff33c9c0` | 1,748 | 2026-12-24 | head of `open banking platform` (197) |
+
+### 🔑 `48-R3` — a correction to the fleet's "law of the N bytes"
+
+`legal` p50 (`50-L1`) recorded the fleet's first byte-for-byte corroboration:
+`minio/minio` served AGPL-3.0 at **raw 34,523 B / normalised 33,690 B**, the
+four values `gaming` c63 measured on `ydotool`, and noted the limit that
+`artefactual/archivematica` (34,519 B) normalises **differently** (33,687 B).
+
+**`OpenBankProject/OBP-API` adds a third form and it breaks the inference from
+raw length.** Measured here:
+
+| Repo | AGPL-3.0 raw | Normalised | Delta |
+|---|---|---|---|
+| `minio/minio` (`legal` p50) | 34,523 B | 33,690 B | **−833** |
+| `artefactual/archivematica` (`legal` p50) | 34,519 B | 33,687 B | **−832** |
+| **`OpenBankProject/OBP-API`** (here) | **34,520 B** | **34,520 B** | **0 — no CR, no trailing whitespace** |
+
+⇒ The AGPL-3.0 text circulates in at least **two distinct physical forms**: a
+trailing-whitespace form that sheds ~833 B under normalisation, and a clean form
+that sheds nothing. **Their raw lengths interleave — 34,519 / 34,520 / 34,523 —
+so raw byte count alone cannot tell them apart, and cannot establish that two
+repositories hold the same file.** Byte identity needs the **normalised** value
+*and* the hash; p50's corroboration was sound precisely because it had all four.
+
 ## 2026-12-24 (pass 47)
 
 **Plane: the defective product (PLD 2024/2853).** Noise and index-collision

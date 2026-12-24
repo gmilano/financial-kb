@@ -11,6 +11,96 @@ updated: 2026-12-24
 > Verification method, including the three channel defects measured this pass,
 > is documented in `agents/top.md` — read it before trusting a license here.
 
+## Pass 48 (2026-12-24) — the substrate under the duty that changes law: this industry's two flagships both hide their grant, and one ships TWO
+
+**Both headline findings of this pass are in the substrate, not in the agents.**
+The two most load-bearing repositories in open-source finance —
+`apache/fineract` (the core banking system this KB's `verticals/solutions.md`
+is built around) and `lballabio/QuantLib` (the pricing library under
+effectively every open valuation stack) — **both answer `NOASSERTION` or
+disagree with their badge, and neither serves a file named `LICENSE`.**
+
+### 🥇🥇🥇 `apache/fineract` ships two different licences, and the difference decides your engagement
+
+**No file named `LICENSE` at 22 spellings across 4 branches.** What it serves
+instead, measured by bytes:
+
+| File | Verdict | Bytes | `sha256-12` | Exceptions clause |
+|---|---|---|---|---|
+| `LICENSE_SOURCE` | Apache-2.0 | **12,315** | `7e3b13f42d05` | *"The exceptions for **source** release are as follows"* — then **one named dependency**: jQuery v1.7/v1.7.1, MIT, with its URL |
+| `LICENSE_RELEASE` | Apache-2.0 | **12,387** | `c86b4df35bc4` | *"The exceptions for **binary** release are as follows"* — **no enumeration at all** |
+| `APACHE_LICENSETEXT.md` | 🔴 Apache **NOTICE only**, 749 B `1420334db7dc` | 749 | — | the per-file header boilerplate, **not a grant** |
+
+**The 72-byte delta is the whole finding.** `LICENSE_RELEASE` replaces the named
+dependency list with a pointer:
+
+> This product bundles third party jars and resource files that are released
+> under licenses other than the Apache License, Version 2.0 … You can find
+> details of all third party licenses in the **"licenses" directory (if the
+> "generateLicenseReport" Gradle task has been run)**.
+
+⇒ **The source tree tells you exactly which non-Apache code you are taking (one
+MIT library). The binary tells you only that such code exists — and the list
+does not exist until someone runs a Gradle task.** The enumeration duty moves
+from the publisher to the consumer at the moment you stop forking source and
+start shipping a build.
+
+🔑 This is this KB's **Trend 47** ("the grant is a function of WHICH ARTEFACT you
+take") in its sharpest form yet: same project, same grant family, **and the
+project says so in two filenames.** For a bank engagement the consequence is
+concrete — *if nobody runs `generateLicenseReport`, the artefact you deploy has
+no licence manifest at all.*
+
+### 🥇🥇 `lballabio/QuantLib` — a titleless grant behind a 205-line roster, and a probe that invented an absence
+
+| | Measured |
+|---|---|
+| Badge | **`NOASSERTION`** |
+| File | **`LICENSE.TXT`** — upper-case extension |
+| Bytes | **9,081 B**, `sha256-12 54b0f99424bf` |
+| Verdict | **BSD-3-Clause**, by **clause structure** |
+| Structure | **205 non-empty lines of copyright holders**, then the three BSD conditions and the AS-IS disclaimer |
+| Title | 🔴 **none — the file never names its own licence anywhere** |
+
+🔴 **This repository broke this pass's own instrument twice, and both defects
+are published against me.** (1) The 13-spelling probe used earlier in the pass
+had `LICENSE.txt` but **not `LICENSE.TXT`**, and `raw.githubusercontent.com` is
+**case-sensitive** — so it reported a **FALSE ABSENCE** for the most important
+pricing library in open finance. The list is now **22 spellings**. (2) The
+title-anchored detector returned `UNKNOWN`, correctly refusing to guess, because
+**there is no title to anchor on.** v5.3 adds a clause-structure fallback that
+**labels its verdict `TIER=structure`** so a reader can always tell a title-read
+from a structure-read.
+
+**A probe that can invent an absence is worse than no probe**, because this KB
+publishes absences as findings. Re-tested against pass 47's own absence claim:
+`bitcoin-core/guix.sigs` (410 ★) **still has no licence file under all 22
+spellings** — so **`47-P8` is confirmed, not corrected.**
+
+### The verified substrate
+
+| Repo | Licence (badge) | Licence (BYTES) | ★ | Pushed | Role on this plane |
+|---|---|---|---|---|---|
+| https://github.com/pandas-dev/pandas | BSD-3-Clause | **BSD** 1,634 B `9850f6b5bdef` | 50,917 | 2026-12-24 | the frame every retention report is assembled in |
+| https://github.com/ccxt/ccxt | MIT | **MIT** 1,068 B `1086fddb6d40` | 45,363 | 2026-12-24 | market connectivity; the source of the records that must be retained |
+| https://github.com/hyperledger/fabric | Apache-2.0 | **Apache-2.0** 11,358 B `c6596eb7be85` (+1 B) | 16,799 | 2026-12-23 | append-only substrate — the closest open analogue to a WORM store |
+| https://github.com/lballabio/QuantLib | ⚠️ `NOASSERTION` | **BSD-3-Clause** 9,081 B `54b0f99424bf` (structure tier) | 7,964 | 2026-12-24 | valuation; the model whose logs the duty attaches to |
+| https://github.com/quantopian/pyfolio | Apache-2.0 | **Apache-2.0** 11,347 B `3f4281d997a6` (**−10 B**) | 6,455 | **2023-12-23** | performance attribution. ⚠️ **3 years stale** |
+| https://github.com/apache/fineract | Apache-2.0 | 🔴 **no `LICENSE`; two grants** (above) | 2,754 | 2026-12-24 | the core banking system itself |
+
+**Six foundational repositories, all verified, all byte-read**, against the
+brief's floor of five.
+
+### 🔑 The Apache-2.0 badge spans 1,040 bytes
+
+Across the repositories read this pass, one badge value — `Apache-2.0` — covers
+files from **11,347 B** (`pyfolio`, ten bytes *under* canonical) to **12,387 B**
+(`fineract`'s `LICENSE_RELEASE`), with **11,357 B** (`TradingAgents`) canonical
+to the byte, **11,358** (`fabric`), **11,476** (`OpenBB`) and **11,552**
+(`FinRobot`) between them. **The badge names a family, never a file.** Only the
+bytes distinguish a canonical grant from a grant with 1,030 B of bundled
+third-party terms appended to it.
+
 ## Pass 47 (2026-12-24) — the substrate under the defective product: the evidence a producer must disclose is generated by tools nobody built for liability
 
 **The PLD's art. 9 disclosure duty attaches to evidence "at the defendant's

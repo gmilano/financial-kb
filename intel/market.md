@@ -2390,6 +2390,53 @@ than anything in the PLD. A bank operating on both sides of the Atlantic needs
 **one** evidence register that satisfies an EU art. 9 order *and* US discovery.
 Pattern 175 builds it; this region is the reason it must not be EU-shaped only.
 
+#### Pass 48 (2026-12-24) — the region with no AI-log clock at all, where the duty arrives through securities record-keeping instead
+
+**North America has no analogue to AI Act art. 19.** There is no federal rule
+setting a retention period for a high-risk AI system's automatic logs, and
+**April 2026 made that wider, not narrower**: the FDIC, Federal Reserve and OCC
+issued revised model risk management guidance that **excludes generative and
+agentic AI from its scope**, on the grounds that those models evolve too fast.
+That is simultaneously a real opening and a real hazard — **no model-risk
+ceiling, and no safe harbour either.**
+
+Where the duty does come from is **securities record-keeping**, not AI law. The
+open tier for it is close to nothing:
+
+| Probe | Repos | Head | ★ | Licence (bytes) |
+|---|---|---|---|---|
+| `sec 17a-4` | **9** | [`linus10x/agent-evidence-ledger`](https://github.com/linus10x/agent-evidence-ledger) | **1** | **MIT** 1,071 B `037df8cb655d` |
+| `worm storage compliance` | **6** | `georgelolu/worm-storage-evaluation` | **1** | not read — single-author evaluation project |
+| `regulatory retention mapping` | **0** | — | — | — |
+
+⚠️ **Secondary-grade, flagged:** the specific retention periods under SEC Rule
+17a-4 and the FINRA equivalents were **not verified against primary text** — every
+non-GitHub host was blocked this session. **Do not quote a number of years for
+North America from this file.** What is measured here is the *open tier* (9 and
+6 repositories, both headed by 1-star projects), not the statute.
+
+**Voluntary instruments, which is what the region has instead of rules:**
+- **February 2026** — Treasury, the Financial Services Sector Coordinating
+  Council and the Cyber Risk Institute released a **voluntary** AI risk
+  management framework, developed with input from **108 institutions**.
+- **FINOS**, backed by **Citi, Morgan Stanley and Bank of America**, is defining
+  vendor-neutral controls for AI adoption in financial services. 🔑 **This is
+  the one to watch for a studio**: an industry body writing controls in the open
+  is the closest thing the region has to a checkable obligation.
+- **Executive Order 14405**, "Integrating Financial Technology Innovation into
+  Regulatory Frameworks" — the deregulatory direction of travel.
+
+**Adoption (CCAF, April 2026):** 81 % of surveyed firms adopting AI at some
+level, **40 % at advanced adoption**, against fintechs **47 %** vs incumbents
+**30 %**. US firms report **65 %** of AI use cases in active deployment against
+61 % globally. Regional fintech revenue ≈ **US$310 bn** (McKinsey, 2026).
+
+🔑 **The engagement shape here is the inverse of EMEA's.** In EMEA the clock is
+given and the tooling is missing. In North America **the clock itself is the
+deliverable**: a client has to derive its own retention period from securities
+and banking record-keeping rules, because no AI regulator will supply one.
+
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -5078,6 +5125,75 @@ artefact**. Sell the register (Pattern 175) with a per-jurisdiction overlay, and
 sell the Pattern 177 briefing to anyone who believes AI Act compliance covers
 this.
 
+#### Pass 48 (2026-12-24) — the carve-out measured: the region's AI-log duty is not six months, it is five years, and the instrument was removed from the text
+
+**This is the plane of pass 48, and it resolves a `legal` pass-50 nomination.**
+
+AI Act art. 19(1) sets **at least six months** for a high-risk system's
+automatic logs. **Art. 19(2), and art. 26(6) ¶2 for deployers, take financial
+institutions out of that regime** and remit them to Union financial services
+law — the logs are kept **"as part of the documentation kept under"** that law.
+
+| | AI Act art. 19(1) | What art. 19(2) remits a financial institution to |
+|---|---|---|
+| Instrument named | Reg. (EU) 2024/1689 | 🔴 **none — "Union financial services law", generically** |
+| Period | **≥ 6 months** | **5 years**, extensible to **7** on a competent authority's request (ESMA, on MiFID II art. 16(7) / DR (EU) 2017/565) |
+| Ceiling | none | **7 years, hard** — ESMA states no request may extend beyond it |
+| Object | "logs" | **"documentation"** — a different artefact, with different access rules |
+
+⇒ **Roughly a tenfold increase, achieved by an article that reads like an
+exemption.** For an EMEA banking client, **"we are compliant with the AI Act" is
+false in the direction that costs money.**
+
+🔑 **The instrument was named in the draft and deleted from the final text.** An
+ECB opinion on an earlier draft of art. 19(2) refers to **credit institutions
+regulated by Directive 2013/36/EU**. The reference to a specific directive did
+not survive negotiation. **The duty was made portable on purpose**, and the
+consequence is that no two institution types resolve it to the same clock.
+
+🔑 **Sectoral split inside the region:** art. 19(2) and art. 26(6) ¶2 reach
+*financial entities only*. An EMEA client that is **not** a regulated financial
+institution keeps the six-month rule. **The same AI system, deployed either side
+of that line, has two different retention obligations** — and the line is the
+licence, not the technology.
+
+**The commercial clock moved, and the compliance clock did not.** The **Digital
+Omnibus on AI, adopted as Regulation (EU) 2026/1744**, postpones application of
+the core high-risk requirements for **Annex III** systems to **2 December
+2027** — and secondary trackers now list art. 19 itself as applying from that
+date. 🔑 **This closes `legal` pass 50's carry-in `2050-G1`**, which asked
+whether the "AI Omnibus" deferral would be consummated: **it was, and it is a
+numbered regulation.** The conditional qualifier *"to the extent such logs are
+under their control"* is in the articles and **did not move.**
+
+**DORA is the one instrument on this plane with real machinery**, because it is a
+*filing*: the Register of Information is submitted in **xBRL-CSV** against the
+**EBA taxonomy** (architecture v2.0 package, updated 21 March 2025). The AFM
+requires xBRL-CSV from 2026 and warns that **not all XBRL converters are
+suitable**; DNB states the taxonomy and template for **March 2026** reporting
+are unchanged from the prior year. An **EBA Q&A (2025_7362)** records an
+unresolved mismatch between the DORA 4.0 taxonomy validation rules and the ITS
+on the Register of Information.
+
+| EMEA instrument | Open tier | Head |
+|---|---|---|
+| **DORA** | `dora compliance` → **410 repos** | `intuitem/ciso-assistant-community`, 4,817 ★ — 🔴 **open-core: the `enterprise/` tree is proprietary** |
+| **DORA RoI** | `dora register of information` → 35 | a **1 ★ spreadsheet**, Unlicense |
+| **MiFID II** | `mifid` → 153; **`mifid record keeping` → 0** | `bwbadger/mifid2-rts`, BSD-3, 18 ★, 🔴 **last pushed 2018-06-17** |
+| **CRD** | unsearchable — `crd` → 10,382, all Kubernetes | — |
+
+**Adoption:** Deloitte's EMEA model-risk survey finds a growing share of banks
+and insurers using AI models, fastest among **smaller institutions**, with fraud
+detection and customer experience the leading use cases and **governance gaps
+persisting**. Celent (via AWS) reports **67 % of banks planning customer-facing
+generative AI in 2026**. **Data privacy is the top perceived risk, 73 %** across
+all stakeholder groups.
+
+🔑 **The engagement:** the deadline moved to December 2027, the retention clock
+is five to seven years, and **the only permissive, on-plane open artefact in the
+region has not been touched since 2018.** That gap is the work.
+
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -7654,6 +7770,54 @@ programme: the same model artefact, scored under two different definitions of
 defective. APAC is also where the cheapest closure sits — Korea and Singapore are
 one targeted search each.
 
+#### Pass 48 (2026-12-24) — the region that regulates the agent and says nothing about the record, declared as a measured gap
+
+**Searched and not found: no APAC instrument was located that remits an AI
+system's logs to financial record-keeping law.** This is written down rather
+than left silent, because an informed gap and an unexamined region look
+identical in a file.
+
+What APAC *does* have is the densest agentic-AI supervisory activity in the
+world — all of it about **governance and testing**, none of it about
+**retention**:
+
+- **South Korea** introduced the region's first comprehensive, **legally binding
+  AI statute** in **January 2026**. (`legal` p50 measured its predecessor
+  decree's art. 26(1) at a **5-year** documentation period — unconditional, and
+  written over *documentation*, not machine logs.)
+- **Singapore — MAS** required key financial institutions to carry out
+  **AI-assisted red teaming** on critical internet-facing systems from
+  **1 July 2026**.
+- **Hong Kong** issued a **Discussion Paper on Agentic AI Governance in the
+  Banking Sector**.
+- **Taiwan — FSC** ran a **30-day consultation** on secure use of agentic AI by
+  financial institutions. Its own survey puts AI adoption at **43 %** overall,
+  with **76 %** of AI-using firms on generative AI.
+- **Philippines** — a proposed **Artificial Intelligence Regulation Act** would
+  create a National AI Commission and **mandate system registration**. 🔑 A
+  registration mandate is the APAC instrument closest to creating a retained
+  artefact, and it is **still a bill**.
+
+**Adoption is the region's strength and it is uneven.** FNZ/ThoughtLab, surveying
+**155 APAC firms**, find Asia-Pacific the **most mature region for AI adoption
+in wealth and asset management**: among APAC leaders generative AI is expected to
+go from **43 % to 75 %** over three years and agentic AI from **11 % to 22 %**.
+Advanced markets — **China, Singapore** — lead; the spread across the region is
+wide. ComplyAdvantage reports only **54 %** of APAC firms have a fully
+established AI assurance programme.
+
+🔑 **The asymmetry that matters for a studio.** APAC supervises the *behaviour*
+of an agent (red teaming, governance papers, registration) while EMEA supervises
+its *paper trail*. A client operating in both **cannot reuse one programme for
+the other**: an MAS red-teaming report is not art. 19 evidence, and a five-year
+MiFID retention schedule satisfies no MAS testing obligation.
+
+⚠️ **Not measured:** whether Korea's January 2026 statute contains a
+financial-sector carve-out of the art. 19(2) kind. `law.go.kr` has been
+unreachable to this fleet since `legal` pass 47 (`2047-G5`), and **every
+non-GitHub host was blocked this session.** Carried forward as an open gap.
+
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -10228,6 +10392,50 @@ EMEA leads the world on AI liability is **wrong on this plane**.
 LATAM normative text.** The Consumer Defence Code's own text was **not** read at
 source either; all of the above is law-firm commentary. `3047-G3`.
 
+#### Pass 48 (2026-12-24) — the region whose AI retention duty has no number at all, and the one where that is deliberate
+
+**On this plane LATAM is the limiting case: there is no clock.** `legal` pass 50
+measured **Brazil's PL 2338** in its substitutive text of **16 December 2026** —
+the obligation is **unconditional** (unlike EMEA's, it does not depend on the
+duty-bearer holding the logs) but carries **no period**, remitting it to future
+regulation. **Mexico has no dedicated AI-specific financial regulation**;
+authorities examine model governance, explainability and bias under **existing
+risk and consumer-protection rules**.
+
+⇒ **Three different kinds of silence, and they are not equivalent:**
+
+| | Duty exists? | Period? | Conditioned on holding the logs? |
+|---|---|---|---|
+| **EMEA** | yes | 5–7 years via the carve-out | 🔴 **yes** — *"to the extent such logs are under their control"* |
+| **North America** | no AI-specific duty | — | — |
+| **LATAM (Brazil, PL 2338)** | **yes** | 🔴 **none — remitted to regulation** | **no — unconditional** |
+
+🔑 **LATAM writes the stronger duty and the weaker clock.** An unconditional
+obligation with no period is, for an engagement, *harder* to design against than
+a conditional one with five years: there is nothing to build a retention
+schedule from, and the number can arrive by regulation at any time. **Design for
+the longest plausible period and make it configurable** — this is the one region
+where the clock is a *variable*, not a constant.
+
+**Adoption is genuinely strong and concentrated in payments.** Finnovista's
+Fintech Radar puts **Mexico's adoption at 77 % in 2026, up from 60 % in 2025** —
+the fastest in the region (Colombia's 66 % figure is from 2025 and is **not**
+like-for-like). **Payments and remittances lead** in defensive AI use, with
+Brazil's **PIX** repeatedly named as the enabling rail. **Evident** publishes an
+AI maturity index ranking **20 major Latin American banks** on transparency,
+leadership, innovation and talent — a non-vendor source worth tracking.
+
+**Barriers, per UBS:** infrastructure gaps, high implementation costs, talent
+retention, and regulatory uncertainty. A Sibos-related analysis notes
+**stablecoin adoption is outpacing supervisors** across the region, and that
+**fragmented regulation compounds the technology risk**.
+
+⚠️ **Not measured this pass:** no LATAM-specific repository census was run for
+this plane. The censuses above are global and their heads are all non-LATAM, so
+**no claim is made about a LATAM open tier in either direction.** Stated so a
+future pass does not read this section's silence as a measured zero.
+
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -12443,6 +12651,99 @@ the EU, civil discovery in the US, a modified defect test in China, and a standi
 general reversal in Brazil. **A bank operating in three of these needs one
 evidence model with four overlays** — which is Pattern 175, and it does not exist
 in open source in any region.
+
+#### Pass 48 (2026-12-24) — one duty, four clocks, and the only mechanism that enforces any of them has no open implementation
+
+### 🥇🥇🥇 The law of this plane, in one sentence
+
+**A retention duty is set by the law the institution was already under, not by
+the AI law that creates it — so "AI compliance" is never the governing
+obligation for a regulated financial client, and in EMEA it is off by a factor
+of ten.**
+
+### The four clocks, placed
+
+| Region | Instrument | Period | Conditioned? | Object |
+|---|---|---|---|---|
+| **EMEA** | AI Act art. 19(1) default | **≥ 6 months** | 🔴 yes — *"under their control"* | logs |
+| **EMEA** | art. 19(2) / 26(6) ¶2 carve-out → MiFID II | **5 yr → 7 yr on request, capped at 7** | yes | **documentation** |
+| **North America** | none AI-specific; securities record-keeping instead | ⚠️ **not verified — do not quote** | n/a | records |
+| **APAC** | governance & testing duties, **no retention clock located** | **none found** | n/a | behaviour |
+| **LATAM** | Brazil PL 2338 (substitutive, 16-12-2026) | 🔴 **none — remitted to regulation** | **no — unconditional** | records |
+
+🔑 **The regions do not merely differ in length; they differ in what they are
+counting.** EMEA counts *documentation*, APAC counts *tests*, LATAM counts
+*records with no number*, North America counts nothing AI-specific. **A single
+global retention programme cannot be built from these, and a client that asks
+for one should be told why.**
+
+### 🥇🥇 The convergence: every region's duty rests on a mechanism with no open tier
+
+The one technical control that prevents a retention duty from being quietly
+defeated — **immutable, time-locked storage** — has essentially no reusable
+open implementation, measured twice from two directions:
+
+- `legal` p50 (`50-L4`): `s3 object lock compliance mode` → **3 repos**, 0–1 ★,
+  🔴 **none licensed**.
+- This pass: `worm storage compliance` → **6 repos**, head **1 ★**; and the sole
+  retention-mapping tool on earth, **`aryanpatel142006/shredsafe`**, is built on
+  **S3 Object Lock** and has **no licence file at 22 spellings**.
+
+⇒ **Two knowledge bases, two planes, one void.** Whatever the clock says, the
+artefact that makes the clock enforceable is, everywhere, either proprietary
+(AWS, Azure) or a single-author repository with no grant. 🔑 **This is the
+single most reusable finding of the pass and it is region-independent.**
+
+### The supply side, by instrument rather than by region
+
+| Instrument type | Example | Open tier | Why |
+|---|---|---|---|
+| **A filing with a published machine taxonomy** | DORA Register of Information (xBRL-CSV, EBA taxonomy) | **410 repos** on `dora compliance` | anyone can read the taxonomy and build against it **without authorisation** |
+| **An internal-governance duty** | CRD, MiFID record-keeping, MAS governance | **0** on `mifid record keeping` | nothing to call; the obligation is discharged inside a supervised relationship |
+
+⇒ **H-E takes an eighth plane.** The open tier tracks **permissionless
+callability**, not reusability: retention is the most *reusable* requirement in
+computing (507 repos on `retention schedule`) and the regulated version of it has
+**zero**. 🔵 **`3043-R1` (the tier measures reusability) is refuted a fourth
+consecutive time** — it predicted the volume correctly and the subject wrongly,
+and on this plane the subject is the whole question.
+
+### Opportunities, placed
+
+- **EMEA** — build the retention-schedule mapper that does not exist: AI Act
+  art. 19/26 duty → institution type → governing financial instrument → period →
+  immutable store. **The clock is known and the tooling is absent.** Highest
+  value, clearest requirement.
+- **North America** — the deliverable is **the clock itself**: derive the period
+  from securities/banking record-keeping, because the April 2026 model-risk
+  guidance **excludes agentic AI** and no regulator will supply one. Track
+  **FINOS** (Citi, Morgan Stanley, BofA) as the de-facto control set.
+- **APAC** — sell **testing evidence**, not retention: MAS red teaming (from
+  1 July 2026), HK and Taiwan agentic-AI governance. A registration mandate
+  (Philippines, still a bill) is the one thing that would create a retained
+  artefact.
+- **LATAM** — build the schedule **parametrically**, because Brazil's duty is
+  unconditional with no period and the number can arrive by regulation. Mexico's
+  77 % adoption and the PIX rail make payments the entry point.
+- **Global** — the **immutable-store layer** itself. Two KBs have now measured
+  that it has no open implementation in any region.
+
+### What this pass did NOT measure, declared so nobody re-derives it
+
+- **No primary legal text was read.** Every non-GitHub host was blocked
+  (`ENOTFOUND`): the AI Act mirror, `lexparency`, **the Commission's own
+  `ai-act-service-desk.ec.europa.eu`**, and `legislation.gov.uk`. All article
+  numbers, periods and dates in this pass are **secondary-grade**, from
+  search-result quotation. eur-lex: **39th consecutive pass**.
+- **North America's retention periods in years** — not verified. Flagged in the
+  NA section too. **Do not quote them from this KB.**
+- **Korea's January 2026 statute** — not read; no finding on whether it contains
+  a financial carve-out.
+- **No regional repository census.** All censuses here are global; no claim is
+  made about any region's open tier in either direction.
+- **Nothing was deployed.** `G66-7`, **32nd consecutive pass**: everything is
+  catalogued by bytes and metadata, nothing stood up against a real system.
+
 
 ### The cross-region law, and it REFUTES the law this KB inherited one pass ago
 

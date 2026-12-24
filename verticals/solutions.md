@@ -10,6 +10,72 @@ updated: 2026-12-24
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
 
+## Pass 48 (2026-12-24) — the forkable systems that can hold a retention duty, and the flagship's grant depends on whether you fork or ship
+
+**The brief asks this file for real systems to put an agentic layer on — the
+Fineract-for-banking equivalent of Odoo for ERP.** This pass measured the
+licence bytes of every candidate, and the headline is about the flagship.
+
+| Platform | Repo | Licence (badge) | Licence (BYTES) | ★ | Pushed | What you can actually do with it |
+|---|---|---|---|---|---|---|
+| **Apache Fineract** | https://github.com/apache/fineract | Apache-2.0 | 🔴 **no `LICENSE`; `LICENSE_SOURCE` 12,315 B + `LICENSE_RELEASE` 12,387 B** | 2,754 | 2026-12-24 | Core banking: clients, loans, savings, real-time accounting, open APIs. **Forkable — with the artefact caveat below.** |
+| **Open Bank Project** | https://github.com/OpenBankProject/OBP-API | AGPL-3.0 | **AGPL-3.0** 34,520 B `57c8ff33c9c0` | 1,748 | 2026-12-24 | RESTful open-banking API layer over a core. 🔴 **AGPL — network copyleft. For a client who will not open their fork, this is a blocker, not a licence.** |
+| **CISO Assistant** | https://github.com/intuitem/ciso-assistant-community | ⚠️ `NOASSERTION` | 🔴 **MULTI-PROSE** 965 B — AGPLv3 + MIT + **intuitem Commercial** | 4,817 | 2026-12-24 | GRC: risk register, control mapping, audit evidence. **Head of `dora compliance` (410 repos).** See the trap below. |
+| **MiFID II RTS, executable** | https://github.com/bwbadger/mifid2-rts | BSD-3-Clause | **BSD** 1,512 B `002c9399b8a8` | 18 | 🔴 **2018-06-17** | The RTS reporting rules as runnable code. **Permissive and genuinely on-plane — and untouched for 8½ years.** |
+| **k8s-eu-audit** | https://github.com/LetzCodeLuxembourg/k8s-eu-audit | ⚠️ `NOASSERTION` | 🔴 **Apache NOTICE only**, 747 B — grant **not in the repo** | 12 | 2026-03-17 | Scans Kubernetes and maps findings to NIS2/DORA. **Do not build on it until the grant is resolved.** |
+| **DORA Register of Information** | https://github.com/lesleyxyz/dora-register-of-information | Unlicense | **Unlicense** 1,211 B `6b0382b16279` | 1 | 2024-07-02 | A **spreadsheet**, not a system: a password-removed copy of the RoI template. Useful as a schema reference only. |
+
+### 🔴 The Fineract caveat, stated for an engagement lead
+
+`apache/fineract` serves **two** licence files and they differ in their
+exceptions clause:
+
+- **`LICENSE_SOURCE`** enumerates the non-Apache code **by name** — one MIT
+  library (jQuery v1.7/v1.7.1), with its URL.
+- **`LICENSE_RELEASE`** enumerates **nothing**. It points to a `licenses`
+  directory that exists only *"if the `generateLicenseReport` Gradle task has
+  been run."*
+
+⇒ **Forking the source gives you a complete picture of what you are taking.
+Shipping a build does not — and the manifest for the thing you deploy has to be
+generated before it exists.** Put `./gradlew generateLicenseReport` in the
+pipeline on day one of any Fineract engagement, and archive its output with the
+build. **That artefact is itself retention evidence**, which is the whole point
+of this plane.
+
+### 🔴 The open-core trap, which reads as permissive
+
+`intuitem/ciso-assistant-community` is the most attractive system on this plane:
+4,817 ★, pushed today, head of `dora compliance`, and it does exactly what a
+DORA/AI Act evidence engagement needs. **Its `LICENSE.md` is a per-directory
+map, not a licence:**
+
+> *"Source code in this repository is variously licensed under the GNU Affero
+> General Public License (AGPL), or the intuitem Commercial License … All the
+> files within the top-level `enterprise` directory are released under the
+> intuitem Commercial Software License … requires a valid contract between the
+> licensee and intuitem."*
+
+**Three grants in one 965-byte file, scoped by directory, one of them
+proprietary.** A single-verdict licence check — including this pass's own
+detector before it was fixed — reports **`MIT`**, because MIT is the first
+licence name the file mentions.
+
+**Usable for Globant:** the AGPL tree, with the network-copyleft consequence
+understood and accepted by the client. **Not usable:** `enterprise/`, at all,
+without a commercial contract. **Never fork the repository wholesale.**
+
+### What this pass did NOT measure, declared so nobody re-derives it
+
+- **No ERP/CRM layer was re-measured.** Odoo, ERPNext, OFBiz and Dolibarr are
+  covered in earlier passes; this pass's plane is retention, not ERP. The
+  licence picture there is unchanged and **mostly copyleft** (Dolibarr GPLv2,
+  ERPNext GPLv3), as pass 47 recorded.
+- **No deployment was performed.** Every row above is catalogued by bytes and
+  metadata. **Nothing here has been stood up and tested against a real core
+  banking dataset** — the fleet's `G66-7` execution debt, now in its **32nd
+  consecutive pass**.
+
 ## Pass 47 (2026-12-24) — the forkable systems on this plane are build-pipeline tools, not business systems, and the ERP layer the brief asks for is mostly copyleft
 
 **The PLD makes a producer liable for a defective software product. The systems

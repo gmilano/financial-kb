@@ -9,6 +9,105 @@ updated: 2026-12-24
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
 
+## Pass 48 (2026-12-24) — the duty that changes law: the clock is 10x longer, and the one tool that maps it has no licence and one commit
+
+**Plane: AI Act (Reg. (EU) 2024/1689) art. 19(2) and art. 26(6) ¶2 — the
+financial-sector carve-out that takes a high-risk AI system's automatic logs
+out of the AI Act's own retention regime and remits them to Union financial
+services law.** Carried in by `legal` pass 50, which named `financial` by name.
+Envelope `00ddb2ea205d` (6,008 B), sealed as `fe2804b` before the first search.
+
+> ⚠️ **Sourcing warning, and it is wider than this plane.** In this session
+> **every non-GitHub host is blocked at the network layer** — `getaddrinfo
+> ENOTFOUND` for `artificialintelligenceact.eu`, `lexparency.org`,
+> `ai-act-service-desk.ec.europa.eu` (the Commission's own host) and
+> `legislation.gov.uk`. **No primary legal text was read this pass.** Every
+> article number, period and date below is **secondary-grade**, taken from
+> search-result quotation. The eur-lex block is now in its **39th consecutive
+> pass**. GitHub (`search/*`, `raw`, `git ls-remote`) was fully reachable, so
+> **every repository claim below is primary and byte-level.**
+
+### The answer to the nomination, in one line
+
+`legal` p50 asked which financial norm the carve-out points to and whether its
+clock is longer or shorter than the AI Act's six months.
+
+| | AI Act art. 19(1) | What art. 19(2) remits to |
+|---|---|---|
+| Instrument | Reg. (EU) 2024/1689 | **no instrument named** — the text says only "Union financial services law" |
+| Retention | **at least 6 months** | **5 years**, extensible to **7** on a competent authority's request (ESMA, MiFID II art. 16(7) / DR 2017/565) |
+| Ceiling | none stated | **7 years, hard** — ESMA states no request may extend beyond it |
+| Artefact | "logs" | **"the documentation kept under" financial law** — a different object |
+
+⇒ **The clock is roughly ten times longer, and a bank that discharges the AI Act
+has discharged nothing.** The sentence "we comply with the AI Act" is, for a
+regulated financial client, **false in the direction that matters**: the
+referral does not relieve the duty, it *replaces* it with a longer one.
+
+🔑 **And the number was once in the text.** An ECB opinion on the draft
+(reproduced on the AI Act mirror) shows the earlier wording of art. 19(2)
+referred to **credit institutions regulated by Directive 2013/36/EU**. The
+instrument was **named in the draft and de-specified in the final text**. The
+duty did not become vaguer by accident; it was made portable on purpose.
+
+### Half A — agents for the duty itself: there is exactly ONE, and it is unlicensed
+
+| Probe | Repos | On-plane agents |
+|---|---|---|
+| `regulatory retention mapping` | **0** | **0** |
+| `record retention policy engine` | **0** | **0** |
+| `mifid record keeping` | **0** | **0** |
+| `log retention compliance financial` | **1** | **1** |
+
+The single repository in the world that maps a retention duty onto an
+implementation:
+
+| Repo | Licence (bytes) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [`aryanpatel142006/shredsafe`](https://github.com/aryanpatel142006/shredsafe) | 🔴 **NONE — no file at 22 spellings × 4 branches** | **0** | **2026-10-05** | "Defensible disposal for financial advisors: AI-classified retention, Macie risk scoring, and a tamper-evident audit log on AWS (Bedrock, Macie, Lambda, S3 Object Lock)" |
+
+🔴 **It was created and last pushed on the same day, 2026-10-05.** One sitting,
+zero stars, no licence, and **Globant cannot use it** — an unlicensed
+repository grants nothing.
+
+🔑 **Cross-KB corroboration, unplanned.** Its stack names **S3 Object Lock** —
+precisely the mechanism `legal` p50 measured as having no open layer
+(`50-L4`: 3 repos, 0–1 stars, **none licensed**). Two KBs reached the same
+mechanism from opposite directions and found the same thing: **the mechanism
+that stops a retention duty from being quietly defeated has no reusable
+implementation anywhere.**
+
+### Half B — the agents that exist, and none of them is on this plane
+
+Verified this pass: existence by `git ls-remote`, metadata by `search/*`,
+licence **bytes cut from `raw`** with a title-anchored detector (v5.3).
+
+| Agent | Repo | Licence (badge) | Licence (BYTES) | ★ | Pushed | Region |
+|---|---|---|---|---|---|---|
+| TradingAgents | https://github.com/TauricResearch/TradingAgents | Apache-2.0 | **Apache-2.0** 11,357 B `c71d239df917` — canonical to the byte | 127,260 | 2026-12-23 | Global |
+| ai-hedge-fund | https://github.com/virattt/ai-hedge-fund | MIT | **MIT** 1,068 B `6cb192c4a37c` | 65,268 | 2026-12-08 | North America |
+| FinGPT | https://github.com/AI4Finance-Foundation/FinGPT | MIT | **MIT** 1,083 B `2a3183a35138` | 21,852 | 2026-12-15 | Global |
+| FinRobot | https://github.com/AI4Finance-Foundation/FinRobot | Apache-2.0 | **Apache-2.0** 11,552 B `bbcb4226500b` (+195 B header) | 8,647 | 2026-12-24 | Global |
+| OpenBB | https://github.com/OpenBB-finance/OpenBB | ⚠️ unobtainable | **Apache-2.0** 11,476 B `2c40e795cd5d` (+119 B header) | — | — | North America |
+| agent-evidence-ledger | https://github.com/linus10x/agent-evidence-ledger | MIT | **MIT** 1,071 B `037df8cb655d` | 1 | 2026-11-26 | Global |
+
+**Six agents, all verified, and not one of them retains a log against a
+statutory clock.** The four large ones are research and trading agents; the
+plane's own artefact is the 1-star ledger at the bottom.
+
+🔑 **`OpenBB-finance/OpenBB` reproduces `legal` p50's rule exactly.**
+`search/repositories` answers **HTTP 422** for the slug, which pass 47 recorded
+under the old org name `openbq-org/OpenBB`. But `git ls-remote` **resolves it**
+and `raw` **serves its bytes at 11,476 B — byte-identical to pass 47's
+measurement.** The organisation was renamed; the file did not change.
+**A 422 proves the slug is not in the search index. It never proves the
+repository is absent.**
+
+### Denominator
+
+**19 repositories had their licence bytes read this pass** against an envelope
+floor of 5. Every absence published above is an absence *with* a denominator.
+
 ## Pass 47 (2026-12-24) — the defective product: the claimant's half of this plane has NO agents, and that is the measurement
 
 **Plane: Directive (EU) 2024/2853 (PLD), which makes software a product.**

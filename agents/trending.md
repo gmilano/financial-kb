@@ -9,6 +9,135 @@ updated: 2026-12-24
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-24 (pass 48)
+
+**Plane: THE DUTY THAT CHANGES LAW — AI Act art. 19(2) and art. 26(6) ¶2, the
+financial-sector carve-out.** Carried in from `legal` pass 50, which nominated
+it for `financial` by name. Sealed envelope `00ddb2ea205d`, **6,008 B**,
+committed and pushed as **`fe2804b` before the first search**.
+**Scorecard: 5 HIT · 1 REFUTED · 1 PARTIAL · 1 VOID.**
+
+### 🥇🥇🥇 The carve-out multiplies the duty by ten, and the instrument was deleted from the text
+
+`48-P1` ✅ and `48-P2` ✅ together. Art. 19(2) **names no instrument** — it says
+only "Union financial services law". What that resolves to for an investment
+firm is **5 years, extensible to 7 on request, capped at 7** (ESMA, on MiFID II
+art. 16(7) / DR 2017/565), against the AI Act's **6 months**.
+
+⇒ **"We comply with the AI Act" is false for a regulated financial client**, and
+false in the dangerous direction: the carve-out is not relief, it is a
+**tenfold-longer duty wearing the word "exemption".**
+
+🔑 **And the instrument used to be named.** An ECB opinion on the draft shows
+art. 19(2) once referred to **credit institutions regulated by Directive
+2013/36/EU**. It was **named in the draft and de-specified in the final text** —
+the fourth time this fleet has found that *the word changed before the norm did*
+(`legal`: `operador`, `usuario`, `provider`).
+
+### 🥇🥇 `48-P5` ❌ REFUTED — and the one repo that refutes it is the find of the pass
+
+I sealed **0** repositories for a retention-clock mapper. There is **exactly
+one**: [`aryanpatel142006/shredsafe`](https://github.com/aryanpatel142006/shredsafe)
+— *"Defensible disposal for financial advisors: AI-classified retention, Macie
+risk scoring, and a tamper-evident audit log on AWS (Bedrock, Macie, Lambda,
+**S3 Object Lock**)."*
+
+**0 stars. Created 2026-10-05. Last pushed 2026-10-05 — the same day. No licence
+file at 22 spellings across 4 branches.**
+
+⇒ The artefact exists, is **exactly** on-plane, and is **unusable**: an
+unlicensed repository grants nothing. **For the fourth consecutive pass in this
+KB, the refuted line is the one that produced the headline.**
+
+🔑 **Unplanned cross-KB corroboration:** its stack names **S3 Object Lock**, the
+very mechanism `legal` p50 measured (`50-L4`) as having no open layer — 3 repos,
+0–1 stars, **none licensed**. Two KBs arrived at that mechanism from opposite
+directions and measured the same void. **The mechanism that stops a retention
+duty from being quietly defeated has no reusable implementation on earth.**
+
+### 🔴 `48-P6` ✅ (16th consecutive) — four badge↔bytes disagreements, scored only after the denominator closed
+
+Pass 47's new defect class was *scoring before the denominator closes*. Not
+repeated: all **19** repositories were read first, then scored.
+
+1. **`intuitem/ciso-assistant-community`** (4,817 ★) — badge `NOASSERTION`;
+   `LICENSE.md` is **965 B of per-directory licence map**: AGPLv3 for most of
+   the tree, **MIT** for one n8n node directory, and the whole top-level
+   `enterprise/` directory under the **intuitem Commercial Software License**,
+   which *"requires a valid contract between the licensee and intuitem."*
+   🔑 **Here the badge's abstention is CORRECT and a single-verdict read is
+   wrong.** My own v5.1 detector returned a flat **`MIT`** — the first licence
+   name it reached. **An open-core trap that reads as permissive.**
+2. **`apache/fineract`** (2,754 ★) — badge `Apache-2.0`, **no `LICENSE` file**;
+   two grants, `LICENSE_SOURCE` (12,315 B) and `LICENSE_RELEASE` (12,387 B).
+3. **`lballabio/QuantLib`** (7,964 ★) — badge `NOASSERTION`; **BSD-3-Clause**
+   with **no title anywhere in the file**, behind a 205-line copyright roster.
+4. **`LetzCodeLuxembourg/k8s-eu-audit`** (12 ★) — badge `NOASSERTION`; `LICENSE`
+   is **747 B**, the Apache *application notice*, not the 11,357 B grant.
+   **Verdict SUPPRESSED: the grant is not in the repository.**
+
+### 🔴 Three defects in my own instruments, all caught BEFORE publication
+
+Pass 47's defects surfaced *after* a green run. This pass they surfaced *during*
+construction, which is the improvement — but only because the cases were real
+repositories and not imagined ones.
+
+| # | Defect | Consequence had it shipped |
+|---|---|---|
+| 1 | Byte counts taken through `$(curl …)` — **command substitution strips every trailing newline** | Apache read **11,356** against a canonical **11,357**. **Every cross-pass byte comparison in this KB would have been off by one.** Fixed: fetch to a file. |
+| 2 | Spelling probe lacked **`LICENSE.TXT`** (upper extension); `raw` is **case-sensitive** | Published a **FALSE ABSENCE** for `QuantLib`. Now 22 spellings. **A probe that can invent an absence is worse than no probe.** |
+| 3 | Title ladder returned the **first name it reached** in a multi-licence prose file | Reported `ciso-assistant` as **MIT** when one subtree is **proprietary**. v5.2 adds `MULTI-PROSE`. |
+
+**Honest limit, stated:** defect 1 was found only because `TradingAgents` is
+canonical to the byte and the number *looked* wrong. **Without a known-value
+control in the batch, an off-by-one is invisible.**
+
+### `48-P7` ✅ — the unlicensed, re-tested under the corrected probe
+
+`shredsafe` (0 ★) and `apache/fineract` (no `LICENSE` at any spelling). And
+pass 47's claim re-tested under all 22 spellings: **`bitcoin-core/guix.sigs`
+(410 ★) still has no licence file** — **`47-P8` confirmed, not corrected.**
+
+### `48-P8` ✅ — DORA has the open tier; MiFID and CRD have none
+
+| Instrument | Probe | Repos | Head |
+|---|---|---|---|
+| **DORA** | `dora compliance` | **410** | `intuitem/ciso-assistant-community`, 4,817 ★ |
+| **DORA** | `dora register of information` | 35 | a 1 ★ spreadsheet dump |
+| **MiFID II** | `mifid` | 153 | `bwbadger/mifid2-rts`, 18 ★, **last pushed 2018-06-17** |
+| **MiFID II** | `mifid record keeping` | **0** | — |
+| **CRD** | `crd` | 10,382 | 🔴 `cert-manager` — **Kubernetes Custom Resource Definitions** |
+
+⇒ **A filing with a published machine taxonomy grows an open tier; an
+internal-governance duty does not.** And **the only executable form of the
+MiFID II RTS on GitHub has not been touched in eight and a half years.**
+
+### 🔑 `48-R1` — THE ACRONYM-LENGTH FLOOR, fourth confirmation, and this plane is wholly below it
+
+`44-R1` predicts a regulatory acronym under five characters cannot be used as a
+probe. On this plane **all three core acronyms fail at once**:
+
+| Acronym | Means here | Repos | What actually captures it |
+|---|---|---|---|
+| `roi` | **R**egister **o**f **I**nformation (DORA) | 32,764 | **Return On Investment** — `openlit`, AI-ROI observability |
+| `crd` | **C**apital **R**equirements **D**irective | 10,382 | **Custom Resource Definition** — `cert-manager`, Kubernetes |
+| `worm` | **W**rite **O**nce **R**ead **M**any | 17,599 | **the wormhole** — `magic-wormhole`, 23,177 ★ |
+
+⇒ **The artefact, the regime and the storage mode that this duty runs on are
+all named by sub-five-character acronyms, and all three are occupied.** This is
+not bad luck: **a plane whose entire vocabulary is acronymic is structurally
+unsearchable**, and that is a property worth knowing before a studio budgets
+discovery time on it.
+
+### Series at close
+
+**Pattern 178–183 · trend 59–63 · pass 48 · noise `#487`–`#496`.**
+Noise published from `max(rotation.json field financial = 456, local maximum
+read in the files = #486) + 1` — **the field alone would have re-emitted 31
+already-used ids.** Envelope `00ddb2ea205d` (6,008 B), sealed `fe2804b`,
+`cmp`-verified byte-identical at close. **19 repositories byte-read** against a
+floor of 5; **19/19 URLs verified**; **0 orphan headers and 0 filler rows.**
+
 ## 2026-12-24 (pass 47)
 
 **Plane: THE DEFECTIVE PRODUCT — Directive (EU) 2024/2853, which makes software a

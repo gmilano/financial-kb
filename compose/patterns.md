@@ -8776,3 +8776,176 @@ same words. **The consequences are opposite.**
 🔵 **Deliverable:** a two-column retention map — every model artefact against both
 instruments, with the **longer** of the two clocks applied and the art. 9(5)
 confidentiality class recorded per field. Build it on Pattern 175's register.
+
+## Pattern 178 — The retention-schedule resolver: the artefact AI Act art. 19(2) requires and nobody has built (EMEA, client-facing)
+
+**The gap, measured:** `regulatory retention mapping` → **0 repos**.
+`record retention policy engine` → **0**. `mifid record keeping` → **0**. The one
+adjacent tool, `aryanpatel142006/shredsafe`, is **unlicensed** and has one commit.
+
+**What it resolves.** AI Act art. 19(2) / 26(6) ¶2 do not give a period; they
+hand the duty to "Union financial services law". The resolver turns that into a
+number.
+
+```
+input:  { system: high-risk AI, entity_type, jurisdiction, role: provider|deployer }
+step 1  is the entity a financial institution subject to internal-governance
+        requirements under Union financial services law?
+          no  -> art. 19(1): >= 6 months, CONDITIONED on "under their control"
+          yes -> step 2
+step 2  which instrument governs the entity?  (investment firm -> MiFID II;
+        credit institution -> CRD; ICT register -> DORA)
+step 3  emit { period, ceiling, artefact: "documentation", supervisor }
+          MiFID II -> 5 years, extensible to 7 on request, HARD CAP 7
+output: a retention schedule + the immutable-store policy to enforce it
+```
+
+**Wire it from:**
+- **Rules as code** — fork [`bwbadger/mifid2-rts`](https://github.com/bwbadger/mifid2-rts)
+  (**BSD-3-Clause**, 1,512 B `002c9399b8a8`, 18 ★) for the MiFID II RTS
+  structure. ⚠️ **Last pushed 2018-06-17** — treat it as a *schema donor*, not a
+  dependency, and vendor it.
+- **Evidence store** — [`linus10x/agent-evidence-ledger`](https://github.com/linus10x/agent-evidence-ledger)
+  (**MIT**, 1,071 B `037df8cb655d`) for the append-only, tamper-evident log.
+- **Control mapping** — the **AGPL tree only** of
+  [`intuitem/ciso-assistant-community`](https://github.com/intuitem/ciso-assistant-community).
+  🔴 **Never fork it wholesale** — see Pattern 181.
+- **Frame** — `pandas-dev/pandas` (BSD) to assemble the schedule.
+
+**Why Globant can ship it:** every component above is BSD or MIT except the
+optional AGPL control-mapping layer, which is separable.
+
+## Pattern 179 — The two-clock briefing: why an AI Act programme understates a bank's duty by a factor of ten (EMEA, client-facing)
+
+A one-session deliverable for a regulated client who believes AI Act compliance
+is the obligation. Put these side by side and let the client read the gap.
+
+| | What the AI programme assumes | What actually governs |
+|---|---|---|
+| Source | AI Act art. 19(1) | art. 19(2) → Union financial services law |
+| Period | **6 months** | **5 years → 7 on request, capped at 7** |
+| Artefact | machine logs | **"documentation kept under" financial law** |
+| Supervisor | AI authority | **the financial supervisor — already theirs** |
+| Deadline | Annex III high-risk deferred to **2 Dec 2027** (Reg. (EU) 2026/1744) | **the record-keeping duty is in force now** |
+
+**The closing line:** *the deferral moved the commercial clock, not the
+retention clock. The AI Act's own carve-out points at an instrument you have
+been under for years, and its period is ten times longer.*
+
+⚠️ **Mark the deck secondary-grade.** No primary text was read this pass; every
+non-GitHub host was blocked. **Verify every number against EUR-Lex and ESMA
+before it goes to a client.**
+
+## Pattern 180 — The licence gate, v5.3: title first, structure as a labelled fallback, and a refusal to answer when the bytes do not support one answer (fleet-wide, all industries)
+
+**Supersedes the cut step of Pattern 24, Pattern 158, Pattern 169 and Pattern
+176.** Implementation: `compose/code/p48-the-duty-that-changes-law/licence.py`.
+
+```
+1  DEP-5 manifest?        >= 3 "License:" lines      -> MULTI-DEP5:n, STOP
+2  prose per-directory map? scoping language AND
+   (>= 2 licence families OR a commercial grant)     -> MULTI-PROSE:n, STOP
+3  title in first 40 non-empty lines?                -> that family
+   3a GNU family: read the version from the line
+      AFTER the title, accepting "June 1991",
+      "29 June 2007" and "19 November 2007"
+   3b Apache but < 5,000 B -> SUPPRESS: it is the
+      APPLICATION NOTICE, not the 11,357 B grant
+4  no title anywhere? clause structure, LABELLED     -> BSD-3/BSD-2 TIER=structure
+5  otherwise                                         -> UNKNOWN
+```
+
+**Each step exists because a real repository broke the step before it:**
+
+| Step | Repository that forced it |
+|---|---|
+| 1 | `ceph/ceph` — 29 licences in one `COPYING` (`legal` p50) |
+| 2 | **`intuitem/ciso-assistant-community`** — AGPL + MIT + Commercial, by directory; the ladder returned a flat `MIT` |
+| 3a | `fit2cloud/riskscanner` — GPL-2.0 published as GPL-3.0 (`legal` p50); LGPL-3.0 read as bare `LGPL` here |
+| 3b | `virattt/ai-financial-agent`, `LetzCodeLuxembourg/k8s-eu-audit` — 552 B and 747 B Apache *notices* |
+| 4 | **`lballabio/QuantLib`** — BSD-3 with **no title anywhere**, behind 205 lines of copyright roster |
+
+**Two mandatory harness rules, both learned the hard way this pass:**
+1. **Fetch bytes to a FILE, never to a shell variable.** `$(curl …)` strips every
+   trailing newline; Apache read **11,356** against canonical **11,357**, which
+   would have silently broken every cross-pass byte comparison in the fleet.
+2. **Put a known-canonical control in every batch** (`TauricResearch/TradingAgents`
+   = Apache-2.0 at exactly 11,357 B). **Without it an off-by-one is invisible.**
+
+## Pattern 181 — Reading an open-core trap before you fork it (fleet-wide, all industries)
+
+`intuitem/ciso-assistant-community` is the most attractive system on the DORA
+plane: 4,817 ★, pushed today, head of `dora compliance` (410 repos), and it does
+what a DORA/AI Act evidence engagement needs. **Its badge is `NOASSERTION` and
+its 965 B `LICENSE.md` is a map, not a grant.**
+
+```bash
+# 1. never trust the badge, and never trust the FIRST licence name in the file
+curl -sfL -o LIC https://raw.githubusercontent.com/<slug>/<branch>/LICENSE.md
+# 2. look for SCOPING language before classifying
+grep -Ei 'files within the|directory are released under|variously licensed|outside the top-level' LIC
+# 3. look for a commercial carve-out explicitly
+grep -Ei 'Commercial (Software )?License|proprietary|valid contract' LIC
+# 4. if either hits: there is NO single verdict. Enumerate per directory.
+```
+
+**The rule for a studio:** a repository whose licence file names a **directory**
+is an open-core product. **Fork the permissive subtree, never the repository.**
+For this one: the AGPL tree is usable with network-copyleft accepted; the
+top-level **`enterprise/` directory is proprietary and off-limits** without a
+contract with intuitem.
+
+## Pattern 182 — Pinning the artefact you actually ship, on a project with two grants (fleet-wide; measured on Apache Fineract)
+
+`apache/fineract` serves **no `LICENSE`**. It serves `LICENSE_SOURCE` (12,315 B)
+and `LICENSE_RELEASE` (12,387 B), and the release file **enumerates nothing**.
+
+```bash
+# day one of any Fineract engagement
+./gradlew generateLicenseReport          # the binary's manifest does not exist until this runs
+cp -r build/reports/licenses  artefacts/licenses-$(git rev-parse --short HEAD)/
+sha256sum artefacts/licenses-*/**        # pin it
+```
+
+**Three reasons this is not housekeeping:**
+1. `LICENSE_RELEASE` says the third-party list lives in a `licenses` directory
+   *"if the `generateLicenseReport` Gradle task has been run"*. **If nobody runs
+   it, the artefact you deploy has no licence manifest at all.**
+2. The generated report **is retention evidence** — exactly the documentation
+   art. 19(2) remits to financial law. The build step and the compliance duty are
+   the same step.
+3. **Fork the source and you know your dependencies by name; ship a build and you
+   do not.** Pin the report to the commit, archive it with the build, and keep it
+   for the *financial* retention period, not the AI Act's six months.
+
+## Pattern 183 — Probing a plane whose entire vocabulary is sub-five-character acronyms (fleet-wide, all industries)
+
+**Measured on this plane: all three core acronyms are unusable at once.**
+
+| Acronym | Intended | Repos | Actual captor |
+|---|---|---|---|
+| `roi` | Register of Information (DORA) | 32,764 | **Return On Investment** |
+| `crd` | Capital Requirements Directive | 10,382 | **Custom Resource Definition** (Kubernetes) |
+| `worm` | Write Once Read Many | 17,599 | **the wormhole** (23,177 ★) |
+
+**The procedure, which `44-R1` now predicts rather than explains:**
+1. **Count the characters before you run the probe.** Under five → do not run it.
+2. **Expand to the full phrase** — `register of information` (35 repos) is a
+   usable probe; `roi` (32,764) is not.
+3. **Pair the expansion with a regime word** — `dora register of information`.
+4. **Never probe a qualifier word.** `disposal` → 4,645 repos, headed by
+   **RxJava stream teardown**, though it is the operative word of PLD art. 9(1)'s
+   *"at the defendant's disposal"*.
+5. **Check for an intra-industry homonym.** `retention` means **keeping records**
+   *and* **keeping customers**, both native to finance — `audit log retention`
+   is headed by a **customer-analytics** tool at 955 ★. **A census cannot
+   separate senses that both belong to the client's own industry.**
+6. **Expect the paperwork captor.** Any probe built from commercial-contract
+   vocabulary returns boilerplate dumps: `Rastaman4e/-1` (NiceHash Terms of Use,
+   87 ★) now heads **both** `product liability` (pass 47) and `records management
+   regulatory` (this pass).
+
+**Deliverable for an engagement lead:** when a plane's vocabulary is acronymic,
+**say so in the discovery estimate.** A structurally unsearchable plane costs
+more to survey and will return a thinner open tier — not because the tier is
+thin, but because the probes cannot reach it.
