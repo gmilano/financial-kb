@@ -9,6 +9,86 @@ updated: 2026-12-24
 > Open source agents and agentic platforms for financial services.
 > Preference order for Globant build-on: **MIT / Apache 2.0 / BSD**.
 
+## Pass 47 (2026-12-24) — the defective product: the claimant's half of this plane has NO agents, and that is the measurement
+
+**Plane: Directive (EU) 2024/2853 (PLD), which makes software a product.**
+Envelope `2ce47cc216a7`, sealed before the first search. **All licence bytes below
+were cut with a TITLE-ANCHORED detector (v3) after v1 misread a GPL-3.0 file as
+LGPL** — see `repos/trending.md` for the defect and its adversarial test.
+
+### Half A — the claimant's agents: there are none, on a denominator of 12
+
+Tools that help an injured party **prove a product was defective** — defect
+evidence assembly, response to an art. 9 disclosure order, discovery against a
+producer.
+
+| Probe | Repos | On-plane agents found |
+|---|---|---|
+| `product liability` | 115 | **0** — the head is terms-of-service boilerplate |
+| `defect liability agent` | 4 | **0** |
+| `presumption of defectiveness` | **0** | **0** |
+| `burden of proof reversal` | **0** | **0** |
+| `evidence preservation litigation` | 1 | **0** |
+
+🔴 **Not one agent, anywhere, addresses the claimant side of a liability regime
+that took legal effect fifteen days ago.** Published as a measurement and not as
+an impression: **12 repositories had their licence bytes read this pass** against
+an envelope floor of 5, so this is an absence with a denominator.
+
+### Half B — the producer's agents: this is where the entire mass sits
+
+Verified, permissive, maintained. Licence bytes cut from `raw`, holder and length
+recorded, badge compared.
+
+| Agent / tool | Repo | Licence (badge) | Licence BYTES | ★ | What it does on this plane |
+|---|---|---|---|---|---|
+| Trivy | https://github.com/aquasecurity/trivy | Apache-2.0 | **11,357 B `c71d239df917`** ✅ agrees | 41,357 | Generates the SBOM that *is* the art. 9 evidence; scans images, IaC, secrets |
+| Syft | https://github.com/anchore/syft | Apache-2.0 | **11,357 B `c71d239df917`** ✅ agrees | 10,122 | SBOM generation as a library — embed it in a release pipeline |
+| Dependency-Track | https://github.com/DependencyTrack/dependency-track | Apache-2.0 | **11,357 B `b40930bbcf80`** ✅ agrees (same length, different bytes — see `repos/trending.md`) | 4,665 | Continuous component analysis; the register a producer can disclose |
+| Model Provenance Kit | https://github.com/cisco-ai-defense/model-provenance-kit | Apache-2.0 | **11,357 B `c71d239df917`** ✅ agrees | 111 | Assesses and determines **model** provenance — the AI-specific half of the evidence |
+| Machine Genome | https://github.com/Sidiora-Labs/machine-genome | Apache-2.0 | **10,862 B `e476de69df99`** ✅ agrees (+ `NOTICE` 803 B) | 128 | Open identity/provenance protocol for models and agents |
+| PROV (W3C) | https://github.com/trungdong/prov | MIT | **1,142 B `79ac56d179c4`** ✅ agrees | 149 | W3C PROV data model in Python — the schema a disclosure can be expressed in |
+| Proof SDK | https://github.com/EveryInc/proof-sdk | MIT | **1,062 B `4648b2d84d49`** ✅ agrees | 1,134 | Provenance model + agent HTTP bridge for collaborative editing |
+
+**Seven rows, seven real repositories, seven licence files read as bytes.** All
+seven are MIT or Apache-2.0 — buildable by Globant.
+
+### The finance-native agents, re-verified this pass
+
+Measured because the brief requires the industry's top set, not only the plane's.
+
+| Agent | Repo | Licence (badge) | Licence BYTES | ★ | Last push | Note |
+|---|---|---|---|---|---|---|
+| TradingAgents | https://github.com/TauricResearch/TradingAgents | Apache-2.0 | 11,357 B `c71d239df917` ✅ | **127,258** | 2026-12-23 | Multi-agent LLM trading firm; **the canonical Apache blob, unmodified** |
+| Vibe-Trading | https://github.com/HKUDS/vibe-trading | MIT | 1,082 B `b155549b8bc4` ✅ | **43,382** | 2026-12-24 | Personal AI trading agent; **pushed today** |
+| FinGPT | https://github.com/AI4Finance-Foundation/FinGPT | MIT | 1,083 B `2a3183a35138` ✅ | 21,852 | 2026-12-15 | Finance-specialised LLM framework + task agents |
+| FinRobot | https://github.com/AI4Finance-Foundation/FinRobot | Apache-2.0 | **11,552 B `bbcb4226500b`** ✅ (canonical **+195 B**) | 8,647 | 2026-12-24 | Agent platform for financial analysis |
+| Kronos | https://github.com/shiyu-coder/Kronos | MIT | 1,062 B `acb2d194d378` ✅ | **50,637** | **2026-04-13** | Foundation model for market language — **8 months quiet** |
+| ai-financial-agent | https://github.com/virattt/ai-financial-agent | **NOASSERTION** | **552 B `5809eb2eab28` — grant ABSENT** | 2,046 | **2025-08-19** | 🔴 **Do not adopt**: the file is the Apache *application notice*, holder "Vercel, Inc." |
+
+🔴 **`ARCH?` cell, per pass 46's standing nomination** — archived and excluded:
+`OpenBB-finance/agents-for-openbb` (418 ★, MIT, **ARCHIVED**) and
+`OpenBB-finance/experimental-openbb-platform-agent` (1,359 ★, no licence,
+**ARCHIVED**). **OpenBB's data platform is maintained and its agent layer is
+not.**
+
+### 🔴 Slug hygiene — a 76,924 ★ near-name fork sits above the canonical repo in search
+
+`openbq-org/OpenBB` (**note the `q`**) serves a README whose every internal link
+points to `OpenBB-finance/OpenBB`, and a `LICENSE` of **11,476 B
+`2c40e795cd5d`** = the canonical Apache blob **plus a 119 B prepended header**
+("Copyright (c) 2021-2026 OpenBB Inc."). **Both slugs resolve via `ls-remote`.**
+The canonical slug returns **422** from search while this one ranks first.
+⇒ **Resolve an OpenBB dependency by `ls-remote`, never by search rank**, and
+record which org a fork came from before vendoring it.
+
+### Measured and excluded — written down so the next pass does not re-search
+
+- `product liability AI` (9), `litigation discovery` (25), `AI BOM financial` (4),
+  `strict liability software` (15) — **no adoptable agent in any of them.**
+- `presumption of defectiveness` (**0**) and `burden of proof reversal` (**0**) —
+  **the PLD's two actual novelties have no open-source surface at all.**
+
 ## Pass 46 (2026-12-24) — delegation: the discriminator is REFUTED, and the repo that refutes it standardises the CHOICE OF JUDGE while allocating nothing
 
 > Plane: **DELEGATION-TO-AN-AGENT** — who is liable when an autonomous agent

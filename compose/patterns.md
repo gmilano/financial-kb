@@ -8640,3 +8640,139 @@ pick (GenLayer, Kleros, UMA) and allocates no loss. It is forum selection, not
 liability allocation.** For a regulated payment it answers nothing — the
 adjudicator it names has no authority over a bank. **Use it for agent-to-agent
 commercial disputes; do not sell it as a Reg E, PSD3 or Pix answer.**
+
+## Pattern 175 — The art. 9 disclosure register: turn an SBOM platform into evidence a court will accept (EMEA, with a LATAM variant)
+
+**Problem it solves.** From 9 December 2026 a bank's model is a *product*. On a
+plausible claim a court can order disclosure of **"relevant evidence that is at
+the defendant's disposal"** (PLD art. 9(1)), and **failure to disclose presumes
+the product defective** (art. 10(2)(a)). An SBOM answers *"what is in it"*. The
+court asks *"what do you hold bearing on whether it was defective"*. **Nothing
+open bridges the two** — measured this pass across five probes, zero repositories.
+
+**Wire it together.**
+
+1. **Generate** — `anchore/syft` (Apache-2.0, 11,357 B `c71d239df917`) in-process
+   at build time; `aquasecurity/trivy` (Apache-2.0, same bytes) as the CI gate.
+   Emit CycloneDX per release.
+2. **Hold** — `DependencyTrack/dependency-track` (Apache-2.0, 11,357 B
+   `b40930bbcf80`) as the standing register. It already has the server, schema,
+   API and UI; do not rebuild it.
+3. **Extend** — add two entities Dependency-Track does not have:
+   - `Defect` — a claim or incident, with the alleged harm and the date.
+   - `DefectEvidence` — a join from `Defect` to a specific `Component@version`,
+     plus the design documents, test records and model-card fields relied on.
+4. **Model provenance** — `cisco-ai-defense/model-provenance-kit` (Apache-2.0,
+   11,357 B `c71d239df917`) for the AI-specific half: which weights, which data,
+   which training run. An SBOM will not tell you this.
+5. **Express** — serialise a disclosure bundle with `trungdong/prov` (MIT,
+   1,142 B `79ac56d179c4`), the W3C PROV model, so the bundle has a schema rather
+   than being a zip of PDFs.
+6. **Honour recital 42** — the duty extends to documents you must **create *ex
+   novo*** by compiling material already at your disposal. ⇒ Build the
+   *compilation step* as a first-class report generator, not an export button.
+   **This is the requirement teams miss.**
+7. **Protect** — art. 9(5) preserves trade secrets and art. 9(3)–(4) impose
+   necessity and proportionality. Tag every field with a confidentiality class at
+   write time so the proportionality argument can be made per field, in court,
+   without a re-review.
+
+**LATAM variant.** In Brazil the Consumer Defence Code has imposed strict
+liability and permitted burden reversal since 1990, generally rather than through
+enumerated triggers. ⇒ **Ship the same register, but do not gate it on an art. 9
+order** — there may not be one, and the reversal is not conditioned on the three
+PLD triggers. The register is the defence either way.
+
+🔴 **Do not promise art. 9 compliance on this stack alone.** The primary text was
+not read at source this pass (`eur-lex` `ENOTFOUND`, 39th consecutive pass); the
+article wording is from two independent reproductions via search extract. **Have
+counsel confirm the article text before any client commitment.**
+
+## Pattern 176 — The licence gate, corrected: anchor on the TITLE, never on a keyword in the body (fleet-wide, all industries)
+
+**Copy this to every industry KB. It replaces any body-wide keyword ladder.**
+
+**The defect.** The three GNU licences **name each other in their own body text**,
+measured this pass:
+
+| File | names "GNU General Public License" | names "Affero" | names "Lesser" |
+|---|---|---|---|
+| GPL-3.0 (35,144 B) | 11 | **3** | **1** |
+| AGPL-3.0 (34,523 B) | **5** | 14 | 0 |
+
+⇒ **No grep order is safe.** Check GPL first and every AGPL file reads as GPL;
+check AGPL first and every GPL file reads as AGPL. This pass's v1 gate returned
+**`LGPL` for a plain GPL-3.0 file** (`e-m-b-a/emba`) by matching line 673 —
+*"use the GNU Lesser General Public License instead of this License"* — inside
+GPL-3.0's own closing paragraph. **The badge was right and the instrument was
+wrong.**
+
+**The recipe.**
+
+```bash
+# 1. EXISTENCE is decided by ls-remote, never by search.
+#    A 422 from search/repositories `repo:` is returned IDENTICALLY for a repo
+#    that exists and one that never did; `repo:` resolves only for repositories
+#    attached to the session. Measured this pass.
+git ls-remote "https://github.com/$R" HEAD >/dev/null 2>&1 || exit  # absent
+
+# 2. BYTES come from raw.githubusercontent.com. `curl -sI` on github.com
+#    returns 403 for a real repo AND an invented one (3045-G9) — useless.
+#    Enumerate spellings; treat only 404 as absence, anything else as UNKNOWN.
+for br in main master; do for f in LICENSE LICENSE.md LICENSE.txt LICENCE \
+    COPYING LICENSE-APACHE UNLICENSE NOTICE LICENSE_SOURCE LICENSE_RELEASE; do
+  code=$(curl -sSL -o L -w '%{http_code}' "https://raw.githubusercontent.com/$R/$br/$f")
+  [ "$code" = 200 ] && { wc -c <L; sha256sum L; }          # record BOTH
+  [ "$code" != 200 ] && [ "$code" != 404 ] && echo "UNKNOWN: HTTP $code, NOT an absence"
+done; done
+
+# 3. IDENTITY comes from the TITLE LINE only — first ~1200 bytes, whitespace
+#    collapsed. Affero before Lesser before GPL, because AGPL's and LGPL's
+#    titles both contain "GENERAL PUBLIC LICENSE".
+```
+
+**Three rules the gate must enforce, each paid for by a measured error:**
+
+1. **Length is not identity, and equal length is not identity either.** Two
+   Apache-2.0 files of **exactly 11,357 B** differ by **four bracket characters**
+   in the Appendix. Seven distinct lengths were measured for one licence this
+   pass: 10,862 / 11,340 / 11,344 / 11,357 / 11,358 / 11,476 / 11,552.
+   ⇒ **Record length AND hash, and treat a hash inequality as "look", not
+   "different licence".**
+2. **A short file is a pointer, not a grant.** `virattt/ai-financial-agent` serves
+   **552 B** that is the Apache *application notice* — and names **"Vercel, Inc."**
+   as holder. **Suppress the verdict; do not record Apache-2.0.** Floor: a file
+   under ~900 B claiming Apache or GPL is a pointer until proven otherwise.
+3. **Never score a prediction before its denominator closes.** This pass wrote
+   `47-P7` down as REFUTED on 6 repositories and it was a **HIT** on 12.
+
+## Pattern 177 — The two-qualifier briefing: why an AI Act compliance programme is dangerous under the PLD (EMEA, client-facing)
+
+**Use this with any EU bank that says "we are AI Act compliant".**
+
+Both instruments condition a duty on **possession** of the evidence, in nearly the
+same words. **The consequences are opposite.**
+
+| | AI Act art. 19(1) / 26(6) | PLD art. 9(1) + 10(2)(a) |
+|---|---|---|
+| Wording | "to the extent such logs are **under their control**" | "relevant evidence that is **at the defendant's disposal**" |
+| Retention | **6 months** minimum (art. 19(1)) | no period — the limitation clock governs |
+| You do not hold it | duty does not reach it | **defectiveness presumed** |
+| Sanction | administrative penalty | **the claim is lost** |
+| Financial-sector carve-out | **yes** — art. 19(2) and art. 26(6) ¶2 remit financial entities to Union financial law (`legal` p50, `50-L5`) | **none located** |
+
+**The brief, in four sentences a client will act on.**
+
+1. Under the AI Act, *not holding* a log narrows your exposure. Under the PLD it
+   **decides the case against you**. A retention policy tuned to the first is a
+   liability under the second.
+2. The AI Act's six-month floor is **not** a PLD ceiling. The PLD has no retention
+   period at all; what governs is how long a claim can be brought.
+3. **Recital 42** obliges you to *create* documents by compiling material you
+   already hold. An "we don't produce that report" answer fails.
+4. Your financial-sector carve-out does not travel. The AI Act remits bank logs to
+   Union financial law; **the PLD does not remit anything to anyone.**
+
+🔵 **Deliverable:** a two-column retention map — every model artefact against both
+instruments, with the **longer** of the two clocks applied and the art. 9(5)
+confidentiality class recorded per field. Build it on Pattern 175's register.

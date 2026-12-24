@@ -9,6 +9,150 @@ updated: 2026-12-24
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-24 (pass 47)
+
+**Plane: the defective product (PLD 2024/2853).** Noise and index-collision
+probes **`#472`–`#486`**, published from **`max(field 456, local max #471) + 1`**
+— reading `rotation.json`'s `financial` field alone would have **re-emitted 16
+already-used ids**. (`gaming`'s rule, 3rd consecutive pass applied here.)
+
+### 🥇🥇🥇 Two Apache-2.0 files, IDENTICAL length, different hash, FOUR CHARACTERS apart
+
+| Repo | File | Bytes | `sha256-12` |
+|---|---|---|---|
+| `aquasecurity/trivy` | `LICENSE` | **11,357** | `c71d239df917` |
+| `anchore/syft` | `LICENSE` | **11,357** | `c71d239df917` |
+| `cisco-ai-defense/model-provenance-kit` | `LICENSE` | **11,357** | `c71d239df917` |
+| `TauricResearch/TradingAgents` | `LICENSE` | **11,357** | `c71d239df917` |
+| **`DependencyTrack/dependency-track`** | `LICENSE.txt` | **11,357** | **`b40930bbcf80`** |
+
+Four repositories serve the byte-identical canonical blob. The fifth is **the
+same length and a different file.** Word-level diff — the complete delta:
+
+```
+1444c1444   < "[]"          > "{}"
+1500,1501   < [yyyy]        > {yyyy}
+            < [name         > {name
+1504c1504   < owner]        > owner}
+```
+
+**Four characters, all of them brackets, all in the non-operative Appendix
+("How to apply the Apache License to your work").** Square brackets against curly
+braces, 1 byte for 1 byte, so the length cannot move.
+
+🔑 **This is the measured converse of pass 46's law.** Pass 46 established that
+`sha256` **proves identity but cannot prove equivalence**. Pass 47 supplies the
+counterexample at the **minimum possible distance**: a hash inequality that
+corresponds to **zero** legal difference.
+
+🔴 **And it refutes `legal` pass 50's narrowed "law of the N bytes" in the same
+stroke.** That KB measured two AGPL files of near-identical length, found the
+delta was line endings, and narrowed the law to *"it holds for LINE BREAKS, not
+for any delta"*. **The narrowed form is still wrong:** here the length is
+**exactly** equal and the delta is a **bracket-style substitution**, not line
+endings. ⇒ **Equal length constrains nothing except that the substitution was
+1-byte-for-1-byte.**
+
+### 🥇🥇🥇 THE THREE GNU LICENCES NAME EACH OTHER, SO NO KEYWORD LADDER CAN SEPARATE THEM
+
+Measured over the body text (title excluded):
+
+| File | names "GNU General Public License" | names "Affero" | names "Lesser" |
+|---|---|---|---|
+| **GPL-3.0** (`e-m-b-a/emba`, 35,144 B) | 11 | **3** | **1** |
+| **AGPL-3.0** (`minio/minio`, 34,523 B) | **5** | 14 | 0 |
+
+⇒ **The naming is MUTUAL, and it defeats grep order in both directions:**
+
+- check GPL first → **every AGPL file reads as GPL** (its body names GPL 5×)
+- check AGPL first → **every GPL file reads as AGPL** (its body names Affero 3×)
+
+🔴 **This pass reproduced the defect from scratch and published against itself.**
+My v1 detector returned **`LGPL`** for `e-m-b-a/emba` — a plain **GPL-3.0** file —
+because `grep -i 'GNU LESSER'` matched **line 673**, inside GPL-3.0's own closing
+paragraph: *"use the GNU Lesser General Public License instead of this License."*
+The badge said GPL-3.0 and **the badge was right; my instrument was wrong.**
+⇒ **The only safe anchor is the TITLE LINE.** Detector rebuilt as v3
+(title-anchored), then tested adversarially against both files before any row was
+published: GPL-3.0 → `GPL-3`, AGPL-3.0 → `AGPL-3.0`. 🔵 **Pass 46's four
+disagreements were checked against this defect class and are NOT instances of it**
+(a real MIT carve-out, a real rewording, a deliberate suppression, a real absent
+file) — they stand.
+
+### 🥇🥇 `minio/minio` corroborates BYTE FOR BYTE across a THIRD knowledge base
+
+**34,523 B · `sha256-12 0d96a4ff68ad`** — the exact pair `legal` pass 50 recorded
+and attributed to `gaming` c63's measurement on `ydotool`. **Three KBs, three
+industries, no coordination, identical bytes.**
+
+### 🔴 `422` DOES NOT PROVE A SLUG IS ABSENT — correcting a rule this fleet inherited
+
+`legal` pass 50 published: *"a 422 proves the SLUG does not exist, never that the
+repo does not exist."* **The first half is wrong**, and the control is decisive:
+
+| Slug | `search/repositories` `repo:` | `git ls-remote` |
+|---|---|---|
+| `OpenBB-finance/OpenBB` | **422** | ✅ **EXISTS** |
+| `gmilano/totally-invented-slug-xyz47` | **422** | ❌ absent |
+| `gmilano/financial-kb` (**attached**) | `total=1` | ✅ EXISTS |
+
+⇒ **A 422 is returned identically for a repository that exists and one that never
+did.** The mechanism is visible in row 3: the `repo:` qualifier resolves only for
+repositories **attached to this session**. **422 means "this token cannot search
+that slug", and nothing whatsoever about existence.** Only `ls-remote`
+discriminates. `legal` p50 reached a correct conclusion in its own case by luck of
+the instance, not by the rule it wrote down.
+
+### Noise and index-collision probes `#472`–`#486`
+
+| id | Probe | Repos | Head is finance? | Captor |
+|---|---|---|---|---|
+| `#472` | `product liability` | **115** | 0 of 6 | **terms-of-service / licence boilerplate** |
+| `#473` | `defective product` | 235 | 0 of 6 | industrial QA vision, VRP routing |
+| `#474` | `defect` | **39,723** | 0 of 6 | CV defect detection + code quality |
+| `#475` | `disclosure of evidence` | 55 | 0 of 6 | ESG disclosure, one UAP archive |
+| `#476` | `presumption of defectiveness` | **0** | — | **empty** |
+| `#477` | `sbom` | 7,845 | n/a (half B) | supply-chain security, on-plane |
+| `#478` | `model provenance` | 1,476 | n/a (half B) | agent identity / provenance |
+| `#479` | `release attestation` | 189 | n/a (half B) | Bitcoin Core, macOS updaters |
+| `#480` | `product liability AI` | **9** | 0 | — |
+| `#481` | `litigation discovery` | 25 | 0 | — |
+| `#482` | `defect liability agent` | **4** | 0 | — |
+| `#483` | `AI BOM financial` | **4** | 0 | — |
+| `#484` | `evidence preservation litigation` | **1** | 0 | — |
+| `#485` | `burden of proof reversal` | **0** | — | **empty** |
+| `#486` | `strict liability software` | 15 | 0 | — |
+
+🔑 **`#476` and `#485` both return ZERO, and they are the two probes that name the
+PLD's actual novelty.** The directive's whole mechanism — presuming defectiveness
+and reversing the evidential burden — **has no open-source surface at all.**
+Consistent with `legal` p50: four chained nouns are not a probe. But `#485` is
+only three.
+
+### 🔴 `47-C1` — and the homonym is in THIS KB, not in the world
+
+Sealed in the envelope before searching: `defect` returns **133 hits across 8 of 8
+content files** of this KB, and **not one is a product defect.** They are
+`pass 38 defect 1`, `Defect A`, `Defect B`, `suffix-tokenisation defect` — **this
+KB's own vocabulary for defects in its own instruments.** ⇒ Anyone grepping
+`defect` here to find the product-liability plane gets 133 hits about the
+measuring tools. **We wrote our own captor.**
+
+### Stale and unlicensed, enumerated
+
+| Repo | ★ | Licence | Last push | Note |
+|---|---|---|---|---|
+| `bitcoin-core/guix.sigs` | 410 | **NONE at 13 spellings** | — | absence confirmed by `ls-remote` |
+| `shiyu-coder/Kronos` | **50,637** | MIT (1,062 B `acb2d194d378`) | **2026-04-13** | 8 months quiet at 50 k ★ |
+| `virattt/ai-financial-agent` | 2,046 | **grant absent** (552 B notice) | **2025-08-19** | holder is "Vercel, Inc." |
+| `OpenBB-finance/agents-for-openbb` | 418 | MIT (1,063 B `ba781842bfbc`) | 2026-07-01 | **ARCHIVED** |
+| `OpenBB-finance/experimental-openbb-platform-agent` | 1,359 | NONE | 2024-07-22 | **ARCHIVED** |
+| `Sanster/IOPaint` | 23,276 | Apache-2.0 | — | **ARCHIVED**, and head of `#474` |
+
+🔑 **Both of OpenBB's agent repositories are archived.** The data platform is
+maintained; **the agent layer on top of it is not.** Anyone composing on OpenBB
+is composing on a live core with a discontinued agent tier.
+
 ## 2026-12-24 (pass 46)
 
 **Plane: DELEGATION-TO-AN-AGENT.** Sealed envelope `24253b5c17d5`, 11,155 B,

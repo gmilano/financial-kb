@@ -10105,3 +10105,116 @@ permissioned). 🥇 **Cheap, high-value carry-ins: `3046-G3` (the EU Product
 Liability Directive, implementation due THIS MONTH, never recorded in this KB
 before today) and `3046-G9` (two Apache badges in half A's top half whose bytes
 were not cut — and this pass proved the badge insufficient).**
+
+## 55. Software became a product in EU law this month, and the duty it creates is one no open tool can discharge (pass 47, 2026-12-24)
+
+**Directive (EU) 2024/2853 took effect 9 December 2026** and makes software —
+including standalone AI systems and modules — a **product** for strict liability.
+For a bank, every model it ships to a customer is now a product that can be
+defective.
+
+Two articles carry the operational weight:
+
+- **Art. 9(1)** — on a plausible claim, the defendant must disclose **"relevant
+  evidence that is at the defendant's disposal"**, limited by necessity,
+  proportionality and trade-secret protection (art. 9(5)).
+- **Art. 10(2)(a)** — **defectiveness is PRESUMED where the defendant fails to
+  disclose** under an art. 9(1) order. Art. 10(4) extends the presumption where a
+  claimant faces "excessive difficulties, in particular due to technical or
+  scientific complexity" — **the provision written for opaque models.** All
+  presumptions are rebuttable (art. 10(5)).
+
+🔑 **Recital 42 removes the obvious escape:** evidence includes documents the
+defendant must **create *ex novo*** by compiling or classifying material already
+at its disposal. **"We never produced that report" is not a defence.**
+
+🔴 **Primary text not read at source** — `eur-lex.europa.eu` `ENOTFOUND` (39th
+consecutive pass), and both reproduction hosts carrying the article text are also
+`ENOTFOUND`. Wording above is quoted consistently by two independent
+reproductions, via search extract. **Secondary.**
+
+## 56. The same qualifier, the opposite consequence: EMEA now has two duties over one artefact, and only one of them can extinguish (pass 47, 2026-12-24)
+
+This is the pass's headline and it **refutes this pass's own sealed prediction**
+(`47-P5`, which said the PLD duty would be unconditional).
+
+| | **AI Act** art. 19(1) / 26(6) | **PLD** art. 9(1) + 10(2)(a) |
+|---|---|---|
+| Qualifier on the duty | "to the extent such logs are **under their control**" | "relevant evidence that is **at the defendant's disposal**" |
+| If you do not hold it | **the duty does not reach it** | **defectiveness is presumed** |
+| Consequence of silence | administrative **penalty** | **you lose the claim** |
+
+⇒ `legal` pass 50 published that **EMEA is the only region conditioning a
+record-keeping duty on tenancy**, and concluded the duty "can extinguish without
+anyone repealing it". **That holding is reinforced here across a second,
+independent EMEA instrument — and then sharply qualified:** the PLD's identical
+qualifier **cannot** extinguish the duty, because non-possession is not an answer
+but a **loss**, and recital 42 obliges creation of what does not yet exist.
+
+🔑 **For a bank the practical rule inverts.** Under the AI Act, not holding a log
+narrows your exposure. Under the PLD, not holding it **decides the case against
+you**. The same missing file, two EMEA instruments, opposite outcomes — and a
+compliance programme built on the first reading is actively dangerous under the
+second.
+
+## 57. The region that has had the PLD's novelty since 1990 is LATAM, not EMEA (pass 47, 2026-12-24)
+
+The PLD's two genuine novelties are **strict liability for defective software**
+and **a reversal of the evidential burden**. Measured by region this pass:
+
+- **LATAM — Brazil:** the **Consumer Defence Code (1990)** imposes strict
+  liability across products and services, **allows reversal of the burden of
+  proof as a general feature**, and commentary holds that the regime *"does not
+  cease to apply because the defect is algorithmic"*, treating software as capable
+  of design, manufacturing or warning defects. **No AI statute is needed for any
+  of this.** Mexico, by contrast: no AI law, general civil liability + LFPC.
+- **EMEA:** achieves the same two things in 2026, via a new directive, and the
+  burden reversal is **enumerated** (three listed triggers in art. 10(2), plus the
+  complexity route in 10(4)) rather than general.
+- **North America:** no statute. Courts are doing it case by case — **Garcia v.
+  Character Technologies** (M.D. Fla., May 2025) let product-liability claims
+  proceed by treating an LLM as a **product, not a service**. California AB 316
+  blocks an "AI did it" defence; SB 243 covers companion chatbots. A federal
+  executive order seeking to preempt state AI rules is contested.
+- **APAC:** **China** keeps product liability to AI in **physical** products while
+  adjusting how defect is assessed for models that change over time. **Japan's**
+  Consumer Affairs Agency has run hearings on the PLD's implications for Japan's
+  Product Liability Act — **research, no legislation**. **Australia's** 2025
+  review found no evidence to recommend amendments.
+
+🔑 **The inherited assumption that EMEA leads on AI liability is wrong on this
+plane.** EMEA has just legislated, in enumerated form, what one LATAM
+jurisdiction has applied generally for **36 years**. For a studio this is a
+concrete asymmetry: a Brazilian engagement has a *mature* body of consumer
+jurisprudence to reason from; an EU engagement has fifteen days of it.
+
+## 58. Scorecard — the pass-47 sealed envelope: 5 HIT · 2 REFUTED · 1 VOID, and both refutations paid (pass 47, 2026-12-24)
+
+Envelope `2ce47cc216a7`, 8,220 B, sealed and pushed as `b9aca95` **before the
+first search**, `cmp`-identical at close.
+
+| id | Sealed prediction | Measured | Verdict |
+|---|---|---|---|
+| `47-P1` | half A **< 150 ★**, half B **≥ 3,000 ★** | **≈ 0 ★** vs **67,110 ★** | ✅ **HIT** — H-E confirmed; **`3043-R1` refuted a 3rd time and DROPPED** |
+| `47-P2` | **≤ 13 of 27** member states transposed by the deadline | no authoritative count reachable | ⚪ **VOID** by its own terms |
+| `47-P3` | `product liability` **< 60** repos, insurance/e-commerce captor | **115**, captor is **terms-of-service boilerplate** | ❌ **REFUTED** (the "not finance" clause held) |
+| `47-P4` | `defect` **> 20,000**, head not finance | **39,723**, 0 of 6 finance | ✅ **HIT** |
+| `47-P5` | PLD art. 9 duty is **unconditional** | **"at the defendant's disposal"** — it is conditioned | ❌ **REFUTED — and it produced trend 56** |
+| `47-P6` | sanction for missing evidence is **liability, not a fine** | art. 10(2)(a): defectiveness **presumed** | ✅ **HIT** |
+| `47-P7` | **≥ 3** badge↔bytes disagreements | **3** | ✅ **HIT** (15th consecutive) |
+| `47-P8` | **≥ 1** repo with no licence file at any spelling | `bitcoin-core/guix.sigs`, 410 ★ | ✅ **HIT** |
+
+🔑 **`47-P2` scored VOID and not a win.** The directional evidence supports it —
+Faegre Drinker's December 2026 update names **Greece, Luxembourg, Portugal,
+Romania, Malta, Spain** as having taken no meaningful public step and **Bulgaria**
+as likely to miss, against **Germany** in force on 9 December and **Sweden**
+adopting 25 November. But **the number was the prediction**, no count exists, and
+an envelope that lets a directional impression stand in for a missing number is
+not an envelope.
+
+🔴 **Two instrument defects found in this pass's own tools, both after a green
+run:** (1) a body-wide licence keyword ladder returned **LGPL for a plain GPL-3.0
+file**, because the three GNU licences **name each other** — no grep order is
+safe, only the title line is; (2) `47-P7` was written down as REFUTED on a
+**partial denominator** and was in fact a HIT. **Scoring before the denominator
+closes is a defect class, and it is new to this KB.**

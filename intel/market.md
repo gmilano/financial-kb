@@ -2360,6 +2360,36 @@ no open artefact emits.**
 MIT) and `sutra` (9 ★, MIT) are APAC. **The region with the sharpest contractual
 liability rule has no regional open tier answering it.**
 
+#### Pass 47 (2026-12-24) — the defective product: no statute, and the courts are doing it one case at a time
+
+**Regulatory posture on this plane: nothing legislated, a live common-law
+expansion, and a federal preemption fight on top.**
+
+- 🥇 **`Garcia v. Character Technologies, Inc.`** (US District Court, M.D. Fla.,
+  **May 2025**) — on a motion to dismiss the court **let product-liability claims
+  proceed by treating a large language model as a PRODUCT rather than a service.**
+  This is the hinge: US software has historically sheltered under contract law as
+  a licensed *service*, and that shelter is what the AI cases are testing.
+- **Design defect is the theory that is working**, on the argument that the
+  product posed a foreseeable risk — so far applied to chatbots shipped without
+  guardrails.
+- **California AB 316** forecloses an "AI did it" categorical defence; **SB 243**
+  covers companion chatbots. Plaintiffs are citing both to establish
+  foreseeability and what safety features were reasonable.
+- **A federal executive order seeking to preempt state AI regulation is
+  contested**, and commentary holds it does not immunise firms in 2026.
+
+🔴 **Declared gap, not silence: nothing in this search touched financial-sector
+AI.** Credit decisioning, trading, robo-advice and the CFPB's posture toward
+product liability for those tools returned **nothing**. The plane is real in the
+US and **its application to banks is unmeasured** — `3047-G4`.
+
+**Opportunity — North America.** The exposure here is **discovery**, not
+disclosure: there is no art. 9 order to answer, but US civil discovery is broader
+than anything in the PLD. A bank operating on both sides of the Atlantic needs
+**one** evidence register that satisfies an EU art. 9 order *and* US discovery.
+Pattern 175 builds it; this region is the reason it must not be EU-shaped only.
+
 ### EMEA
 
 **Regulatory posture: the most demanding in the world, with a hard date.**
@@ -4994,6 +5024,60 @@ incubator, and `kleros/kleros-v2` (83 ★, **MIT 1,063 B `5a6e80b540a1`**), a
 deployed arbitration system. ⇒ **The region that asks "who had control?" has the
 only identity-broker in the census — the exact component that could answer it.**
 
+#### Pass 47 (2026-12-24) — the PLD took effect, software is a product, and most of the Union missed the deadline
+
+**Directive (EU) 2024/2853 applies from 9 December 2026 — fifteen days ago.**
+Software, including standalone AI systems and modules, is a **product** for
+strict liability. Carried in as `3046-G3`, this KB's highest-value open gap.
+
+**The two articles that matter operationally** (and see `intel/trends.md` 55–56):
+
+- **Art. 9(1)** — the defendant must disclose **"relevant evidence that is at the
+  defendant's disposal"**, limited by necessity and proportionality (9(3)–(4)) and
+  by trade-secret protection (9(5)).
+- **Art. 10(2)(a)** — **defectiveness is presumed on failure to disclose.**
+  Art. 10(4) adds a presumption where the claimant faces *"excessive difficulties,
+  in particular due to technical or scientific complexity"* — **written for opaque
+  models.** All presumptions rebuttable (10(5)).
+- **Recital 42** — evidence includes documents the defendant must **create *ex
+  novo*** by compiling or classifying material already at its disposal.
+
+🥇🥇 **The finding that changes a compliance programme: the AI Act and the PLD
+condition the same duty on possession in nearly the same words, and the
+consequences are OPPOSITE.** Under the AI Act, not holding a log means the duty
+does not reach it (a penalty at most). Under the PLD, not holding it means
+**defectiveness is presumed and the claim is lost.** A retention policy tuned to
+the AI Act is a liability under the PLD. Full table in trend 56 and Pattern 177.
+
+**Transposition — incomplete, and no authoritative count exists.**
+
+| State | Status |
+|---|---|
+| **Germany** | new Product Liability Act **in force 9 December 2026** |
+| **Sweden** | Riksdag adopted 25 November 2026 |
+| **Hungary** | adopted 16 December 2025 (first) |
+| **Croatia** | adopted 7 July 2026 |
+| **Lithuania** | completed |
+| **Greece, Luxembourg, Portugal, Romania, Malta, Spain** | **no meaningful public step** |
+| **Bulgaria** | likely missed |
+
+🔴 **No Commission infringement proceedings were located**, and **no source gives
+a count of the 27.** This KB's sealed prediction (`≤ 13 transposed`) therefore
+scored **VOID, not a win** — `3047-G1`.
+
+- **UK (non-EU EMEA):** the Law Commission is **reviewing** Part 1 of the
+  Consumer Protection Act 1987. English law has **not** generally treated
+  standalone software as a product. ⇒ **A UK engagement does not inherit the PLD**,
+  and the divergence is now a live commercial fact.
+
+**Opportunity — EMEA.** Divergence is the product. Commentary already reports
+**meaningful national differences in defences, evidentiary presumptions,
+disclosure and damages**, and a third of states have no law yet. A bank selling
+one model into several member states faces **several disclosure regimes over one
+artefact**. Sell the register (Pattern 175) with a per-jurisdiction overlay, and
+sell the Pattern 177 briefing to anyone who believes AI Act compliance covers
+this.
+
 ### APAC
 
 **Regulatory posture: the most advanced on agentic specifically.**
@@ -7533,6 +7617,43 @@ Razorpay** with signed mandates and a deterministic policy engine — and
 group payments. ⇒ **The region builds the mandate; it does not build the
 allocation. Same shape as every other region.**
 
+#### Pass 47 (2026-12-24) — the region that deliberately kept software OUT of product liability
+
+**Regulatory posture on this plane: the opposite choice to EMEA's, made
+knowingly.**
+
+- 🥇 **China** limits product liability to **AI embedded in PHYSICAL products**,
+  while adjusting *how defectiveness is assessed* to account for models that
+  change after release. ⇒ **It is not a gap, it is a different answer:** China
+  moved the defect test and left the product definition alone, where the EU moved
+  the product definition and added presumptions.
+- **Japan** — the **Consumer Affairs Agency has conducted research and hearings
+  on the PLD's implications for Japan's own Product Liability Act.** Research
+  only; **no legislation has changed.** Japan is watching the EU and has not
+  followed.
+- **Australia** — a **2025 government review found no evidence to recommend
+  significant amendments** to consumer and product safety law for AI risks. An
+  explicit decision not to act.
+- **UK/Commonwealth comparison** is in the EMEA block: English law likewise does
+  not treat standalone software as a product. ⇒ **The common-law jurisdictions
+  cluster together against the EU on this question.**
+
+🔴 **GAPS WRITTEN DOWN RATHER THAN LEFT AS SILENCE — `3047-G5`.** **Korea and
+Singapore returned NOTHING on product liability for software**, despite both
+being this KB's strongest APAC jurisdictions on AI governance generally (Korea's
+Basic Act on AI, in force January 2026; MAS's Guidelines on AI Risk Management,
+issued 7 October 2026, effective 7 October 2027). **Two jurisdictions with
+comprehensive AI statutes and no measured position on whether software is a
+product.** That is a real hole, not an absence of interest.
+
+**Opportunity — APAC.** The commercial fact is **divergence from EMEA, not
+absence**. A bank shipping one model into the EU and APAC gets strict liability
+plus presumptions in one and, in China, a *modified defect test* in the other.
+⇒ The engagement is a **comparative defect-assessment matrix**, not a compliance
+programme: the same model artefact, scored under two different definitions of
+defective. APAC is also where the cheapest closure sits — Korea and Singapore are
+one targeted search each.
+
 ### LATAM
 
 **Regulatory posture: thin on AI-specific finance rules, strong on payment rails.**
@@ -10062,6 +10183,51 @@ measurement: no half-A or half-B artefact in the 37-repo census has a LATAM
 origin. **The region with the world's most advanced live agentic payment rail
 contributes no open code to either half of this plane.**
 
+#### Pass 47 (2026-12-24) — the region that has had the PLD's novelty since 1990, and nobody calls it AI regulation
+
+🥇🥇🥇 **This is the pass's regional headline, and it inverts an assumption this
+KB has carried.**
+
+The PLD's two genuine novelties are **strict liability for defective software**
+and **a reversal of the evidential burden**. Brazil has had both, generally, for
+**36 years**.
+
+- **Brazil — the Consumer Defence Code (1990):** imposes **strict liability**
+  across products *and* services, **permits reversal of the burden of proof as a
+  general feature** of the consumer relation, and — per commentary — **does not
+  cease to apply because the defect is algorithmic.** The Code is read as capable
+  of treating algorithms and software as **design, manufacturing or warning
+  defects**. Commentary attributes this reach to the *mandatory and social* nature
+  of the Code.
+- **No AI statute is needed for any of it.** Brazil is still debating an
+  AI-specific law (PL 2338 and successors); **the liability already exists without
+  it.**
+- **Mexico:** **no AI-specific law.** AI harms are handled through general civil
+  and product-liability principles plus the **Federal Consumer Protection Law
+  (LFPC)**, raising ordinary questions of fault, causation and foreseeability.
+  Several AI bills sit before Congress; **none has advanced.** Commentary rates
+  Brazil's regime as materially more protective than Mexico's.
+
+🔑 **The comparison, stated plainly: EMEA legislated in 2026, in ENUMERATED form
+(three listed triggers in art. 10(2) plus the complexity route in 10(4)), what one
+LATAM jurisdiction has applied GENERALLY since 1990.** The inherited framing that
+EMEA leads the world on AI liability is **wrong on this plane**.
+
+**Opportunity — LATAM.** Two, and they point in opposite directions:
+
+1. **Brazil is the mature jurisdiction here, not the laggard.** A Brazilian
+   engagement can reason from **36 years of consumer jurisprudence** on defective
+   products; an EU engagement has fifteen days. **Sell Brazilian experience into
+   EU programmes**, not the reverse.
+2. **The burden reversal is not gated on a court order**, unlike PLD art. 9. ⇒ The
+   Pattern 175 register must be **standing**, not order-triggered, for a Brazilian
+   client. A bank that can only assemble evidence once a judge demands it has
+   already lost the reversal.
+
+🔴 **`bcb.gov.br` not read (host blocked) — 29th consecutive pass with no primary
+LATAM normative text.** The Consumer Defence Code's own text was **not** read at
+source either; all of the above is law-firm commentary. `3047-G3`.
+
 ### Global / cross-region
 
 - **Agentic governance is the universal gap.** Accenture recommends a dedicated
@@ -12234,6 +12400,50 @@ has the deepest capital market and 2 ★.** Repo count and star mass rank the
 regions almost inversely, which is why this pass sealed **both** instruments and
 named the tie-break in advance.
 
+#### Pass 47 (2026-12-24) — the world split two ways on one question, and the open tier answered only the producer's half
+
+**The question every region answered this month: is standalone software a
+product?**
+
+| Region | Answer | Instrument | Burden reversal |
+|---|---|---|---|
+| **EMEA (EU)** | **YES** | PLD 2024/2853, from 9 Dec 2026 | **enumerated** (art. 10(2), 10(4)) |
+| **EMEA (UK)** | not yet — under review | CPA 1987, Law Commission review | no |
+| **North America** | **courts are saying yes**, no statute | `Garcia v. Character Technologies` (M.D. Fla. 2025) | no — but broad civil discovery |
+| **APAC (China)** | **NO** — physical products only, **defect test adjusted instead** | product liability law | no |
+| **APAC (Japan, Australia)** | **NO** — studied and declined | — | no |
+| **LATAM (Brazil)** | **effectively yes since 1990** | Consumer Defence Code | **general** |
+| **LATAM (Mexico)** | general civil law only | LFPC | no |
+
+🥇 **Two independent legal routes to the same place, and one deliberate refusal.**
+The EU moved the *product definition* and bolted on presumptions. China moved the
+*defect test* and left the definition. Brazil needed neither, because a 1990
+consumer statute already covered it. **Only the common-law jurisdictions (UK,
+Australia, and the US by statute) have left standalone software outside strict
+liability — and US courts are dismantling that from the bench.**
+
+🥇🥇🥇 **The open tier answered exactly one half of this, and H-E predicted which.**
+Sealed before searching: claimant-side tooling **< 150 ★**, producer-side
+**≥ 3,000 ★**.
+
+| Half | Who can call it | Measured |
+|---|---|---|
+| **Prove a product was defective** | only an injured party, via a court | **≈ 0 ★ of on-plane tooling**, on a denominator of 12 repos with licence bytes read |
+| **Retain your own traceability** | **anyone, on their own artefact** | **67,110 ★** in the top 6 of `sbom` alone |
+
+⇒ **A gap of more than four orders of magnitude, across one legal plane, measured
+the same day by the same method.** The world has spent a decade building the
+producer's evidence pipeline for *supply-chain security* and **nothing at all for
+liability** — and the PLD now points the court's order straight at the pipeline
+that already exists. **That mismatch is the single most sellable fact in this
+file.**
+
+**Cross-region opportunity.** One register, several regimes: an art. 9 order in
+the EU, civil discovery in the US, a modified defect test in China, and a standing
+general reversal in Brazil. **A bank operating in three of these needs one
+evidence model with four overlays** — which is Pattern 175, and it does not exist
+in open source in any region.
+
 ### The cross-region law, and it REFUTES the law this KB inherited one pass ago
 
 `legal` sealed `3043-R2`: *"what creates a rich open tier is whether the obligant
@@ -13899,6 +14109,35 @@ them as tasks; raise them as settings.**
 | **`3035-G8`** | Whether the **FiDA withdrawal is final**: the Commission's intent is reported (2026-11-04) but trackers disagree and the notice itself is unreadable | **OPEN** |
 | **`3035-G9`** | Whether the **§1033 reproposal reverses the data-access fee ban** — reported, not confirmed; it changes the unit economics of every US aggregation product | **OPEN — highest commercial value of the open gaps** |
 | **`3035-G10`** | **`3038-G9` closed from `legal` by index, and this pass found the closure's predicate was wrong**: "93 % **contribute**" vs the Linux Foundation's own "93 % **permit** contribution." The FINOS primary PDF remains unreadable (`finos.org`, `linuxfoundation.org` refused) | **PARTIALLY CORRECTED — figure stands, predicate fixed (`35.12`)** |
+
+### Gap register — pass 47 additions (2026-12-24)
+
+| ID | Gap | Status |
+|---|---|---|
+| **`3047-G1`** | **No authoritative count of PLD transposition across the 27 exists in any reachable source.** Named states are recorded in the EMEA block (7 adopted or in force, 7 missing or likely missing) but **13 of 27 are unaccounted for**, and no Commission infringement proceedings were located | **OPEN — this is why `47-P2` scored VOID rather than a win** |
+| **`3047-G2`** | 🔴 **The PLD primary text was NOT read at source.** `eur-lex.europa.eu` `ENOTFOUND` (**39th consecutive pass**), and **both** reproduction hosts carrying the article text (`pld.digiphile.law`, `policywindow.org`) are **also `ENOTFOUND`**. Art. 9(1)'s "at the defendant's disposal" and art. 10(2)(a) are quoted consistently by two independent reproductions **via search extract only** | **OPEN — load-bearing for trend 56 and Pattern 177. ENVIRONMENT: ask the user to allow `eur-lex.europa.eu`** |
+| **`3047-G3`** | **Brazil's Consumer Defence Code text not read at source**; `bcb.gov.br` blocked. The 1990-vs-2026 comparison — this pass's regional headline — rests entirely on law-firm commentary. **29th consecutive pass with no primary LATAM normative text** | **OPEN — structural** |
+| **`3047-G4`** | 🔴 **The US product-liability plane was not measured for FINANCIAL SERVICES at all.** `Garcia` is a chatbot case; credit decisioning, trading, robo-advice and the CFPB's posture returned nothing. **The plane is live in the US and its application to banks is unmeasured** | **OPEN — highest commercial value of this pass's gaps** |
+| **`3047-G5`** | **Korea and Singapore returned NOTHING on product liability for software**, despite holding APAC's strongest AI statutes (Korea's Basic Act, Jan 2026; MAS Guidelines, issued 7 Oct 2026 / effective 7 Oct 2027). Written down as a gap rather than silence | **OPEN — cheapest closure available: one targeted search each** |
+| **`3047-G6`** | **The ERP/CRM tier in `verticals/solutions.md` is listed from directory metadata, NOT byte-verified** — unlike every row in `agents/top.md` and `repos/foundations.md` this pass. OFBiz, Huly, Krayin and ERPSAAS licences are **as listed** | **OPEN — four `raw` fetches** |
+| **`3047-G7`** | 🔴 **`47-C1`: `defect` returns 133 hits across 8/8 content files of this KB and NOT ONE is a product defect** — they are this KB's own method-defect vocabulary. The plane's central word is unsearchable **inside our own corpus** | **OPEN — consider a distinct token (`product-defect`) before the next pass on this plane** |
+| **`3047-G8`** | **`openbq-org/OpenBB` (76,924 ★, note the `q`) ranks above canonical `OpenBB-finance/OpenBB` in search, which itself returns 422.** Both resolve via `ls-remote`. Whether `openbq-org` is a rename, a mirror or a fork was **not established** — only that its README links all point to `OpenBB-finance` | **OPEN — resolve before any client recommendation touching OpenBB** |
+| **`3047-G9`** | **`gnu.org` blocked** (`connect_rejected`, 403), so the canonical GPL/AGPL/LGPL reference texts could not be fetched. The mutual-naming matrix in Pattern 176 was measured against **repository copies** (`e-m-b-a/emba`, `minio/minio`), not the FSF originals | **OPEN — the finding is robust (two independent copies) but the reference is second-hand** |
+
+> 🔵 **Closed this pass:**
+> - **`3046-G9`** ✅ **CLOSED** — both Apache badges in half A's top half had their
+>   bytes cut: `flankerhqd/cyvisguard` **11,340 B `4b29e4b55e66`** and
+>   `chanceryhq/chancery` **11,358 B `cfc7749b96f6`**, both genuinely Apache-2.0.
+>   **The badge was sufficient in both cases** — the gap asked the right question
+>   and the answer was no disagreement.
+> - **`3046-G3`** ✅ **CLOSED** — the PLD is now recorded across `market.md`,
+>   `trends.md` 55–57 and Patterns 175/177. It was correctly called the
+>   highest-value carry-in.
+> - 🔴 **A rule this fleet inherited is CORRECTED, not closed:** `legal` p50's
+>   *"a 422 proves the SLUG does not exist"* is **wrong**. A 422 is returned
+>   identically for a repo that exists (`OpenBB-finance/OpenBB`) and one that never
+>   did; `repo:` resolves only for **attached** repositories. **Only `ls-remote`
+>   discriminates.** See `repos/trending.md`.
 
 ### Gap register — pass 46 additions (2026-12-24)
 

@@ -10,6 +10,74 @@ updated: 2026-12-24
 > Fineract-for-banking equivalent of Odoo for ERP or OpenMRS for health.
 > Verification method is in `agents/top.md`.
 
+## Pass 47 (2026-12-24) — the forkable systems on this plane are build-pipeline tools, not business systems, and the ERP layer the brief asks for is mostly copyleft
+
+**The PLD makes a producer liable for a defective software product. The systems
+that can be customised to discharge that duty are not financial systems at all —
+they are release-engineering platforms.** Verified this pass, licence bytes cut.
+
+### 1. Dependency-Track — the only one that is a SYSTEM rather than a CLI
+
+https://github.com/DependencyTrack/dependency-track · **Apache-2.0**, bytes
+**11,357 B `b40930bbcf80`** · 4,665 ★ · maintained
+
+A server with a database, an API and a UI that holds a **standing register** of
+every component in every version of every product you ship. ⇒ **This is the
+closest open artefact to an art. 9 disclosure register.** Fork point: it records
+*components*; the PLD asks about *defects*. Add a defect/claim entity that joins a
+component version to an incident, and the register becomes evidence.
+
+### 2. Trivy + Syft — the generators that feed it
+
+https://github.com/aquasecurity/trivy (**Apache-2.0**, 11,357 B `c71d239df917`,
+41,357 ★) and https://github.com/anchore/syft (**Apache-2.0**, 11,357 B
+`c71d239df917`, 10,122 ★). Both permissive, both maintained, both embeddable.
+**Use Syft in-process and Trivy at the gate.**
+
+### 3. ScanCode Toolkit — licence and provenance of what you shipped
+
+https://github.com/aboutcode-org/scancode-toolkit · badge **`NOASSERTION`**,
+`NOTICE` **2,333 B `9049f9f2fca9`**, **no `LICENSE` at root** · 2,710 ★
+🔴 **Adopt with advice**: the grant recites Apache-2.0 but is not in a file any
+automated reader will find. **Get the grant confirmed in writing before vendoring
+it into a client deliverable.**
+
+### 4. The ERP / CRM layer — measured, and the permissive half is thin
+
+The brief asks for systems "like Odoo" that can be customised with AI on top.
+Measured this pass against the licence requirement:
+
+| Platform | Licence | Forkable by Globant? |
+|---|---|---|
+| **Apache OFBiz** — ERP/CRM/e-commerce suite, accounting ledger included | **Apache-2.0** | ✅ **yes — the strongest permissive option on this list** |
+| **Huly Platform** — projects, CRM, HR, tracker | **Apache-2.0** (per listing) | ✅ yes, verify at source |
+| **Krayin CRM** — Laravel CRM | **MIT** (per listing) | ✅ yes, verify at source |
+| **ERPSAAS** — Laravel double-entry accounting, Plaid bank feeds | **MIT** (per listing) | ⚠️ yes, but **solo maintainer** |
+| **ERPNext** | **GPL-3.0** | 🔴 copyleft — read before vendoring |
+| **Akaunting** | **GPL-3.0** | 🔴 copyleft |
+| **Odoo** (community) | **LGPL-3.0** | 🔴 reciprocal — the canonical example is **not** permissive |
+| **Opentaps** | **GPL-2.0** | 🔴 copyleft, and long stale |
+
+🔴 **Licences in this table are as listed by the directories searched and were NOT
+byte-verified this pass** — unlike every row in `agents/top.md` and
+`repos/foundations.md` above. **Declared rather than implied.** Byte-verifying the
+ERP tier is nominated for the next pass; it is four `raw` fetches.
+
+🔑 **The brief's own example undercuts the brief:** Odoo, the archetype, is
+**LGPL-3.0**. The ERP/CRM tier that a studio would actually fork for a bank is
+**majority copyleft**, and the permissive half (OFBiz, Huly, Krayin) is where a
+Globant engagement has to start.
+
+### 🔴 The gap between what these do and what the rules require — that gap is the engagement
+
+None of the systems above knows what a **defect** is. They know what a
+**component** is. The PLD's art. 10(2)(a) makes failure to disclose a presumption
+of defectiveness, so a bank's exposure is not "do we have an SBOM" but **"can we
+produce, on a court's order, the material bearing on whether this model was
+defective, including documents we have not yet written"** (recital 42).
+**No open system does that, in any region.** That is a build, and it is the
+clearest engagement this plane offers.
+
 ## Pass 46 (2026-12-24) — four forkable systems touch this plane; the one that adjudicates is crypto, and the one that holds the account has five licences
 
 > The brief asks for the **Odoo / OpenMRS / Moodle** class — real systems a studio

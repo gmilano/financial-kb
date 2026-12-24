@@ -9,6 +9,124 @@ updated: 2026-12-24
 > **APPEND-ONLY.** Newest dated section at the top; everything below it is
 > history and must not be rewritten.
 
+## 2026-12-24 (pass 47)
+
+**Plane: THE DEFECTIVE PRODUCT — Directive (EU) 2024/2853, which makes software a
+product, transposition due 9 December 2026 (fifteen days ago).** Carried in by
+pass 46 as `3046-G3`, "highest-value single carry-in". Sealed envelope
+`2ce47cc216a7`, **8,220 B**, committed and pushed as `b9aca95` before the first
+search. **Scorecard: 5 HIT · 2 REFUTED · 1 VOID.**
+
+### 🥇🥇🥇 The same qualifier, the opposite consequence — and it refutes my own sealed prediction
+
+`47-P5` predicted the PLD's disclosure duty would be **unconditional**, and that
+this would show `legal` pass 50's "EMEA conditions the duty to tenancy" headline
+to be a property of the AI Act rather than of EMEA. **It is refuted.** Article
+9(1) reads:
+
+> the defendant is required to disclose **relevant evidence that is at the
+> defendant's disposal**
+
+That is the same species of qualifier as AI Act art. 26(6) and art. 19(1)
+(*"to the extent such logs are under their control"*). ⇒ `legal` pass 50 is
+**reinforced across a second, independent EMEA instrument**, not refuted.
+
+🔑 **But the refutation bought something the hit never would have.** The two
+qualifiers are identical and their consequences are **opposite**:
+
+| | AI Act art. 19(1) / 26(6) | PLD art. 9(1) + 10(2)(a) |
+|---|---|---|
+| Qualifier | "under their control" | "at the defendant's disposal" |
+| You do not have the log | duty does not reach it | **defectiveness is presumed** |
+| Sanction | administrative **penalty** | **you lose the claim** |
+
+⇒ **Under the AI Act, not having the evidence is an ANSWER. Under the PLD, not
+having it is a LOSS.** The same missing log file is a fine under one EMEA
+instrument and the entire case under the other. And recital 42 closes the escape:
+evidence includes documents the defendant must **create *ex novo*** by compiling
+or classifying material already at its disposal — so "I never generated that
+report" is not a defence either.
+
+🔴 **Primary text NOT read at source.** `eur-lex.europa.eu` `ENOTFOUND` (**39th
+consecutive pass**), and the two reproduction hosts that carry the article text,
+`pld.digiphile.law` and `policywindow.org`, are **also `ENOTFOUND`**. The art. 9(1)
+wording above is quoted consistently by two independent reproductions via search
+extract. **Recorded as secondary.** `47-P5` is scored REFUTED on that basis; it
+would have scored VOID had the wording not been quoted verbatim anywhere.
+
+### 🥇🥇🥇 `47-P1` ✅ — H-E confirmed, and `3043-R1` is refuted a THIRD time and is now DROPPED
+
+| Half | Frontier (sealed) | Measured | Verdict |
+|---|---|---|---|
+| **A — claimant-side** (prove a product was defective) | **< 150 ★** | **≈ 0 ★ of on-plane tooling** | ✅ |
+| **B — producer-side** (retain your own traceability) | **≥ 3,000 ★** | **67,110 ★ in the top 6 of `sbom` alone** | ✅ |
+
+H-E said the halves must diverge because their access properties are opposite:
+half B is callable by anyone on their own artefact, half A only by an injured
+party through a court. **They diverge by more than four orders of magnitude.**
+`3043-R1` predicted RICH on both, because "prove this product was defective" is
+the most *reusable* question this KB has ever put to it. **Per the envelope's own
+instruction, `3043-R1` is DROPPED, not re-stated a fourth time.**
+
+**Denominator floor honoured:** the asymmetric floor required ≥ 5 repositories
+with licence **bytes** read before half A's emptiness could count as a
+measurement. **12 repositories, 13 licence artefacts.** Not VOID.
+
+### 🥇🥇 A NEW CAPTOR SPECIES: the probe word is owned by LICENCE AND TERMS-OF-SERVICE BOILERPLATE
+
+`47-P3` ❌ **REFUTED on the number** — I sealed **< 60** repositories and
+predicted insurance or e-commerce capture. Measured: **115**, and the captor is
+neither industry.
+
+| ★ | Repo | What it actually is |
+|---|---|---|
+| 87 | `Rastaman4e/-1` | NiceHash platform **Terms of Use** text |
+| 36 | `mdxedia/Awsome-Cash` | **Website Terms of Service** text |
+| 26 | `NestieGuilas/Marketing-Platform-` | **Google Analytics Terms of Service** |
+| 9 | `frankmalcolmkembery/GNU-GENERAL-PUBLIC-LICENSE-Version-3-...` | **a copy of the GPL** |
+
+⇒ **`product liability` is a phrase that lives in warranty disclaimers, so the
+repositories that "match" it are dumps of legal boilerplate — including licence
+files themselves.** Every prior captor this fleet has recorded was an adjacent
+*industry* (hardware, k8s, DevOps, a Bee Movie script). **This one is the
+paperwork.** The sub-clause "the head is not finance" held; the mechanism and the
+number did not. Scored REFUTED, and the species is the finding.
+
+### 🔴 `47-P7` ✅ (15th consecutive) — three badge↔bytes disagreements, and I nearly scored it REFUTED on a partial denominator
+
+1. **`virattt/ai-financial-agent`** (2,046 ★) — badge `NOASSERTION`, and its
+   `LICENSE` is **552 B**: not the Apache grant (11,357 B) but the **Apache
+   APPLICATION NOTICE**, the boilerplate meant for source-file headers. Its
+   copyright line reads **"Copyright 2024 Vercel, Inc."** — a holder who is not
+   the author, inherited from a template. **Verdict SUPPRESSED: the grant is not
+   in the repository.** Reproduces `foundations.md:162` on a new repo and adds the
+   holder mismatch. Last push **2025-08-19 — 16 months stale.**
+2. **`openbq-org/OpenBB`** (76,924 ★) — badge `NOASSERTION`, bytes Apache-2.0 at
+   **11,476 B = canonical 11,357 + 119 B of prepended custom header**. The header
+   is *why* the badge abstains.
+3. **`aboutcode-org/scancode-toolkit`** (2,710 ★) — badge `NOASSERTION`, and at
+   root there is **no `LICENSE` at any spelling**, only `NOTICE` (2,333 B).
+   🔑 **The licence-detection tool has no licence file at its own root.**
+
+🔴 **Method note, published against myself:** after the first batch of 6 I had
+**one** disagreement and wrote `47-P7` down as REFUTED, breaking a 14-pass
+streak. The streak was intact; **my denominator was not finished.** Scoring a
+prediction before its denominator closes is its own defect class, and it is new.
+
+### `47-P8` ✅ — the unlicensed head, and the control that proves it is an absence
+
+**`bitcoin-core/guix.sigs` (410 ★)** — head of `release attestation`, **no
+licence file at any of 13 root spellings on `main` or `master`.** Confirmed as a
+real absence rather than an unreachable repo by an **independent** check:
+`git ls-remote` resolves it (`EXISTS`) while an invented slug does not.
+
+### Series at close
+
+**Pattern P175–P177 · trend 55–58 · pass 47 · noise `#472`–`#486`.**
+Envelope `2ce47cc216a7` (8,220 B), sealed `b9aca95`, `cmp`-identical at close.
+**5 HIT · 2 REFUTED · 1 VOID** — and for the third consecutive pass in this KB
+the refuted line is the one that produced the headline.
+
 ## 2026-12-24 (pass 46)
 
 **Plane: DELEGATION-TO-AN-AGENT — who is liable when an autonomous agent initiates
